@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Geobox design directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Sans:wght@400;600&family=Inter:wght@400;600;800&family=Archivo:wght@500;700;900&family=Anton&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; padding: 24px; display: flex; flex-direction: column; gap: 32px; font-family: sans-serif; }
+  .mock { width: 1400px; height: 720px; display: grid; grid-template-columns: 1fr 300px; gap: 40px; padding: 36px 40px; position: relative; overflow: hidden; }
+  .host { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .logo { line-height: 1; }
+  .who { display: flex; align-items: center; gap: 12px; font-size: 26px; }
+  .who svg { width: 44px; height: 44px; }
+  .main { display: grid; grid-template-columns: 1fr 260px; gap: 24px; flex: 1; min-height: 0; }
+  .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px; position: relative; }
+  .tile .mode { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .tile .topic { font-size: 23px; line-height: 1.1; }
+  .tile.used { opacity: .3; }
+  .scores { display: flex; flex-direction: column; gap: 10px; padding: 18px; }
+  .scores h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; }
+  .row svg { width: 38px; height: 38px; flex-shrink: 0; }
+  .row .n { flex: 1; font-size: 17px; }
+  .row .s { font-size: 22px; }
+  .phone { width: 300px; height: 620px; align-self: center; border-radius: 40px; padding: 14px; position: relative; z-index: 1; }
+  .screen { height: 100%; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  .ph-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+  .ph-head svg { width: 34px; height: 34px; }
+  .ph-head .n { flex: 1; font-size: 16px; }
+  .ph-body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 18px 16px; }
+  .ph-body .q { text-align: center; font-size: 14px; }
+  .ph-body img { width: 160px; align-self: center; }
+  .inp { display: flex; gap: 8px; }
+  .inp div { flex: 1; padding: 12px 14px; font-size: 18px; }
+  .inp button { padding: 0 16px; font-size: 16px; border: 0; }
+  .sug { padding: 11px 14px; font-size: 16px; }
+  .label { position: absolute; right: 16px; bottom: 10px; font: 600 13px Inter, sans-serif; opacity: .55; z-index: 2; }
+
+  /* 1. Vintage atlas */
+  .atlas { background: #f1e6cc; color: #2c2620; font-family: 'IBM Plex Sans', sans-serif;
+    background-image: radial-gradient(ellipse at 30% 20%, #f7eedb 0, transparent 60%), repeating-linear-gradient(0deg, transparent 0 59px, rgba(80,60,30,.08) 59px 60px), repeating-linear-gradient(90deg, transparent 0 59px, rgba(80,60,30,.08) 59px 60px); }
+  .atlas .logo { font: 800 64px Fraunces, serif; color: #2c2620; }
+  .atlas .logo i { color: #b5523b; font-style: italic; }
+  .atlas .who { font-family: Fraunces, serif; }
+  .atlas .tile { background: #fbf5e6; border: 1.5px solid #2c2620; box-shadow: 4px 4px 0 #2c2620; border-radius: 4px; }
+  .atlas .tile::after { content: ''; position: absolute; inset: 5px; border: 1px dashed rgba(44,38,32,.35); pointer-events: none; }
+  .atlas .tile .mode { font-weight: 600; }
+  .atlas .tile .topic { font: 600 24px Fraunces, serif; }
+  .atlas .scores { background: #fbf5e6; border: 1.5px solid #2c2620; border-radius: 4px; }
+  .atlas .scores h3 { font-family: Fraunces, serif; letter-spacing: .05em; text-transform: none; font-size: 18px; }
+  .atlas .row { border-bottom: 1px dotted #a8977a; }
+  .atlas .row .s { font: 800 22px Fraunces, serif; }
+  .atlas .phone { background: #2c2620; }
+  .atlas .screen { background: #f1e6cc; }
+  .atlas .ph-head { border-bottom: 1.5px solid #2c2620; font-family: Fraunces, serif; font-weight: 600; }
+  .atlas .inp div { background: #fbf5e6; border: 1.5px solid #2c2620; border-radius: 4px; }
+  .atlas .inp button { background: #b5523b; color: #fbf5e6; border-radius: 4px; font-weight: 600; }
+  .atlas .sug { border-bottom: 1px dotted #a8977a; }
+  .atlas .ph-body img { border: 1.5px solid #2c2620; box-shadow: 3px 3px 0 #2c2620; }
+  .atlas .compass { position: absolute; right: 360px; bottom: -80px; width: 320px; opacity: .12; }
+
+  /* 2. Clean modern light */
+  .light { background: #f4f4f1; color: #16181d; font-family: Inter, sans-serif; }
+  .light .logo { font: 800 56px Inter, sans-serif; letter-spacing: -.04em; }
+  .light .logo i { font-style: normal; color: #ff6b4a; }
+  .light .who { font-weight: 800; }
+  .light .tile { border-radius: 22px; color: #16181d; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06); }
+  .light .tile .mode { font-weight: 600; opacity: .7; }
+  .light .tile .topic { font-weight: 800; letter-spacing: -.02em; }
+  .light .scores { background: #fff; border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+  .light .scores h3 { color: #8a8d94; }
+  .light .row { border-radius: 14px; background: #f4f4f1; }
+  .light .row .n { font-weight: 600; }
+  .light .row .s { font-weight: 800; }
+  .light .phone { background: #16181d; }
+  .light .screen { background: #fff; }
+  .light .ph-head { font-weight: 800; }
+  .light .inp div { background: #f4f4f1; border-radius: 14px; font-weight: 600; }
+  .light .inp button { background: #16181d; color: #fff; border-radius: 14px; font-weight: 800; }
+  .light .sug { background: #f4f4f1; border-radius: 12px; font-weight: 600; }
+  .light .ph-body img { border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+
+  /* 3. Explorer */
+  .explorer { background: #1d3a2c; color: #efe6cf; font-family: Archivo, sans-serif; }
+  .explorer .topo { position: absolute; inset: 0; opacity: .14; }
+  .explorer .logo { font: 900 60px Archivo, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #efe6cf; }
+  .explorer .logo i { font-style: normal; color: #e9873a; }
+  .explorer .who { font-weight: 700; }
+  .explorer .tile { background: #efe6cf; color: #1d3a2c; border-radius: 16px; border: 3px solid #efe6cf; outline: 2px solid #1d3a2c; outline-offset: -7px; }
+  .explorer .tile .mode { font-weight: 700; color: #b8642a; }
+  .explorer .tile .topic { font-weight: 900; text-transform: uppercase; font-size: 21px; }
+  .explorer .scores { background: rgba(239,230,207,.08); border: 1.5px solid rgba(239,230,207,.25); border-radius: 16px; }
+  .explorer .scores h3 { color: #e9873a; }
+  .explorer .row .n { font-weight: 700; }
+  .explorer .row .s { font-weight: 900; }
+  .explorer .phone { background: #0e1f17; }
+  .explorer .screen { background: #1d3a2c; }
+  .explorer .ph-head { background: #efe6cf; color: #1d3a2c; font-weight: 900; }
+  .explorer .inp div { background: #efe6cf; color: #1d3a2c; border-radius: 12px; font-weight: 700; }
+  .explorer .inp button { background: #e9873a; color: #1d3a2c; border-radius: 12px; font-weight: 900; }
+  .explorer .sug { border: 1.5px solid rgba(239,230,207,.3); border-radius: 12px; font-weight: 600; }
+  .explorer .ph-body img { border-radius: 8px; border: 3px solid #efe6cf; }
+
+  /* 4. Retro travel poster */
+  .poster { background: #f6ead3; color: #1e2a38; font-family: 'Work Sans', sans-serif; }
+  .poster .sun { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #f2b134; right: 220px; top: -260px; }
+  .poster .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; }
+  .poster .logo { font: 400 86px Anton, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: #e2553a; }
+  .poster .logo i { font-style: normal; color: #1e2a38; }
+  .poster .who { font: 400 30px Anton, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  .poster .tile { border-radius: 6px; color: #f6ead3; }
+  .poster .tile .mode { font-weight: 700; opacity: .85; }
+  .poster .tile .topic { font: 400 28px Anton, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+  .poster .scores { background: #1e2a38; color: #f6ead3; border-radius: 6px; }
+  .poster .scores h3 { font: 400 20px Anton, sans-serif; letter-spacing: .05em; color: #f2b134; }
+  .poster .row { border-bottom: 2px solid rgba(246,234,211,.12); }
+  .poster .row .n { font-weight: 600; }
+  .poster .row .s { font: 400 26px Anton, sans-serif; }
+  .poster .phone { background: #1e2a38; }
+  .poster .screen { background: #f6ead3; }
+  .poster .ph-head { background: #e2553a; color: #f6ead3; font: 400 20px Anton, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+  .poster .inp div { background: #fff8ea; border: 2.5px solid #1e2a38; border-radius: 6px; font-weight: 600; }
+  .poster .inp button { background: #1e2a38; color: #f6ead3; border-radius: 6px; font: 400 18px Anton, sans-serif; }
+  .poster .sug { background: #fff8ea; border-left: 6px solid #2a6f97; border-radius: 4px; font-weight: 600; }
+  .poster .ph-body img { border: 6px solid #fff8ea; box-shadow: 0 4px 0 #1e2a38; }
+</style>
+</head>
+<body>
+<script>
+// Simple bundled animal avatars: each is a face drawn on its own coloured disc.
+const AVATARS = {
+  fox: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><path d="M22 28 L34 52 L20 50Z M78 28 L66 52 L80 50Z" fill="#e8722c"/><path d="M50 82 C30 80 20 62 22 46 C30 40 40 40 50 44 C60 40 70 40 78 46 C80 62 70 80 50 82Z" fill="#f08a3c"/><path d="M50 82 C40 80 34 72 34 64 C42 62 46 66 50 70 C54 66 58 62 66 64 C66 72 60 80 50 82Z" fill="#fff4e6"/><circle cx="40" cy="56" r="3.5" fill="#2a1d14"/><circle cx="60" cy="56" r="3.5" fill="#2a1d14"/><circle cx="50" cy="70" r="3.5" fill="#2a1d14"/>`,
+  panda: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><circle cx="28" cy="30" r="10" fill="#222"/><circle cx="72" cy="30" r="10" fill="#222"/><circle cx="50" cy="54" r="28" fill="#fff"/><ellipse cx="39" cy="52" rx="7" ry="9" fill="#222" transform="rotate(-20 39 52)"/><ellipse cx="61" cy="52" rx="7" ry="9" fill="#222" transform="rotate(20 61 52)"/><circle cx="40" cy="51" r="2.5" fill="#fff"/><circle cx="60" cy="51" r="2.5" fill="#fff"/><ellipse cx="50" cy="66" rx="4.5" ry="3" fill="#222"/>`,
+  owl: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><path d="M24 30 L34 38 L26 44Z M76 30 L66 38 L74 44Z" fill="#7a5233"/><ellipse cx="50" cy="56" rx="28" ry="28" fill="#9b6a43"/><circle cx="39" cy="50" r="11" fill="#fff6e0"/><circle cx="61" cy="50" r="11" fill="#fff6e0"/><circle cx="39" cy="50" r="5" fill="#2a1d14"/><circle cx="61" cy="50" r="5" fill="#2a1d14"/><path d="M46 60 L54 60 L50 68Z" fill="#f2b134"/>`,
+  frog: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><circle cx="34" cy="36" r="11" fill="#5bb36a"/><circle cx="66" cy="36" r="11" fill="#5bb36a"/><ellipse cx="50" cy="58" rx="30" ry="22" fill="#5bb36a"/><circle cx="34" cy="35" r="6" fill="#fff"/><circle cx="66" cy="35" r="6" fill="#fff"/><circle cx="34" cy="36" r="3" fill="#1d2b1f"/><circle cx="66" cy="36" r="3" fill="#1d2b1f"/><path d="M36 64 Q50 74 64 64" stroke="#1d2b1f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  penguin: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><ellipse cx="50" cy="54" rx="28" ry="30" fill="#25303d"/><ellipse cx="50" cy="60" rx="18" ry="22" fill="#fff"/><circle cx="42" cy="48" r="3.5" fill="#25303d"/><circle cx="58" cy="48" r="3.5" fill="#25303d"/><path d="M44 56 L56 56 L50 63Z" fill="#f2a334"/>`,
+  bear: (bg) => `<circle cx="50" cy="50" r="48" fill="${bg}"/><circle cx="28" cy="30" r="10" fill="#8a5a3b"/><circle cx="72" cy="30" r="10" fill="#8a5a3b"/><circle cx="50" cy="54" r="28" fill="#a06b46"/><ellipse cx="50" cy="64" rx="12" ry="9" fill="#e5c39d"/><circle cx="40" cy="50" r="3.5" fill="#2a1d14"/><circle cx="60" cy="50" r="3.5" fill="#2a1d14"/><ellipse cx="50" cy="60" rx="4.5" ry="3" fill="#2a1d14"/>`,
+};
+const svg = (kind, bg) => `<svg viewBox="0 0 100 100">${AVATARS[kind](bg)}</svg>`;
+
+const TILES = [
+  ['Globle', 'Mystery country'], ['Ranking line', 'Population'], ['Name it', 'Flags'],
+  ['Blur reveal', 'Landmarks'], ['Buzzer', 'Capitals'], ['Grid', 'Europe'],
+  ['Map pin', 'Norwegian towns', true], ['Bid & prove', 'Countries with B'], ['Timeline', 'Space exploration'],
+];
+const PLAYERS = [['Kari', 'fox', 14], ['Ola', 'panda', 11], ['Ingrid', 'owl', 9], ['Jonas', 'frog', 5]];
+
+const THEMES = [
+  { cls: 'atlas', name: '1. Vintage atlas', avatarBg: ['#e9d3a8', '#cfe0d4', '#efc9b8', '#d8d0ea'], tile: () => '',
+    extra: `<svg class="compass" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#2c2620" stroke-width="1"/><circle cx="50" cy="50" r="38" fill="none" stroke="#2c2620" stroke-width=".5"/><path d="M50 4 L56 50 L50 96 L44 50Z M4 50 L50 44 L96 50 L50 56Z" fill="#2c2620"/></svg>` },
+  { cls: 'light', name: '2. Clean modern light', avatarBg: ['#ffe2d6', '#dff3e8', '#e6e1ff', '#fff1c7'],
+    tile: (i) => `background:${['#ffd8cc', '#cfeedd', '#d9e6ff', '#fff0bf', '#ead9ff', '#ffd6e6', '#c9f0f2', '#ffe2bf', '#dde7c7'][i]}` },
+  { cls: 'explorer', name: '3. Explorer / expedition', avatarBg: ['#e9873a', '#efe6cf', '#7fb08a', '#d9b45a'], tile: () => '',
+    extra: `<svg class="topo" viewBox="0 0 1400 720" preserveAspectRatio="none">${Array.from({ length: 14 }, (_, k) => `<path d="M-50 ${60 + k * 50} C 250 ${k * 50 - 20}, 450 ${140 + k * 50}, 750 ${40 + k * 50} S 1200 ${150 + k * 50}, 1450 ${50 + k * 50}" stroke="#efe6cf" stroke-width="1.5" fill="none"/>`).join('')}</svg>` },
+  { cls: 'poster', name: '4. Retro travel poster', avatarBg: ['#f2b134', '#2a6f97', '#e2553a', '#3a7d44'],
+    tile: (i) => `background:${['#e2553a', '#2a6f97', '#3a7d44', '#c7832b', '#1e2a38', '#a8432f', '#2a6f97', '#3a7d44', '#e2553a'][i]}`,
+    extra: `<div class="sun"></div><svg class="hills" viewBox="0 0 1400 160" preserveAspectRatio="none"><path d="M0 120 C 200 40, 380 40, 560 110 S 900 30, 1100 100 S 1300 60, 1400 90 V160 H0Z" fill="#3a7d44" opacity=".25"/><path d="M0 150 C 250 90, 500 100, 700 140 S 1100 90, 1400 130 V160 H0Z" fill="#2a6f97" opacity=".25"/></svg>` },
+];
+
+for (const t of THEMES) {
+  const el = document.createElement('section');
+  el.className = `mock ${t.cls}`;
+  el.id = t.cls;
+  el.innerHTML = `
+    ${t.extra ?? ''}
+    <div class="host">
+      <div class="head">
+        <div class="logo">Geo<i>box</i></div>
+        <div class="who">${svg('panda', t.avatarBg[1])}<span><b>Ola</b> picks a tile</span></div>
+      </div>
+      <div class="main">
+        <div class="board">${TILES.map(([m, topic, used], i) => `<div class="tile${used ? ' used' : ''}" style="${t.tile(i)}"><span class="mode">${m}</span><span class="topic">${topic}</span></div>`).join('')}</div>
+        <div class="scores"><h3>Scores · first to 30</h3>${PLAYERS.map(([n, a, s], i) => `<div class="row">${svg(a, t.avatarBg[i])}<span class="n">${n}</span><span class="s">${s}</span></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="ph-head">${svg('fox', t.avatarBg[0])}<span class="n">Kari</span><b>14</b></div>
+      <div class="ph-body">
+        <div class="q">Name the country of this flag</div>
+        <img src="https://flagcdn.com/w320/pt.png" alt="" />
+        <div class="inp"><div>Portu</div><button>Go</button></div>
+        <div class="sug">Portugal</div>
+        <div class="sug">Puerto Rico</div>
+      </div>
+    </div></div>
+    <div class="label">${t.name}</div>`;
+  document.body.appendChild(el);
+}
+</script>
+</body>
+</html>

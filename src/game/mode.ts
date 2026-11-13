@@ -1,0 +1,51 @@
+import type { PlayerAction } from '../shared/events';
+import type { Award, CategoryId, ModeId, RoundView } from '../shared/types';
+import type { Rng } from './util';
+
+/** A candidate for a game-end award; the highest score per title wins. */
+export interface Highlight extends Award {
+  score: number;
+}
+
+export interface StartContext {
+  playerIds: string[];
+  rng: Rng;
+  now: number;
+  turnSeconds: number;
+}
+
+export interface ModeTopic {
+  id: string;
+  title: string;
+  /** Topics sharing a theme (default: the id) are near-duplicates across modes, so only one is shown per game. */
+  theme?: string;
+  /** Defaults to geography. */
+  category?: CategoryId;
+}
+
+export interface Mode<R = any> {
+  id: ModeId;
+  name: string;
+  description: string;
+  metricLabel: string;
+  /** Multiplies the turn timer for modes that take longer to answer. Defaults to 1. */
+  turnSecondsFactor?: number;
+  topics: ModeTopic[];
+  start(topicId: string, ctx: StartContext): R;
+  act(round: R, playerId: string, action: PlayerAction, now: number): void;
+  /** Called when the round deadline passes. */
+  timeout(round: R, now: number): void;
+  deadline(round: R): number | null;
+  /** Host pressed Next after a reveal. */
+  advance?(round: R, now: number): void;
+  isFinished(round: R): boolean;
+  /** Lets a player who was not connected at the start join, if the round allows it. */
+  addPlayer?(round: R, playerId: string): void;
+  /** Ends the round early, e.g. when the host presses End round. */
+  finish(round: R): void;
+  /** Per-player result where higher is better. */
+  metrics(round: R): Record<string, number>;
+  view(round: R): RoundView;
+  missed?(round: R): string[];
+  highlights?(round: R): Highlight[];
+}

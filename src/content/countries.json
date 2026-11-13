@@ -1,0 +1,9673 @@
+[
+ {
+  "code": "af",
+  "cca3": "AFG",
+  "name": "Afghanistan",
+  "officialName": "Islamic Republic of Afghanistan",
+  "altNames": [
+   "Afġānistān"
+  ],
+  "nameNb": "Afghanistan",
+  "capital": "Kabul",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   34.533,
+   69.166
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Dari",
+   "Pashto",
+   "Turkmen"
+  ],
+  "latlng": [
+   33,
+   65
+  ],
+  "landlocked": true,
+  "borders": [
+   "ir",
+   "pk",
+   "tm",
+   "uz",
+   "tj",
+   "cn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 652230,
+   "population": 41454762,
+   "populationDensity": 67.22186,
+   "gdpPerCapita": 1964.4523,
+   "lifeExpectancy": 66.0346,
+   "medianAge": 16.94,
+   "co2PerCapita": 0.25384834,
+   "forestShare": 1.8543152,
+   "heightMen": 161.4
+  }
+ },
+ {
+  "code": "al",
+  "cca3": "ALB",
+  "name": "Albania",
+  "officialName": "Republic of Albania",
+  "altNames": [
+   "Shqipëri",
+   "Shqipëria",
+   "Shqipnia"
+  ],
+  "nameNb": "Albania",
+  "capital": "Tirana",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   41.328,
+   19.818
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Albanian"
+  ],
+  "latlng": [
+   41,
+   20
+  ],
+  "landlocked": false,
+  "borders": [
+   "me",
+   "gr",
+   "mk"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 28748,
+   "population": 2811660,
+   "populationDensity": 101.14989,
+   "gdpPerCapita": 22724.293,
+   "lifeExpectancy": 79.6019,
+   "medianAge": 36.277,
+   "co2PerCapita": 1.5919901,
+   "forestShare": 34.343067,
+   "tourists": 11483000,
+   "wine": 2319.36,
+   "heightMen": 167.9
+  }
+ },
+ {
+  "code": "dz",
+  "cca3": "DZA",
+  "name": "Algeria",
+  "officialName": "People's Democratic Republic of Algeria",
+  "altNames": [
+   "Algerie",
+   "Dzayer",
+   "Algérie"
+  ],
+  "nameNb": "Algerie",
+  "capital": "Algiers",
+  "capitalAltNames": [
+   "Alger"
+  ],
+  "capitalLatLng": [
+   36.776,
+   3.059
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   28,
+   3
+  ],
+  "landlocked": false,
+  "borders": [
+   "tn",
+   "ly",
+   "ne",
+   "mr",
+   "ml",
+   "ma"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2381741,
+   "population": 46164222,
+   "populationDensity": 19.916233,
+   "gdpPerCapita": 15882.714,
+   "lifeExpectancy": 76.261,
+   "medianAge": 28.189,
+   "co2PerCapita": 4.233817,
+   "forestShare": 0.7101363,
+   "bananas": 234.77,
+   "wine": 10967.72,
+   "heightMen": 169.5
+  }
+ },
+ {
+  "code": "ad",
+  "cca3": "AND",
+  "name": "Andorra",
+  "officialName": "Principality of Andorra",
+  "altNames": [
+   "Principality of Andorra",
+   "Principat d'Andorra"
+  ],
+  "nameNb": "Andorra",
+  "capital": "Andorra la Vella",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   42.507,
+   1.522
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Catalan"
+  ],
+  "latlng": [
+   42.5,
+   1.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "fr",
+   "es"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 468,
+   "population": 80869,
+   "populationDensity": 176.42554,
+   "gdpPerCapita": 67993.055,
+   "lifeExpectancy": 84.0406,
+   "medianAge": 43.162,
+   "co2PerCapita": 5.1816607,
+   "forestShare": 38.765957,
+   "tourists": 4167600
+  }
+ },
+ {
+  "code": "ao",
+  "cca3": "AGO",
+  "name": "Angola",
+  "officialName": "Republic of Angola",
+  "altNames": [
+   "República de Angola",
+   "ʁɛpublika de an'ɡɔla"
+  ],
+  "nameNb": "Angola",
+  "capital": "Luanda",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -8.838,
+   13.234
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   -12.5,
+   18.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "cg",
+   "cd",
+   "zm",
+   "na"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1246700,
+   "population": 36749909,
+   "populationDensity": 31.314697,
+   "gdpPerCapita": 8760.19,
+   "lifeExpectancy": 64.617,
+   "medianAge": 16.452,
+   "co2PerCapita": 0.5894967,
+   "forestShare": 50.743828,
+   "tourists": 130000,
+   "coffee": 7584,
+   "cocoa": 464.93,
+   "bananas": 5213106,
+   "heightMen": 166.7
+  }
+ },
+ {
+  "code": "ag",
+  "cca3": "ATG",
+  "name": "Antigua and Barbuda",
+  "officialName": "Antigua and Barbuda",
+  "altNames": [
+   "Antigua og Barbuda"
+  ],
+  "nameNb": "Antigua og Barbuda",
+  "capital": "Saint John's",
+  "capitalAltNames": [],
+  "capitalLatLng": null,
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   17.05,
+   -61.8
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 442,
+   "population": 93331,
+   "populationDensity": 214.14091,
+   "gdpPerCapita": 30620.307,
+   "lifeExpectancy": 77.5976,
+   "medianAge": 35.486,
+   "co2PerCapita": 7.092406,
+   "forestShare": 17.704546,
+   "tourists": 330200,
+   "bananas": 2.37
+  }
+ },
+ {
+  "code": "ar",
+  "cca3": "ARG",
+  "name": "Argentina",
+  "officialName": "Argentine Republic",
+  "altNames": [
+   "Argentine Republic",
+   "República Argentina"
+  ],
+  "nameNb": "Argentina",
+  "capital": "Buenos Aires",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -34.6,
+   -58.382
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Guaraní",
+   "Spanish"
+  ],
+  "latlng": [
+   -34,
+   -64
+  ],
+  "landlocked": false,
+  "borders": [
+   "bo",
+   "br",
+   "cl",
+   "py",
+   "uy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2780400,
+   "population": 45538402,
+   "populationDensity": 16.75432,
+   "gdpPerCapita": 27846.598,
+   "lifeExpectancy": 77.3947,
+   "medianAge": 32.122,
+   "co2PerCapita": 3.7434063,
+   "forestShare": 17.027138,
+   "tourists": 6603877,
+   "bananas": 177081.84,
+   "wine": 881305,
+   "heightMen": 174.4
+  }
+ },
+ {
+  "code": "am",
+  "cca3": "ARM",
+  "name": "Armenia",
+  "officialName": "Republic of Armenia",
+  "altNames": [
+   "Hayastan",
+   "Republic of Armenia",
+   "Հայաստանի Հանրապետություն"
+  ],
+  "nameNb": "Armenia",
+  "capital": "Yerevan",
+  "capitalAltNames": [
+   "Jerevan"
+  ],
+  "capitalLatLng": [
+   40.181,
+   44.514
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Armenian"
+  ],
+  "latlng": [
+   40,
+   45
+  ],
+  "landlocked": true,
+  "borders": [
+   "az",
+   "ge",
+   "ir",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 29743,
+   "population": 2943398,
+   "populationDensity": 103.70056,
+   "gdpPerCapita": 21153.479,
+   "lifeExpectancy": 75.6827,
+   "medianAge": 35.832,
+   "co2PerCapita": 2.498691,
+   "forestShare": 11.847754,
+   "tourists": 2208000,
+   "wine": 14261.6,
+   "heightMen": 172.2
+  }
+ },
+ {
+  "code": "au",
+  "cca3": "AUS",
+  "name": "Australia",
+  "officialName": "Commonwealth of Australia",
+  "altNames": [],
+  "nameNb": "Australia",
+  "capital": "Canberra",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -35.293,
+   149.127
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   -27,
+   133
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 7692024,
+   "population": 26451126,
+   "populationDensity": 3.5067544,
+   "gdpPerCapita": 60194.062,
+   "lifeExpectancy": 83.9228,
+   "medianAge": 37.751,
+   "co2PerCapita": 14.477199,
+   "forestShare": 17.363657,
+   "tourists": 5064000,
+   "bananas": 368735,
+   "wine": 964000,
+   "heightMen": 178.4
+  }
+ },
+ {
+  "code": "at",
+  "cca3": "AUT",
+  "name": "Austria",
+  "officialName": "Republic of Austria",
+  "altNames": [
+   "Østerrike",
+   "Austerrike",
+   "Osterreich",
+   "Oesterreich"
+  ],
+  "nameNb": "Østerrike",
+  "capital": "Vienna",
+  "capitalAltNames": [
+   "Wien"
+  ],
+  "capitalLatLng": [
+   48.208,
+   16.372
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Austro-Bavarian German"
+  ],
+  "latlng": [
+   47.33333333,
+   13.33333333
+  ],
+  "landlocked": true,
+  "borders": [
+   "cz",
+   "de",
+   "hu",
+   "it",
+   "li",
+   "sk",
+   "si",
+   "ch"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 83871,
+   "population": 9130434,
+   "populationDensity": 110.44084,
+   "gdpPerCapita": 63970.402,
+   "lifeExpectancy": 81.9559,
+   "medianAge": 43.086,
+   "co2PerCapita": 6.180112,
+   "forestShare": 47.30865,
+   "tourists": 26215000,
+   "bananas": 0,
+   "wine": 233072,
+   "heightMen": 178.8
+  }
+ },
+ {
+  "code": "az",
+  "cca3": "AZE",
+  "name": "Azerbaijan",
+  "officialName": "Republic of Azerbaijan",
+  "altNames": [
+   "Aserbajdsjan",
+   "Republic of Azerbaijan",
+   "Azərbaycan Respublikası"
+  ],
+  "nameNb": "Aserbajdsjan",
+  "capital": "Baku",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   40.367,
+   49.835
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Azerbaijani",
+   "Russian"
+  ],
+  "latlng": [
+   40.5,
+   47.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "am",
+   "ge",
+   "ir",
+   "ru",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 86600,
+   "population": 10318209,
+   "populationDensity": 125.80414,
+   "gdpPerCapita": 22314.217,
+   "lifeExpectancy": 74.4286,
+   "medianAge": 32.596,
+   "co2PerCapita": 3.8533201,
+   "forestShare": 14.684332,
+   "tourists": 1508000,
+   "wine": 12720,
+   "heightMen": 171.8
+  }
+ },
+ {
+  "code": "bs",
+  "cca3": "BHS",
+  "name": "Bahamas",
+  "officialName": "Commonwealth of the Bahamas",
+  "altNames": [
+   "Commonwealth of the Bahamas"
+  ],
+  "nameNb": "Bahamas",
+  "capital": "Nassau",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   25.078,
+   -77.339
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   24.25,
+   -76
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 13943,
+   "population": 399452,
+   "populationDensity": 40.263737,
+   "gdpPerCapita": 36244.05,
+   "lifeExpectancy": 74.5518,
+   "medianAge": 34.597,
+   "co2PerCapita": 7.64968,
+   "forestShare": 50.935066,
+   "tourists": 1869133,
+   "bananas": 10540.86
+  }
+ },
+ {
+  "code": "bh",
+  "cca3": "BHR",
+  "name": "Bahrain",
+  "officialName": "Kingdom of Bahrain",
+  "altNames": [
+   "Kingdom of Bahrain",
+   "Mamlakat al-Baḥrayn"
+  ],
+  "nameNb": "Bahrain",
+  "capital": "Manama",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   26.217,
+   50.583
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   26,
+   50.55
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 765,
+   "population": 1569674,
+   "populationDensity": 2080.1748,
+   "gdpPerCapita": 60669.63,
+   "lifeExpectancy": 81.2835,
+   "medianAge": 32.876,
+   "co2PerCapita": 24.270082,
+   "forestShare": 5.4625,
+   "tourists": 6618000,
+   "bananas": 710,
+   "heightMen": 164
+  }
+ },
+ {
+  "code": "bd",
+  "cca3": "BGD",
+  "name": "Bangladesh",
+  "officialName": "People's Republic of Bangladesh",
+  "altNames": [
+   "People's Republic of Bangladesh",
+   "Gônôprôjatôntri Bangladesh"
+  ],
+  "nameNb": "Bangladesh",
+  "capital": "Dhaka",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   23.729,
+   90.394
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Bengali"
+  ],
+  "latlng": [
+   24,
+   90
+  ],
+  "landlocked": false,
+  "borders": [
+   "mm",
+   "in"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 147570,
+   "population": 171466986,
+   "populationDensity": 1349.6727,
+   "gdpPerCapita": 8676.756,
+   "lifeExpectancy": 74.6723,
+   "medianAge": 25.325,
+   "co2PerCapita": 0.6240862,
+   "forestShare": 14.41314,
+   "tourists": 135000,
+   "bananas": 813560,
+   "heightMen": 163.3
+  }
+ },
+ {
+  "code": "bb",
+  "cca3": "BRB",
+  "name": "Barbados",
+  "officialName": "Barbados",
+  "altNames": [],
+  "nameNb": "Barbados",
+  "capital": "Bridgetown",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.098,
+   -59.617
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   13.16666666,
+   -59.53333333
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 430,
+   "population": 282347,
+   "populationDensity": 657.2744,
+   "gdpPerCapita": 22127.361,
+   "lifeExpectancy": 76.1782,
+   "medianAge": 38.905,
+   "co2PerCapita": 4.8328743,
+   "forestShare": 14.651163,
+   "tourists": 704340,
+   "bananas": 981.37
+  }
+ },
+ {
+  "code": "by",
+  "cca3": "BLR",
+  "name": "Belarus",
+  "officialName": "Republic of Belarus",
+  "altNames": [
+   "Bielaruś",
+   "Republic of Belarus",
+   "Белоруссия",
+   "Республика Белоруссия"
+  ],
+  "nameNb": "Belarus",
+  "capital": "Minsk",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   53.902,
+   27.562
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "languages": [
+   "Belarusian",
+   "Russian"
+  ],
+  "latlng": [
+   53,
+   28
+  ],
+  "landlocked": true,
+  "borders": [
+   "lv",
+   "lt",
+   "pl",
+   "ru",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 207600,
+   "population": 9115679,
+   "populationDensity": 44.334076,
+   "gdpPerCapita": 29666.21,
+   "lifeExpectancy": 74.4339,
+   "medianAge": 40.535,
+   "co2PerCapita": 6.163221,
+   "forestShare": 44.217495,
+   "tourists": 1492000,
+   "wine": 30700,
+   "heightMen": 176.4
+  }
+ },
+ {
+  "code": "be",
+  "cca3": "BEL",
+  "name": "Belgium",
+  "officialName": "Kingdom of Belgium",
+  "altNames": [
+   "Belgia",
+   "België",
+   "Belgie",
+   "Belgien",
+   "Belgique",
+   "Kingdom of Belgium",
+   "Koninkrijk België",
+   "Royaume de Belgique",
+   "Königreich Belgien"
+  ],
+  "nameNb": "Belgia",
+  "capital": "Brussels",
+  "capitalAltNames": [
+   "Brussel"
+  ],
+  "capitalLatLng": [
+   50.847,
+   4.352
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "German",
+   "French",
+   "Dutch"
+  ],
+  "latlng": [
+   50.83333333,
+   4
+  ],
+  "landlocked": false,
+  "borders": [
+   "fr",
+   "de",
+   "lu",
+   "nl"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 30528,
+   "population": 11712891,
+   "populationDensity": 388.32895,
+   "gdpPerCapita": 63488.42,
+   "lifeExpectancy": 82.115,
+   "medianAge": 41.44,
+   "co2PerCapita": 7.2798314,
+   "forestShare": 21.988588,
+   "tourists": 9638000,
+   "bananas": 0,
+   "wine": 15998.77,
+   "heightMen": 176.8
+  }
+ },
+ {
+  "code": "bz",
+  "cca3": "BLZ",
+  "name": "Belize",
+  "officialName": "Belize",
+  "altNames": [],
+  "nameNb": "Belize",
+  "capital": "Belmopan",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   17.25,
+   -88.767
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Belizean Creole",
+   "English",
+   "Spanish"
+  ],
+  "latlng": [
+   17.25,
+   -88.75
+  ],
+  "landlocked": false,
+  "borders": [
+   "gt",
+   "mx"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 22966,
+   "population": 411112,
+   "populationDensity": 18.541298,
+   "gdpPerCapita": 12788.843,
+   "lifeExpectancy": 73.5656,
+   "medianAge": 25.946,
+   "co2PerCapita": 1.9085852,
+   "forestShare": 57.652344,
+   "tourists": 372600,
+   "coffee": 89.57,
+   "cocoa": 225,
+   "bananas": 85071.99
+  }
+ },
+ {
+  "code": "bj",
+  "cca3": "BEN",
+  "name": "Benin",
+  "officialName": "Republic of Benin",
+  "altNames": [
+   "Republic of Benin",
+   "République du Bénin"
+  ],
+  "nameNb": "Benin",
+  "capital": "Porto-Novo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.483,
+   2.617
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   9.5,
+   2.25
+  ],
+  "landlocked": false,
+  "borders": [
+   "bf",
+   "ne",
+   "ng",
+   "tg"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 112622,
+   "population": 14111035,
+   "populationDensity": 131.38045,
+   "gdpPerCapita": 4116.2153,
+   "lifeExpectancy": 60.7738,
+   "medianAge": 17.772,
+   "co2PerCapita": 0.4194466,
+   "forestShare": 27.78707,
+   "tourists": 325000,
+   "coffee": 55.13,
+   "cocoa": 100,
+   "bananas": 20972.97,
+   "heightMen": 169.163
+  }
+ },
+ {
+  "code": "bt",
+  "cca3": "BTN",
+  "name": "Bhutan",
+  "officialName": "Kingdom of Bhutan",
+  "altNames": [
+   "Kingdom of Bhutan"
+  ],
+  "nameNb": "Bhutan",
+  "capital": "Thimphu",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   27.471,
+   89.634
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Dzongkha"
+  ],
+  "latlng": [
+   27.5,
+   90.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "cn",
+   "in"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 38394,
+   "population": 786386,
+   "populationDensity": 20.888542,
+   "gdpPerCapita": 16743.871,
+   "lifeExpectancy": 72.9753,
+   "medianAge": 29.388,
+   "co2PerCapita": 2.0939395,
+   "forestShare": 70.129524,
+   "tourists": 20900,
+   "bananas": 2049.66
+  }
+ },
+ {
+  "code": "bo",
+  "cca3": "BOL",
+  "name": "Bolivia",
+  "officialName": "Plurinational State of Bolivia",
+  "altNames": [
+   "Buliwya",
+   "Wuliwya",
+   "Bolivia, Plurinational State of",
+   "Plurinational State of Bolivia",
+   "Estado Plurinacional de Bolivia",
+   "Buliwya Mamallaqta",
+   "Wuliwya Suyu",
+   "Tetã Volívia"
+  ],
+  "nameNb": "Bolivia",
+  "capital": "Sucre",
+  "capitalAltNames": [
+   "La Paz"
+  ],
+  "capitalLatLng": [
+   -19.047,
+   -65.26
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Aymara",
+   "Guaraní",
+   "Quechua",
+   "Spanish"
+  ],
+  "latlng": [
+   -17,
+   -65
+  ],
+  "landlocked": true,
+  "borders": [
+   "ar",
+   "br",
+   "cl",
+   "py",
+   "pe"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1098581,
+   "population": 12244161,
+   "populationDensity": 11.61437,
+   "gdpPerCapita": 11000.534,
+   "lifeExpectancy": 68.5814,
+   "medianAge": 24.664,
+   "co2PerCapita": 2.3127308,
+   "forestShare": 50.189484,
+   "tourists": 724000,
+   "coffee": 23063.65,
+   "cocoa": 5825.18,
+   "bananas": 301638.28,
+   "wine": 8000,
+   "heightMen": 168.7
+  }
+ },
+ {
+  "code": "ba",
+  "cca3": "BIH",
+  "name": "Bosnia and Herzegovina",
+  "officialName": "Bosnia and Herzegovina",
+  "altNames": [
+   "Bosnia-Hercegovina",
+   "Bosnia-Herzegovina",
+   "Босна и Херцеговина"
+  ],
+  "nameNb": "Bosnia-Hercegovina",
+  "capital": "Sarajevo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   43.856,
+   18.413
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Bosnian",
+   "Croatian",
+   "Serbian"
+  ],
+  "latlng": [
+   44,
+   18
+  ],
+  "landlocked": false,
+  "borders": [
+   "hr",
+   "me",
+   "rs"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 51209,
+   "population": 3185072,
+   "populationDensity": 61.33004,
+   "gdpPerCapita": 21178.227,
+   "lifeExpectancy": 77.8504,
+   "medianAge": 44.915,
+   "co2PerCapita": 6.1391783,
+   "forestShare": 42.228127,
+   "tourists": 1388775,
+   "wine": 4087.34,
+   "heightMen": 173.2
+  }
+ },
+ {
+  "code": "bw",
+  "cca3": "BWA",
+  "name": "Botswana",
+  "officialName": "Republic of Botswana",
+  "altNames": [
+   "Republic of Botswana",
+   "Lefatshe la Botswana"
+  ],
+  "nameNb": "Botswana",
+  "capital": "Gaborone",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -24.657,
+   25.909
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "languages": [
+   "English",
+   "Tswana"
+  ],
+  "latlng": [
+   -22,
+   24
+  ],
+  "landlocked": true,
+  "borders": [
+   "na",
+   "za",
+   "zm",
+   "zw"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 582000,
+   "population": 2480242,
+   "populationDensity": 4.5208917,
+   "gdpPerCapita": 17687.205,
+   "lifeExpectancy": 69.1631,
+   "medianAge": 22.882,
+   "co2PerCapita": 2.9596071,
+   "forestShare": 27.756075,
+   "tourists": 314000,
+   "wine": 0,
+   "heightMen": 167.1
+  }
+ },
+ {
+  "code": "br",
+  "cca3": "BRA",
+  "name": "Brazil",
+  "officialName": "Federative Republic of Brazil",
+  "altNames": [
+   "Brasil",
+   "Federative Republic of Brazil",
+   "República Federativa do Brasil"
+  ],
+  "nameNb": "Brasil",
+  "capital": "Brasília",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -15.794,
+   -47.883
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   -10,
+   -55
+  ],
+  "landlocked": false,
+  "borders": [
+   "ar",
+   "bo",
+   "co",
+   "gy",
+   "py",
+   "pe",
+   "sr",
+   "uy",
+   "ve"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 8515767,
+   "population": 211140731,
+   "populationDensity": 25.461693,
+   "gdpPerCapita": 20024.697,
+   "lifeExpectancy": 75.8482,
+   "medianAge": 33.942,
+   "co2PerCapita": 2.2783718,
+   "forestShare": 58.157272,
+   "tourists": 6773619,
+   "coffee": 3387724,
+   "cocoa": 297509,
+   "bananas": 7046345,
+   "wine": 263943,
+   "heightMen": 173
+  }
+ },
+ {
+  "code": "bn",
+  "cca3": "BRN",
+  "name": "Brunei",
+  "officialName": "Nation of Brunei, Abode of Peace",
+  "altNames": [
+   "Brunei Darussalam",
+   "Nation of Brunei",
+   "the Abode of Peace"
+  ],
+  "nameNb": "Brunei",
+  "capital": "Bandar Seri Begawan",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   4.917,
+   114.917
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Malay"
+  ],
+  "latlng": [
+   4.5,
+   114.66666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "my"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 5765,
+   "population": 458959,
+   "populationDensity": 88.48918,
+   "gdpPerCapita": 78985.125,
+   "lifeExpectancy": 75.3266,
+   "medianAge": 31.76,
+   "co2PerCapita": 26.046202,
+   "forestShare": 72.10626,
+   "tourists": 3500,
+   "bananas": 1988.43,
+   "wine": 0
+  }
+ },
+ {
+  "code": "bg",
+  "cca3": "BGR",
+  "name": "Bulgaria",
+  "officialName": "Republic of Bulgaria",
+  "altNames": [
+   "Republic of Bulgaria",
+   "Република България"
+  ],
+  "nameNb": "Bulgaria",
+  "capital": "Sofia",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   42.698,
+   23.322
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Bulgarian"
+  ],
+  "latlng": [
+   43,
+   25
+  ],
+  "landlocked": false,
+  "borders": [
+   "gr",
+   "mk",
+   "ro",
+   "rs",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 110879,
+   "population": 6795805,
+   "populationDensity": 61.851105,
+   "gdpPerCapita": 35325.53,
+   "lifeExpectancy": 75.6363,
+   "medianAge": 44.314,
+   "co2PerCapita": 4.6793866,
+   "forestShare": 36.46831,
+   "tourists": 5557000,
+   "bananas": 0,
+   "wine": 79001.35,
+   "heightMen": 172.9
+  }
+ },
+ {
+  "code": "bf",
+  "cca3": "BFA",
+  "name": "Burkina Faso",
+  "officialName": "Burkina Faso",
+  "altNames": [],
+  "nameNb": "Burkina Faso",
+  "capital": "Ouagadougou",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   12.369,
+   -1.527
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   13,
+   -2
+  ],
+  "landlocked": true,
+  "borders": [
+   "bj",
+   "ci",
+   "gh",
+   "ml",
+   "ne",
+   "tg"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 272967,
+   "population": 23025777,
+   "populationDensity": 87.99189,
+   "gdpPerCapita": 2624.8286,
+   "lifeExpectancy": 61.092,
+   "medianAge": 17.254,
+   "co2PerCapita": 0.27634817,
+   "forestShare": 11.831031,
+   "tourists": 132000,
+   "bananas": 46922.05,
+   "heightMen": 172.829
+  }
+ },
+ {
+  "code": "bi",
+  "cca3": "BDI",
+  "name": "Burundi",
+  "officialName": "Republic of Burundi",
+  "altNames": [
+   "Republic of Burundi",
+   "Republika y'Uburundi",
+   "République du Burundi"
+  ],
+  "nameNb": "Burundi",
+  "capital": "Gitega",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -3.428,
+   29.925
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "French",
+   "Kirundi"
+  ],
+  "latlng": [
+   -3.5,
+   30
+  ],
+  "landlocked": true,
+  "borders": [
+   "cd",
+   "rw",
+   "tz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 27834,
+   "population": 13689455,
+   "populationDensity": 560.3588,
+   "gdpPerCapita": 1066.513,
+   "lifeExpectancy": 63.6511,
+   "medianAge": 15.902,
+   "co2PerCapita": 0.065253265,
+   "forestShare": 10.889408,
+   "tourists": 299000,
+   "coffee": 6900,
+   "bananas": 1207926.4,
+   "heightMen": 169.355
+  }
+ },
+ {
+  "code": "kh",
+  "cca3": "KHM",
+  "name": "Cambodia",
+  "officialName": "Kingdom of Cambodia",
+  "altNames": [
+   "Kambodsja",
+   "Kingdom of Cambodia"
+  ],
+  "nameNb": "Kambodsja",
+  "capital": "Phnom Penh",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   11.57,
+   104.921
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Khmer"
+  ],
+  "latlng": [
+   13,
+   105
+  ],
+  "landlocked": false,
+  "borders": [
+   "la",
+   "th",
+   "vn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 181035,
+   "population": 17423884,
+   "populationDensity": 101.110245,
+   "gdpPerCapita": 7300.0806,
+   "lifeExpectancy": 70.6675,
+   "medianAge": 25.844,
+   "co2PerCapita": 1.2405994,
+   "forestShare": 35.87792,
+   "tourists": 2276600,
+   "coffee": 362.68,
+   "bananas": 374922.78,
+   "heightMen": 163.9
+  }
+ },
+ {
+  "code": "cm",
+  "cca3": "CMR",
+  "name": "Cameroon",
+  "officialName": "Republic of Cameroon",
+  "altNames": [
+   "Kamerun",
+   "Republic of Cameroon",
+   "République du Cameroun"
+  ],
+  "nameNb": "Kamerun",
+  "capital": "Yaoundé",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   3.858,
+   11.518
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "English",
+   "French"
+  ],
+  "latlng": [
+   6,
+   12
+  ],
+  "landlocked": false,
+  "borders": [
+   "cf",
+   "td",
+   "cg",
+   "gq",
+   "ga",
+   "ng"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 475442,
+   "population": 28372690,
+   "populationDensity": 63.208607,
+   "gdpPerCapita": 4945.9565,
+   "lifeExpectancy": 63.6996,
+   "medianAge": 17.752,
+   "co2PerCapita": 0.33071235,
+   "forestShare": 40.496754,
+   "tourists": 812000,
+   "coffee": 29774.37,
+   "cocoa": 320000,
+   "bananas": 805352.56,
+   "heightMen": 170.967
+  }
+ },
+ {
+  "code": "ca",
+  "cca3": "CAN",
+  "name": "Canada",
+  "officialName": "Canada",
+  "altNames": [],
+  "nameNb": "Canada",
+  "capital": "Ottawa",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   45.425,
+   -75.695
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "North America",
+  "languages": [
+   "English",
+   "French"
+  ],
+  "latlng": [
+   60,
+   -95
+  ],
+  "landlocked": false,
+  "borders": [
+   "us"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 9984670,
+   "population": 39299098,
+   "populationDensity": 4.565718,
+   "gdpPerCapita": 57989.58,
+   "lifeExpectancy": 82.6302,
+   "medianAge": 40.343,
+   "co2PerCapita": 13.419917,
+   "forestShare": 41.96512,
+   "tourists": 19913000,
+   "wine": 62731.87,
+   "heightMen": 179.6
+  }
+ },
+ {
+  "code": "cv",
+  "cca3": "CPV",
+  "name": "Cape Verde",
+  "officialName": "Republic of Cabo Verde",
+  "altNames": [
+   "Kapp Verde",
+   "Republic of Cabo Verde",
+   "República de Cabo Verde"
+  ],
+  "nameNb": "Kapp Verde",
+  "capital": "Praia",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   14.918,
+   -23.509
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   16,
+   -24
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 4033,
+   "population": 522335,
+   "populationDensity": 130.85187,
+   "gdpPerCapita": 10395.741,
+   "lifeExpectancy": 76.0587,
+   "medianAge": 27.87,
+   "co2PerCapita": 1.1312839,
+   "forestShare": 12.669975,
+   "tourists": 785000,
+   "coffee": 14,
+   "bananas": 3903,
+   "wine": 0,
+   "heightMen": 168.986
+  }
+ },
+ {
+  "code": "cf",
+  "cca3": "CAF",
+  "name": "Central African Republic",
+  "officialName": "Central African Republic",
+  "altNames": [
+   "Den sentralafrikanske republikk",
+   "Den sentralafrikanske republikken",
+   "République centrafricaine"
+  ],
+  "nameNb": "Den sentralafrikanske republikk",
+  "capital": "Bangui",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   4.373,
+   18.563
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "French",
+   "Sango"
+  ],
+  "latlng": [
+   7,
+   21
+  ],
+  "landlocked": true,
+  "borders": [
+   "cm",
+   "td",
+   "cd",
+   "cg",
+   "ss",
+   "sd"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 622984,
+   "population": 5152415,
+   "populationDensity": 8.84986,
+   "gdpPerCapita": 1122.7609,
+   "lifeExpectancy": 57.4077,
+   "medianAge": 14.32,
+   "co2PerCapita": 0.07403937,
+   "forestShare": 72.38574,
+   "tourists": 34600,
+   "coffee": 324923,
+   "cocoa": 135.72,
+   "bananas": 57239.58,
+   "heightMen": 169.9
+  }
+ },
+ {
+  "code": "td",
+  "cca3": "TCD",
+  "name": "Chad",
+  "officialName": "Republic of Chad",
+  "altNames": [
+   "Tsjad",
+   "Tchad",
+   "Republic of Chad",
+   "République du Tchad"
+  ],
+  "nameNb": "Tsjad",
+  "capital": "N'Djamena",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   12.11,
+   15.05
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "Arabic",
+   "French"
+  ],
+  "latlng": [
+   15,
+   19
+  ],
+  "landlocked": true,
+  "borders": [
+   "cm",
+   "cf",
+   "ly",
+   "ne",
+   "ng",
+   "sd"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1284000,
+   "population": 19319075,
+   "populationDensity": 16.680195,
+   "gdpPerCapita": 2480.5095,
+   "lifeExpectancy": 55.0692,
+   "medianAge": 15.401,
+   "co2PerCapita": 0.13948385,
+   "forestShare": 2.8679478,
+   "tourists": 40000,
+   "heightMen": 173.3
+  }
+ },
+ {
+  "code": "cl",
+  "cca3": "CHL",
+  "name": "Chile",
+  "officialName": "Republic of Chile",
+  "altNames": [
+   "Republic of Chile",
+   "República de Chile"
+  ],
+  "nameNb": "Chile",
+  "capital": "Santiago",
+  "capitalAltNames": [
+   "Santiago de Chile"
+  ],
+  "capitalLatLng": [
+   -33.437,
+   -70.65
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   -30,
+   -71
+  ],
+  "landlocked": false,
+  "borders": [
+   "ar",
+   "bo",
+   "pe"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 756102,
+   "population": 19658833,
+   "populationDensity": 26.710241,
+   "gdpPerCapita": 30863.422,
+   "lifeExpectancy": 81.1667,
+   "medianAge": 35.969,
+   "co2PerCapita": 3.983124,
+   "forestShare": 24.44955,
+   "tourists": 5239233,
+   "wine": 1103023,
+   "heightMen": 175
+  }
+ },
+ {
+  "code": "cn",
+  "cca3": "CHN",
+  "name": "China",
+  "officialName": "People's Republic of China",
+  "altNames": [
+   "Kina",
+   "Folkerepublikken Kina",
+   "Zhōngguó",
+   "Zhongguo",
+   "Zhonghua",
+   "People's Republic of China",
+   "中华人民共和国",
+   "Zhōnghuá Rénmín Gònghéguó"
+  ],
+  "nameNb": "Kina",
+  "capital": "Beijing",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   39.904,
+   116.408
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Chinese"
+  ],
+  "latlng": [
+   35,
+   105
+  ],
+  "landlocked": false,
+  "borders": [
+   "af",
+   "bt",
+   "mm",
+   "in",
+   "kz",
+   "np",
+   "kp",
+   "kg",
+   "la",
+   "mn",
+   "pk",
+   "ru",
+   "tj",
+   "vn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 9706961,
+   "population": 1422584930,
+   "populationDensity": 150.8377,
+   "gdpPerCapita": 25066.521,
+   "lifeExpectancy": 77.9529,
+   "medianAge": 39.066,
+   "co2PerCapita": 8.65839,
+   "forestShare": 24.195559,
+   "tourists": 7967000,
+   "coffee": 114000,
+   "bananas": 11759700,
+   "wine": 1761138.9,
+   "heightMen": 171.5
+  }
+ },
+ {
+  "code": "co",
+  "cca3": "COL",
+  "name": "Colombia",
+  "officialName": "Republic of Colombia",
+  "altNames": [
+   "Republic of Colombia",
+   "República de Colombia"
+  ],
+  "nameNb": "Colombia",
+  "capital": "Bogotá",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   4.61,
+   -74.082
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   4,
+   -72
+  ],
+  "landlocked": false,
+  "borders": [
+   "br",
+   "ec",
+   "pa",
+   "pe",
+   "ve"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1141748,
+   "population": 52321152,
+   "populationDensity": 48.15289,
+   "gdpPerCapita": 18778.648,
+   "lifeExpectancy": 77.7246,
+   "medianAge": 31.606,
+   "co2PerCapita": 1.752047,
+   "forestShare": 53.58888,
+   "tourists": 4519000,
+   "coffee": 839846.7,
+   "cocoa": 67678,
+   "bananas": 2638063.8,
+   "wine": 2271.9,
+   "heightMen": 172.2
+  }
+ },
+ {
+  "code": "km",
+  "cca3": "COM",
+  "name": "Comoros",
+  "officialName": "Union of the Comoros",
+  "altNames": [
+   "Komorene",
+   "Komorane",
+   "Union of the Comoros",
+   "Union des Comores",
+   "Udzima wa Komori",
+   "al-Ittiḥād al-Qumurī"
+  ],
+  "nameNb": "Komorene",
+  "capital": "Moroni",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -11.704,
+   43.254
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Arabic",
+   "French",
+   "Comorian"
+  ],
+  "latlng": [
+   -12.16666666,
+   44.25
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 1862,
+   "population": 850390,
+   "populationDensity": 474.39603,
+   "gdpPerCapita": 3621.7664,
+   "lifeExpectancy": 66.7768,
+   "medianAge": 20.331,
+   "co2PerCapita": 0.6365447,
+   "forestShare": 17.93122,
+   "tourists": 28800,
+   "coffee": 142.1,
+   "cocoa": 43.68,
+   "bananas": 80028.66,
+   "heightMen": 167
+  }
+ },
+ {
+  "code": "cg",
+  "cca3": "COG",
+  "name": "Congo",
+  "officialName": "Republic of the Congo",
+  "altNames": [
+   "Republikken Kongo",
+   "Kongo-Brazzaville",
+   "Congo-Brazzaville"
+  ],
+  "nameNb": "Republikken Kongo",
+  "capital": "Brazzaville",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -4.269,
+   15.271
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "French",
+   "Kikongo",
+   "Lingala"
+  ],
+  "latlng": [
+   -1,
+   15
+  ],
+  "landlocked": false,
+  "borders": [
+   "ao",
+   "cm",
+   "cf",
+   "cd",
+   "ga"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 342000,
+   "population": 6182890,
+   "populationDensity": 18.988102,
+   "gdpPerCapita": 6194.09,
+   "lifeExpectancy": 65.772,
+   "medianAge": 18.308,
+   "co2PerCapita": 1.3958335,
+   "forestShare": 63.993557,
+   "tourists": 156000,
+   "coffee": 3177.37,
+   "cocoa": 15000,
+   "bananas": 86253.57,
+   "heightMen": 168.369
+  }
+ },
+ {
+  "code": "cr",
+  "cca3": "CRI",
+  "name": "Costa Rica",
+  "officialName": "Republic of Costa Rica",
+  "altNames": [
+   "Republic of Costa Rica",
+   "República de Costa Rica"
+  ],
+  "nameNb": "Costa Rica",
+  "capital": "San José",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   9.933,
+   -84.08
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   10,
+   -84
+  ],
+  "landlocked": false,
+  "borders": [
+   "ni",
+   "pa"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 51100,
+   "population": 5105526,
+   "populationDensity": 100.91949,
+   "gdpPerCapita": 28443.412,
+   "lifeExpectancy": 80.7995,
+   "medianAge": 34.07,
+   "co2PerCapita": 1.7077205,
+   "forestShare": 58.55151,
+   "tourists": 2919483,
+   "coffee": 62153.98,
+   "cocoa": 1000,
+   "bananas": 2630020,
+   "heightMen": 173.6
+  }
+ },
+ {
+  "code": "hr",
+  "cca3": "HRV",
+  "name": "Croatia",
+  "officialName": "Republic of Croatia",
+  "altNames": [
+   "Kroatia",
+   "Hrvatska",
+   "Republic of Croatia",
+   "Republika Hrvatska"
+  ],
+  "nameNb": "Kroatia",
+  "capital": "Zagreb",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   45.813,
+   15.977
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Croatian"
+  ],
+  "latlng": [
+   45.16666666,
+   15.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "ba",
+   "hu",
+   "me",
+   "rs",
+   "si"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 56594,
+   "population": 3896023,
+   "populationDensity": 68.766335,
+   "gdpPerCapita": 44172.043,
+   "lifeExpectancy": 78.5803,
+   "medianAge": 44.761,
+   "co2PerCapita": 4.764723,
+   "forestShare": 34.77841,
+   "tourists": 15324000,
+   "bananas": 0,
+   "wine": 45500,
+   "heightMen": 178.2
+  }
+ },
+ {
+  "code": "cu",
+  "cca3": "CUB",
+  "name": "Cuba",
+  "officialName": "Republic of Cuba",
+  "altNames": [
+   "Republic of Cuba",
+   "República de Cuba"
+  ],
+  "nameNb": "Cuba",
+  "capital": "Havana",
+  "capitalAltNames": [
+   "Havanna"
+  ],
+  "capitalLatLng": [
+   23.137,
+   -82.359
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   21.5,
+   -80
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 109884,
+   "population": 11019932,
+   "populationDensity": 105.36804,
+   "lifeExpectancy": 78.0855,
+   "medianAge": 41.709,
+   "co2PerCapita": 2.225931,
+   "forestShare": 34.897686,
+   "tourists": 1613400,
+   "coffee": 6000,
+   "cocoa": 1463.13,
+   "bananas": 155957.02,
+   "wine": 8920,
+   "heightMen": 169.2
+  }
+ },
+ {
+  "code": "cy",
+  "cca3": "CYP",
+  "name": "Cyprus",
+  "officialName": "Republic of Cyprus",
+  "altNames": [
+   "Kypros",
+   "Kýpros",
+   "Kıbrıs",
+   "Republic of Cyprus",
+   "Κυπριακή Δημοκρατία",
+   "Kıbrıs Cumhuriyeti"
+  ],
+  "nameNb": "Kypros",
+  "capital": "Nicosia",
+  "capitalAltNames": [
+   "Nikosia"
+  ],
+  "capitalLatLng": [
+   35.173,
+   33.365
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Greek",
+   "Turkish"
+  ],
+  "latlng": [
+   35,
+   33
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 9251,
+   "population": 1344981,
+   "populationDensity": 148.35,
+   "gdpPerCapita": 54103.26,
+   "lifeExpectancy": 81.648,
+   "medianAge": 37.756,
+   "co2PerCapita": 5.373922,
+   "forestShare": 18.58225,
+   "tourists": 4040200,
+   "bananas": 5870,
+   "wine": 9141.95
+  }
+ },
+ {
+  "code": "cz",
+  "cca3": "CZE",
+  "name": "Czechia",
+  "officialName": "Czech Republic",
+  "altNames": [
+   "Tsjekkia",
+   "Česká republika",
+   "Česko"
+  ],
+  "nameNb": "Tsjekkia",
+  "capital": "Prague",
+  "capitalAltNames": [
+   "Praha"
+  ],
+  "capitalLatLng": [
+   50.088,
+   14.421
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Czech",
+   "Slovak"
+  ],
+  "latlng": [
+   49.75,
+   15.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "at",
+   "de",
+   "pl",
+   "sk"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 78865,
+   "population": 10809722,
+   "populationDensity": 137.44885,
+   "gdpPerCapita": 49292.49,
+   "lifeExpectancy": 79.8341,
+   "medianAge": 42.716,
+   "co2PerCapita": 7.043965,
+   "forestShare": 38.466545,
+   "tourists": 3768000,
+   "bananas": 0,
+   "wine": 48800,
+   "heightMen": 178.7
+  }
+ },
+ {
+  "code": "dk",
+  "cca3": "DNK",
+  "name": "Denmark",
+  "officialName": "Kingdom of Denmark",
+  "altNames": [
+   "Danmark",
+   "Kingdom of Denmark",
+   "Kongeriget Danmark"
+  ],
+  "nameNb": "Danmark",
+  "capital": "Copenhagen",
+  "capitalAltNames": [
+   "København"
+  ],
+  "capitalLatLng": [
+   55.676,
+   12.569
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Danish"
+  ],
+  "latlng": [
+   56,
+   10
+  ],
+  "landlocked": false,
+  "borders": [
+   "de"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 43094,
+   "population": 5948134,
+   "populationDensity": 150.06288,
+   "gdpPerCapita": 72723.27,
+   "lifeExpectancy": 81.9328,
+   "medianAge": 41.249,
+   "co2PerCapita": 4.746057,
+   "forestShare": 16.064,
+   "tourists": 14190000,
+   "bananas": 0,
+   "heightMen": 183.2
+  }
+ },
+ {
+  "code": "dj",
+  "cca3": "DJI",
+  "name": "Djibouti",
+  "officialName": "Republic of Djibouti",
+  "altNames": [
+   "Jabuuti",
+   "Gabuuti",
+   "Republic of Djibouti",
+   "République de Djibouti",
+   "Gabuutih Ummuuno",
+   "Jamhuuriyadda Jabuuti"
+  ],
+  "nameNb": "Djibouti",
+  "capital": "Djibouti",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   11.595,
+   43.148
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Arabic",
+   "French"
+  ],
+  "latlng": [
+   11.5,
+   43
+  ],
+  "landlocked": false,
+  "borders": [
+   "er",
+   "et",
+   "so"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 23200,
+   "population": 1152951,
+   "populationDensity": 51.082054,
+   "gdpPerCapita": 7222.55,
+   "lifeExpectancy": 65.9865,
+   "medianAge": 24.389,
+   "co2PerCapita": 0.48264864,
+   "forestShare": 0.255824,
+   "tourists": 145000,
+   "wine": 0,
+   "heightMen": 168.893
+  }
+ },
+ {
+  "code": "dm",
+  "cca3": "DMA",
+  "name": "Dominica",
+  "officialName": "Commonwealth of Dominica",
+  "altNames": [
+   "Dominique",
+   "Wai‘tu kubuli",
+   "Commonwealth of Dominica"
+  ],
+  "nameNb": "Dominica",
+  "capital": "Roseau",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   15.3,
+   -61.383
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   15.41666666,
+   -61.33333333
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 751,
+   "population": 66531,
+   "populationDensity": 87.856,
+   "gdpPerCapita": 19409.291,
+   "lifeExpectancy": 71.1325,
+   "medianAge": 35.618,
+   "co2PerCapita": 2.5799234,
+   "forestShare": 76.46667,
+   "tourists": 61000,
+   "coffee": 361.65,
+   "cocoa": 1000,
+   "bananas": 11535.15,
+   "wine": 0
+  }
+ },
+ {
+  "code": "do",
+  "cca3": "DOM",
+  "name": "Dominican Republic",
+  "officialName": "Dominican Republic",
+  "altNames": [
+   "Den dominikanske republikk",
+   "Den dominikanske republikken"
+  ],
+  "nameNb": "Den dominikanske republikk",
+  "capital": "Santo Domingo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   18.463,
+   -69.936
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   19,
+   -70.66666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "ht"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 48671,
+   "population": 11331269,
+   "populationDensity": 242.3783,
+   "gdpPerCapita": 24543.342,
+   "lifeExpectancy": 73.7201,
+   "medianAge": 27.653,
+   "co2PerCapita": 2.8992038,
+   "forestShare": 46.837193,
+   "tourists": 8535701,
+   "coffee": 24838,
+   "cocoa": 57461,
+   "bananas": 2038904.6,
+   "heightMen": 173.7
+  }
+ },
+ {
+  "code": "cd",
+  "cca3": "COD",
+  "name": "DR Congo",
+  "officialName": "Democratic Republic of the Congo",
+  "altNames": [
+   "Kongo",
+   "Den demokratiske republikken Kongo",
+   "Congo-Kinshasa",
+   "Congo, the Democratic Republic of the",
+   "Democratic Republic of Congo"
+  ],
+  "nameNb": "Kongo",
+  "capital": "Kinshasa",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -4.322,
+   15.312
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "French",
+   "Kikongo",
+   "Lingala",
+   "Tshiluba",
+   "Swahili"
+  ],
+  "latlng": [
+   0,
+   25
+  ],
+  "landlocked": false,
+  "borders": [
+   "ao",
+   "bi",
+   "cf",
+   "cg",
+   "rw",
+   "ss",
+   "tz",
+   "ug",
+   "zm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2344858,
+   "population": 105789733,
+   "populationDensity": 49.77062,
+   "gdpPerCapita": 1640.5662,
+   "lifeExpectancy": 61.895,
+   "medianAge": 15.768,
+   "co2PerCapita": 0.05403233,
+   "forestShare": 61.396545,
+   "tourists": 382000,
+   "coffee": 65701.24,
+   "cocoa": 50000,
+   "bananas": 811021,
+   "wine": 0,
+   "heightMen": 167.542
+  }
+ },
+ {
+  "code": "ec",
+  "cca3": "ECU",
+  "name": "Ecuador",
+  "officialName": "Republic of Ecuador",
+  "altNames": [
+   "Republic of Ecuador",
+   "República del Ecuador"
+  ],
+  "nameNb": "Ecuador",
+  "capital": "Quito",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -0.22,
+   -78.512
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   -2,
+   -77.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "co",
+   "pe"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 276841,
+   "population": 17980079,
+   "populationDensity": 73.642685,
+   "gdpPerCapita": 14319.24,
+   "lifeExpectancy": 77.3924,
+   "medianAge": 28.406,
+   "co2PerCapita": 2.535337,
+   "forestShare": 49.566437,
+   "coffee": 5465.05,
+   "cocoa": 403698.84,
+   "bananas": 7585653,
+   "heightMen": 168.1
+  }
+ },
+ {
+  "code": "eg",
+  "cca3": "EGY",
+  "name": "Egypt",
+  "officialName": "Arab Republic of Egypt",
+  "altNames": [
+   "Arab Republic of Egypt"
+  ],
+  "nameNb": "Egypt",
+  "capital": "Cairo",
+  "capitalAltNames": [
+   "Kairo"
+  ],
+  "capitalLatLng": [
+   30.044,
+   31.236
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   27,
+   30
+  ],
+  "landlocked": false,
+  "borders": [
+   "il",
+   "ly",
+   "ps",
+   "sd"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1002450,
+   "population": 114535772,
+   "populationDensity": 118.90702,
+   "gdpPerCapita": 17265.148,
+   "lifeExpectancy": 71.6335,
+   "medianAge": 24.028,
+   "co2PerCapita": 2.2170217,
+   "forestShare": 0.004128786,
+   "tourists": 11625000,
+   "bananas": 1251943,
+   "wine": 8079.62,
+   "heightMen": 171.7
+  }
+ },
+ {
+  "code": "sv",
+  "cca3": "SLV",
+  "name": "El Salvador",
+  "officialName": "Republic of El Salvador",
+  "altNames": [
+   "Republic of El Salvador",
+   "República de El Salvador"
+  ],
+  "nameNb": "El Salvador",
+  "capital": "San Salvador",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.698,
+   -89.191
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   13.83333333,
+   -88.91666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "gt",
+   "hn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 21041,
+   "population": 6309629,
+   "populationDensity": 307.21555,
+   "gdpPerCapita": 12050.028,
+   "lifeExpectancy": 72.0993,
+   "medianAge": 26.956,
+   "co2PerCapita": 1.4155904,
+   "forestShare": 33.052124,
+   "tourists": 3186988.5,
+   "coffee": 28487.64,
+   "cocoa": 370.06,
+   "bananas": 20053.72,
+   "heightMen": 170.7
+  }
+ },
+ {
+  "code": "gq",
+  "cca3": "GNQ",
+  "name": "Equatorial Guinea",
+  "officialName": "Republic of Equatorial Guinea",
+  "altNames": [
+   "Ekvatorial-Guinea",
+   "Republic of Equatorial Guinea",
+   "República de Guinea Ecuatorial",
+   "République de Guinée équatoriale",
+   "República da Guiné Equatorial"
+  ],
+  "nameNb": "Ekvatorial-Guinea",
+  "capital": "Ciudad de la Paz",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   1.592,
+   10.822
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "French",
+   "Portuguese",
+   "Spanish"
+  ],
+  "latlng": [
+   2,
+   10
+  ],
+  "landlocked": false,
+  "borders": [
+   "cm",
+   "ga"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 28051,
+   "population": 1847556,
+   "populationDensity": 69.10645,
+   "gdpPerCapita": 13786.394,
+   "lifeExpectancy": 63.7071,
+   "medianAge": 20.979,
+   "co2PerCapita": 3.704236,
+   "forestShare": 85.79751,
+   "coffee": 4034.35,
+   "cocoa": 600,
+   "bananas": 31433.66,
+   "heightMen": 169
+  }
+ },
+ {
+  "code": "er",
+  "cca3": "ERI",
+  "name": "Eritrea",
+  "officialName": "State of Eritrea",
+  "altNames": [
+   "State of Eritrea",
+   "ሃገረ ኤርትራ",
+   "Dawlat Iritriyá",
+   "ʾErtrā",
+   "Iritriyā"
+  ],
+  "nameNb": "Eritrea",
+  "capital": "Asmara",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   15.333,
+   38.917
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Arabic",
+   "English",
+   "Tigrinya"
+  ],
+  "latlng": [
+   15,
+   39
+  ],
+  "landlocked": false,
+  "borders": [
+   "dj",
+   "et",
+   "sd"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 117600,
+   "population": 3470391,
+   "populationDensity": 29.799887,
+   "lifeExpectancy": 68.6239,
+   "medianAge": 18.651,
+   "co2PerCapita": 0.21004777,
+   "forestShare": 11.899995,
+   "heightMen": 156
+  }
+ },
+ {
+  "code": "ee",
+  "cca3": "EST",
+  "name": "Estonia",
+  "officialName": "Republic of Estonia",
+  "altNames": [
+   "Estland",
+   "Eesti",
+   "Republic of Estonia",
+   "Eesti Vabariik"
+  ],
+  "nameNb": "Estland",
+  "capital": "Tallinn",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   59.437,
+   24.745
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Estonian"
+  ],
+  "latlng": [
+   59,
+   26
+  ],
+  "landlocked": false,
+  "borders": [
+   "lv",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 45227,
+   "population": 1367195,
+   "populationDensity": 31.444117,
+   "gdpPerCapita": 41604.324,
+   "lifeExpectancy": 79.1535,
+   "medianAge": 41.89,
+   "co2PerCapita": 6.105464,
+   "forestShare": 57.260708,
+   "tourists": 2166000,
+   "bananas": 0,
+   "wine": 2135.02,
+   "heightMen": 179.1
+  }
+ },
+ {
+  "code": "sz",
+  "cca3": "SWZ",
+  "name": "Eswatini",
+  "officialName": "Kingdom of Eswatini",
+  "altNames": [
+   "Swaziland",
+   "weSwatini",
+   "Swatini",
+   "Ngwane",
+   "Kingdom of Eswatini",
+   "Umbuso weSwatini"
+  ],
+  "nameNb": "Eswatini",
+  "capital": "Lobamba",
+  "capitalAltNames": [
+   "Mbabane"
+  ],
+  "capitalLatLng": [
+   -26.446,
+   31.206
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "languages": [
+   "English",
+   "Swazi"
+  ],
+  "latlng": [
+   -26.5,
+   31.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "mz",
+   "za"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 17364,
+   "population": 1230507,
+   "populationDensity": 73.03361,
+   "gdpPerCapita": 10706.777,
+   "lifeExpectancy": 64.1227,
+   "medianAge": 21.995,
+   "co2PerCapita": 0.8405372,
+   "forestShare": 25.178488,
+   "tourists": 393000,
+   "bananas": 30362.68,
+   "heightMen": 170.238
+  }
+ },
+ {
+  "code": "et",
+  "cca3": "ETH",
+  "name": "Ethiopia",
+  "officialName": "Federal Democratic Republic of Ethiopia",
+  "altNames": [
+   "Etiopia",
+   "ʾĪtyōṗṗyā",
+   "Federal Democratic Republic of Ethiopia",
+   "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ"
+  ],
+  "nameNb": "Etiopia",
+  "capital": "Addis Ababa",
+  "capitalAltNames": [
+   "Addis Abeba"
+  ],
+  "capitalLatLng": [
+   9.036,
+   38.753
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Amharic"
+  ],
+  "latlng": [
+   8,
+   38
+  ],
+  "landlocked": true,
+  "borders": [
+   "dj",
+   "er",
+   "ke",
+   "so",
+   "ss",
+   "sd"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1104300,
+   "population": 128691695,
+   "populationDensity": 120.038536,
+   "gdpPerCapita": 3094.8682,
+   "lifeExpectancy": 67.315,
+   "medianAge": 18.733,
+   "co2PerCapita": 0.13506985,
+   "forestShare": 23.701488,
+   "tourists": 536000,
+   "coffee": 575696.2,
+   "bananas": 1190101.2,
+   "wine": 329.42,
+   "heightMen": 167.253
+  }
+ },
+ {
+  "code": "fj",
+  "cca3": "FJI",
+  "name": "Fiji",
+  "officialName": "Republic of Fiji",
+  "altNames": [
+   "Viti",
+   "Republic of Fiji",
+   "Matanitu ko Viti",
+   "Fijī Gaṇarājya"
+  ],
+  "nameNb": "Fiji",
+  "capital": "Suva",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -18.133,
+   178.433
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "languages": [
+   "English",
+   "Fijian",
+   "Fiji Hindi"
+  ],
+  "latlng": [
+   -18,
+   175
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 18272,
+   "population": 924150,
+   "populationDensity": 51.076027,
+   "gdpPerCapita": 13961.118,
+   "lifeExpectancy": 67.3157,
+   "medianAge": 27.666,
+   "co2PerCapita": 1.5561111,
+   "forestShare": 62.211277,
+   "tourists": 928938,
+   "coffee": 14.23,
+   "cocoa": 215.9,
+   "bananas": 13388.3,
+   "wine": 0
+  }
+ },
+ {
+  "code": "fi",
+  "cca3": "FIN",
+  "name": "Finland",
+  "officialName": "Republic of Finland",
+  "altNames": [
+   "Suomi",
+   "Republic of Finland",
+   "Suomen tasavalta",
+   "Republiken Finland"
+  ],
+  "nameNb": "Finland",
+  "capital": "Helsinki",
+  "capitalAltNames": [
+   "Helsingfors"
+  ],
+  "capitalLatLng": [
+   60.171,
+   24.938
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Finnish",
+   "Swedish"
+  ],
+  "latlng": [
+   64,
+   26
+  ],
+  "landlocked": false,
+  "borders": [
+   "no",
+   "se",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 338424,
+   "population": 5601185,
+   "populationDensity": 18.500973,
+   "gdpPerCapita": 55735.22,
+   "lifeExpectancy": 81.9102,
+   "medianAge": 42.789,
+   "co2PerCapita": 5.300579,
+   "forestShare": 74.16436,
+   "tourists": 4475000,
+   "bananas": 0,
+   "heightMen": 178.2
+  }
+ },
+ {
+  "code": "fr",
+  "cca3": "FRA",
+  "name": "France",
+  "officialName": "French Republic",
+  "altNames": [
+   "Frankrike",
+   "French Republic",
+   "République française"
+  ],
+  "nameNb": "Frankrike",
+  "capital": "Paris",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   48.857,
+   2.352
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   46,
+   2
+  ],
+  "landlocked": false,
+  "borders": [
+   "ad",
+   "be",
+   "de",
+   "it",
+   "lu",
+   "mc",
+   "es",
+   "ch"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 551695,
+   "population": 66438828,
+   "populationDensity": 121.72395,
+   "gdpPerCapita": 55124.54,
+   "lifeExpectancy": 83.3253,
+   "medianAge": 41.817,
+   "co2PerCapita": 3.969368,
+   "forestShare": 33.017906,
+   "tourists": 48395000,
+   "bananas": 210920,
+   "wine": 4762507,
+   "heightMen": 176.5
+  }
+ },
+ {
+  "code": "ga",
+  "cca3": "GAB",
+  "name": "Gabon",
+  "officialName": "Gabonese Republic",
+  "altNames": [
+   "Gabonese Republic",
+   "République Gabonaise"
+  ],
+  "nameNb": "Gabon",
+  "capital": "Libreville",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   0.408,
+   9.44
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   -1,
+   11.75
+  ],
+  "landlocked": false,
+  "borders": [
+   "cm",
+   "cg",
+   "gq"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 267668,
+   "population": 2484790,
+   "populationDensity": 10.063767,
+   "gdpPerCapita": 18986.475,
+   "lifeExpectancy": 68.3367,
+   "medianAge": 21.503,
+   "co2PerCapita": 2.126386,
+   "forestShare": 91.41658,
+   "tourists": 269000,
+   "coffee": 103.97,
+   "cocoa": 100,
+   "bananas": 17628.61,
+   "wine": 0,
+   "heightMen": 169.7
+  }
+ },
+ {
+  "code": "gm",
+  "cca3": "GMB",
+  "name": "Gambia",
+  "officialName": "Republic of the Gambia",
+  "altNames": [
+   "Republic of the Gambia"
+  ],
+  "nameNb": "Gambia",
+  "capital": "Banjul",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.453,
+   -16.577
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   13.46666666,
+   -16.56666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "sn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 10689,
+   "population": 2697846,
+   "populationDensity": 278.86304,
+   "gdpPerCapita": 3166.6213,
+   "lifeExpectancy": 65.8603,
+   "medianAge": 18.17,
+   "co2PerCapita": 0.29086024,
+   "forestShare": 20.698616,
+   "tourists": 570000,
+   "wine": 0,
+   "heightMen": 166.6
+  }
+ },
+ {
+  "code": "ge",
+  "cca3": "GEO",
+  "name": "Georgia",
+  "officialName": "Georgia",
+  "altNames": [
+   "Sakartvelo"
+  ],
+  "nameNb": "Georgia",
+  "capital": "Tbilisi",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   41.723,
+   44.793
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Georgian"
+  ],
+  "latlng": [
+   42,
+   43.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "am",
+   "az",
+   "ru",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 69700,
+   "population": 3807494,
+   "populationDensity": 54.780098,
+   "gdpPerCapita": 25135.783,
+   "lifeExpectancy": 74.4965,
+   "medianAge": 36.796,
+   "co2PerCapita": 3.0948753,
+   "forestShare": 44.61793,
+   "tourists": 5092000,
+   "wine": 123493,
+   "heightMen": 173.2
+  }
+ },
+ {
+  "code": "de",
+  "cca3": "DEU",
+  "name": "Germany",
+  "officialName": "Federal Republic of Germany",
+  "altNames": [
+   "Tyskland",
+   "Federal Republic of Germany",
+   "Bundesrepublik Deutschland"
+  ],
+  "nameNb": "Tyskland",
+  "capital": "Berlin",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   52.517,
+   13.383
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "German"
+  ],
+  "latlng": [
+   51,
+   9
+  ],
+  "landlocked": false,
+  "borders": [
+   "at",
+   "be",
+   "cz",
+   "dk",
+   "fr",
+   "lu",
+   "nl",
+   "pl",
+   "ch"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 357114,
+   "population": 84548233,
+   "populationDensity": 240.6339,
+   "gdpPerCapita": 62823.773,
+   "lifeExpectancy": 81.3777,
+   "medianAge": 45.147,
+   "co2PerCapita": 6.7688236,
+   "forestShare": 32.85751,
+   "tourists": 37420000,
+   "bananas": 0,
+   "wine": 472195.5,
+   "heightMen": 180.5
+  }
+ },
+ {
+  "code": "gh",
+  "cca3": "GHA",
+  "name": "Ghana",
+  "officialName": "Republic of Ghana",
+  "altNames": [],
+  "nameNb": "Ghana",
+  "capital": "Accra",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   5.556,
+   -0.197
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   8,
+   -2
+  ],
+  "landlocked": false,
+  "borders": [
+   "bf",
+   "ci",
+   "tg"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 238533,
+   "population": 33787916,
+   "populationDensity": 154.10634,
+   "gdpPerCapita": 7357.8335,
+   "lifeExpectancy": 65.4979,
+   "medianAge": 20.931,
+   "co2PerCapita": 0.6106143,
+   "forestShare": 31.012468,
+   "tourists": 915000,
+   "coffee": 736,
+   "cocoa": 530000,
+   "bananas": 135062.73,
+   "heightMen": 170.005
+  }
+ },
+ {
+  "code": "gr",
+  "cca3": "GRC",
+  "name": "Greece",
+  "officialName": "Hellenic Republic",
+  "altNames": [
+   "Hellas",
+   "Elláda",
+   "Hellenic Republic",
+   "Ελληνική Δημοκρατία"
+  ],
+  "nameNb": "Hellas",
+  "capital": "Athens",
+  "capitalAltNames": [
+   "Athen"
+  ],
+  "capitalLatLng": [
+   37.984,
+   23.728
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Greek"
+  ],
+  "latlng": [
+   39,
+   22
+  ],
+  "landlocked": false,
+  "borders": [
+   "al",
+   "bg",
+   "tr",
+   "mk"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 131990,
+   "population": 10242910,
+   "populationDensity": 77.105095,
+   "gdpPerCapita": 38218.723,
+   "lifeExpectancy": 81.8568,
+   "medianAge": 45.747,
+   "co2PerCapita": 5.310692,
+   "forestShare": 36.949574,
+   "tourists": 27836000,
+   "bananas": 1090,
+   "wine": 256909,
+   "heightMen": 177.3
+  }
+ },
+ {
+  "code": "gd",
+  "cca3": "GRD",
+  "name": "Grenada",
+  "officialName": "Grenada",
+  "altNames": [],
+  "nameNb": "Grenada",
+  "capital": "St. George's",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   12.053,
+   -61.753
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   12.11666666,
+   -61.66666666
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 344,
+   "population": 117094,
+   "populationDensity": 345.04413,
+   "gdpPerCapita": 18240.994,
+   "lifeExpectancy": 75.2052,
+   "medianAge": 33.385,
+   "co2PerCapita": 3.2159822,
+   "forestShare": 52.058823,
+   "tourists": 149000,
+   "cocoa": 203,
+   "bananas": 1502,
+   "wine": 0
+  }
+ },
+ {
+  "code": "gt",
+  "cca3": "GTM",
+  "name": "Guatemala",
+  "officialName": "Republic of Guatemala",
+  "altNames": [],
+  "nameNb": "Guatemala",
+  "capital": "Guatemala City",
+  "capitalAltNames": [
+   "Guatemala by"
+  ],
+  "capitalLatLng": [
+   14.642,
+   -90.513
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   15.5,
+   -90.25
+  ],
+  "landlocked": false,
+  "borders": [
+   "bz",
+   "sv",
+   "hn",
+   "mx"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 108889,
+   "population": 18124841,
+   "populationDensity": 174.39232,
+   "gdpPerCapita": 12986.524,
+   "lifeExpectancy": 72.6023,
+   "medianAge": 22.63,
+   "co2PerCapita": 1.0800844,
+   "forestShare": 32.99412,
+   "tourists": 1494000,
+   "coffee": 224860,
+   "cocoa": 11700.7,
+   "bananas": 2843486.8,
+   "heightMen": 163.6
+  }
+ },
+ {
+  "code": "gn",
+  "cca3": "GIN",
+  "name": "Guinea",
+  "officialName": "Republic of Guinea",
+  "altNames": [
+   "Republic of Guinea",
+   "République de Guinée"
+  ],
+  "nameNb": "Guinea",
+  "capital": "Conakry",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   9.509,
+   -13.712
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   11,
+   -10
+  ],
+  "landlocked": false,
+  "borders": [
+   "ci",
+   "gw",
+   "lr",
+   "ml",
+   "sn",
+   "sl"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 245857,
+   "population": 14405469,
+   "populationDensity": 61.450966,
+   "gdpPerCapita": 4216.86,
+   "lifeExpectancy": 60.7405,
+   "medianAge": 17.984,
+   "co2PerCapita": 0.27287328,
+   "forestShare": 19.767662,
+   "tourists": 99000,
+   "coffee": 174847.19,
+   "cocoa": 24221.57,
+   "bananas": 231171.27,
+   "heightMen": 169.49
+  }
+ },
+ {
+  "code": "gw",
+  "cca3": "GNB",
+  "name": "Guinea-Bissau",
+  "officialName": "Republic of Guinea-Bissau",
+  "altNames": [
+   "Republic of Guinea-Bissau",
+   "República da Guiné-Bissau"
+  ],
+  "nameNb": "Guinea-Bissau",
+  "capital": "Bissau",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   11.86,
+   -15.583
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "Portuguese",
+   "Upper Guinea Creole"
+  ],
+  "latlng": [
+   12,
+   -15
+  ],
+  "landlocked": false,
+  "borders": [
+   "gn",
+   "sn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 36125,
+   "population": 2153343,
+   "populationDensity": 79.99719,
+   "gdpPerCapita": 2814.0835,
+   "lifeExpectancy": 64.0849,
+   "medianAge": 18.943,
+   "co2PerCapita": 0.15544437,
+   "forestShare": 74.66536,
+   "tourists": 52400,
+   "bananas": 8717.78,
+   "heightMen": 168.9
+  }
+ },
+ {
+  "code": "gy",
+  "cca3": "GUY",
+  "name": "Guyana",
+  "officialName": "Co-operative Republic of Guyana",
+  "altNames": [
+   "Co-operative Republic of Guyana"
+  ],
+  "nameNb": "Guyana",
+  "capital": "Georgetown",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.806,
+   -58.151
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   5,
+   -59
+  ],
+  "landlocked": false,
+  "borders": [
+   "br",
+   "sr",
+   "ve"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 214969,
+   "population": 826357,
+   "populationDensity": 4.246843,
+   "gdpPerCapita": 83658.68,
+   "lifeExpectancy": 70.1802,
+   "medianAge": 25.607,
+   "co2PerCapita": 5.4269924,
+   "forestShare": 87.03793,
+   "tourists": 288000,
+   "coffee": 151,
+   "cocoa": 487.74,
+   "bananas": 21136,
+   "heightMen": 172.9
+  }
+ },
+ {
+  "code": "ht",
+  "cca3": "HTI",
+  "name": "Haiti",
+  "officialName": "Republic of Haiti",
+  "altNames": [
+   "Republic of Haiti",
+   "République d'Haïti",
+   "Repiblik Ayiti"
+  ],
+  "nameNb": "Haiti",
+  "capital": "Port-au-Prince",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   18.547,
+   -72.34
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "French",
+   "Haitian Creole"
+  ],
+  "latlng": [
+   19,
+   -72.41666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "do"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 27750,
+   "population": 11637402,
+   "populationDensity": 432.00632,
+   "gdpPerCapita": 2677.8938,
+   "lifeExpectancy": 64.9356,
+   "medianAge": 23.511,
+   "co2PerCapita": 0.2523404,
+   "forestShare": 13.5014515,
+   "tourists": 148000,
+   "coffee": 4371.49,
+   "cocoa": 3000,
+   "bananas": 264881.28,
+   "heightMen": 171.494
+  }
+ },
+ {
+  "code": "hn",
+  "cca3": "HND",
+  "name": "Honduras",
+  "officialName": "Republic of Honduras",
+  "altNames": [
+   "Republic of Honduras",
+   "República de Honduras"
+  ],
+  "nameNb": "Honduras",
+  "capital": "Tegucigalpa",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   14.106,
+   -87.205
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   15,
+   -86.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "gt",
+   "sv",
+   "ni"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 112492,
+   "population": 10644853,
+   "populationDensity": 98.363144,
+   "gdpPerCapita": 6726.167,
+   "lifeExpectancy": 72.8842,
+   "medianAge": 23.546,
+   "co2PerCapita": 1.187437,
+   "forestShare": 52.384754,
+   "tourists": 844000,
+   "coffee": 324015.03,
+   "cocoa": 2000,
+   "bananas": 550868.6,
+   "heightMen": 167.6
+  }
+ },
+ {
+  "code": "hu",
+  "cca3": "HUN",
+  "name": "Hungary",
+  "officialName": "Hungary",
+  "altNames": [
+   "Ungarn"
+  ],
+  "nameNb": "Ungarn",
+  "capital": "Budapest",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   47.498,
+   19.041
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Hungarian"
+  ],
+  "latlng": [
+   47,
+   20
+  ],
+  "landlocked": true,
+  "borders": [
+   "at",
+   "hr",
+   "ro",
+   "rs",
+   "sk",
+   "si",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 93028,
+   "population": 9686465,
+   "populationDensity": 105.54773,
+   "gdpPerCapita": 41160.64,
+   "lifeExpectancy": 77.024,
+   "medianAge": 43.317,
+   "co2PerCapita": 4.135669,
+   "forestShare": 22.872782,
+   "tourists": 13155000,
+   "bananas": 0,
+   "wine": 292277,
+   "heightMen": 178.8
+  }
+ },
+ {
+  "code": "is",
+  "cca3": "ISL",
+  "name": "Iceland",
+  "officialName": "Iceland",
+  "altNames": [
+   "Island",
+   "Republic of Iceland",
+   "Lýðveldið Ísland"
+  ],
+  "nameNb": "Island",
+  "capital": "Reykjavik",
+  "capitalAltNames": [
+   "Reykjavík"
+  ],
+  "capitalLatLng": [
+   64.147,
+   -21.935
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Icelandic"
+  ],
+  "latlng": [
+   65,
+   -18
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 103000,
+   "population": 387559,
+   "populationDensity": 3.9499156,
+   "gdpPerCapita": 68064.69,
+   "lifeExpectancy": 82.6911,
+   "medianAge": 35.808,
+   "co2PerCapita": 9.666935,
+   "forestShare": 0.6097392,
+   "tourists": 698000,
+   "wine": 0
+  }
+ },
+ {
+  "code": "in",
+  "cca3": "IND",
+  "name": "India",
+  "officialName": "Republic of India",
+  "altNames": [
+   "Bhārat",
+   "Republic of India",
+   "Bharat Ganrajya",
+   "இந்தியா"
+  ],
+  "nameNb": "India",
+  "capital": "New Delhi",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   28.614,
+   77.209
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "English",
+   "Hindi",
+   "Tamil"
+  ],
+  "latlng": [
+   20,
+   77
+  ],
+  "landlocked": false,
+  "borders": [
+   "bd",
+   "bt",
+   "mm",
+   "cn",
+   "np",
+   "pk"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 3287590,
+   "population": 1438069597,
+   "populationDensity": 492.35516,
+   "gdpPerCapita": 10039.071,
+   "lifeExpectancy": 72.0026,
+   "medianAge": 28.06,
+   "co2PerCapita": 2.2009783,
+   "forestShare": 24.464968,
+   "tourists": 9824000,
+   "coffee": 363000,
+   "cocoa": 30388,
+   "bananas": 37614360,
+   "heightMen": 164.437
+  }
+ },
+ {
+  "code": "id",
+  "cca3": "IDN",
+  "name": "Indonesia",
+  "officialName": "Republic of Indonesia",
+  "altNames": [
+   "Republic of Indonesia",
+   "Republik Indonesia"
+  ],
+  "nameNb": "Indonesia",
+  "capital": "Jakarta",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -6.175,
+   106.827
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Indonesian"
+  ],
+  "latlng": [
+   -5,
+   120
+  ],
+  "landlocked": false,
+  "borders": [
+   "tl",
+   "my",
+   "pg"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1904569,
+   "population": 281190068,
+   "populationDensity": 150.97112,
+   "gdpPerCapita": 15091.009,
+   "lifeExpectancy": 71.1457,
+   "medianAge": 29.831,
+   "co2PerCapita": 2.8650963,
+   "forestShare": 50.70884,
+   "tourists": 13603000,
+   "coffee": 807578,
+   "cocoa": 632702,
+   "bananas": 9260387,
+   "heightMen": 165.853
+  }
+ },
+ {
+  "code": "ir",
+  "cca3": "IRN",
+  "name": "Iran",
+  "officialName": "Islamic Republic of Iran",
+  "altNames": [
+   "Islamic Republic of Iran",
+   "Iran, Islamic Republic of",
+   "Jomhuri-ye Eslāmi-ye Irān"
+  ],
+  "nameNb": "Iran",
+  "capital": "Tehran",
+  "capitalAltNames": [
+   "Teheran"
+  ],
+  "capitalLatLng": [
+   35.689,
+   51.39
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Persian (Farsi)"
+  ],
+  "latlng": [
+   32,
+   53
+  ],
+  "landlocked": false,
+  "borders": [
+   "af",
+   "am",
+   "az",
+   "iq",
+   "pk",
+   "tr",
+   "tm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1648195,
+   "population": 90608708,
+   "populationDensity": 56.960052,
+   "gdpPerCapita": 16833.781,
+   "lifeExpectancy": 77.6545,
+   "medianAge": 32.866,
+   "co2PerCapita": 8.656227,
+   "forestShare": 6.626194,
+   "tourists": 882000,
+   "bananas": 135294.08,
+   "heightMen": 171.1
+  }
+ },
+ {
+  "code": "iq",
+  "cca3": "IRQ",
+  "name": "Iraq",
+  "officialName": "Republic of Iraq",
+  "altNames": [
+   "Irak",
+   "Republic of Iraq",
+   "Jumhūriyyat al-‘Irāq"
+  ],
+  "nameNb": "Irak",
+  "capital": "Baghdad",
+  "capitalAltNames": [
+   "Bagdad"
+  ],
+  "capitalLatLng": [
+   33.315,
+   44.366
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic",
+   "Aramaic",
+   "Sorani"
+  ],
+  "latlng": [
+   33,
+   44
+  ],
+  "landlocked": false,
+  "borders": [
+   "ir",
+   "jo",
+   "kw",
+   "sa",
+   "sy",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 438317,
+   "population": 45074055,
+   "populationDensity": 108.31086,
+   "gdpPerCapita": 12191.557,
+   "lifeExpectancy": 72.3242,
+   "medianAge": 20.345,
+   "co2PerCapita": 5.074398,
+   "forestShare": 1.5952594,
+   "heightMen": 169.6
+  }
+ },
+ {
+  "code": "ie",
+  "cca3": "IRL",
+  "name": "Ireland",
+  "officialName": "Republic of Ireland",
+  "altNames": [
+   "Irland",
+   "Éire",
+   "Republic of Ireland",
+   "Poblacht na hÉireann"
+  ],
+  "nameNb": "Irland",
+  "capital": "Dublin",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   53.35,
+   -6.26
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "English",
+   "Irish"
+  ],
+  "latlng": [
+   53,
+   -8
+  ],
+  "landlocked": false,
+  "borders": [
+   "gb"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 70273,
+   "population": 5196629,
+   "populationDensity": 77.05088,
+   "gdpPerCapita": 131338.44,
+   "lifeExpectancy": 82.4118,
+   "medianAge": 38.416,
+   "co2PerCapita": 6.3388243,
+   "forestShare": 12.089563,
+   "tourists": 10951000,
+   "bananas": 0,
+   "heightMen": 176.6
+  }
+ },
+ {
+  "code": "il",
+  "cca3": "ISR",
+  "name": "Israel",
+  "officialName": "State of Israel",
+  "altNames": [
+   "State of Israel",
+   "Medīnat Yisrā'el"
+  ],
+  "nameNb": "Israel",
+  "capital": "Jerusalem",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   31.777,
+   35.234
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic",
+   "Hebrew"
+  ],
+  "latlng": [
+   31.47,
+   35.13
+  ],
+  "landlocked": false,
+  "borders": [
+   "eg",
+   "jo",
+   "lb",
+   "ps",
+   "sy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 20770,
+   "population": 9256311,
+   "populationDensity": 439.79584,
+   "gdpPerCapita": 48196.633,
+   "lifeExpectancy": 82.408,
+   "medianAge": 29.15,
+   "co2PerCapita": 5.6074414,
+   "forestShare": 6.931608,
+   "tourists": 961000,
+   "bananas": 197001,
+   "wine": 2945.39,
+   "heightMen": 165.746
+  }
+ },
+ {
+  "code": "it",
+  "cca3": "ITA",
+  "name": "Italy",
+  "officialName": "Italian Republic",
+  "altNames": [
+   "Italia",
+   "Italian Republic",
+   "Repubblica italiana"
+  ],
+  "nameNb": "Italia",
+  "capital": "Rome",
+  "capitalAltNames": [
+   "Roma"
+  ],
+  "capitalLatLng": [
+   41.893,
+   12.483
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Italian"
+  ],
+  "latlng": [
+   42.83333333,
+   12.83333333
+  ],
+  "landlocked": false,
+  "borders": [
+   "at",
+   "fr",
+   "sm",
+   "si",
+   "ch",
+   "va"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 301336,
+   "population": 59499452,
+   "populationDensity": 200.00967,
+   "gdpPerCapita": 53606.08,
+   "lifeExpectancy": 83.7157,
+   "medianAge": 47.461,
+   "co2PerCapita": 5.087886,
+   "forestShare": 31.861084,
+   "tourists": 57725000,
+   "bananas": 0,
+   "wine": 4249948,
+   "heightMen": 174.48
+  }
+ },
+ {
+  "code": "ci",
+  "cca3": "CIV",
+  "name": "Ivory Coast",
+  "officialName": "Republic of Côte d'Ivoire",
+  "altNames": [
+   "Elfenbenskysten",
+   "Elfenbeinskysten",
+   "Côte d'Ivoire",
+   "Cote d'Ivoire",
+   "Republic of Côte d'Ivoire",
+   "République de Côte d'Ivoire"
+  ],
+  "nameNb": "Elfenbenskysten",
+  "capital": "Yamoussoukro",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.816,
+   -5.274
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   8,
+   -5
+  ],
+  "landlocked": false,
+  "borders": [
+   "bf",
+   "gh",
+   "gn",
+   "lr",
+   "ml"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 322463,
+   "population": 31165653,
+   "populationDensity": 102.86649,
+   "gdpPerCapita": 7014.8457,
+   "lifeExpectancy": 61.9438,
+   "medianAge": 18.097,
+   "co2PerCapita": 0.46434766,
+   "forestShare": 11.868333,
+   "coffee": 72133,
+   "cocoa": 1890442,
+   "bananas": 534242.9,
+   "heightMen": 171
+  }
+ },
+ {
+  "code": "jm",
+  "cca3": "JAM",
+  "name": "Jamaica",
+  "officialName": "Jamaica",
+  "altNames": [],
+  "nameNb": "Jamaica",
+  "capital": "Kingston",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   17.971,
+   -76.793
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English",
+   "Jamaican Patois"
+  ],
+  "latlng": [
+   18.25,
+   -77.5
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 10991,
+   "population": 2839785,
+   "populationDensity": 261.9649,
+   "gdpPerCapita": 11357.916,
+   "lifeExpectancy": 71.4789,
+   "medianAge": 31.673,
+   "co2PerCapita": 2.9592197,
+   "forestShare": 56.907665,
+   "tourists": 2478400,
+   "coffee": 6521,
+   "cocoa": 201,
+   "bananas": 62997.8,
+   "heightMen": 173.2
+  }
+ },
+ {
+  "code": "jp",
+  "cca3": "JPN",
+  "name": "Japan",
+  "officialName": "Japan",
+  "altNames": [
+   "Nippon",
+   "Nihon"
+  ],
+  "nameNb": "Japan",
+  "capital": "Tokyo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   35.689,
+   139.692
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Japanese"
+  ],
+  "latlng": [
+   36,
+   138
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 377930,
+   "population": 124370947,
+   "populationDensity": 337.73245,
+   "gdpPerCapita": 48283.37,
+   "lifeExpectancy": 84.7123,
+   "medianAge": 48.958,
+   "co2PerCapita": 7.7724743,
+   "forestShare": 68.32172,
+   "tourists": 36870000,
+   "bananas": 17.99,
+   "wine": 47958.29,
+   "heightMen": 171.66
+  }
+ },
+ {
+  "code": "jo",
+  "cca3": "JOR",
+  "name": "Jordan",
+  "officialName": "Hashemite Kingdom of Jordan",
+  "altNames": [
+   "Hashemite Kingdom of Jordan",
+   "al-Mamlakah al-Urdunīyah al-Hāshimīyah"
+  ],
+  "nameNb": "Jordan",
+  "capital": "Amman",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   31.931,
+   35.926
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   31,
+   36
+  ],
+  "landlocked": false,
+  "borders": [
+   "iq",
+   "il",
+   "ps",
+   "sa",
+   "sy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 89342,
+   "population": 11439220,
+   "populationDensity": 129.74623,
+   "gdpPerCapita": 10794.24,
+   "lifeExpectancy": 77.8145,
+   "medianAge": 24.279,
+   "co2PerCapita": 2.009813,
+   "forestShare": 0.79622495,
+   "tourists": 5217000,
+   "bananas": 58437.52,
+   "wine": 238.6,
+   "heightMen": 173.5
+  }
+ },
+ {
+  "code": "kz",
+  "cca3": "KAZ",
+  "name": "Kazakhstan",
+  "officialName": "Republic of Kazakhstan",
+  "altNames": [
+   "Kasakhstan",
+   "Qazaqstan",
+   "Казахстан",
+   "Republic of Kazakhstan",
+   "Қазақстан Республикасы",
+   "Qazaqstan Respublïkası",
+   "Республика Казахстан",
+   "Respublika Kazakhstan"
+  ],
+  "nameNb": "Kasakhstan",
+  "capital": "Astana",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   51.133,
+   71.433
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "languages": [
+   "Kazakh",
+   "Russian"
+  ],
+  "latlng": [
+   48,
+   68
+  ],
+  "landlocked": true,
+  "borders": [
+   "cn",
+   "kg",
+   "ru",
+   "tm",
+   "uz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2724900,
+   "population": 20330109,
+   "populationDensity": 7.720769,
+   "gdpPerCapita": 37850.58,
+   "lifeExpectancy": 74.4021,
+   "medianAge": 29.464,
+   "co2PerCapita": 13.937352,
+   "forestShare": 1.3040375,
+   "tourists": 10381566,
+   "wine": 25795,
+   "heightMen": 171.3
+  }
+ },
+ {
+  "code": "ke",
+  "cca3": "KEN",
+  "name": "Kenya",
+  "officialName": "Republic of Kenya",
+  "altNames": [
+   "Republic of Kenya",
+   "Jamhuri ya Kenya"
+  ],
+  "nameNb": "Kenya",
+  "capital": "Nairobi",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -1.286,
+   36.817
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "Swahili"
+  ],
+  "latlng": [
+   1,
+   38
+  ],
+  "landlocked": false,
+  "borders": [
+   "et",
+   "so",
+   "ss",
+   "tz",
+   "ug"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 580367,
+   "population": 55339007,
+   "populationDensity": 101.08671,
+   "gdpPerCapita": 5995.402,
+   "lifeExpectancy": 63.6459,
+   "medianAge": 19.526,
+   "co2PerCapita": 0.37611777,
+   "forestShare": 6.737768,
+   "tourists": 1364000,
+   "coffee": 49500,
+   "bananas": 2061285,
+   "heightMen": 171.221
+  }
+ },
+ {
+  "code": "ki",
+  "cca3": "KIR",
+  "name": "Kiribati",
+  "officialName": "Independent and Sovereign Republic of Kiribati",
+  "altNames": [
+   "Republic of Kiribati",
+   "Ribaberiki Kiribati"
+  ],
+  "nameNb": "Kiribati",
+  "capital": "South Tarawa",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   1.333,
+   172.967
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "languages": [
+   "English",
+   "Gilbertese"
+  ],
+  "latlng": [
+   1.41666666,
+   173
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 811,
+   "population": 132540,
+   "populationDensity": 168.52469,
+   "gdpPerCapita": 3363.995,
+   "lifeExpectancy": 66.4731,
+   "medianAge": 22.686,
+   "co2PerCapita": 0.5386222,
+   "forestShare": 1.3209877,
+   "tourists": 1800,
+   "bananas": 7411.62
+  }
+ },
+ {
+  "code": "kw",
+  "cca3": "KWT",
+  "name": "Kuwait",
+  "officialName": "State of Kuwait",
+  "altNames": [
+   "State of Kuwait",
+   "Dawlat al-Kuwait"
+  ],
+  "nameNb": "Kuwait",
+  "capital": "Kuwait City",
+  "capitalAltNames": [
+   "Kuwait"
+  ],
+  "capitalLatLng": [
+   29.375,
+   47.98
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   29.5,
+   45.75
+  ],
+  "landlocked": false,
+  "borders": [
+   "iq",
+   "sa"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 17818,
+   "population": 4838781,
+   "populationDensity": 282.0471,
+   "gdpPerCapita": 48253.965,
+   "lifeExpectancy": 80.4047,
+   "medianAge": 34.499,
+   "co2PerCapita": 26.24753,
+   "forestShare": 0.35353535,
+   "tourists": 122456,
+   "bananas": 0,
+   "heightMen": 172.9
+  }
+ },
+ {
+  "code": "kg",
+  "cca3": "KGZ",
+  "name": "Kyrgyzstan",
+  "officialName": "Kyrgyz Republic",
+  "altNames": [
+   "Kirgisistan",
+   "Киргизия",
+   "Kyrgyz Republic",
+   "Кыргыз Республикасы",
+   "Kyrgyz Respublikasy"
+  ],
+  "nameNb": "Kirgisistan",
+  "capital": "Bishkek",
+  "capitalAltNames": [
+   "Bisjkek"
+  ],
+  "capitalLatLng": [
+   42.867,
+   74.567
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "languages": [
+   "Kyrgyz",
+   "Russian"
+  ],
+  "latlng": [
+   41,
+   75
+  ],
+  "landlocked": true,
+  "borders": [
+   "cn",
+   "kz",
+   "tj",
+   "uz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 199951,
+   "population": 7073523,
+   "populationDensity": 38.034603,
+   "gdpPerCapita": 7878.449,
+   "lifeExpectancy": 71.677,
+   "medianAge": 25.127,
+   "co2PerCapita": 1.6379259,
+   "forestShare": 6.545777,
+   "tourists": 345700,
+   "wine": 2017,
+   "heightMen": 170.6
+  }
+ },
+ {
+  "code": "la",
+  "cca3": "LAO",
+  "name": "Laos",
+  "officialName": "Lao People's Democratic Republic",
+  "altNames": [
+   "Lao People's Democratic Republic",
+   "Sathalanalat Paxathipatai Paxaxon Lao"
+  ],
+  "nameNb": "Laos",
+  "capital": "Vientiane",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   17.98,
+   102.63
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Lao"
+  ],
+  "latlng": [
+   18,
+   105
+  ],
+  "landlocked": true,
+  "borders": [
+   "mm",
+   "kh",
+   "cn",
+   "th",
+   "vn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 236800,
+   "population": 7665001,
+   "populationDensity": 34.11199,
+   "gdpPerCapita": 8872.694,
+   "lifeExpectancy": 68.9637,
+   "medianAge": 24.284,
+   "co2PerCapita": 3.140345,
+   "forestShare": 56.481976,
+   "tourists": 811600,
+   "coffee": 174900,
+   "bananas": 766200,
+   "heightMen": 163.5
+  }
+ },
+ {
+  "code": "lv",
+  "cca3": "LVA",
+  "name": "Latvia",
+  "officialName": "Republic of Latvia",
+  "altNames": [
+   "Republic of Latvia",
+   "Latvijas Republika"
+  ],
+  "nameNb": "Latvia",
+  "capital": "Riga",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   56.948,
+   24.107
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Latvian"
+  ],
+  "latlng": [
+   57,
+   25
+  ],
+  "landlocked": false,
+  "borders": [
+   "by",
+   "ee",
+   "lt",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 64559,
+   "population": 1882399,
+   "populationDensity": 29.785633,
+   "gdpPerCapita": 38800.543,
+   "lifeExpectancy": 76.1898,
+   "medianAge": 43.078,
+   "co2PerCapita": 3.4520962,
+   "forestShare": 55.712036,
+   "tourists": 478000,
+   "bananas": 0,
+   "wine": 2163.64,
+   "heightMen": 174.211
+  }
+ },
+ {
+  "code": "lb",
+  "cca3": "LBN",
+  "name": "Lebanon",
+  "officialName": "Lebanese Republic",
+  "altNames": [
+   "Libanon",
+   "Lebanese Republic",
+   "Al-Jumhūrīyah Al-Libnānīyah"
+  ],
+  "nameNb": "Libanon",
+  "capital": "Beirut",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   33.887,
+   35.513
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic",
+   "French"
+  ],
+  "latlng": [
+   33.83333333,
+   35.83333333
+  ],
+  "landlocked": false,
+  "borders": [
+   "il",
+   "sy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 10452,
+   "population": 5773494,
+   "populationDensity": 571.7911,
+   "gdpPerCapita": 10469.221,
+   "lifeExpectancy": 77.817,
+   "medianAge": 28.323,
+   "co2PerCapita": 2.6955004,
+   "forestShare": 13.814272,
+   "tourists": 1466000,
+   "bananas": 40600,
+   "wine": 5780.87,
+   "heightMen": 169.352
+  }
+ },
+ {
+  "code": "ls",
+  "cca3": "LSO",
+  "name": "Lesotho",
+  "officialName": "Kingdom of Lesotho",
+  "altNames": [
+   "Kingdom of Lesotho",
+   "Muso oa Lesotho"
+  ],
+  "nameNb": "Lesotho",
+  "capital": "Maseru",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -29.31,
+   27.48
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "languages": [
+   "English",
+   "Sotho"
+  ],
+  "latlng": [
+   -29.5,
+   28.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "za"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 30355,
+   "population": 2311476,
+   "populationDensity": 77.843544,
+   "gdpPerCapita": 2720.9573,
+   "lifeExpectancy": 57.3749,
+   "medianAge": 21.427,
+   "co2PerCapita": 1.100255,
+   "forestShare": 1.1370224,
+   "tourists": 320000,
+   "heightMen": 167.386
+  }
+ },
+ {
+  "code": "lr",
+  "cca3": "LBR",
+  "name": "Liberia",
+  "officialName": "Republic of Liberia",
+  "altNames": [
+   "Republic of Liberia"
+  ],
+  "nameNb": "Liberia",
+  "capital": "Monrovia",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.311,
+   -10.805
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   6.5,
+   -9.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "gn",
+   "ci",
+   "sl"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 111369,
+   "population": 5493035,
+   "populationDensity": 59.501724,
+   "gdpPerCapita": 1692.9259,
+   "lifeExpectancy": 62.1625,
+   "medianAge": 18.358,
+   "co2PerCapita": 0.15310843,
+   "forestShare": 65.68231,
+   "coffee": 653.22,
+   "cocoa": 30000,
+   "bananas": 142551.39,
+   "heightMen": 167.264
+  }
+ },
+ {
+  "code": "ly",
+  "cca3": "LBY",
+  "name": "Libya",
+  "officialName": "State of Libya",
+  "altNames": [
+   "State of Libya",
+   "Dawlat Libya"
+  ],
+  "nameNb": "Libya",
+  "capital": "Tripoli",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   32.888,
+   13.188
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   25,
+   17
+  ],
+  "landlocked": false,
+  "borders": [
+   "dz",
+   "td",
+   "eg",
+   "ne",
+   "sd",
+   "tn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1759540,
+   "population": 7305659,
+   "populationDensity": 4.2389226,
+   "gdpPerCapita": 14118.206,
+   "lifeExpectancy": 69.3389,
+   "medianAge": 27.196,
+   "co2PerCapita": 8.841596,
+   "forestShare": 0.11669527,
+   "tourists": 34000,
+   "bananas": 0,
+   "wine": 0,
+   "heightMen": 165.11
+  }
+ },
+ {
+  "code": "li",
+  "cca3": "LIE",
+  "name": "Liechtenstein",
+  "officialName": "Principality of Liechtenstein",
+  "altNames": [
+   "Principality of Liechtenstein",
+   "Fürstentum Liechtenstein"
+  ],
+  "nameNb": "Liechtenstein",
+  "capital": "Vaduz",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   47.141,
+   9.522
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "German"
+  ],
+  "latlng": [
+   47.26666666,
+   9.53333333
+  ],
+  "landlocked": true,
+  "borders": [
+   "at",
+   "ch"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 160,
+   "population": 39622,
+   "populationDensity": 250.9625,
+   "lifeExpectancy": 83.6298,
+   "medianAge": 44.199,
+   "co2PerCapita": 3.2992606,
+   "forestShare": 37.375,
+   "tourists": 117789
+  }
+ },
+ {
+  "code": "lt",
+  "cca3": "LTU",
+  "name": "Lithuania",
+  "officialName": "Republic of Lithuania",
+  "altNames": [
+   "Litauen",
+   "Republic of Lithuania",
+   "Lietuvos Respublika"
+  ],
+  "nameNb": "Litauen",
+  "capital": "Vilnius",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   54.687,
+   25.28
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Lithuanian"
+  ],
+  "latlng": [
+   56,
+   24
+  ],
+  "landlocked": false,
+  "borders": [
+   "by",
+   "lv",
+   "pl",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 65300,
+   "population": 2854104,
+   "populationDensity": 45.202843,
+   "gdpPerCapita": 48839.543,
+   "lifeExpectancy": 76.025,
+   "medianAge": 42.119,
+   "co2PerCapita": 4.386505,
+   "forestShare": 35.404793,
+   "tourists": 2383300,
+   "bananas": 0,
+   "wine": 3758.89,
+   "heightMen": 173.725
+  }
+ },
+ {
+  "code": "lu",
+  "cca3": "LUX",
+  "name": "Luxembourg",
+  "officialName": "Grand Duchy of Luxembourg",
+  "altNames": [
+   "Grand Duchy of Luxembourg",
+   "Grand-Duché de Luxembourg",
+   "Großherzogtum Luxemburg",
+   "Groussherzogtum Lëtzebuerg"
+  ],
+  "nameNb": "Luxembourg",
+  "capital": "Luxembourg",
+  "capitalAltNames": [
+   "Luxembourg by"
+  ],
+  "capitalLatLng": [
+   49.611,
+   6.13
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "German",
+   "French",
+   "Luxembourgish"
+  ],
+  "latlng": [
+   49.75,
+   6.16666666
+  ],
+  "landlocked": true,
+  "borders": [
+   "be",
+   "fr",
+   "de"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2586,
+   "population": 665101,
+   "populationDensity": 264.30942,
+   "gdpPerCapita": 127420.6,
+   "lifeExpectancy": 82.2294,
+   "medianAge": 38.892,
+   "co2PerCapita": 10.459649,
+   "forestShare": 34.453827,
+   "tourists": 1013000,
+   "bananas": 0,
+   "wine": 8100
+  }
+ },
+ {
+  "code": "mg",
+  "cca3": "MDG",
+  "name": "Madagascar",
+  "officialName": "Republic of Madagascar",
+  "altNames": [
+   "Madagaskar",
+   "Republic of Madagascar",
+   "Repoblikan'i Madagasikara",
+   "République de Madagascar"
+  ],
+  "nameNb": "Madagaskar",
+  "capital": "Antananarivo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -18.91,
+   47.525
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "French",
+   "Malagasy"
+  ],
+  "latlng": [
+   -20,
+   47
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 587041,
+   "population": 31195937,
+   "populationDensity": 56.274807,
+   "gdpPerCapita": 1668.477,
+   "lifeExpectancy": 63.6317,
+   "medianAge": 18.877,
+   "co2PerCapita": 0.14166704,
+   "forestShare": 17.054108,
+   "tourists": 7800,
+   "coffee": 49561.4,
+   "cocoa": 21000,
+   "bananas": 399939.78,
+   "wine": 7708.21,
+   "heightMen": 162.874
+  }
+ },
+ {
+  "code": "mw",
+  "cca3": "MWI",
+  "name": "Malawi",
+  "officialName": "Republic of Malawi",
+  "altNames": [
+   "Republic of Malawi"
+  ],
+  "nameNb": "Malawi",
+  "capital": "Lilongwe",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -13.986,
+   33.768
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "Chewa"
+  ],
+  "latlng": [
+   -13.5,
+   34
+  ],
+  "landlocked": true,
+  "borders": [
+   "mz",
+   "tz",
+   "zm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 118484,
+   "population": 21104480,
+   "populationDensity": 235.63977,
+   "gdpPerCapita": 1623.0217,
+   "lifeExpectancy": 67.3535,
+   "medianAge": 17.58,
+   "co2PerCapita": 0.08688312,
+   "forestShare": 21.549639,
+   "tourists": 432000,
+   "coffee": 11223.46,
+   "bananas": 1131259.4,
+   "heightMen": 166.244
+  }
+ },
+ {
+  "code": "my",
+  "cca3": "MYS",
+  "name": "Malaysia",
+  "officialName": "Malaysia",
+  "altNames": [],
+  "nameNb": "Malaysia",
+  "capital": "Kuala Lumpur",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   3.148,
+   101.695
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "English",
+   "Malay"
+  ],
+  "latlng": [
+   2.5,
+   112.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "bn",
+   "id",
+   "th"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 330803,
+   "population": 35126295,
+   "populationDensity": 109.5049,
+   "gdpPerCapita": 35461.445,
+   "lifeExpectancy": 76.6571,
+   "medianAge": 30.058,
+   "co2PerCapita": 8.16206,
+   "forestShare": 57.479046,
+   "tourists": 10071000,
+   "coffee": 2861.29,
+   "cocoa": 445,
+   "bananas": 335443.97,
+   "heightMen": 168.8
+  }
+ },
+ {
+  "code": "mv",
+  "cca3": "MDV",
+  "name": "Maldives",
+  "officialName": "Republic of the Maldives",
+  "altNames": [
+   "Maldivene",
+   "Maldivane",
+   "Maldive Islands",
+   "Republic of the Maldives",
+   "Dhivehi Raajjeyge Jumhooriyya"
+  ],
+  "nameNb": "Maldivene",
+  "capital": "Malé",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   4.175,
+   73.508
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Maldivian"
+  ],
+  "latlng": [
+   3.25,
+   73
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 300,
+   "population": 526009,
+   "populationDensity": 1765.6,
+   "gdpPerCapita": 24401.316,
+   "lifeExpectancy": 81.0412,
+   "medianAge": 31.124,
+   "co2PerCapita": 4.3694687,
+   "forestShare": 12.483221,
+   "tourists": 1675000,
+   "bananas": 686.52
+  }
+ },
+ {
+  "code": "ml",
+  "cca3": "MLI",
+  "name": "Mali",
+  "officialName": "Republic of Mali",
+  "altNames": [
+   "Republic of Mali",
+   "République du Mali"
+  ],
+  "nameNb": "Mali",
+  "capital": "Bamako",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   12.646,
+   -7.992
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   17,
+   -4
+  ],
+  "landlocked": true,
+  "borders": [
+   "dz",
+   "bf",
+   "gn",
+   "ci",
+   "mr",
+   "ne",
+   "sn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1240192,
+   "population": 23769130,
+   "populationDensity": 20.651554,
+   "gdpPerCapita": 2993.2517,
+   "lifeExpectancy": 60.4394,
+   "medianAge": 15.466,
+   "co2PerCapita": 0.2850997,
+   "forestShare": 8.588212,
+   "tourists": 168000,
+   "bananas": 629819.75,
+   "heightMen": 172.238
+  }
+ },
+ {
+  "code": "mt",
+  "cca3": "MLT",
+  "name": "Malta",
+  "officialName": "Republic of Malta",
+  "altNames": [
+   "Republic of Malta",
+   "Repubblika ta' Malta"
+  ],
+  "nameNb": "Malta",
+  "capital": "Valletta",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   35.898,
+   14.513
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "English",
+   "Maltese"
+  ],
+  "latlng": [
+   35.83333333,
+   14.58333333
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 316,
+   "population": 532964,
+   "populationDensity": 1704.3938,
+   "gdpPerCapita": 63655.516,
+   "lifeExpectancy": 83.2989,
+   "medianAge": 40.281,
+   "co2PerCapita": 3.2037206,
+   "forestShare": 1.46875,
+   "tourists": 3563600,
+   "bananas": 0,
+   "wine": 2450
+  }
+ },
+ {
+  "code": "mh",
+  "cca3": "MHL",
+  "name": "Marshall Islands",
+  "officialName": "Republic of the Marshall Islands",
+  "altNames": [
+   "Marshalløyene",
+   "Marshalløyane",
+   "Republic of the Marshall Islands",
+   "Aolepān Aorōkin M̧ajeļ"
+  ],
+  "nameNb": "Marshalløyene",
+  "capital": "Majuro",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   7.092,
+   171.38
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "languages": [
+   "English",
+   "Marshallese"
+  ],
+  "latlng": [
+   9,
+   168
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 181,
+   "population": 38849,
+   "populationDensity": 201.69444,
+   "gdpPerCapita": 7660.377,
+   "lifeExpectancy": 66.9454,
+   "medianAge": 20.699,
+   "co2PerCapita": 4.1115723,
+   "forestShare": 53.944443,
+   "tourists": 35
+  }
+ },
+ {
+  "code": "mr",
+  "cca3": "MRT",
+  "name": "Mauritania",
+  "officialName": "Islamic Republic of Mauritania",
+  "altNames": [
+   "Islamic Republic of Mauritania",
+   "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah"
+  ],
+  "nameNb": "Mauritania",
+  "capital": "Nouakchott",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   18.086,
+   -15.978
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   20,
+   -12
+  ],
+  "landlocked": false,
+  "borders": [
+   "dz",
+   "ml",
+   "sn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1030700,
+   "population": 5022442,
+   "populationDensity": 5.1567593,
+   "gdpPerCapita": 6559.0435,
+   "lifeExpectancy": 68.4836,
+   "medianAge": 17.119,
+   "co2PerCapita": 1.0134012,
+   "forestShare": 0.9887746,
+   "tourists": 30000,
+   "heightMen": 170.149
+  }
+ },
+ {
+  "code": "mu",
+  "cca3": "MUS",
+  "name": "Mauritius",
+  "officialName": "Republic of Mauritius",
+  "altNames": [
+   "Republic of Mauritius",
+   "République de Maurice"
+  ],
+  "nameNb": "Mauritius",
+  "capital": "Port Louis",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -20.162,
+   57.499
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "French",
+   "Mauritian Creole"
+  ],
+  "latlng": [
+   -20.28333333,
+   57.55
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 2040,
+   "population": 1273591,
+   "populationDensity": 635.09515,
+   "gdpPerCapita": 28769.514,
+   "lifeExpectancy": 74.9263,
+   "medianAge": 36.933,
+   "co2PerCapita": 3.6766226,
+   "forestShare": 19.173761,
+   "tourists": 1382000,
+   "coffee": 0,
+   "bananas": 10843.1,
+   "wine": 2821
+  }
+ },
+ {
+  "code": "mx",
+  "cca3": "MEX",
+  "name": "Mexico",
+  "officialName": "United Mexican States",
+  "altNames": [
+   "Mexicanos",
+   "United Mexican States",
+   "Estados Unidos Mexicanos"
+  ],
+  "nameNb": "Mexico",
+  "capital": "Mexico City",
+  "capitalAltNames": [
+   "Mexico by"
+  ],
+  "capitalLatLng": [
+   19.354,
+   -99.136
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "North America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   23,
+   -102
+  ],
+  "landlocked": false,
+  "borders": [
+   "bz",
+   "gt",
+   "us"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1964375,
+   "population": 129739761,
+   "populationDensity": 67.87566,
+   "gdpPerCapita": 21911.93,
+   "lifeExpectancy": 75.069,
+   "medianAge": 28.886,
+   "co2PerCapita": 3.5227275,
+   "forestShare": 34.088116,
+   "tourists": 45038750,
+   "coffee": 194470,
+   "cocoa": 28447.64,
+   "bananas": 2670291,
+   "wine": 46169.56,
+   "heightMen": 170.3
+  }
+ },
+ {
+  "code": "fm",
+  "cca3": "FSM",
+  "name": "Micronesia",
+  "officialName": "Federated States of Micronesia",
+  "altNames": [
+   "Mikronesiaføderasjonen",
+   "Federated States of Micronesia",
+   "Micronesia, Federated States of"
+  ],
+  "nameNb": "Mikronesiaføderasjonen",
+  "capital": "Palikir",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.918,
+   158.185
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   6.91666666,
+   158.25
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 702,
+   "population": 112646,
+   "populationDensity": 162.42572,
+   "gdpPerCapita": 3934.6426,
+   "lifeExpectancy": 67.1983,
+   "medianAge": 22.85,
+   "co2PerCapita": 1.3309593,
+   "forestShare": 92.24286,
+   "tourists": 18000,
+   "cocoa": 31.08,
+   "bananas": 2041.46
+  }
+ },
+ {
+  "code": "md",
+  "cca3": "MDA",
+  "name": "Moldova",
+  "officialName": "Republic of Moldova",
+  "altNames": [
+   "Moldova, Republic of",
+   "Republic of Moldova",
+   "Republica Moldova"
+  ],
+  "nameNb": "Moldova",
+  "capital": "Chișinău",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   47.023,
+   28.835
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "languages": [
+   "Moldavian"
+  ],
+  "latlng": [
+   47,
+   29
+  ],
+  "landlocked": true,
+  "borders": [
+   "ro",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 33846,
+   "population": 3067072,
+   "populationDensity": 90.87364,
+   "gdpPerCapita": 17087.188,
+   "lifeExpectancy": 71.1985,
+   "medianAge": 37.754,
+   "co2PerCapita": 1.7551568,
+   "forestShare": 11.245066,
+   "tourists": 254020,
+   "wine": 133370,
+   "heightMen": 174.225
+  }
+ },
+ {
+  "code": "mc",
+  "cca3": "MCO",
+  "name": "Monaco",
+  "officialName": "Principality of Monaco",
+  "altNames": [
+   "Principality of Monaco",
+   "Principauté de Monaco"
+  ],
+  "nameNb": "Monaco",
+  "capital": "Monaco",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   43.731,
+   7.42
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   43.73333333,
+   7.4
+  ],
+  "landlocked": false,
+  "borders": [
+   "fr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2.02,
+   "population": 38979,
+   "populationDensity": 18410.27,
+   "lifeExpectancy": 86.3724,
+   "medianAge": 54.356,
+   "forestShare": 0,
+   "tourists": 348258
+  }
+ },
+ {
+  "code": "mn",
+  "cca3": "MNG",
+  "name": "Mongolia",
+  "officialName": "Mongolia",
+  "altNames": [],
+  "nameNb": "Mongolia",
+  "capital": "Ulan Bator",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   47.921,
+   106.906
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Mongolian"
+  ],
+  "latlng": [
+   46,
+   105
+  ],
+  "landlocked": true,
+  "borders": [
+   "cn",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1564110,
+   "population": 3431938,
+   "populationDensity": 2.258158,
+   "gdpPerCapita": 17772.535,
+   "lifeExpectancy": 71.7341,
+   "medianAge": 26.752,
+   "co2PerCapita": 12.859549,
+   "forestShare": 9.097422,
+   "tourists": 727000,
+   "wine": 434.97,
+   "heightMen": 164.8
+  }
+ },
+ {
+  "code": "me",
+  "cca3": "MNE",
+  "name": "Montenegro",
+  "officialName": "Montenegro",
+  "altNames": [
+   "Crna Gora"
+  ],
+  "nameNb": "Montenegro",
+  "capital": "Podgorica",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   42.441,
+   19.263
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Montenegrin"
+  ],
+  "latlng": [
+   42.5,
+   19.3
+  ],
+  "landlocked": false,
+  "borders": [
+   "al",
+   "ba",
+   "hr",
+   "rs"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 13812,
+   "population": 633553,
+   "populationDensity": 47.04312,
+   "gdpPerCapita": 28895.316,
+   "lifeExpectancy": 77.0869,
+   "medianAge": 39.291,
+   "co2PerCapita": 3.7217364,
+   "forestShare": 61.486988,
+   "tourists": 2036000,
+   "wine": 8971.8
+  }
+ },
+ {
+  "code": "ma",
+  "cca3": "MAR",
+  "name": "Morocco",
+  "officialName": "Kingdom of Morocco",
+  "altNames": [
+   "Marokko",
+   "Kingdom of Morocco",
+   "Al-Mamlakah al-Maġribiyah"
+  ],
+  "nameNb": "Marokko",
+  "capital": "Rabat",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   34.021,
+   -6.841
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic",
+   "Berber"
+  ],
+  "latlng": [
+   32,
+   -5
+  ],
+  "landlocked": false,
+  "borders": [
+   "dz",
+   "es"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 446550,
+   "population": 37712516,
+   "populationDensity": 86.10973,
+   "gdpPerCapita": 9495.405,
+   "lifeExpectancy": 75.3128,
+   "medianAge": 29.194,
+   "co2PerCapita": 1.813556,
+   "forestShare": 12.761237,
+   "tourists": 10869000,
+   "bananas": 310110,
+   "wine": 30503.03,
+   "heightMen": 171.2
+  }
+ },
+ {
+  "code": "mz",
+  "cca3": "MOZ",
+  "name": "Mozambique",
+  "officialName": "Republic of Mozambique",
+  "altNames": [
+   "Mosambik",
+   "Republic of Mozambique",
+   "República de Moçambique"
+  ],
+  "nameNb": "Mosambik",
+  "capital": "Maputo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -25.969,
+   32.573
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   -18.25,
+   35
+  ],
+  "landlocked": false,
+  "borders": [
+   "mw",
+   "za",
+   "sz",
+   "tz",
+   "zm",
+   "zw"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 801590,
+   "population": 33635163,
+   "populationDensity": 45.31099,
+   "gdpPerCapita": 1450.9596,
+   "lifeExpectancy": 63.6111,
+   "medianAge": 16.323,
+   "co2PerCapita": 0.24869162,
+   "forestShare": 41.00168,
+   "tourists": 492000,
+   "coffee": 803.7,
+   "bananas": 387740,
+   "wine": 0,
+   "heightMen": 165.15
+  }
+ },
+ {
+  "code": "mm",
+  "cca3": "MMR",
+  "name": "Myanmar",
+  "officialName": "Republic of the Union of Myanmar",
+  "altNames": [
+   "Burma",
+   "Republic of the Union of Myanmar",
+   "Pyidaunzu Thanmăda Myăma Nainngandaw"
+  ],
+  "nameNb": "Myanmar",
+  "capital": "Naypyidaw",
+  "capitalAltNames": [
+   "Nay Pyi Taw"
+  ],
+  "capitalLatLng": [
+   19.748,
+   96.115
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Burmese"
+  ],
+  "latlng": [
+   22,
+   98
+  ],
+  "landlocked": false,
+  "borders": [
+   "bd",
+   "cn",
+   "in",
+   "la",
+   "th"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 676578,
+   "population": 54133800,
+   "populationDensity": 84.0404,
+   "gdpPerCapita": 5137.1006,
+   "lifeExpectancy": 66.889,
+   "medianAge": 29.534,
+   "co2PerCapita": 0.5798787,
+   "forestShare": 41.51458,
+   "tourists": 808000,
+   "coffee": 8903.66,
+   "heightMen": 167.1
+  }
+ },
+ {
+  "code": "na",
+  "cca3": "NAM",
+  "name": "Namibia",
+  "officialName": "Republic of Namibia",
+  "altNames": [
+   "Namibië",
+   "Republic of Namibia"
+  ],
+  "nameNb": "Namibia",
+  "capital": "Windhoek",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -22.57,
+   17.084
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "languages": [
+   "Afrikaans",
+   "German",
+   "English",
+   "Herero",
+   "Khoekhoe",
+   "Kwangali",
+   "Lozi",
+   "Ndonga",
+   "Tswana"
+  ],
+  "latlng": [
+   -22,
+   17
+  ],
+  "landlocked": false,
+  "borders": [
+   "ao",
+   "bw",
+   "za",
+   "zm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 825615,
+   "population": 2963102,
+   "populationDensity": 3.7566605,
+   "gdpPerCapita": 10242.284,
+   "lifeExpectancy": 67.3848,
+   "medianAge": 20.957,
+   "co2PerCapita": 1.1448735,
+   "forestShare": 9.769292,
+   "tourists": 864000,
+   "heightMen": 171.343
+  }
+ },
+ {
+  "code": "nr",
+  "cca3": "NRU",
+  "name": "Nauru",
+  "officialName": "Republic of Nauru",
+  "altNames": [
+   "Naoero",
+   "Pleasant Island",
+   "Republic of Nauru",
+   "Ripublik Naoero"
+  ],
+  "nameNb": "Naoero",
+  "capital": "Yaren",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -0.548,
+   166.921
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "languages": [
+   "English",
+   "Nauru"
+  ],
+  "latlng": [
+   -0.53333333,
+   166.91666666
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 21,
+   "population": 11900,
+   "populationDensity": 602.6,
+   "gdpPerCapita": 12134.892,
+   "lifeExpectancy": 62.1094,
+   "medianAge": 20.434,
+   "co2PerCapita": 5.129512,
+   "forestShare": 0
+  }
+ },
+ {
+  "code": "np",
+  "cca3": "NPL",
+  "name": "Nepal",
+  "officialName": "Federal Democratic Republic of Nepal",
+  "altNames": [
+   "Federal Democratic Republic of Nepal",
+   "Loktāntrik Ganatantra Nepāl"
+  ],
+  "nameNb": "Nepal",
+  "capital": "Kathmandu",
+  "capitalAltNames": [
+   "Katmandu"
+  ],
+  "capitalLatLng": [
+   27.71,
+   85.32
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Nepali"
+  ],
+  "latlng": [
+   28,
+   84
+  ],
+  "landlocked": true,
+  "borders": [
+   "cn",
+   "in"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 147181,
+   "population": 29694614,
+   "populationDensity": 206.61403,
+   "gdpPerCapita": 5276.924,
+   "lifeExpectancy": 70.3537,
+   "medianAge": 24.679,
+   "co2PerCapita": 0.6332349,
+   "forestShare": 43.71294,
+   "tourists": 614800,
+   "coffee": 501.3,
+   "bananas": 383285,
+   "heightMen": 162
+  }
+ },
+ {
+  "code": "nl",
+  "cca3": "NLD",
+  "name": "Netherlands",
+  "officialName": "Kingdom of the Netherlands",
+  "altNames": [
+   "Kongeriket Nederlandene",
+   "Kongeriket Nederlanda",
+   "Holland",
+   "Nederland",
+   "The Netherlands"
+  ],
+  "nameNb": "Kongeriket Nederlandene",
+  "capital": "Amsterdam",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   52.367,
+   4.883
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "Dutch"
+  ],
+  "latlng": [
+   52.5,
+   5.75
+  ],
+  "landlocked": false,
+  "borders": [
+   "be",
+   "de"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 41850,
+   "population": 18092526,
+   "populationDensity": 544.9012,
+   "gdpPerCapita": 71378.484,
+   "lifeExpectancy": 82.1576,
+   "medianAge": 41.396,
+   "co2PerCapita": 6.29691,
+   "forestShare": 10.969112,
+   "tourists": 16063000,
+   "bananas": 0,
+   "heightMen": 182.7
+  }
+ },
+ {
+  "code": "nz",
+  "cca3": "NZL",
+  "name": "New Zealand",
+  "officialName": "New Zealand",
+  "altNames": [
+   "Aotearoa"
+  ],
+  "nameNb": "New Zealand",
+  "capital": "Wellington",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -41.289,
+   174.777
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Australia and New Zealand",
+  "languages": [
+   "English",
+   "Māori",
+   "New Zealand Sign Language"
+  ],
+  "latlng": [
+   -41,
+   174
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 270467,
+   "population": 5172837,
+   "populationDensity": 19.94568,
+   "gdpPerCapita": 48232.664,
+   "lifeExpectancy": 82.088,
+   "medianAge": 37.28,
+   "co2PerCapita": 6.229343,
+   "forestShare": 39.1289,
+   "tourists": 3175839,
+   "wine": 360000,
+   "heightMen": 174.625
+  }
+ },
+ {
+  "code": "ni",
+  "cca3": "NIC",
+  "name": "Nicaragua",
+  "officialName": "Republic of Nicaragua",
+  "altNames": [
+   "Republic of Nicaragua",
+   "República de Nicaragua"
+  ],
+  "nameNb": "Nicaragua",
+  "capital": "Managua",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   12.155,
+   -86.274
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   13,
+   -85
+  ],
+  "landlocked": false,
+  "borders": [
+   "cr",
+   "hn"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 130373,
+   "population": 6823619,
+   "populationDensity": 58.230904,
+   "gdpPerCapita": 7933.489,
+   "lifeExpectancy": 74.9468,
+   "medianAge": 25.267,
+   "co2PerCapita": 0.8140884,
+   "forestShare": 39.72661,
+   "tourists": 817900,
+   "coffee": 143336.66,
+   "cocoa": 9317.11,
+   "bananas": 90616.08,
+   "heightMen": 170.1
+  }
+ },
+ {
+  "code": "ne",
+  "cca3": "NER",
+  "name": "Niger",
+  "officialName": "Republic of Niger",
+  "altNames": [
+   "Nijar"
+  ],
+  "nameNb": "Niger",
+  "capital": "Niamey",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.515,
+   2.118
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   16,
+   8
+  ],
+  "landlocked": true,
+  "borders": [
+   "dz",
+   "bj",
+   "bf",
+   "td",
+   "ly",
+   "ml",
+   "ng"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1267000,
+   "population": 26159863,
+   "populationDensity": 22.039812,
+   "gdpPerCapita": 1860.5486,
+   "lifeExpectancy": 61.1833,
+   "medianAge": 15.25,
+   "co2PerCapita": 0.11726506,
+   "forestShare": 0.8329518,
+   "tourists": 85000,
+   "heightMen": 170.651
+  }
+ },
+ {
+  "code": "ng",
+  "cca3": "NGA",
+  "name": "Nigeria",
+  "officialName": "Federal Republic of Nigeria",
+  "altNames": [
+   "Nijeriya",
+   "Naíjíríà",
+   "Federal Republic of Nigeria"
+  ],
+  "nameNb": "Nigeria",
+  "capital": "Abuja",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   9.056,
+   7.491
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   10,
+   8
+  ],
+  "landlocked": false,
+  "borders": [
+   "bj",
+   "cm",
+   "td",
+   "ne"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 923768,
+   "population": 227882949,
+   "populationDensity": 260.79886,
+   "gdpPerCapita": 8145.148,
+   "lifeExpectancy": 54.4623,
+   "medianAge": 17.754,
+   "co2PerCapita": 0.5837386,
+   "forestShare": 18.808218,
+   "tourists": 538927.2,
+   "coffee": 1808.66,
+   "cocoa": 350000,
+   "bananas": 6907142.5,
+   "heightMen": 169.503
+  }
+ },
+ {
+  "code": "kp",
+  "cca3": "PRK",
+  "name": "North Korea",
+  "officialName": "Democratic People's Republic of Korea",
+  "altNames": [
+   "Nord-Korea",
+   "Democratic People's Republic of Korea",
+   "DPRK",
+   "조선민주주의인민공화국",
+   "Chosŏn Minjujuŭi Inmin Konghwaguk",
+   "Korea, Democratic People's Republic of"
+  ],
+  "nameNb": "Nord-Korea",
+  "capital": "Pyongyang",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   39.017,
+   125.748
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Korean"
+  ],
+  "latlng": [
+   40,
+   127
+  ],
+  "landlocked": false,
+  "borders": [
+   "cn",
+   "kr",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 120538,
+   "population": 26418196,
+   "populationDensity": 220.6714,
+   "lifeExpectancy": 73.6418,
+   "medianAge": 36.048,
+   "co2PerCapita": 2.3604918,
+   "forestShare": 64.18014,
+   "heightMen": 165.6
+  }
+ },
+ {
+  "code": "mk",
+  "cca3": "MKD",
+  "name": "North Macedonia",
+  "officialName": "Republic of North Macedonia",
+  "altNames": [
+   "Nord-Makedonia",
+   "The former Yugoslav Republic of Macedonia",
+   "Republic of North Macedonia",
+   "Macedonia, The Former Yugoslav Republic of",
+   "Република Северна Македонија",
+   "Macedonia"
+  ],
+  "nameNb": "Nord-Makedonia",
+  "capital": "Skopje",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   41.996,
+   21.432
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Macedonian"
+  ],
+  "latlng": [
+   41.83333333,
+   22
+  ],
+  "landlocked": true,
+  "borders": [
+   "al",
+   "bg",
+   "gr",
+   "rs"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 25713,
+   "population": 1831800,
+   "populationDensity": 71.91879,
+   "gdpPerCapita": 25094.623,
+   "lifeExpectancy": 77.3947,
+   "medianAge": 40.26,
+   "co2PerCapita": 3.6311553,
+   "forestShare": 40.685963,
+   "tourists": 830179,
+   "wine": 45374.72,
+   "heightMen": 168.8
+  }
+ },
+ {
+  "code": "no",
+  "cca3": "NOR",
+  "name": "Norway",
+  "officialName": "Kingdom of Norway",
+  "altNames": [
+   "Norge",
+   "Noreg",
+   "Kingdom of Norway",
+   "Kongeriket Norge",
+   "Kongeriket Noreg"
+  ],
+  "nameNb": "Norge",
+  "capital": "Oslo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   59.913,
+   10.739
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Norwegian Nynorsk",
+   "Norwegian Bokmål",
+   "Sami"
+  ],
+  "latlng": [
+   62,
+   10
+  ],
+  "landlocked": false,
+  "borders": [
+   "fi",
+   "se",
+   "ru"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 323802,
+   "population": 5519167,
+   "populationDensity": 15.436555,
+   "gdpPerCapita": 95173.43,
+   "lifeExpectancy": 83.3078,
+   "medianAge": 39.54,
+   "co2PerCapita": 6.667616,
+   "forestShare": 33.240837,
+   "tourists": 4979400,
+   "wine": 0,
+   "heightMen": 179.7
+  }
+ },
+ {
+  "code": "om",
+  "cca3": "OMN",
+  "name": "Oman",
+  "officialName": "Sultanate of Oman",
+  "altNames": [
+   "Sultanate of Oman",
+   "Salṭanat ʻUmān"
+  ],
+  "nameNb": "Oman",
+  "capital": "Muscat",
+  "capitalAltNames": [
+   "Muskat"
+  ],
+  "capitalLatLng": [
+   23.614,
+   58.592
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   21,
+   57
+  ],
+  "landlocked": false,
+  "borders": [
+   "sa",
+   "ae",
+   "ye"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 309500,
+   "population": 5049267,
+   "populationDensity": 17.75346,
+   "gdpPerCapita": 36142.945,
+   "lifeExpectancy": 80.0305,
+   "medianAge": 29.268,
+   "co2PerCapita": 15.651107,
+   "forestShare": 0.0051696287,
+   "tourists": 2659001.5,
+   "bananas": 19038,
+   "heightMen": 170.9
+  }
+ },
+ {
+  "code": "pk",
+  "cca3": "PAK",
+  "name": "Pakistan",
+  "officialName": "Islamic Republic of Pakistan",
+  "altNames": [
+   "Pākistān",
+   "Islamic Republic of Pakistan",
+   "Islāmī Jumhūriya'eh Pākistān"
+  ],
+  "nameNb": "Pakistan",
+  "capital": "Islamabad",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   33.699,
+   73.037
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "English",
+   "Urdu"
+  ],
+  "latlng": [
+   30,
+   70
+  ],
+  "landlocked": false,
+  "borders": [
+   "af",
+   "cn",
+   "in",
+   "ir"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 881912,
+   "population": 247504505,
+   "populationDensity": 331.0756,
+   "gdpPerCapita": 5617.251,
+   "lifeExpectancy": 67.649,
+   "medianAge": 20.287,
+   "co2PerCapita": 0.71556884,
+   "forestShare": 4.141319,
+   "tourists": 966000,
+   "bananas": 311166,
+   "heightMen": 166.8
+  }
+ },
+ {
+  "code": "pw",
+  "cca3": "PLW",
+  "name": "Palau",
+  "officialName": "Republic of Palau",
+  "altNames": [
+   "Republic of Palau",
+   "Beluu er a Belau"
+  ],
+  "nameNb": "Palau",
+  "capital": "Ngerulmud",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   7.501,
+   134.624
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Micronesia",
+  "languages": [
+   "English",
+   "Palauan"
+  ],
+  "latlng": [
+   7.5,
+   134.5
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 459,
+   "population": 17751,
+   "populationDensity": 38.45,
+   "gdpPerCapita": 19698.594,
+   "lifeExpectancy": 69.269,
+   "medianAge": 37.843,
+   "co2PerCapita": 12.760258,
+   "forestShare": 91.021736,
+   "tourists": 18400
+  }
+ },
+ {
+  "code": "ps",
+  "cca3": "PSE",
+  "name": "Palestine",
+  "officialName": "State of Palestine",
+  "altNames": [
+   "Staten Palestina",
+   "Palestine, State of",
+   "State of Palestine",
+   "Dawlat Filasṭin"
+  ],
+  "nameNb": "Staten Palestina",
+  "capital": "Ramallah",
+  "capitalAltNames": [
+   "Øst-Jerusalem"
+  ],
+  "capitalLatLng": [
+   31.897,
+   35.202
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   31.9,
+   35.2
+  ],
+  "landlocked": false,
+  "borders": [
+   "il",
+   "eg",
+   "jo"
+  ],
+  "unMember": false,
+  "stats": {
+   "area": 6220,
+   "population": 5409201,
+   "populationDensity": 927.73975,
+   "gdpPerCapita": 4272.4575,
+   "lifeExpectancy": 65.1703,
+   "medianAge": 19.763,
+   "co2PerCapita": 0.86981934,
+   "forestShare": 1.8423237,
+   "tourists": 170000,
+   "bananas": 3379,
+   "wine": 0
+  }
+ },
+ {
+  "code": "pa",
+  "cca3": "PAN",
+  "name": "Panama",
+  "officialName": "Republic of Panama",
+  "altNames": [
+   "Republic of Panama",
+   "República de Panamá"
+  ],
+  "nameNb": "Panama",
+  "capital": "Panama City",
+  "capitalAltNames": [
+   "Panama by"
+  ],
+  "capitalLatLng": [
+   8.971,
+   -79.535
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Central America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   9,
+   -80
+  ],
+  "landlocked": false,
+  "borders": [
+   "co",
+   "cr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 75417,
+   "population": 4458758,
+   "populationDensity": 61.622997,
+   "gdpPerCapita": 37516.18,
+   "lifeExpectancy": 79.5937,
+   "medianAge": 29.603,
+   "co2PerCapita": 2.8046095,
+   "forestShare": 62.20828,
+   "tourists": 1488000,
+   "coffee": 6318.02,
+   "cocoa": 291,
+   "bananas": 387690.1,
+   "wine": 82,
+   "heightMen": 170.3
+  }
+ },
+ {
+  "code": "pg",
+  "cca3": "PNG",
+  "name": "Papua New Guinea",
+  "officialName": "Independent State of Papua New Guinea",
+  "altNames": [
+   "Papua Ny-Guinea",
+   "Independent State of Papua New Guinea",
+   "Independen Stet bilong Papua Niugini"
+  ],
+  "nameNb": "Papua Ny-Guinea",
+  "capital": "Port Moresby",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -9.479,
+   147.149
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "languages": [
+   "English",
+   "Hiri Motu",
+   "Tok Pisin"
+  ],
+  "latlng": [
+   -6,
+   147
+  ],
+  "landlocked": false,
+  "borders": [
+   "id"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 462840,
+   "population": 10389638,
+   "populationDensity": 23.766333,
+   "gdpPerCapita": 4456.231,
+   "lifeExpectancy": 66.134,
+   "medianAge": 22.344,
+   "co2PerCapita": 0.7890545,
+   "forestShare": 75.14234,
+   "tourists": 66800,
+   "coffee": 50400,
+   "cocoa": 45000,
+   "bananas": 1272779.2,
+   "heightMen": 160.9
+  }
+ },
+ {
+  "code": "py",
+  "cca3": "PRY",
+  "name": "Paraguay",
+  "officialName": "Republic of Paraguay",
+  "altNames": [
+   "Republic of Paraguay",
+   "República del Paraguay",
+   "Tetã Paraguái"
+  ],
+  "nameNb": "Paraguay",
+  "capital": "Asunción",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -25.28,
+   -57.634
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Guaraní",
+   "Spanish"
+  ],
+  "latlng": [
+   -23,
+   -58
+  ],
+  "landlocked": true,
+  "borders": [
+   "ar",
+   "bo",
+   "br"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 406752,
+   "population": 6844150,
+   "populationDensity": 17.651848,
+   "gdpPerCapita": 17245.846,
+   "lifeExpectancy": 73.8443,
+   "medianAge": 26.341,
+   "co2PerCapita": 1.1454097,
+   "forestShare": 36.103424,
+   "tourists": 1061000,
+   "coffee": 363.19,
+   "bananas": 88870.53,
+   "wine": 945.94,
+   "heightMen": 172.6
+  }
+ },
+ {
+  "code": "pe",
+  "cca3": "PER",
+  "name": "Peru",
+  "officialName": "Republic of Peru",
+  "altNames": [
+   "Republic of Peru",
+   "República del Perú"
+  ],
+  "nameNb": "Peru",
+  "capital": "Lima",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -12.06,
+   -77.037
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Aymara",
+   "Quechua",
+   "Spanish"
+  ],
+  "latlng": [
+   -10,
+   -76
+  ],
+  "landlocked": false,
+  "borders": [
+   "bo",
+   "br",
+   "cl",
+   "co",
+   "ec"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1285216,
+   "population": 33845616,
+   "populationDensity": 27.013025,
+   "gdpPerCapita": 16079.125,
+   "lifeExpectancy": 77.7401,
+   "medianAge": 29.451,
+   "co2PerCapita": 2.0529242,
+   "forestShare": 52.468563,
+   "tourists": 2009300,
+   "coffee": 358993.78,
+   "cocoa": 157252.5,
+   "bananas": 2343310.5,
+   "wine": 81300,
+   "heightMen": 166.5
+  }
+ },
+ {
+  "code": "ph",
+  "cca3": "PHL",
+  "name": "Philippines",
+  "officialName": "Republic of the Philippines",
+  "altNames": [
+   "Filippinene",
+   "Filippinane",
+   "Republic of the Philippines",
+   "Repúblika ng Pilipinas"
+  ],
+  "nameNb": "Filippinene",
+  "capital": "Manila",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   14.596,
+   120.977
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "English",
+   "Filipino"
+  ],
+  "latlng": [
+   13,
+   122
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 342353,
+   "population": 114891199,
+   "populationDensity": 391.6791,
+   "gdpPerCapita": 10747.546,
+   "lifeExpectancy": 69.8327,
+   "medianAge": 25.287,
+   "co2PerCapita": 1.5096035,
+   "forestShare": 24.947647,
+   "tourists": 2654000,
+   "coffee": 64000,
+   "cocoa": 10843.53,
+   "bananas": 5641130,
+   "heightMen": 166.4
+  }
+ },
+ {
+  "code": "pl",
+  "cca3": "POL",
+  "name": "Poland",
+  "officialName": "Republic of Poland",
+  "altNames": [
+   "Polen",
+   "Republic of Poland",
+   "Rzeczpospolita Polska"
+  ],
+  "nameNb": "Polen",
+  "capital": "Warsaw",
+  "capitalAltNames": [
+   "Warszawa"
+  ],
+  "capitalLatLng": [
+   52.23,
+   21.011
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Polish"
+  ],
+  "latlng": [
+   52,
+   20
+  ],
+  "landlocked": false,
+  "borders": [
+   "by",
+   "cz",
+   "de",
+   "lt",
+   "ru",
+   "sk",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 312679,
+   "population": 38762847,
+   "populationDensity": 124.60278,
+   "gdpPerCapita": 46924.59,
+   "lifeExpectancy": 78.6329,
+   "medianAge": 41.31,
+   "co2PerCapita": 7.0801096,
+   "forestShare": 31.002056,
+   "tourists": 19723000,
+   "bananas": 0,
+   "wine": 500,
+   "heightMen": 177.4
+  }
+ },
+ {
+  "code": "pt",
+  "cca3": "PRT",
+  "name": "Portugal",
+  "officialName": "Portuguese Republic",
+  "altNames": [
+   "Portuguesa",
+   "Portuguese Republic",
+   "República Portuguesa"
+  ],
+  "nameNb": "Portugal",
+  "capital": "Lisbon",
+  "capitalAltNames": [
+   "Lisboa"
+  ],
+  "capitalLatLng": [
+   38.708,
+   -9.139
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   39.5,
+   -8
+  ],
+  "landlocked": false,
+  "borders": [
+   "es"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 92090,
+   "population": 10430735,
+   "populationDensity": 113.65933,
+   "gdpPerCapita": 42576.812,
+   "lifeExpectancy": 82.3599,
+   "medianAge": 46.2,
+   "co2PerCapita": 3.4089074,
+   "forestShare": 36.70769,
+   "tourists": 28970000,
+   "bananas": 30230,
+   "wine": 737257,
+   "heightMen": 172.13
+  }
+ },
+ {
+  "code": "qa",
+  "cca3": "QAT",
+  "name": "Qatar",
+  "officialName": "State of Qatar",
+  "altNames": [
+   "State of Qatar",
+   "Dawlat Qaṭar"
+  ],
+  "nameNb": "Qatar",
+  "capital": "Doha",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   25.286,
+   51.529
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   25.5,
+   51.25
+  ],
+  "landlocked": false,
+  "borders": [
+   "sa"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 11586,
+   "population": 2979086,
+   "populationDensity": 271.18286,
+   "gdpPerCapita": 110135.695,
+   "lifeExpectancy": 82.368,
+   "medianAge": 33.189,
+   "co2PerCapita": 41.27118,
+   "forestShare": 0.12184508,
+   "tourists": 2559800
+  }
+ },
+ {
+  "code": "ro",
+  "cca3": "ROU",
+  "name": "Romania",
+  "officialName": "Romania",
+  "altNames": [
+   "Rumania",
+   "Roumania",
+   "România"
+  ],
+  "nameNb": "Romania",
+  "capital": "Bucharest",
+  "capitalAltNames": [
+   "București"
+  ],
+  "capitalLatLng": [
+   44.413,
+   26.098
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Romanian"
+  ],
+  "latlng": [
+   46,
+   25
+  ],
+  "landlocked": false,
+  "borders": [
+   "bg",
+   "hu",
+   "md",
+   "rs",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 238391,
+   "population": 19118482,
+   "populationDensity": 82.18296,
+   "gdpPerCapita": 40845.984,
+   "lifeExpectancy": 75.9381,
+   "medianAge": 42.621,
+   "co2PerCapita": 3.605104,
+   "forestShare": 30.237873,
+   "tourists": 13353000,
+   "bananas": 0,
+   "wine": 370000,
+   "heightMen": 172.3
+  }
+ },
+ {
+  "code": "ru",
+  "cca3": "RUS",
+  "name": "Russia",
+  "officialName": "Russian Federation",
+  "altNames": [
+   "Russland",
+   "Russian Federation",
+   "Российская Федерация"
+  ],
+  "nameNb": "Russland",
+  "capital": "Moscow",
+  "capitalAltNames": [
+   "Moskva"
+  ],
+  "capitalLatLng": [
+   55.751,
+   37.618
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "languages": [
+   "Russian"
+  ],
+  "latlng": [
+   60,
+   100
+  ],
+  "landlocked": false,
+  "borders": [
+   "az",
+   "by",
+   "cn",
+   "ee",
+   "fi",
+   "ge",
+   "kz",
+   "kp",
+   "lv",
+   "lt",
+   "mn",
+   "no",
+   "pl",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 17098242,
+   "population": 145440502,
+   "populationDensity": 8.792729,
+   "gdpPerCapita": 42357.99,
+   "lifeExpectancy": 73.1541,
+   "medianAge": 39.454,
+   "co2PerCapita": 12.294705,
+   "forestShare": 50.841824,
+   "tourists": 19940000,
+   "wine": 481907.03,
+   "heightMen": 172.6
+  }
+ },
+ {
+  "code": "rw",
+  "cca3": "RWA",
+  "name": "Rwanda",
+  "officialName": "Republic of Rwanda",
+  "altNames": [
+   "Republic of Rwanda",
+   "Repubulika y'u Rwanda",
+   "République du Rwanda"
+  ],
+  "nameNb": "Rwanda",
+  "capital": "Kigali",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -1.952,
+   30.115
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "French",
+   "Kinyarwanda"
+  ],
+  "latlng": [
+   -2,
+   30
+  ],
+  "landlocked": true,
+  "borders": [
+   "bi",
+   "cd",
+   "tz",
+   "ug"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 26338,
+   "population": 13954473,
+   "populationDensity": 590.56946,
+   "gdpPerCapita": 3558.68,
+   "lifeExpectancy": 67.7852,
+   "medianAge": 19.44,
+   "co2PerCapita": 0.14263947,
+   "forestShare": 25.724768,
+   "tourists": 480000,
+   "coffee": 17839.78,
+   "bananas": 2437236,
+   "heightMen": 167.162
+  }
+ },
+ {
+  "code": "kn",
+  "cca3": "KNA",
+  "name": "Saint Kitts and Nevis",
+  "officialName": "Federation of Saint Christopher and Nevis",
+  "altNames": [
+   "Saint Kitts og Nevis",
+   "Federation of Saint Christopher and Nevis"
+  ],
+  "nameNb": "Saint Kitts og Nevis",
+  "capital": "Basseterre",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   17.298,
+   -62.734
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   17.33333333,
+   -62.75
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 261,
+   "population": 46783,
+   "populationDensity": 180.5577,
+   "gdpPerCapita": 31427.662,
+   "lifeExpectancy": 72.1447,
+   "medianAge": 35.349,
+   "co2PerCapita": 5.542429,
+   "forestShare": 42.307693,
+   "tourists": 79800
+  }
+ },
+ {
+  "code": "lc",
+  "cca3": "LCA",
+  "name": "Saint Lucia",
+  "officialName": "Saint Lucia",
+  "altNames": [],
+  "nameNb": "Saint Lucia",
+  "capital": "Castries",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   14.011,
+   -60.989
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   13.88333333,
+   -60.96666666
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 616,
+   "population": 179291,
+   "populationDensity": 295.33936,
+   "gdpPerCapita": 24502.963,
+   "lifeExpectancy": 72.6968,
+   "medianAge": 33.745,
+   "co2PerCapita": 2.9869597,
+   "forestShare": 53.836067,
+   "tourists": 356000,
+   "coffee": 0,
+   "cocoa": 16.6,
+   "bananas": 2843.7,
+   "wine": 2
+  }
+ },
+ {
+  "code": "vc",
+  "cca3": "VCT",
+  "name": "Saint Vincent and the Grenadines",
+  "officialName": "Saint Vincent and the Grenadines",
+  "altNames": [
+   "Saint Vincent og Grenadinene",
+   "Saint Vincent og Grenadinane"
+  ],
+  "nameNb": "Saint Vincent og Grenadinene",
+  "capital": "Kingstown",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.155,
+   -61.227
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   13.25,
+   -61.2
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 389,
+   "population": 101331,
+   "populationDensity": 256.24103,
+   "gdpPerCapita": 19483.014,
+   "lifeExpectancy": 71.2301,
+   "medianAge": 33.897,
+   "co2PerCapita": 2.5405643,
+   "forestShare": 73.23077,
+   "tourists": 59000,
+   "coffee": 189.99,
+   "cocoa": 230.92,
+   "bananas": 59514.64
+  }
+ },
+ {
+  "code": "ws",
+  "cca3": "WSM",
+  "name": "Samoa",
+  "officialName": "Independent State of Samoa",
+  "altNames": [
+   "Independent State of Samoa",
+   "Malo Saʻoloto Tutoʻatasi o Sāmoa"
+  ],
+  "nameNb": "Samoa",
+  "capital": "Apia",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -13.833,
+   -171.833
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "languages": [
+   "English",
+   "Samoan"
+  ],
+  "latlng": [
+   -13.58333333,
+   -172.33333333
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 2842,
+   "population": 216673,
+   "populationDensity": 78.89029,
+   "gdpPerCapita": 7963.4277,
+   "lifeExpectancy": 71.6982,
+   "medianAge": 19.904,
+   "co2PerCapita": 1.1263857,
+   "forestShare": 57.467625,
+   "tourists": 49400,
+   "coffee": 11.79,
+   "cocoa": 482.72,
+   "bananas": 21853.44
+  }
+ },
+ {
+  "code": "sm",
+  "cca3": "SMR",
+  "name": "San Marino",
+  "officialName": "Most Serene Republic of San Marino",
+  "altNames": [
+   "Republic of San Marino",
+   "Repubblica di San Marino"
+  ],
+  "nameNb": "San Marino",
+  "capital": "City of San Marino",
+  "capitalAltNames": [
+   "San Marino"
+  ],
+  "capitalLatLng": [
+   43.932,
+   12.448
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Italian"
+  ],
+  "latlng": [
+   43.76666666,
+   12.41666666
+  ],
+  "landlocked": true,
+  "borders": [
+   "it"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 61,
+   "population": 33761,
+   "populationDensity": 559.98334,
+   "gdpPerCapita": 70951.79,
+   "lifeExpectancy": 85.7062,
+   "medianAge": 47.393,
+   "forestShare": 16.666666,
+   "tourists": 94000
+  }
+ },
+ {
+  "code": "st",
+  "cca3": "STP",
+  "name": "São Tomé and Príncipe",
+  "officialName": "Democratic Republic of São Tomé and Príncipe",
+  "altNames": [
+   "São Tomé og Príncipe",
+   "Democratic Republic of São Tomé and Príncipe",
+   "Sao Tome and Principe",
+   "República Democrática de São Tomé e Príncipe"
+  ],
+  "nameNb": "São Tomé og Príncipe",
+  "capital": "São Tomé",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   0.338,
+   6.728
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "Portuguese"
+  ],
+  "latlng": [
+   1,
+   7
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 964,
+   "population": 230882,
+   "populationDensity": 250.27396,
+   "gdpPerCapita": 5459.213,
+   "lifeExpectancy": 69.7182,
+   "medianAge": 19.052,
+   "co2PerCapita": 0.6019113,
+   "forestShare": 57.583332,
+   "tourists": 15100,
+   "coffee": 7.27,
+   "cocoa": 4000,
+   "bananas": 5374.11
+  }
+ },
+ {
+  "code": "sa",
+  "cca3": "SAU",
+  "name": "Saudi Arabia",
+  "officialName": "Kingdom of Saudi Arabia",
+  "altNames": [
+   "Saudi-Arabia",
+   "Saudi",
+   "Kingdom of Saudi Arabia",
+   "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah"
+  ],
+  "nameNb": "Saudi-Arabia",
+  "capital": "Riyadh",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   24.638,
+   46.715
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   25,
+   45
+  ],
+  "landlocked": false,
+  "borders": [
+   "iq",
+   "jo",
+   "kw",
+   "om",
+   "qa",
+   "ae",
+   "ye"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 2149690,
+   "population": 33264289,
+   "populationDensity": 16.079681,
+   "gdpPerCapita": 63051.047,
+   "lifeExpectancy": 78.7321,
+   "medianAge": 29.247,
+   "co2PerCapita": 20.379194,
+   "forestShare": 1.2911396,
+   "tourists": 29727444,
+   "coffee": 760,
+   "bananas": 34585.31,
+   "heightMen": 171.7
+  }
+ },
+ {
+  "code": "sn",
+  "cca3": "SEN",
+  "name": "Senegal",
+  "officialName": "Republic of Senegal",
+  "altNames": [
+   "Republic of Senegal",
+   "République du Sénégal"
+  ],
+  "nameNb": "Senegal",
+  "capital": "Dakar",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   14.673,
+   -17.432
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   14,
+   -14
+  ],
+  "landlocked": false,
+  "borders": [
+   "gm",
+   "gn",
+   "gw",
+   "ml",
+   "mr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 196722,
+   "population": 18077573,
+   "populationDensity": 98.332565,
+   "gdpPerCapita": 4668.5415,
+   "lifeExpectancy": 68.6829,
+   "medianAge": 19.129,
+   "co2PerCapita": 0.76163954,
+   "forestShare": 44.92453,
+   "tourists": 1365000,
+   "bananas": 38625,
+   "heightMen": 174.254
+  }
+ },
+ {
+  "code": "rs",
+  "cca3": "SRB",
+  "name": "Serbia",
+  "officialName": "Republic of Serbia",
+  "altNames": [
+   "Srbija",
+   "Republika Srbija",
+   "Србија",
+   "Република Србија",
+   "Republic of Serbia"
+  ],
+  "nameNb": "Serbia",
+  "capital": "Belgrade",
+  "capitalAltNames": [
+   "Beograd"
+  ],
+  "capitalLatLng": [
+   44.818,
+   20.457
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southeast Europe",
+  "languages": [
+   "Serbian"
+  ],
+  "latlng": [
+   44,
+   21
+  ],
+  "landlocked": true,
+  "borders": [
+   "ba",
+   "bg",
+   "hr",
+   "hu",
+   "mk",
+   "me",
+   "ro"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 88361,
+   "population": 6773204,
+   "populationDensity": 79.54617,
+   "gdpPerCapita": 27603.393,
+   "lifeExpectancy": 76.7693,
+   "medianAge": 43.872,
+   "co2PerCapita": 6.237839,
+   "forestShare": 41.32715,
+   "tourists": 2384735,
+   "wine": 23370,
+   "heightMen": 174.3
+  }
+ },
+ {
+  "code": "sc",
+  "cca3": "SYC",
+  "name": "Seychelles",
+  "officialName": "Republic of Seychelles",
+  "altNames": [
+   "Seychellene",
+   "Seychellane",
+   "Republic of Seychelles",
+   "Repiblik Sesel",
+   "République des Seychelles"
+  ],
+  "nameNb": "Seychellene",
+  "capital": "Victoria",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -4.624,
+   55.454
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Seychellois Creole",
+   "English",
+   "French"
+  ],
+  "latlng": [
+   -4.58333333,
+   55.66666666
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 452,
+   "population": 127961,
+   "populationDensity": 288.68695,
+   "gdpPerCapita": 30638.723,
+   "lifeExpectancy": 72.862,
+   "medianAge": 33.653,
+   "co2PerCapita": 5.002998,
+   "forestShare": 57.652172,
+   "tourists": 332000,
+   "bananas": 2016.39
+  }
+ },
+ {
+  "code": "sl",
+  "cca3": "SLE",
+  "name": "Sierra Leone",
+  "officialName": "Republic of Sierra Leone",
+  "altNames": [
+   "Republic of Sierra Leone"
+  ],
+  "nameNb": "Sierra Leone",
+  "capital": "Freetown",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   8.487,
+   -13.236
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   8.5,
+   -11.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "gn",
+   "lr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 71740,
+   "population": 8460523,
+   "populationDensity": 122.19169,
+   "gdpPerCapita": 3176.2368,
+   "lifeExpectancy": 61.7858,
+   "medianAge": 19.27,
+   "co2PerCapita": 0.165966,
+   "forestShare": 33.7527,
+   "tourists": 40000,
+   "coffee": 2208.05,
+   "cocoa": 93749.6,
+   "heightMen": 165.8
+  }
+ },
+ {
+  "code": "sg",
+  "cca3": "SGP",
+  "name": "Singapore",
+  "officialName": "Republic of Singapore",
+  "altNames": [
+   "Singapura",
+   "Republik Singapura",
+   "新加坡共和国"
+  ],
+  "nameNb": "Singapore",
+  "capital": "Singapore",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   1.3,
+   103.8
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "English",
+   "Malay",
+   "Tamil",
+   "Chinese"
+  ],
+  "latlng": [
+   1.36666666,
+   103.8
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 710,
+   "population": 5789092,
+   "populationDensity": 8176.531,
+   "gdpPerCapita": 139592.61,
+   "lifeExpectancy": 83.7362,
+   "medianAge": 35.102,
+   "co2PerCapita": 9.244836,
+   "forestShare": 22.005571,
+   "tourists": 13025000,
+   "bananas": 0,
+   "heightMen": 174.9
+  }
+ },
+ {
+  "code": "sk",
+  "cca3": "SVK",
+  "name": "Slovakia",
+  "officialName": "Slovak Republic",
+  "altNames": [
+   "Slovak Republic",
+   "Slovenská republika"
+  ],
+  "nameNb": "Slovakia",
+  "capital": "Bratislava",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   48.152,
+   17.109
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Slovak"
+  ],
+  "latlng": [
+   48.66666666,
+   19.5
+  ],
+  "landlocked": true,
+  "borders": [
+   "at",
+   "cz",
+   "hu",
+   "pl",
+   "ua"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 49037,
+   "population": 5518057,
+   "populationDensity": 113.870094,
+   "gdpPerCapita": 40689.816,
+   "lifeExpectancy": 78.3414,
+   "medianAge": 41.302,
+   "co2PerCapita": 5.282773,
+   "forestShare": 40.359608,
+   "bananas": 0,
+   "wine": 5868.82,
+   "heightMen": 172.8
+  }
+ },
+ {
+  "code": "si",
+  "cca3": "SVN",
+  "name": "Slovenia",
+  "officialName": "Republic of Slovenia",
+  "altNames": [
+   "Republic of Slovenia",
+   "Republika Slovenija"
+  ],
+  "nameNb": "Slovenia",
+  "capital": "Ljubljana",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   46.051,
+   14.506
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Central Europe",
+  "languages": [
+   "Slovene"
+  ],
+  "latlng": [
+   46.11666666,
+   14.81666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "at",
+   "hr",
+   "it",
+   "hu"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 20273,
+   "population": 2118394,
+   "populationDensity": 105.13647,
+   "gdpPerCapita": 49091.02,
+   "lifeExpectancy": 81.6034,
+   "medianAge": 43.894,
+   "co2PerCapita": 6.0184274,
+   "forestShare": 61.76215,
+   "tourists": 5054000,
+   "bananas": 0,
+   "wine": 12588.67,
+   "heightMen": 179.2
+  }
+ },
+ {
+  "code": "sb",
+  "cca3": "SLB",
+  "name": "Solomon Islands",
+  "officialName": "Solomon Islands",
+  "altNames": [
+   "Salomonøyene",
+   "Salomonøyane"
+  ],
+  "nameNb": "Salomonøyene",
+  "capital": "Honiara",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -9.433,
+   159.95
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   -8,
+   159
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 28896,
+   "population": 800014,
+   "populationDensity": 29.962666,
+   "gdpPerCapita": 2382.1313,
+   "lifeExpectancy": 70.5277,
+   "medianAge": 20.251,
+   "co2PerCapita": 0.3596751,
+   "forestShare": 89.81529,
+   "tourists": 700,
+   "cocoa": 4200,
+   "bananas": 320.13
+  }
+ },
+ {
+  "code": "so",
+  "cca3": "SOM",
+  "name": "Somalia",
+  "officialName": "Federal Republic of Somalia",
+  "altNames": [
+   "aṣ-Ṣūmāl",
+   "Federal Republic of Somalia",
+   "Jamhuuriyadda Federaalka Soomaaliya",
+   "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+  ],
+  "nameNb": "Somalia",
+  "capital": "Mogadishu",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   2.039,
+   45.342
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Arabic",
+   "Somali"
+  ],
+  "latlng": [
+   10,
+   49
+  ],
+  "landlocked": false,
+  "borders": [
+   "dj",
+   "et",
+   "ke"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 637657,
+   "population": 18358622,
+   "populationDensity": 31.330288,
+   "gdpPerCapita": 1403.8138,
+   "lifeExpectancy": 58.8158,
+   "medianAge": 15.447,
+   "co2PerCapita": 0.06939735,
+   "forestShare": 7.698776,
+   "bananas": 23553.62,
+   "heightMen": 172.9
+  }
+ },
+ {
+  "code": "za",
+  "cca3": "ZAF",
+  "name": "South Africa",
+  "officialName": "Republic of South Africa",
+  "altNames": [
+   "Sør-Afrika",
+   "Suid-Afrika",
+   "Republic of South Africa"
+  ],
+  "nameNb": "Sør-Afrika",
+  "capital": "Pretoria",
+  "capitalAltNames": [
+   "Cape Town",
+   "Bloemfontein"
+  ],
+  "capitalLatLng": [
+   -25.746,
+   28.188
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Southern Africa",
+  "languages": [
+   "Afrikaans",
+   "English",
+   "Southern Ndebele",
+   "Northern Sotho",
+   "Southern Sotho",
+   "Swazi",
+   "Tswana",
+   "Tsonga",
+   "Venda",
+   "Xhosa",
+   "Zulu"
+  ],
+  "latlng": [
+   -29,
+   24
+  ],
+  "landlocked": false,
+  "borders": [
+   "bw",
+   "ls",
+   "mz",
+   "na",
+   "sz",
+   "zw"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1221037,
+   "population": 63212386,
+   "populationDensity": 53.37388,
+   "gdpPerCapita": 13592.049,
+   "lifeExpectancy": 66.1387,
+   "medianAge": 28.213,
+   "co2PerCapita": 6.8715796,
+   "forestShare": 18.862097,
+   "tourists": 8919000,
+   "bananas": 430924.97,
+   "wine": 922185,
+   "heightMen": 168.1
+  }
+ },
+ {
+  "code": "kr",
+  "cca3": "KOR",
+  "name": "South Korea",
+  "officialName": "Republic of Korea",
+  "altNames": [
+   "Sør-Korea",
+   "Korea, Republic of",
+   "Republic of Korea"
+  ],
+  "nameNb": "Sør-Korea",
+  "capital": "Seoul",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   37.56,
+   126.99
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Korean"
+  ],
+  "latlng": [
+   37,
+   127.5
+  ],
+  "landlocked": false,
+  "borders": [
+   "kp"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 100210,
+   "population": 51748744,
+   "populationDensity": 529.37537,
+   "gdpPerCapita": 55697.086,
+   "lifeExpectancy": 84.3288,
+   "medianAge": 44.486,
+   "co2PerCapita": 11.285893,
+   "forestShare": 64.33535,
+   "tourists": 16370000,
+   "bananas": 27345,
+   "heightMen": 173.8
+  }
+ },
+ {
+  "code": "ss",
+  "cca3": "SSD",
+  "name": "South Sudan",
+  "officialName": "Republic of South Sudan",
+  "altNames": [
+   "Sør-Sudan"
+  ],
+  "nameNb": "Sør-Sudan",
+  "capital": "Juba",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   4.854,
+   31.583
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Middle Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   7,
+   30
+  ],
+  "landlocked": true,
+  "borders": [
+   "cf",
+   "cd",
+   "et",
+   "ke",
+   "sd",
+   "ug"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 619745,
+   "population": 11483370,
+   "populationDensity": 19.28821,
+   "lifeExpectancy": 57.6174,
+   "medianAge": 17.97,
+   "co2PerCapita": 0.14196548,
+   "forestShare": 11.330369
+  }
+ },
+ {
+  "code": "es",
+  "cca3": "ESP",
+  "name": "Spain",
+  "officialName": "Kingdom of Spain",
+  "altNames": [
+   "Spania",
+   "Kingdom of Spain",
+   "Reino de España"
+  ],
+  "nameNb": "Spania",
+  "capital": "Madrid",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   40.417,
+   -3.703
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   40,
+   -4
+  ],
+  "landlocked": false,
+  "borders": [
+   "ad",
+   "fr",
+   "pt",
+   "ma"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 505992,
+   "population": 47911583,
+   "populationDensity": 95.83105,
+   "gdpPerCapita": 49318.105,
+   "lifeExpectancy": 83.6703,
+   "medianAge": 44.903,
+   "co2PerCapita": 4.599015,
+   "forestShare": 38.28873,
+   "tourists": 93759300,
+   "coffee": 5,
+   "bananas": 421320,
+   "wine": 2849589,
+   "heightMen": 175.6
+  }
+ },
+ {
+  "code": "lk",
+  "cca3": "LKA",
+  "name": "Sri Lanka",
+  "officialName": "Democratic Socialist Republic of Sri Lanka",
+  "altNames": [
+   "ilaṅkai",
+   "Democratic Socialist Republic of Sri Lanka"
+  ],
+  "nameNb": "Sri Lanka",
+  "capital": "Colombo",
+  "capitalAltNames": [
+   "Sri Jayawardenapura Kotte"
+  ],
+  "capitalLatLng": [
+   6.927,
+   79.861
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Southern Asia",
+  "languages": [
+   "Sinhala",
+   "Tamil"
+  ],
+  "latlng": [
+   7,
+   81
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 65610,
+   "population": 22971615,
+   "populationDensity": 375.51688,
+   "gdpPerCapita": 14582.761,
+   "lifeExpectancy": 77.4828,
+   "medianAge": 32.812,
+   "co2PerCapita": 0.90139973,
+   "forestShare": 34.28209,
+   "tourists": 720000,
+   "coffee": 5117,
+   "cocoa": 1150,
+   "wine": 0,
+   "heightMen": 172.1
+  }
+ },
+ {
+  "code": "sd",
+  "cca3": "SDN",
+  "name": "Sudan",
+  "officialName": "Republic of the Sudan",
+  "altNames": [
+   "Republic of the Sudan",
+   "Jumhūrīyat as-Sūdān"
+  ],
+  "nameNb": "Sudan",
+  "capital": "Khartoum",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   15.603,
+   32.527
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic",
+   "English"
+  ],
+  "latlng": [
+   15,
+   30
+  ],
+  "landlocked": false,
+  "borders": [
+   "cf",
+   "td",
+   "eg",
+   "er",
+   "et",
+   "ly",
+   "ss"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 1886068,
+   "population": 50042800,
+   "populationDensity": 27.656397,
+   "gdpPerCapita": 1873.3856,
+   "lifeExpectancy": 66.331,
+   "medianAge": 18.276,
+   "co2PerCapita": 0.35272878,
+   "forestShare": 11.766809,
+   "tourists": 836000,
+   "bananas": 952279.2,
+   "heightMen": 167.9
+  }
+ },
+ {
+  "code": "sr",
+  "cca3": "SUR",
+  "name": "Suriname",
+  "officialName": "Republic of Suriname",
+  "altNames": [
+   "Surinam",
+   "Sarnam",
+   "Sranangron",
+   "Republic of Suriname",
+   "Republiek Suriname"
+  ],
+  "nameNb": "Surinam",
+  "capital": "Paramaribo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   5.867,
+   -55.167
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Dutch"
+  ],
+  "latlng": [
+   4,
+   -56
+  ],
+  "landlocked": false,
+  "borders": [
+   "br",
+   "gy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 163820,
+   "population": 628892,
+   "populationDensity": 4.1016665,
+   "gdpPerCapita": 19357.39,
+   "lifeExpectancy": 73.631,
+   "medianAge": 28.1,
+   "co2PerCapita": 4.7093143,
+   "forestShare": 91.423706,
+   "tourists": 278000,
+   "coffee": 6.22,
+   "cocoa": 4.59,
+   "bananas": 3586.26
+  }
+ },
+ {
+  "code": "se",
+  "cca3": "SWE",
+  "name": "Sweden",
+  "officialName": "Kingdom of Sweden",
+  "altNames": [
+   "Sverige",
+   "Kingdom of Sweden",
+   "Konungariket Sverige"
+  ],
+  "nameNb": "Sverige",
+  "capital": "Stockholm",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   59.329,
+   18.069
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "Swedish"
+  ],
+  "latlng": [
+   62,
+   15
+  ],
+  "landlocked": false,
+  "borders": [
+   "fi",
+   "no"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 450295,
+   "population": 10551493,
+   "populationDensity": 26.165154,
+   "gdpPerCapita": 63362.46,
+   "lifeExpectancy": 83.2624,
+   "medianAge": 39.913,
+   "co2PerCapita": 3.5916543,
+   "forestShare": 68.58841,
+   "tourists": 6629000,
+   "bananas": 0,
+   "heightMen": 180.4
+  }
+ },
+ {
+  "code": "ch",
+  "cca3": "CHE",
+  "name": "Switzerland",
+  "officialName": "Swiss Confederation",
+  "altNames": [
+   "Sveits",
+   "Swiss Confederation",
+   "Schweiz",
+   "Suisse",
+   "Svizzera",
+   "Svizra"
+  ],
+  "nameNb": "Sveits",
+  "capital": "Bern",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   46.948,
+   7.447
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Western Europe",
+  "languages": [
+   "French",
+   "Swiss German",
+   "Italian",
+   "Romansh"
+  ],
+  "latlng": [
+   47,
+   8
+  ],
+  "landlocked": true,
+  "borders": [
+   "at",
+   "fr",
+   "it",
+   "li",
+   "de"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 41284,
+   "population": 8870564,
+   "populationDensity": 226.96777,
+   "gdpPerCapita": 85732.11,
+   "lifeExpectancy": 83.9536,
+   "medianAge": 42.331,
+   "co2PerCapita": 3.5946856,
+   "forestShare": 32.068638,
+   "tourists": 9159500,
+   "wine": 100954,
+   "heightMen": 171.3
+  }
+ },
+ {
+  "code": "sy",
+  "cca3": "SYR",
+  "name": "Syria",
+  "officialName": "Syrian Arab Republic",
+  "altNames": [
+   "Syrian Arab Republic",
+   "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah"
+  ],
+  "nameNb": "Syria",
+  "capital": "Damascus",
+  "capitalAltNames": [
+   "Damaskus"
+  ],
+  "capitalLatLng": [
+   33.513,
+   36.292
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   35,
+   38
+  ],
+  "landlocked": false,
+  "borders": [
+   "iq",
+   "il",
+   "jo",
+   "lb",
+   "tr"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 185180,
+   "population": 23594623,
+   "populationDensity": 139.52197,
+   "gdpPerCapita": 4579.44,
+   "lifeExpectancy": 72.1201,
+   "medianAge": 22.249,
+   "co2PerCapita": 1.2879974,
+   "forestShare": 2.8743124,
+   "tourists": 5070000,
+   "bananas": 2351,
+   "wine": 50,
+   "heightMen": 171
+  }
+ },
+ {
+  "code": "tw",
+  "cca3": "TWN",
+  "name": "Taiwan",
+  "officialName": "Republic of China (Taiwan)",
+  "altNames": [
+   "Táiwān",
+   "Republic of China",
+   "中華民國",
+   "Zhōnghuá Mínguó",
+   "Chinese Taipei"
+  ],
+  "nameNb": "Taiwan",
+  "capital": "Taipei",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   25.038,
+   121.563
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Eastern Asia",
+  "languages": [
+   "Chinese"
+  ],
+  "latlng": [
+   23.5,
+   121
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": false,
+  "stats": {
+   "area": 36193,
+   "population": 23317145,
+   "populationDensity": 652.7195,
+   "lifeExpectancy": 80.5588,
+   "medianAge": 43.538,
+   "co2PerCapita": 11.301164,
+   "forestShare": 67,
+   "tourists": 7858000,
+   "coffee": 951.29,
+   "bananas": 341390.22
+  }
+ },
+ {
+  "code": "tj",
+  "cca3": "TJK",
+  "name": "Tajikistan",
+  "officialName": "Republic of Tajikistan",
+  "altNames": [
+   "Tadsjikistan",
+   "Toçikiston",
+   "Republic of Tajikistan",
+   "Ҷумҳурии Тоҷикистон",
+   "Çumhuriyi Toçikiston"
+  ],
+  "nameNb": "Tadsjikistan",
+  "capital": "Dushanbe",
+  "capitalAltNames": [
+   "Dusjanbe"
+  ],
+  "capitalLatLng": [
+   38.573,
+   68.786
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "languages": [
+   "Russian",
+   "Tajik"
+  ],
+  "latlng": [
+   39,
+   71
+  ],
+  "landlocked": true,
+  "borders": [
+   "af",
+   "cn",
+   "kg",
+   "uz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 143100,
+   "population": 10389807,
+   "populationDensity": 77.71985,
+   "gdpPerCapita": 5061.847,
+   "lifeExpectancy": 71.7901,
+   "medianAge": 21.925,
+   "co2PerCapita": 1.0140533,
+   "forestShare": 3.0585778,
+   "tourists": 3500,
+   "wine": 167.3,
+   "heightMen": 167.6
+  }
+ },
+ {
+  "code": "tz",
+  "cca3": "TZA",
+  "name": "Tanzania",
+  "officialName": "United Republic of Tanzania",
+  "altNames": [
+   "Tanzania, United Republic of",
+   "United Republic of Tanzania",
+   "Jamhuri ya Muungano wa Tanzania"
+  ],
+  "nameNb": "Tanzania",
+  "capital": "Dodoma",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -6.183,
+   35.746
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "Swahili"
+  ],
+  "latlng": [
+   -6,
+   35
+  ],
+  "landlocked": false,
+  "borders": [
+   "bi",
+   "cd",
+   "ke",
+   "mw",
+   "mz",
+   "rw",
+   "ug",
+   "zm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 945087,
+   "population": 66617607,
+   "populationDensity": 79.64085,
+   "gdpPerCapita": 3820.6118,
+   "lifeExpectancy": 66.9953,
+   "medianAge": 17.24,
+   "co2PerCapita": 0.29198244,
+   "forestShare": 48.99526,
+   "tourists": 1455000,
+   "coffee": 77417,
+   "cocoa": 15000,
+   "bananas": 3269969.5,
+   "heightMen": 166.861
+  }
+ },
+ {
+  "code": "th",
+  "cca3": "THA",
+  "name": "Thailand",
+  "officialName": "Kingdom of Thailand",
+  "altNames": [
+   "Prathet",
+   "Thai",
+   "Kingdom of Thailand",
+   "ราชอาณาจักรไทย",
+   "Ratcha Anachak Thai"
+  ],
+  "nameNb": "Thailand",
+  "capital": "Bangkok",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   13.75,
+   100.517
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Thai"
+  ],
+  "latlng": [
+   15,
+   100
+  ],
+  "landlocked": false,
+  "borders": [
+   "mm",
+   "kh",
+   "la",
+   "my"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 513120,
+   "population": 71702436,
+   "populationDensity": 140.18648,
+   "gdpPerCapita": 22431.752,
+   "lifeExpectancy": 76.4115,
+   "medianAge": 39.658,
+   "co2PerCapita": 3.7361188,
+   "forestShare": 38.45736,
+   "tourists": 511000,
+   "coffee": 16623.48,
+   "cocoa": 122.6,
+   "bananas": 1298997.8,
+   "wine": 559.61,
+   "heightMen": 171.2
+  }
+ },
+ {
+  "code": "tl",
+  "cca3": "TLS",
+  "name": "Timor-Leste",
+  "officialName": "Democratic Republic of Timor-Leste",
+  "altNames": [
+   "Øst-Timor",
+   "Aust-Timor",
+   "East Timor",
+   "Timor",
+   "Democratic Republic of Timor-Leste",
+   "República Democrática de Timor-Leste",
+   "Repúblika Demokrátika Timór-Leste",
+   "Timór Lorosa'e",
+   "Timor Lorosae"
+  ],
+  "nameNb": "Øst-Timor",
+  "capital": "Dili",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -8.554,
+   125.578
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Portuguese",
+   "Tetum"
+  ],
+  "latlng": [
+   -8.83333333,
+   125.91666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "id"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 14874,
+   "population": 1384292,
+   "populationDensity": 95.39475,
+   "gdpPerCapita": 4109.9043,
+   "lifeExpectancy": 67.6894,
+   "medianAge": 20.969,
+   "co2PerCapita": 0.47700548,
+   "forestShare": 70.90316,
+   "tourists": 5500,
+   "coffee": 9522.52,
+   "cocoa": 177.11,
+   "bananas": 559.59
+  }
+ },
+ {
+  "code": "tg",
+  "cca3": "TGO",
+  "name": "Togo",
+  "officialName": "Togolese Republic",
+  "altNames": [
+   "Togolese",
+   "Togolese Republic",
+   "République Togolaise"
+  ],
+  "nameNb": "Togo",
+  "capital": "Lomé",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   6.13,
+   1.216
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Western Africa",
+  "languages": [
+   "French"
+  ],
+  "latlng": [
+   8,
+   1.16666666
+  ],
+  "landlocked": false,
+  "borders": [
+   "bj",
+   "bf",
+   "gh"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 56785,
+   "population": 8223853,
+   "populationDensity": 157.96341,
+   "gdpPerCapita": 3485.982,
+   "lifeExpectancy": 62.7387,
+   "medianAge": 18.144,
+   "co2PerCapita": 0.32755217,
+   "forestShare": 22.512594,
+   "tourists": 482000,
+   "coffee": 21769.41,
+   "cocoa": 25000,
+   "bananas": 25513.31,
+   "heightMen": 167.7
+  }
+ },
+ {
+  "code": "to",
+  "cca3": "TON",
+  "name": "Tonga",
+  "officialName": "Kingdom of Tonga",
+  "altNames": [],
+  "nameNb": "Tonga",
+  "capital": "Nuku'alofa",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -21.134,
+   -175.202
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "languages": [
+   "English",
+   "Tongan"
+  ],
+  "latlng": [
+   -20,
+   -175
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 747,
+   "population": 104613,
+   "populationDensity": 144.10973,
+   "gdpPerCapita": 7412.866,
+   "lifeExpectancy": 72.8947,
+   "medianAge": 20.695,
+   "co2PerCapita": 1.464028,
+   "forestShare": 12.125,
+   "tourists": 18400,
+   "coffee": 15.18,
+   "cocoa": 0,
+   "bananas": 817.1
+  }
+ },
+ {
+  "code": "tt",
+  "cca3": "TTO",
+  "name": "Trinidad and Tobago",
+  "officialName": "Republic of Trinidad and Tobago",
+  "altNames": [
+   "Trinidad og Tobago",
+   "Republic of Trinidad and Tobago"
+  ],
+  "nameNb": "Trinidad og Tobago",
+  "capital": "Port of Spain",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   10.667,
+   -61.517
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "Caribbean",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   11,
+   -61
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 5130,
+   "population": 1502938,
+   "populationDensity": 294.57388,
+   "gdpPerCapita": 31721.576,
+   "lifeExpectancy": 73.4896,
+   "medianAge": 36.718,
+   "co2PerCapita": 22.931944,
+   "forestShare": 44.064327,
+   "tourists": 334000,
+   "coffee": 757.86,
+   "cocoa": 231,
+   "bananas": 3245.59,
+   "wine": 0,
+   "heightMen": 174.5
+  }
+ },
+ {
+  "code": "tn",
+  "cca3": "TUN",
+  "name": "Tunisia",
+  "officialName": "Tunisian Republic",
+  "altNames": [
+   "Republic of Tunisia",
+   "al-Jumhūriyyah at-Tūnisiyyah"
+  ],
+  "nameNb": "Tunisia",
+  "capital": "Tunis",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   36.801,
+   10.18
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Northern Africa",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   34,
+   9
+  ],
+  "landlocked": false,
+  "borders": [
+   "dz",
+   "ly"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 163610,
+   "population": 12200434,
+   "populationDensity": 79.48363,
+   "gdpPerCapita": 13017.634,
+   "lifeExpectancy": 76.5077,
+   "medianAge": 32.127,
+   "co2PerCapita": 2.6605377,
+   "forestShare": 4.425142,
+   "tourists": 6441000,
+   "wine": 31900,
+   "heightMen": 170.2
+  }
+ },
+ {
+  "code": "tr",
+  "cca3": "TUR",
+  "name": "Türkiye",
+  "officialName": "Republic of Türkiye",
+  "altNames": [
+   "Tyrkia",
+   "Turkiye",
+   "Republic of Turkey",
+   "Türkiye Cumhuriyeti"
+  ],
+  "nameNb": "Tyrkia",
+  "capital": "Ankara",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   39.936,
+   32.839
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Turkish"
+  ],
+  "latlng": [
+   39,
+   35
+  ],
+  "landlocked": false,
+  "borders": [
+   "am",
+   "az",
+   "bg",
+   "ge",
+   "gr",
+   "ir",
+   "iq",
+   "sy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 783562,
+   "population": 87270502,
+   "populationDensity": 113.93192,
+   "gdpPerCapita": 37300.75,
+   "lifeExpectancy": 77.1557,
+   "medianAge": 32.52,
+   "co2PerCapita": 5.865009,
+   "forestShare": 29.632109,
+   "tourists": 50453000,
+   "bananas": 875000,
+   "wine": 76927,
+   "heightMen": 169.7
+  }
+ },
+ {
+  "code": "tm",
+  "cca3": "TKM",
+  "name": "Turkmenistan",
+  "officialName": "Turkmenistan",
+  "altNames": [],
+  "nameNb": "Turkmenistan",
+  "capital": "Ashgabat",
+  "capitalAltNames": [
+   "Asjkhabad"
+  ],
+  "capitalLatLng": [
+   37.95,
+   58.383
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "languages": [
+   "Russian",
+   "Turkmen"
+  ],
+  "latlng": [
+   40,
+   60
+  ],
+  "landlocked": true,
+  "borders": [
+   "af",
+   "ir",
+   "kz",
+   "uz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 488100,
+   "population": 7364437,
+   "populationDensity": 16.212738,
+   "gdpPerCapita": 19313.943,
+   "lifeExpectancy": 70.0727,
+   "medianAge": 26.232,
+   "co2PerCapita": 10.808675,
+   "forestShare": 4.958185,
+   "tourists": 8200,
+   "wine": 52567.57,
+   "heightMen": 167.5
+  }
+ },
+ {
+  "code": "tv",
+  "cca3": "TUV",
+  "name": "Tuvalu",
+  "officialName": "Tuvalu",
+  "altNames": [],
+  "nameNb": "Tuvalu",
+  "capital": "Funafuti",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -8.505,
+   179.117
+  ],
+  "onMap": false,
+  "continent": "Oceania",
+  "subregion": "Polynesia",
+  "languages": [
+   "English",
+   "Tuvaluan"
+  ],
+  "latlng": [
+   -8,
+   178
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 26,
+   "population": 9837,
+   "populationDensity": 317.2,
+   "gdpPerCapita": 5776.0786,
+   "lifeExpectancy": 67.1049,
+   "medianAge": 24.286,
+   "co2PerCapita": 1.1831627,
+   "forestShare": 34.333332,
+   "tourists": 244,
+   "bananas": 293.52
+  }
+ },
+ {
+  "code": "ug",
+  "cca3": "UGA",
+  "name": "Uganda",
+  "officialName": "Republic of Uganda",
+  "altNames": [
+   "Republic of Uganda",
+   "Jamhuri ya Uganda"
+  ],
+  "nameNb": "Uganda",
+  "capital": "Kampala",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   0.314,
+   32.581
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English",
+   "Swahili"
+  ],
+  "latlng": [
+   1,
+   32
+  ],
+  "landlocked": true,
+  "borders": [
+   "cd",
+   "ke",
+   "rw",
+   "ss",
+   "tz"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 241550,
+   "population": 48656606,
+   "populationDensity": 256.25818,
+   "gdpPerCapita": 2980.3794,
+   "lifeExpectancy": 68.2523,
+   "medianAge": 16.514,
+   "co2PerCapita": 0.12663798,
+   "forestShare": 11.807651,
+   "tourists": 513000,
+   "coffee": 402000,
+   "cocoa": 55000,
+   "bananas": 560000,
+   "heightMen": 169.274
+  }
+ },
+ {
+  "code": "ua",
+  "cca3": "UKR",
+  "name": "Ukraine",
+  "officialName": "Ukraine",
+  "altNames": [
+   "Ukraina",
+   "Ukrayina"
+  ],
+  "nameNb": "Ukraina",
+  "capital": "Kyiv",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   50.45,
+   30.524
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Eastern Europe",
+  "languages": [
+   "Ukrainian"
+  ],
+  "latlng": [
+   49,
+   32
+  ],
+  "landlocked": false,
+  "borders": [
+   "by",
+   "hu",
+   "md",
+   "pl",
+   "ro",
+   "ru",
+   "sk"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 603500,
+   "population": 37732833,
+   "populationDensity": 67.277145,
+   "gdpPerCapita": 16155.073,
+   "lifeExpectancy": 73.4225,
+   "medianAge": 41.984,
+   "co2PerCapita": 3.7637882,
+   "forestShare": 17.414566,
+   "tourists": 2482000,
+   "wine": 67300,
+   "heightMen": 173.1
+  }
+ },
+ {
+  "code": "ae",
+  "cca3": "ARE",
+  "name": "United Arab Emirates",
+  "officialName": "United Arab Emirates",
+  "altNames": [
+   "De forente arabiske emirater",
+   "Dei sameinte arabiske emirata",
+   "Emirates"
+  ],
+  "nameNb": "De forente arabiske emirater",
+  "capital": "Abu Dhabi",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   24.451,
+   54.397
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   24,
+   54
+  ],
+  "landlocked": false,
+  "borders": [
+   "om",
+   "sa"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 83600,
+   "population": 10642089,
+   "populationDensity": 159.7579,
+   "gdpPerCapita": 69701.79,
+   "lifeExpectancy": 82.9091,
+   "medianAge": 31.232,
+   "co2PerCapita": 20.131075,
+   "forestShare": 4.570262,
+   "tourists": 11479000,
+   "bananas": 327,
+   "heightMen": 169.05
+  }
+ },
+ {
+  "code": "gb",
+  "cca3": "GBR",
+  "name": "United Kingdom",
+  "officialName": "United Kingdom of Great Britain and Northern Ireland",
+  "altNames": [
+   "Storbritannia",
+   "Great Britain"
+  ],
+  "nameNb": "Storbritannia",
+  "capital": "London",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   51.507,
+   -0.127
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Northern Europe",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   54,
+   -2
+  ],
+  "landlocked": false,
+  "borders": [
+   "ie"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 242900,
+   "population": 68682965,
+   "populationDensity": 287.48535,
+   "gdpPerCapita": 53993.117,
+   "lifeExpectancy": 81.3015,
+   "medianAge": 39.782,
+   "co2PerCapita": 4.5257993,
+   "forestShare": 13.549374,
+   "tourists": 38229570,
+   "wine": 376.09,
+   "heightMen": 176.83
+  }
+ },
+ {
+  "code": "us",
+  "cca3": "USA",
+  "name": "United States",
+  "officialName": "United States of America",
+  "altNames": [
+   "USA",
+   "United States of America"
+  ],
+  "nameNb": "USA",
+  "capital": "Washington D.C.",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   38.895,
+   -77.037
+  ],
+  "onMap": true,
+  "continent": "North America",
+  "subregion": "North America",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   38,
+   -97
+  ],
+  "landlocked": false,
+  "borders": [
+   "ca",
+   "mx"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 9372610,
+   "population": 343477330,
+   "populationDensity": 37.964344,
+   "gdpPerCapita": 76931.31,
+   "lifeExpectancy": 79.3043,
+   "medianAge": 38.023,
+   "co2PerCapita": 14.197287,
+   "forestShare": 33.76854,
+   "tourists": 72390320,
+   "coffee": 3817,
+   "bananas": 3560.59,
+   "wine": 2083124.6,
+   "heightMen": 175.2
+  }
+ },
+ {
+  "code": "uy",
+  "cca3": "URY",
+  "name": "Uruguay",
+  "officialName": "Oriental Republic of Uruguay",
+  "altNames": [
+   "Oriental Republic of Uruguay",
+   "República Oriental del Uruguay"
+  ],
+  "nameNb": "Uruguay",
+  "capital": "Montevideo",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -34.906,
+   -56.191
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   -33,
+   -56
+  ],
+  "landlocked": false,
+  "borders": [
+   "ar",
+   "br"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 181034,
+   "population": 3388083,
+   "populationDensity": 19.338852,
+   "gdpPerCapita": 32741.625,
+   "lifeExpectancy": 78.1385,
+   "medianAge": 35.779,
+   "co2PerCapita": 2.35437,
+   "forestShare": 11.564393,
+   "tourists": 3059000,
+   "wine": 50224,
+   "heightMen": 168.3
+  }
+ },
+ {
+  "code": "uz",
+  "cca3": "UZB",
+  "name": "Uzbekistan",
+  "officialName": "Republic of Uzbekistan",
+  "altNames": [
+   "Usbekistan",
+   "Republic of Uzbekistan",
+   "O‘zbekiston Respublikasi",
+   "Ўзбекистон Республикаси"
+  ],
+  "nameNb": "Usbekistan",
+  "capital": "Tashkent",
+  "capitalAltNames": [
+   "Tasjkent"
+  ],
+  "capitalLatLng": [
+   41.311,
+   69.28
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Central Asia",
+  "languages": [
+   "Russian",
+   "Uzbek"
+  ],
+  "latlng": [
+   41,
+   64
+  ],
+  "landlocked": true,
+  "borders": [
+   "af",
+   "kz",
+   "kg",
+   "tj",
+   "tm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 447400,
+   "population": 35652311,
+   "populationDensity": 84.08754,
+   "gdpPerCapita": 11622.855,
+   "lifeExpectancy": 72.3884,
+   "medianAge": 26.914,
+   "co2PerCapita": 3.829127,
+   "forestShare": 8.837377,
+   "tourists": 7957213,
+   "wine": 12244.79,
+   "heightMen": 170.5
+  }
+ },
+ {
+  "code": "vu",
+  "cca3": "VUT",
+  "name": "Vanuatu",
+  "officialName": "Republic of Vanuatu",
+  "altNames": [
+   "Republic of Vanuatu",
+   "Ripablik blong Vanuatu",
+   "République de Vanuatu"
+  ],
+  "nameNb": "Vanuatu",
+  "capital": "Port Vila",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -17.733,
+   168.317
+  ],
+  "onMap": true,
+  "continent": "Oceania",
+  "subregion": "Melanesia",
+  "languages": [
+   "Bislama",
+   "English",
+   "French"
+  ],
+  "latlng": [
+   -16,
+   167
+  ],
+  "landlocked": false,
+  "borders": [],
+  "unMember": true,
+  "stats": {
+   "area": 12189,
+   "population": 320422,
+   "populationDensity": 27.49631,
+   "gdpPerCapita": 3866.998,
+   "lifeExpectancy": 71.4769,
+   "medianAge": 20.143,
+   "co2PerCapita": 0.6012429,
+   "forestShare": 74.441345,
+   "tourists": 30000,
+   "coffee": 13.43,
+   "cocoa": 1500,
+   "bananas": 17870.85
+  }
+ },
+ {
+  "code": "va",
+  "cca3": "VAT",
+  "name": "Vatican City",
+  "officialName": "Vatican City State",
+  "altNames": [
+   "Vatikanstaten",
+   "Holy See (Vatican City State)",
+   "Vatican City State",
+   "Vatican",
+   "Stato della Città del Vaticano"
+  ],
+  "nameNb": "Vatikanstaten",
+  "capital": "Vatican City",
+  "capitalAltNames": [
+   "Vatikanstaten"
+  ],
+  "capitalLatLng": [
+   41.904,
+   12.453
+  ],
+  "onMap": true,
+  "continent": "Europe",
+  "subregion": "Southern Europe",
+  "languages": [
+   "Italian",
+   "Latin"
+  ],
+  "latlng": [
+   41.9,
+   12.45
+  ],
+  "landlocked": true,
+  "borders": [
+   "it"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 0.44,
+   "population": 501,
+   "populationDensity": 1159.091,
+   "lifeExpectancy": 82.9848,
+   "medianAge": 59.625
+  }
+ },
+ {
+  "code": "ve",
+  "cca3": "VEN",
+  "name": "Venezuela",
+  "officialName": "Bolivarian Republic of Venezuela",
+  "altNames": [
+   "Bolivarian Republic of Venezuela",
+   "Venezuela, Bolivarian Republic of",
+   "República Bolivariana de Venezuela"
+  ],
+  "nameNb": "Venezuela",
+  "capital": "Caracas",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   10.506,
+   -66.914
+  ],
+  "onMap": true,
+  "continent": "South America",
+  "subregion": "South America",
+  "languages": [
+   "Spanish"
+  ],
+  "latlng": [
+   8,
+   -66
+  ],
+  "landlocked": false,
+  "borders": [
+   "br",
+   "co",
+   "gy"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 916445,
+   "population": 28300861,
+   "populationDensity": 32.330254,
+   "lifeExpectancy": 72.5142,
+   "medianAge": 29.025,
+   "co2PerCapita": 4.085203,
+   "forestShare": 53.385002,
+   "tourists": 427000,
+   "coffee": 58268.29,
+   "cocoa": 29383.27,
+   "bananas": 533896.06,
+   "wine": 1971
+  }
+ },
+ {
+  "code": "vn",
+  "cca3": "VNM",
+  "name": "Vietnam",
+  "officialName": "Socialist Republic of Vietnam",
+  "altNames": [
+   "Socialist Republic of Vietnam",
+   "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+   "Viet Nam"
+  ],
+  "nameNb": "Vietnam",
+  "capital": "Hanoi",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   21.025,
+   105.841
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "South-Eastern Asia",
+  "languages": [
+   "Vietnamese"
+  ],
+  "latlng": [
+   16.16666666,
+   107.83333333
+  ],
+  "landlocked": false,
+  "borders": [
+   "kh",
+   "cn",
+   "la"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 331212,
+   "population": 100352189,
+   "populationDensity": 324.15167,
+   "gdpPerCapita": 15457.35,
+   "lifeExpectancy": 74.5883,
+   "medianAge": 32.429,
+   "co2PerCapita": 3.6730351,
+   "forestShare": 47.187977,
+   "tourists": 7555000,
+   "coffee": 2015289,
+   "cocoa": 1500,
+   "bananas": 2640250,
+   "wine": 9991.93,
+   "heightMen": 165.9
+  }
+ },
+ {
+  "code": "ye",
+  "cca3": "YEM",
+  "name": "Yemen",
+  "officialName": "Republic of Yemen",
+  "altNames": [
+   "Jemen",
+   "Yemeni Republic",
+   "al-Jumhūriyyah al-Yamaniyyah"
+  ],
+  "nameNb": "Jemen",
+  "capital": "Sana'a",
+  "capitalAltNames": [
+   "Sana",
+   "Aden"
+  ],
+  "capitalLatLng": [
+   15.35,
+   44.2
+  ],
+  "onMap": true,
+  "continent": "Asia",
+  "subregion": "Western Asia",
+  "languages": [
+   "Arabic"
+  ],
+  "latlng": [
+   15,
+   48
+  ],
+  "landlocked": false,
+  "borders": [
+   "om",
+   "sa"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 527968,
+   "population": 39390800,
+   "populationDensity": 79.1217,
+   "lifeExpectancy": 69.2952,
+   "medianAge": 18.184,
+   "co2PerCapita": 0.24944058,
+   "forestShare": 1.0398318,
+   "tourists": 366700,
+   "coffee": 26544.19,
+   "bananas": 135447.6,
+   "heightMen": 164.4
+  }
+ },
+ {
+  "code": "zm",
+  "cca3": "ZMB",
+  "name": "Zambia",
+  "officialName": "Republic of Zambia",
+  "altNames": [
+   "Republic of Zambia"
+  ],
+  "nameNb": "Zambia",
+  "capital": "Lusaka",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -15.417,
+   28.283
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "English"
+  ],
+  "latlng": [
+   -15,
+   30
+  ],
+  "landlocked": true,
+  "borders": [
+   "ao",
+   "bw",
+   "cd",
+   "mw",
+   "mz",
+   "na",
+   "tz",
+   "zw"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 752612,
+   "population": 20723967,
+   "populationDensity": 29.478306,
+   "gdpPerCapita": 3742.2563,
+   "lifeExpectancy": 66.3487,
+   "medianAge": 17.49,
+   "co2PerCapita": 0.5650162,
+   "forestShare": 60.364395,
+   "tourists": 554000,
+   "coffee": 8795.73,
+   "bananas": 683.84,
+   "heightMen": 168.194
+  }
+ },
+ {
+  "code": "zw",
+  "cca3": "ZWE",
+  "name": "Zimbabwe",
+  "officialName": "Republic of Zimbabwe",
+  "altNames": [
+   "Republic of Zimbabwe"
+  ],
+  "nameNb": "Zimbabwe",
+  "capital": "Harare",
+  "capitalAltNames": [],
+  "capitalLatLng": [
+   -17.829,
+   31.052
+  ],
+  "onMap": true,
+  "continent": "Africa",
+  "subregion": "Eastern Africa",
+  "languages": [
+   "Chibarwe",
+   "English",
+   "Kalanga",
+   "Khoisan",
+   "Ndau",
+   "Northern Ndebele",
+   "Chewa",
+   "Shona",
+   "Sotho",
+   "Tonga",
+   "Tswana",
+   "Tsonga",
+   "Venda",
+   "Xhosa",
+   "Zimbabwean Sign Language"
+  ],
+  "latlng": [
+   -20,
+   30
+  ],
+  "landlocked": true,
+  "borders": [
+   "bw",
+   "mz",
+   "za",
+   "zm"
+  ],
+  "unMember": true,
+  "stats": {
+   "area": 390757,
+   "population": 16340829,
+   "populationDensity": 43.817493,
+   "gdpPerCapita": 5529.233,
+   "lifeExpectancy": 62.7748,
+   "medianAge": 17.808,
+   "co2PerCapita": 0.82366556,
+   "forestShare": 35.584877,
+   "tourists": 2068000,
+   "coffee": 572,
+   "bananas": 325400,
+   "wine": 1750,
+   "heightMen": 171.004
+  }
+ }
+]

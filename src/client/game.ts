@@ -1,0 +1,96 @@
+import { useEffect, useState } from 'react';
+import { io, type Socket } from 'socket.io-client';
+import type { ClientToServerEvents, MapViewport, PlayerAction, ServerToClientEvents } from '../shared/events';
+import type { PublicState, RoundView } from '../shared/types';
+
+export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({ transports: ['websocket'], autoConnect: false });
+
+export const GAME_LENGTHS = [
+  { label: 'Quick', targetScore: 15 },
+  { label: 'Normal', targetScore: 30 },
+  { label: 'Long', targetScore: 50 },
+];
+
+/** True while an answer is shown and the round waits for the host to press Next. */
+export function canAdvanceRound(view: RoundView): boolean {
+  if ('reveal' in view) return view.reveal !== null;
+  return 'turn' in view && view.turn.paused;
+}
+
+export function useGameState() {
+  const [state, setState] = useState<PublicState | null>(null);
+  const [clockOffset, setClockOffset] = useState(0);
+  const [connected, setConnected] = useState(socket.connected);
+
+  useEffect(() => {
+    const onState = (next: PublicState) => {
+      setClockOffset(next.serverNow - Date.now());
+      setState(next);
+    };
+    const onConnect = () => setConnected(true);
+    const onDisconnect = () => setConnected(false);
+    socket.on('state', onState);
+    socket.on('connect', onConnect);
+    socket.on('disconnect', onDisconnect);
+    // The socket may have connected between the first render and subscribing.
+    setConnected(socket.connected);
+    return () => {
+      socket.off('state', onState);
+      socket.off('connect', onConnect);
+      socket.off('disconnect', onDisconnect);
+    };
+  }, []);
+
+  return { state, clockOffset, connected };
+}
+
+/** Live text the active player is typing. Cleared when the turn moves on. */
+export function useDraft(activePlayerId: string | null, turnKey: unknown): string {
+  const [draft, setDraft] = useState({ playerId: '', text: '' });
+  useEffect(() => {
+    const onDraft = (next: { playerId: string; text: string }) => setDraft(next);
+    socket.on('draft', onDraft);
+    return () => {
+      socket.off('draft', onDraft);
+    };
+  }, []);
+  useEffect(() => setDraft({ playerId: '', text: '' }), [turnKey]);
+  return draft.playerId === activePlayerId ? draft.text : '';
+}
+
+/** Zoom and selection of the active player's map. Cleared when the turn moves on. */
+export function useLiveMapViewport(activePlayerId: string | null): MapViewport | null {
+  const [live, setLive] = useState<{ playerId: string; view: MapViewport } | null>(null);
+  useEffect(() => {
+    const onMapView = (next: { playerId: string; view: MapViewport }) => setLive(next);
+    socket.on('mapView', onMapView);
+    return () => {
+      socket.off('mapView', onMapView);
+    };
+  }, []);
+  useEffect(() => setLive(null), [activePlayerId]);
+  return live && live.playerId === activePlayerId ? live.view : null;
+}
+
+/** Milliseconds left until a server deadline, corrected for clock differences between devices. */
+export function useRemainingMs(deadline: number | null | undefined, clockOffset: number): number {
+  const compute = () => (deadline == null ? 0 : Math.max(0, deadline - (Date.now() + clockOffset)));
+  const [remaining, setRemaining] = useState(compute);
+
+  useEffect(() => {
+    setRemaining(compute());
+    if (deadline == null) return;
+    const id = setInterval(() => setRemaining(compute()), 100);
+    return () => clearInterval(id);
+  }, [deadline, clockOffset]);
+
+  return remaining;
+}
+
+export function sendAction(action: PlayerAction): Promise<string | null> {
+  return new Promise((resolve) => socket.emit('player:act', action, (res) => resolve(res.ok ? null : res.error)));
+}
+
+export function vibrate(pattern: number | number[]): void {
+  navigator.vibrate?.(pattern);
+}

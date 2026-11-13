@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: geobox
+    runtime: node
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --include=dev && npm run typecheck && npm test -- src/server/access.test.ts && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEOBOX_HOST_PASSWORD
+        sync: false
+      - key: GEOBOX_JOIN_CODE
+        sync: false
+      - key: GEOBOX_SESSION_SECRET
+        generateValue: true

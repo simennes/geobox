@@ -1,0 +1,625 @@
+import { Delete } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import type { MapViewport } from '../../shared/events';
+import { suggestAnswers } from '../../shared/answers';
+import type {
+  ClosestView,
+  GridView,
+  HigherLowerView,
+  MapPinView,
+  MapView,
+  PickView,
+  Player,
+  PublicState,
+  QuizView,
+  RankingView,
+  TurnView,
+  TypedAnswerView,
+} from '../../shared/types';
+import { formatNumber } from '../../shared/format';
+import { sendAction, socket, useRemainingMs, vibrate } from '../game';
+import { CountryShape, describeMapMarks, MapCanvas, type MapTransform } from '../components/MapCanvas';
+import { RoadMap } from '../components/RoadMap';
+import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
+import { BidControls, BlurControls, BuzzerControls, HotColdControls } from './ExtraModeControls';
+import { MatchingControls, PointlessControls, Top10Controls, WhereWhenControls } from './TriviaControls';
+
+export interface ControlProps {
+  state: PublicState;
+  me: Player;
+  clockOffset: number;
+}
+
+export function RoundControls(props: ControlProps) {
+  const round = props.state.round!;
+  const view = round.view;
+  let body: ReactNode;
+  switch (view.kind) {
+    case 'ranking':
+      body = <TurnGate turn={view.turn} {...props}><RankingControls view={view} /></TurnGate>;
+      break;
+    case 'typed':
+      body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} /></TurnGate>;
+      break;
+    case 'pick':
+      body = <TurnGate turn={view.turn} {...props}><PickControls view={view} /></TurnGate>;
+      break;
+    case 'higherLower':
+      body = <TurnGate turn={view.turn} {...props}><HigherLowerControls view={view} /></TurnGate>;
+      break;
+    case 'grid':
+      body = <TurnGate turn={view.turn} {...props}><GridControls view={view} /></TurnGate>;
+      break;
+    case 'quiz':
+      body = <QuizControls view={view} {...props} />;
+      break;
+    case 'closest':
+      body = <ClosestControls view={view} {...props} />;
+      break;
+    case 'map':
+      body = <TurnGate turn={view.turn} {...props}><MapControls view={view} players={props.state.players} /></TurnGate>;
+      break;
+    case 'mapPin':
+      body = <MapPinControls view={view} {...props} />;
+      break;
+    case 'hotCold':
+      body = <HotColdControls view={view} {...props} />;
+      break;
+    case 'bid':
+      body = <BidControls view={view} {...props} />;
+      break;
+    case 'buzzer':
+      body = <BuzzerControls view={view} {...props} />;
+      break;
+    case 'blur':
+      body = <BlurControls view={view} {...props} />;
+      break;
+    case 'top10':
+      body = <TurnGate turn={view.turn} hideCorrectCount {...props}><Top10Controls view={view} {...props} /></TurnGate>;
+      break;
+    case 'matching':
+      body = <MatchingControls view={view} {...props} />;
+      break;
+    case 'whereWhen':
+      body = <WhereWhenControls view={view} {...props} />;
+      break;
+    case 'pointless':
+      body = <PointlessControls view={view} {...props} />;
+      break;
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/50">
+        {round.modeName} · {round.topicTitle}
+      </div>
+      {body}
+    </div>
+  );
+}
+
+/** Shows the controls only on the player's turn; otherwise who is playing. */
+export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = false, children }: ControlProps & { turn: TurnView; hideCorrectCount?: boolean; children: ReactNode }) {
+  const remaining = useRemainingMs(turn.deadline, clockOffset);
+  const myTurn = turn.activePlayerId === me.id;
+  const out = turn.eliminated.includes(me.id);
+  const active = state.players.find((p) => p.id === turn.activePlayerId);
+  const next = state.players.find((p) => p.id === turn.nextPlayerId);
+
+  useEffect(() => {
+    if (myTurn) vibrate(80);
+  }, [myTurn]);
+
+  const lastEvent = turn.lastEvent;
+  useEffect(() => {
+    if (lastEvent?.playerId !== me.id) return;
+    vibrate(lastEvent.correct ? 40 : [60, 60, 60]);
+  }, [lastEvent?.seq]);
+
+  if (!myTurn) {
+    return (
+      <div className="flex flex-col items-center gap-3 py-10 text-center">
+        {turn.paused && lastEvent ? (
+          <>
+            <div className={`text-lg font-bold ${lastEvent.correct ? 'text-teal' : 'text-coral'}`}>
+              {lastEvent.playerId === me.id ? 'You' : state.players.find((p) => p.id === lastEvent.playerId)?.name}: {lastEvent.text}
+            </div>
+            {lastEvent.answer && (
+              <>
+                <div className="text-sm uppercase tracking-widest text-white/50">Answer</div>
+                <div className="text-3xl font-extrabold text-amber">{lastEvent.answer}</div>
+              </>
+            )}
+            {next && !turn.closing && (
+              <p className="mt-4 text-white/60">{next.id === me.id ? 'You are up next' : <>Next: <PlayerName player={next} /></>}</p>
+            )}
+          </>
+        ) : out ? (
+          <>
+            <div className="text-3xl font-extrabold text-coral">You're out</div>
+            {!hideCorrectCount && <p className="text-white/60">{turn.correct[me.id] ?? 0} correct this round.</p>}
+          </>
+        ) : (
+          <>
+            <div className="text-white/50">Waiting for</div>
+            <div className="text-3xl"><PlayerName player={active} /></div>
+            {!hideCorrectCount && <p className="text-white/60">You have {turn.correct[me.id] ?? 0} correct.</p>}
+          </>
+        )}
+        {lastEvent && !turn.paused && (
+          <p className={`mt-4 text-sm ${lastEvent.correct ? 'text-teal' : 'text-coral'}`}>
+            {state.players.find((p) => p.id === lastEvent.playerId)?.name}: {lastEvent.text}
+          </p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <div className="text-2xl font-extrabold text-teal">Your turn</div>
+        <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function useSubmit() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async (action: Parameters<typeof sendAction>[0]) => {
+    if (busy) return;
+    setBusy(true);
+    const result = await sendAction(action);
+    setBusy(false);
+    setError(result);
+  };
+  return { busy, error, submit };
+}
+
+export function ErrorText({ error }: { error: string | null }) {
+  return error ? <p className="text-center text-sm text-coral">{error}</p> : null;
+}
+
+function RankingControls({ view }: { view: RankingView }) {
+  const { busy, error, submit } = useSubmit();
+  const place = (slot: number) => submit({ type: 'place', slot });
+  const gap = (slot: number) => (
+    <motion.button whileTap={{ scale: 0.95 }} disabled={busy} onClick={() => place(slot)} className="rounded-xl border-2 border-dashed border-teal/50 py-2 text-sm font-bold text-teal">
+      Place here
+    </motion.button>
+  );
+  return (
+    <div className="flex flex-col gap-2">
+      {view.current && (
+        <div className="panel flex items-center justify-center gap-3 rounded-2xl p-4 text-xl font-extrabold">
+          {view.current.flagCode && <Flag code={view.current.flagCode} className="h-8" />}
+          {view.current.label}
+        </div>
+      )}
+      <p className="text-center text-sm text-white/60">{view.question}</p>
+      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.highLabel}</div>
+      {gap(view.line.length)}
+      {view.line
+        .map((item, i) => (
+          <div key={item.label} className="flex flex-col gap-2">
+            <div className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-2">
+              {item.flagCode && <Flag code={item.flagCode} className="h-5" />}
+              <span className="flex-1 font-bold">{item.label}</span>
+              <span className="font-bold tabular-nums text-amber">{item.display}</span>
+            </div>
+            {gap(i)}
+          </div>
+        ))
+        .reverse()}
+      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.lowLabel}</div>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+/** Text input that streams what is typed to the TV and suggests names. */
+export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type your answer' }: { suggestions: string[] | null; onSubmit: (text: string) => void; busy: boolean; placeholder?: string }) {
+  const [text, setText] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const matches = suggestions ? suggestAnswers(text, suggestions) : [];
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  const change = (next: string) => {
+    setText(next);
+    socket.emit('player:draft', next);
+  };
+  const send = (value: string) => {
+    if (!value.trim()) return;
+    onSubmit(value);
+    change('');
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    send(text);
+  };
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-2">
+      <div className="flex gap-2">
+        <input
+          ref={inputRef}
+          value={text}
+          onChange={(e) => change(e.target.value)}
+          placeholder={placeholder}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          maxLength={60}
+          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-3 text-xl font-bold outline-none focus:ring-2 focus:ring-teal"
+        />
+        <Button type="submit" disabled={busy || !text.trim()}>Go</Button>
+      </div>
+      {matches.length > 0 && (
+        <div className="flex flex-col gap-1">
+          {matches.map((m) => (
+            <button key={m} type="button" onClick={() => send(m)} className="rounded-xl bg-white/5 px-4 py-3 text-left text-lg font-semibold active:bg-teal/30">
+              {m}
+            </button>
+          ))}
+        </div>
+      )}
+    </form>
+  );
+}
+
+function TypedControls({ view }: { view: TypedAnswerView }) {
+  const { busy, error, submit } = useSubmit();
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-center text-white/70">{view.question}</p>
+      {view.prompt && (
+        <div className="flex flex-col items-center gap-2">
+          {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-28" />}
+          {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={180} />}
+          {view.prompt.audioId && <div className="font-bold text-amber">Listen to the TV</div>}
+          {view.prompt.image && <img src={view.prompt.image.url} alt="" className="max-h-48 rounded-xl object-contain" />}
+          {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
+        </div>
+      )}
+      <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function PickControls({ view }: { view: PickView }) {
+  const { busy, error, submit } = useSubmit();
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-center text-white/70">{view.question}</p>
+      <div className="grid grid-cols-2 gap-2">
+        {view.options.map((o, i) => (
+          <motion.button
+            key={o.label}
+            whileTap={{ scale: 0.94 }}
+            disabled={busy || o.state !== 'open'}
+            onClick={() => submit({ type: 'pick', index: i })}
+            className={`flex items-center gap-2 rounded-xl px-3 py-3 text-left font-bold ${o.state === 'open' ? 'panel' : o.state === 'correct' ? 'bg-teal/25 opacity-60' : 'bg-coral/25 opacity-60'}`}
+          >
+            {o.flagCode && <Flag code={o.flagCode} className="h-5" />}
+            <span className="leading-tight">{o.label}</span>
+          </motion.button>
+        ))}
+      </div>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function HigherLowerControls({ view }: { view: HigherLowerView }) {
+  const { busy, error, submit } = useSubmit();
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-center text-white/70">{view.question}</p>
+      <div className="panel flex items-center justify-between gap-3 rounded-2xl p-4">
+        <span className="flex items-center gap-2 font-bold">
+          {view.current.flagCode && <Flag code={view.current.flagCode} className="h-5" />}
+          {view.current.label}
+        </span>
+        <span className="font-extrabold text-amber">{view.current.display}</span>
+      </div>
+      {view.next && (
+        <div className="flex items-center justify-center gap-2 text-2xl font-extrabold">
+          {view.next.flagCode && <Flag code={view.next.flagCode} className="h-8" />}
+          {view.next.label}
+        </div>
+      )}
+      <div className="grid grid-cols-2 gap-3">
+        <Button disabled={busy} onClick={() => submit({ type: 'higher', higher: true })} className="py-6 text-2xl">Higher</Button>
+        <Button disabled={busy} color="#fbbf24" onClick={() => submit({ type: 'higher', higher: false })} className="py-6 text-2xl">Lower</Button>
+      </div>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function GridControls({ view }: { view: GridView }) {
+  const { busy, error, submit } = useSubmit();
+  const [cell, setCell] = useState<number | null>(null);
+  const size = view.columns.length;
+  const chosen = cell !== null && !view.cells[cell] ? cell : null;
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="grid gap-1 text-[11px] [overflow-wrap:anywhere]" style={{ gridTemplateColumns: `4.5rem repeat(${size}, minmax(0, 1fr))` }}>
+        <div />
+        {view.columns.map((c) => (
+          <div key={c} className="flex items-end justify-center text-center font-bold leading-tight text-amber">{c}</div>
+        ))}
+        {view.rows.map((row, r) => (
+          <GridPhoneRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} chosen={chosen} onChoose={setCell} />
+        ))}
+      </div>
+      {chosen === null ? (
+        <p className="text-center text-white/60">Tap an empty square.</p>
+      ) : (
+        <AnswerInput
+          key={chosen}
+          suggestions={view.suggestions}
+          busy={busy}
+          placeholder={`${view.rows[Math.floor(chosen / size)]} + ${view.columns[chosen % size]}`}
+          onSubmit={(text) => submit({ type: 'answer', text, cell: chosen })}
+        />
+      )}
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function GridPhoneRow({ row, cells, startIndex, chosen, onChoose }: { row: string; cells: GridView['cells']; startIndex: number; chosen: number | null; onChoose: (cell: number) => void }) {
+  return (
+    <>
+      <div className="flex items-center justify-end pr-1 text-right font-bold leading-tight text-teal">{row}</div>
+      {cells.map((c, i) => {
+        const index = startIndex + i;
+        return (
+          <button
+            key={index}
+            disabled={!!c}
+            onClick={() => onChoose(index)}
+            className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-xl p-1 ${c ? 'bg-white/5' : 'panel'} ${chosen === index ? 'ring-2 ring-teal' : ''}`}
+          >
+            {c ? (
+              <>
+                {c.flagCode && <Flag code={c.flagCode} className="h-5" />}
+                <span className="leading-tight">{c.label}</span>
+              </>
+            ) : (
+              <span className="text-lg font-extrabold text-white/20">{index + 1}</span>
+            )}
+          </button>
+        );
+      })}
+    </>
+  );
+}
+
+export function SimultaneousTimer({ deadline, revealing, clockOffset, state }: { deadline: number | null; revealing: boolean; clockOffset: number; state: PublicState }) {
+  const remaining = useRemainingMs(deadline, clockOffset);
+  if (deadline === null || revealing) return null;
+  return <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />;
+}
+
+function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: QuizView }) {
+  const { busy, error, submit } = useSubmit();
+  const myPick = view.reveal ? view.reveal.picks[me.id] : undefined;
+  const answered = view.answered.includes(me.id);
+  const revealed = !!view.reveal;
+  useEffect(() => {
+    if (revealed && myPick !== undefined) vibrate(myPick === view.reveal!.correctIndex ? 40 : [60, 60, 60]);
+  }, [revealed, view.index]);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
+      </div>
+      <p className="text-center text-white/70">{view.question}</p>
+      <div className="text-center text-2xl font-extrabold">{view.current.prompt}</div>
+      <div className="flex flex-col gap-2">
+        {view.current.options.map((o, i) => {
+          let style = 'panel';
+          if (view.reveal && i === view.reveal.correctIndex) style = 'bg-teal/30 ring-2 ring-teal';
+          else if (view.reveal && i === myPick) style = 'bg-coral/30 ring-2 ring-coral';
+          return (
+            <motion.button
+              key={`${view.index}-${i}`}
+              whileTap={{ scale: 0.95 }}
+              disabled={busy || answered || !!view.reveal}
+              onClick={() => submit({ type: 'choose', index: i })}
+              className={`flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-lg font-bold disabled:opacity-90 ${style}`}
+            >
+              {o.flagCode && <Flag code={o.flagCode} className="h-7" />}
+              {o.label}
+            </motion.button>
+          );
+        })}
+      </div>
+      {answered && !view.reveal && <p className="text-center text-teal">Locked in. Waiting for the others.</p>}
+      {view.reveal && <p className="text-center font-bold">{myPick === view.reveal.correctIndex ? 'Correct!' : myPick === undefined ? 'No answer' : 'Wrong'}</p>}
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function ClosestControls({ view, me, state, clockOffset }: ControlProps & { view: ClosestView }) {
+  const { busy, error, submit } = useSubmit();
+  const [text, setText] = useState('');
+  const answered = view.answered.includes(me.id);
+  useEffect(() => setText(''), [view.index]);
+  const hasDigit = /\d/.test(text);
+  const send = () => {
+    if (hasDigit) submit({ type: 'guess', value: Number(text) });
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
+      </div>
+      <div className="text-center text-2xl font-extrabold">{view.prompt}</div>
+      {view.reveal ? (
+        <div className="flex flex-col items-center gap-1">
+          <div className="text-4xl font-extrabold text-amber">{view.reveal.display}</div>
+          {me.id in view.reveal.guesses && <p className="text-white/60">You guessed {formatNumber(view.reveal.guesses[me.id])}</p>}
+        </div>
+      ) : answered ? (
+        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+      ) : (
+        <>
+          <NumberKeypad text={text} unit={view.unit} onChange={setText} />
+          <Button onClick={send} disabled={busy || !hasDigit}>Lock in</Button>
+        </>
+      )}
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+const KEYPAD_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'back'] as const;
+const MAX_NUMBER_DIGITS = 12;
+
+function applyKeypadKey(text: string, key: (typeof KEYPAD_KEYS)[number] | 'sign'): string {
+  if (key === 'back') return text.slice(0, -1);
+  if (key === 'sign') return text.startsWith('-') ? text.slice(1) : `-${text}`;
+  if (key === '.') return text.includes('.') ? text : `${text.replace(/^(-?)$/, '$10')}.`;
+  if (text.replace(/\D/g, '').length >= MAX_NUMBER_DIGITS) return text;
+  return /^-?0$/.test(text) ? text.slice(0, -1) + key : text + key;
+}
+
+/** Groups the whole part in threes with spaces, e.g. "-1234567.5" as "-1 234 567.5". */
+function formatKeypadText(text: string): string {
+  const [whole, fraction] = text.split('.');
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return fraction === undefined ? grouped : `${grouped}.${fraction}`;
+}
+
+/** On-screen number pad, so players need no phone keyboard (many lack an easy "." key). */
+function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; onChange: (text: string) => void }) {
+  const press = (key: (typeof KEYPAD_KEYS)[number] | 'sign') => {
+    vibrate(10);
+    onChange(applyKeypadKey(text, key));
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3">
+        <button type="button" onClick={() => press('sign')} className="rounded-lg bg-white/10 px-2 py-1 text-lg font-bold text-white/70 active:bg-white/25" aria-label="Toggle minus">
+          +/−
+        </button>
+        <span className="min-w-0 flex-1 truncate text-right text-3xl font-extrabold tabular-nums">
+          {text ? formatKeypadText(text) : <span className="text-white/30">0</span>}
+        </span>
+        {unit && <span className="text-lg font-bold text-white/50">{unit}</span>}
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {KEYPAD_KEYS.map((key) => (
+          <motion.button
+            key={key}
+            type="button"
+            whileTap={{ scale: 0.93 }}
+            onClick={() => press(key)}
+            aria-label={key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key}
+            className="flex items-center justify-center rounded-2xl bg-white/10 py-3 text-2xl font-extrabold active:bg-white/25"
+          >
+            {key === 'back' ? <Delete className="h-7 w-7" /> : key}
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Sends this phone's map zoom and selection to the TV, at most every 80 ms. */
+function useMapViewportSender(selected: string | null): (transform: MapTransform) => void {
+  const viewport = useRef<MapViewport>({ k: 1, x: 0, y: 0, selected });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const scheduleSend = () => {
+    timer.current ??= setTimeout(() => {
+      timer.current = null;
+      socket.emit('player:mapView', viewport.current);
+    }, 80);
+  };
+  useEffect(() => {
+    viewport.current = { ...viewport.current, selected };
+    scheduleSend();
+  }, [selected]);
+  useEffect(() => () => clearTimeout(timer.current ?? undefined), []);
+  return useCallback((transform: MapTransform) => {
+    viewport.current = { ...viewport.current, ...transform };
+    scheduleSend();
+  }, []);
+}
+
+function MapControls({ view, players }: { view: MapView; players: Player[] }) {
+  const { busy, error, submit } = useSubmit();
+  const [selected, setSelected] = useState<string | null>(null);
+  const { fills } = describeMapMarks(view.marks, players);
+  const sendViewport = useMapViewportSender(selected);
+  useEffect(() => setSelected(null), [view.marks.length, view.prompt?.text]);
+  return (
+    <div className="flex flex-col gap-3">
+      {view.prompt && <div className="text-center text-2xl font-extrabold text-amber">{view.prompt.text}</div>}
+      <MapCanvas
+        region={view.region}
+        selectable={view.selectable}
+        fills={fills}
+        outlined={selected}
+        interactive
+        onViewChange={sendViewport}
+        onTapRegion={(id) => !(id in fills) && setSelected(id)}
+        className="h-[55vh] w-full touch-none rounded-2xl bg-white/5"
+      />
+      <p className="text-center text-xs text-white/40">Drag to turn, pinch to zoom, tap to select</p>
+      <Button disabled={busy || !selected} onClick={() => selected && submit({ type: 'tapRegion', id: selected })}>Confirm</Button>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view: MapPinView }) {
+  const { busy, error, submit } = useSubmit();
+  const [pin, setPin] = useState<[number, number] | null>(null);
+  const answered = view.answered.includes(me.id);
+  useEffect(() => setPin(null), [view.index]);
+  const reveal = view.reveal;
+  const mine = reveal?.pins[me.id];
+  const pins = mine ? [{ key: me.id, color: me.color, latlng: mine.latlng }] : pin ? [{ key: me.id, color: me.color, latlng: pin }] : [];
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-white/50">Pin {view.index + 1} / {view.total}</span>
+        <SimultaneousTimer deadline={view.deadline} revealing={!!reveal} clockOffset={clockOffset} state={state} />
+      </div>
+      <div className="text-center text-2xl font-extrabold">{view.question}</div>
+      <RoadMap
+        region={view.region}
+        pins={pins}
+        target={reveal?.target ?? null}
+        targetRadiusKm={reveal?.radiusKm}
+        interactive
+        onTapPoint={(latlng) => !answered && !reveal && setPin(latlng)}
+        className="h-[55vh] w-full rounded-2xl bg-white/5"
+      />
+      {reveal ? (
+        <p className="text-center text-lg font-bold text-amber">
+          {reveal.label}{mine ? (mine.km === 0 ? ': spot on!' : `: ${mine.km.toLocaleString('en').replace(/,/g, ' ')} km away`) : ''}
+        </p>
+      ) : answered ? (
+        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+      ) : (
+        <Button disabled={busy || !pin} onClick={() => pin && submit({ type: 'pin', lat: pin[0], lng: pin[1] })}>Lock in</Button>
+      )}
+      <ErrorText error={error} />
+    </div>
+  );
+}

@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import type { PublicState } from '../../shared/types';
+import { canAdvanceRound, GAME_LENGTHS, socket } from '../game';
+import { Button } from '../components/ui';
+
+/** Lets the host player run the game from their phone, like the buttons on the TV screen. */
+export function HostControls({ state }: { state: PublicState }) {
+  const [error, setError] = useState<string | null>(null);
+  const start = () => socket.emit('host:startGame', (res) => setError(res.ok ? null : res.error));
+  const abandon = () => window.confirm('Abandon this game and go back to the lobby? Scores are lost.') && socket.emit('host:backToLobby');
+
+  let buttons;
+  switch (state.phase) {
+    case 'lobby':
+      buttons = (
+        <>
+          <div className="flex gap-2">
+            {GAME_LENGTHS.map(({ label, targetScore }) => (
+              <button
+                key={label}
+                onClick={() => socket.emit('host:updateSettings', { targetScore })}
+                className={`flex-1 rounded-xl py-2 text-sm font-bold ${state.settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
+              >
+                {label} {targetScore}
+              </button>
+            ))}
+          </div>
+          {state.settings.debug && <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>Add bot</Button>}
+          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="py-4 text-xl">Start game</Button>
+        </>
+      );
+      break;
+    case 'board':
+      buttons = <Button variant="ghost" onClick={() => socket.emit('host:newBoard')}>New board</Button>;
+      break;
+    case 'round':
+      buttons = (
+        <div className="flex gap-2">
+          {canAdvanceRound(state.round!.view) && <Button onClick={() => socket.emit('host:next')} className="flex-1 py-4 text-xl">Next</Button>}
+          <Button variant="ghost" onClick={() => socket.emit('host:endRound')} className="flex-1">End round</Button>
+        </div>
+      );
+      break;
+    case 'results':
+      buttons = (
+        <Button onClick={() => socket.emit('host:continue')} className="py-4 text-xl">
+          {state.winnerIds.length > 0 ? 'Show the winner' : 'Continue'}
+        </Button>
+      );
+      break;
+    case 'gameOver':
+      buttons = (
+        <div className="flex gap-2">
+          <Button onClick={() => socket.emit('host:playAgain')} className="flex-1 py-4 text-xl">Play again</Button>
+          <Button variant="ghost" onClick={() => socket.emit('host:backToLobby')} className="flex-1">Back to lobby</Button>
+        </div>
+      );
+      break;
+  }
+
+  return (
+    <div className="panel flex flex-col gap-2 rounded-none border-x-0 border-b-0 px-4 py-3">
+      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-amber">
+        <span>Host controls</span>
+        {state.phase !== 'lobby' && state.phase !== 'gameOver' && (
+          <button onClick={abandon} className="text-white/40 normal-case tracking-normal">Abandon game</button>
+        )}
+      </div>
+      {buttons}
+      {error && <p className="text-center text-sm text-coral">{error}</p>}
+    </div>
+  );
+}
