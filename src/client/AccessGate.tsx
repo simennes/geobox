@@ -1,3 +1,4 @@
+import { translateUiText } from './i18n';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { LogOut } from 'lucide-react';
 import { socket } from './game';
@@ -80,18 +81,18 @@ export function AccessGate({ host, children }: { host: boolean; children: ReactN
       setRequired(true);
       setError(null);
     } catch {
-      window.alert('Could not sign out. Try again.');
+      window.alert(translateUiText('Could not sign out. Try again.'));
     }
   };
 
-  if (ready) return <>{children}{hosted && <button onClick={signOut} title="Sign out" aria-label="Sign out" className="fixed bottom-3 left-3 z-50 rounded-lg bg-ink/90 p-3 text-white/60 hover:text-white"><LogOut size={20} /></button>}</>;
+  if (ready) return <>{children}{hosted && <button onClick={signOut} title={translateUiText("Sign out")} aria-label={translateUiText("Sign out")} className="fixed bottom-3 left-3 z-50 rounded-lg bg-ink/90 p-3 text-white/60 hover:text-white"><LogOut size={20} /></button>}</>;
   return <Backdrop><Centered><form onSubmit={submitCredential} className="flex w-full max-w-sm flex-col gap-5 p-6">
     <Logo className="text-center text-5xl" />
     {required && <>
-      <label htmlFor="access-credential" className="font-bold">{host ? 'Host password' : 'Join code'}</label>
+      <label htmlFor="access-credential" className="font-bold">{host ? translateUiText('Host password') : translateUiText('Join code')}</label>
       <input id="access-credential" type={host ? 'password' : 'text'} autoComplete={host ? 'current-password' : 'off'} value={credential} maxLength={256} onChange={(event) => setCredential(event.target.value)} className="w-full rounded-lg bg-white/10 px-4 py-3 text-xl outline-none focus:ring-2 focus:ring-amber" required />
-      <Button type="submit" disabled={busy || !credential}>{host ? 'Sign in' : 'Enter game'}</Button>
+      <Button type="submit" disabled={busy || !credential}>{host ? translateUiText('Sign in') : translateUiText('Enter game')}</Button>
     </>}
-    {error && <p role="alert" className="text-coral">{error}</p>}
+    {error && <p role="alert" className="text-coral">{translateUiText(error)}</p>}
   </form></Centered></Backdrop>;
 }

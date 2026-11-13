@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import type { BidView, BlurView, BuzzerView, HotColdGuess, HotColdView, Player } from '../../shared/types';
@@ -41,11 +42,10 @@ export function HotColdStage({ view, ...props }: StageProps & { view: HotColdVie
           <Flag code={view.answer.code} className="h-12" />
           <span className="text-teal">{view.answer.label}</span>
           {finder ? (
-            <span className="text-2xl text-white/70">
-              found by <PlayerName player={finder} />
+            <span className="text-2xl text-white/70">{translateUiText("found by ")}<PlayerName player={finder} />
             </span>
           ) : (
-            <span className="text-2xl text-white/50">nobody found it</span>
+            <span className="text-2xl text-white/50">{translateUiText("nobody found it")}</span>
           )}
         </motion.div>
       ) : (
@@ -63,7 +63,7 @@ export function HotColdStage({ view, ...props }: StageProps & { view: HotColdVie
                   <Flag code={g.code} className="h-5" />
                   <span className="flex-1 truncate font-bold">{g.label}</span>
                   <span className="text-sm font-extrabold tabular-nums" style={{ color: heat.color }}>
-                    {g.neighbour ? heat.label : `${g.km.toLocaleString('en')} km`}
+                    {g.neighbour ? heat.label : translateUiText(`${g.km.toLocaleString('en')} km`)}
                   </span>
                 </motion.div>
               );
@@ -87,8 +87,7 @@ export function BidStage({ view, ...props }: StageProps & { view: BidView }) {
       }
     >
       <div className="text-xl text-white/60">
-        {view.total} possible answers · {view.proveSeconds} seconds to deliver them all
-      </div>
+        {view.total}{translateUiText(" possible answers · ")}{view.proveSeconds}{translateUiText(" seconds to deliver them all")}</div>
       {view.stage === 'bidding' ? (
         <div className="flex flex-wrap justify-center gap-3">
           {props.players
@@ -99,7 +98,7 @@ export function BidStage({ view, ...props }: StageProps & { view: BidView }) {
                 <div key={p.id} className="panel flex min-w-40 flex-col items-center gap-2 rounded-2xl px-5 py-4" style={view.turn.activePlayerId === p.id ? { boxShadow: `0 0 0 2px ${p.color}` } : undefined}>
                   <PlayerAvatar player={p} size={40} />
                   <span className="font-bold">{p.name}</span>
-                  <span className={`text-3xl font-extrabold tabular-nums ${bid === 'pass' ? 'text-white/30' : 'text-amber'}`}>{bid === undefined ? '...' : bid === 'pass' ? 'Pass' : bid}</span>
+                  <span className={`text-3xl font-extrabold tabular-nums ${bid === 'pass' ? 'text-white/30' : 'text-amber'}`}>{bid === undefined ? translateUiText('...') : bid === 'pass' ? translateUiText('Pass') : bid}</span>
                 </div>
               );
             })}
@@ -114,7 +113,7 @@ export function BidStage({ view, ...props }: StageProps & { view: BidView }) {
           </div>
           {view.outcome && (
             <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className={`text-4xl font-extrabold ${view.outcome === 'made' ? 'text-teal' : 'text-coral'}`}>
-              {view.outcome === 'made' ? 'Delivered!' : `Failed${view.lastMiss ? `: ${view.lastMiss}` : ''}`}
+              {view.outcome === 'made' ? translateUiText('Delivered!') : translateUiText(`Failed${view.lastMiss ? `: ${view.lastMiss}` : ''}`)}
             </motion.div>
           )}
           {!view.outcome && <DraftText activePlayerId={view.turn.activePlayerId} turnKey={view.given.length} players={props.players} />}
@@ -164,21 +163,20 @@ export function BuzzerStage({ view, ...props }: StageProps & { view: BuzzerView 
         <motion.div initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="flex flex-col items-center gap-2">
           <div className="flex items-center gap-3 text-2xl font-extrabold">
             <PlayerAvatar player={buzzer} size={40} />
-            <span style={{ color: buzzer.color }}>{buzzer.name} buzzed!</span>
+            <span style={{ color: buzzer.color }}>{buzzer.name}{translateUiText(" buzzed!")}</span>
           </div>
           <DraftText activePlayerId={buzzer.id} turnKey={view.lockedOut.length} players={props.players} />
         </motion.div>
       )}
-      {!buzzer && !view.reveal && <div className="text-2xl font-bold text-white/50">Buzz in on your phone!</div>}
+      {!buzzer && !view.reveal && <div className="text-2xl font-bold text-white/50">{translateUiText("Buzz in on your phone!")}</div>}
       {missed && view.lastMiss && !view.reveal && (
         <div className="rounded-full bg-coral/20 px-5 py-2 text-lg font-bold text-coral">
-          {missed.name}: {view.lastMiss.text} is wrong, -1
-        </div>
+          {missed.name}: {view.lastMiss.text}{translateUiText(" is wrong, -1")}</div>
       )}
       {view.reveal && (
         <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-2">
           <div className="text-4xl font-extrabold text-amber">{view.reveal.answer}</div>
-          <div className="text-xl font-bold text-white/70">{winner ? `${winner.name} gets the point` : 'Nobody got it'}</div>
+          <div className="text-xl font-bold text-white/70">{winner ? translateUiText(`${winner.name} gets the point`) : translateUiText('Nobody got it')}</div>
         </motion.div>
       )}
     </StageLayout>
@@ -236,7 +234,7 @@ export function BlurStage({ view, ...props }: StageProps & { view: BlurView }) {
         {Array.from({ length: view.steps }, (_, i) => (
           <span key={i} className={`h-2 w-10 rounded-full ${i <= view.step ? 'bg-sky' : 'bg-white/15'}`} />
         ))}
-        {!view.reveal && <span className="ml-3 font-extrabold text-amber">{pointsNow} pts</span>}
+        {!view.reveal && <span className="ml-3 font-extrabold text-amber">{pointsNow}{translateUiText(" pts")}</span>}
       </div>
       {view.audioId && (
         <SongAudio
@@ -255,8 +253,7 @@ export function BlurStage({ view, ...props }: StageProps & { view: BlurView }) {
         <BlurResults view={view} players={props.players} />
       ) : (
         <div className="text-lg text-white/50">
-          {view.locked.length} locked in, {view.answered.length - view.locked.length} passed
-        </div>
+          {view.locked.length}{translateUiText(" locked in, ")}{view.answered.length - view.locked.length}{translateUiText(" passed")}</div>
       )}
     </StageLayout>
   );
@@ -296,7 +293,7 @@ function BlurResults({ view, players }: { view: BlurView; players: Player[] }) {
             return (
               <div key={p.id} className={`flex items-center gap-2 rounded-full px-4 py-2 font-bold ${result?.correct ? 'bg-teal/20 text-teal' : 'bg-white/10 text-white/60'}`}>
                 <PlayerAvatar player={p} />
-                <span>{result ? result.text : 'No answer'}</span>
+                <span>{result ? result.text : translateUiText('No answer')}</span>
                 {result?.correct && <span className="font-extrabold">+{result.points}</span>}
               </div>
             );

@@ -1,6 +1,6 @@
 import { normalizeAnswer, type AnswerEntry } from '../../shared/answers';
 
-const NORWEGIAN_NAMES: Record<string, string[]> = {
+export const NORWEGIAN_NAMES: Record<string, string[]> = {
   Giraffe: ['Sjiraff'],
   Elephant: ['Elefant'],
   Penguin: ['Pingvin'],

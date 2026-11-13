@@ -53,6 +53,7 @@ export interface Player {
 }
 
 export interface Settings {
+  language: 'en' | 'nb';
   targetScore: number;
   turnSeconds: number;
   /** Points for 1st, 2nd, ... place in a round. Places beyond the list get 0. */

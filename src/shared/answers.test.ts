@@ -5,6 +5,7 @@ import { CLUE_TOPICS } from '../game/content/clues';
 import { POINTLESS_TOPICS } from '../game/content/pointless';
 import { TOP10_LISTS } from '../game/content/top10';
 import { addNorwegianAnswerAliases } from '../game/content/norwegian';
+import { translateGameText, translatePublicGame } from './i18n';
 
 describe('matchAnswer', () => {
   it.each([
@@ -86,6 +87,41 @@ describe('country data', () => {
 });
 
 describe('Norwegian typed answers', () => {
+  it('translates display text without changing player names, IDs or submitted answers', () => {
+    const original = { modeId: 'nameIt', players: [{ id: 'Next', name: 'Next' }], question: 'Which country has this flag?', reveal: { answer: 'Next', answers: { player: { text: 'Next', correct: false } } } };
+    const localized = translatePublicGame(original, 'nb');
+    expect(localized.question).toBe('Hvilket land har dette flagget?');
+    expect(localized.players).toEqual(original.players);
+    expect(localized.modeId).toBe('nameIt');
+    expect(localized.reveal.answers.player.text).toBe('Next');
+    expect(original.question).toBe('Which country has this flag?');
+    expect(translatePublicGame(original, 'en')).toBe(original);
+    expect(translateGameText(' Next ', 'nb')).toBe(' Neste ');
+    expect(translateGameText('Start game', 'en')).toBe('Start game');
+  });
+
+  it('keeps song names and artist credits unchanged while translating music questions', () => {
+    const original = { kind: 'nameIt', question: 'What is this song called?', prompt: { text: '', audioId: '123' }, reveal: { answer: 'Hello – Adele', answers: { player: { text: 'Hello', correct: true } } } };
+    const localized = translatePublicGame(original, 'nb');
+    expect(localized.question).not.toBe(original.question);
+    expect(localized.reveal.answer).toBe('Hello – Adele');
+    expect(localized.reveal.answers.player.text).toBe('Hello');
+  });
+
+  it('translates variable text while keeping the inserted values intact', () => {
+    expect(translateGameText('Geobox', 'nb')).toBe('Geobox');
+    expect(translateGameText('Fox', 'nb')).toBe('Rev');
+    expect(translateGameText('Question 2 / 5', 'nb')).toBe('Spørsmål 2 / 5');
+    expect(translateGameText('3 pts', 'nb')).toBe('3 poeng');
+    expect(translateGameText('Question 2 / 5', 'en')).toBe('Question 2 / 5');
+  });
+
+  it('preserves submitted text in non-boolean answer records too', () => {
+    const original = { reveal: { answers: { player: { text: 'Next', label: 'Germany', points: 1 } } } };
+    const translated = translatePublicGame(original, 'nb');
+    expect(translated.reveal.answers.player.text).toBe('Next');
+    expect(translated.reveal.answers.player.label).toBe('Tyskland');
+  });
   it.each([
     ['animals', 'sjiraff', 'Giraffe'],
     ['animals', 'løve', 'Lion'],

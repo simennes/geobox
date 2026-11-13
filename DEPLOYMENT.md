@@ -25,6 +25,17 @@ The root page is the phone entry point on public hostnames. `/host` selects the
 laptop screen and `/join` selects the phone. Local development remains
 `npm run dev`; open the host on `http://127.0.0.1:3000` and phones at the LAN URL.
 
+## Game language
+
+Choose English or Norsk (Bokmal) in the host's lobby settings. The choice is
+saved in that browser and applies to every phone, questions and country-name
+rules. Player names, submitted answers and music titles keep their original text.
+
+Translations are bundled locally; gameplay makes no translation-service calls.
+Run `npm run build:translations -- --check` to verify catalog coverage without
+network requests or file changes. `npm run build:translations` saves reviewed
+overrides and requests only missing strings from Google's translation endpoint.
+
 ## Access and sessions
 
 Signed, HTTP-only, SameSite cookies expire after eight hours. Public deployments

@@ -17,8 +17,28 @@ import { WIKIDATA_CLOSEST_TOPICS, WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LIST
 import { matchAnswer } from '../shared/answers';
 import { createSeededRng, RuleError } from './util';
 import { nameItMode } from './modes/nameIt';
+import { translateGameText } from '../shared/i18n';
 
 const PLAYERS = ['p1', 'p2', 'p3'];
+
+describe('Norwegian letter rules', () => {
+  it('uses Norwegian initials without changing accepted answer IDs', () => {
+    const topic = LETTER_TOPICS.find((entry) => entry.id === 'countryLetter')!;
+    for (let seed = 1; seed <= 50; seed++) {
+      const built = topic.build(createSeededRng(seed), 'nb');
+      const letter = built.question.at(-1)!.toLocaleLowerCase('nb');
+      expect(built.answers.length).toBeGreaterThanOrEqual(10);
+      expect(built.answers.every((entry) => translateGameText(entry.names[0], 'nb')[0].toLocaleLowerCase('nb') === letter)).toBe(true);
+      expect(built.answers.some((entry) => entry.id === 'de')).toBe(letter === 't');
+    }
+  });
+
+  it('uses Norwegian spelling and Unicode letters for word-length rules', () => {
+    const topic = LETTER_TOPICS.find((entry) => entry.id === 'fourLetters')!;
+    expect(topic.build(createSeededRng(1), 'nb').answers.map((entry) => entry.id)).toContain('cn');
+    expect(topic.build(createSeededRng(1), 'en').answers.map((entry) => entry.id)).not.toContain('cn');
+  });
+});
 
 describe('shared identification questions', () => {
   it('lets everyone answer the same flag and keeps answers private until reveal', () => {

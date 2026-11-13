@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import {
   ArrowUpDown,
   Bomb,
@@ -104,7 +105,7 @@ export function Backdrop({ children }: { children: ReactNode }) {
 }
 
 export function Logo({ className = 'text-6xl' }: { className?: string }) {
-  return <h1 className={`title-gradient font-extrabold tracking-tight ${className}`}>Geobox</h1>;
+  return <h1 className={`title-gradient font-extrabold tracking-tight ${className}`}>{translateUiText("Geobox")}</h1>;
 }
 
 export function Button({

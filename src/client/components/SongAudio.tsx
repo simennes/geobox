@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { Music, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -38,7 +39,7 @@ export function SongAudio({ audioId, playKey, maxSeconds }: { audioId: string; p
       </div>
       <button onClick={play} className="panel flex items-center gap-2 rounded-full px-4 py-2 font-bold text-white/80">
         <RotateCcw size={18} />
-        {blocked ? 'Tap to play' : 'Replay'}
+        {blocked ? translateUiText('Tap to play') : translateUiText('Replay')}
       </button>
     </div>
   );

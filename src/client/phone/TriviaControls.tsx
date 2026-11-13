@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { MatchingView, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
@@ -26,8 +27,7 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">
-          Event {view.index + 1} / {view.total}
+        <span className="text-sm font-bold text-white/50">{translateUiText("Event ")}{view.index + 1} / {view.total}
         </span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!reveal} clockOffset={clockOffset} state={state} />
       </div>
@@ -44,26 +44,24 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
       {reveal ? (
         <p className="text-center text-lg font-bold text-amber">
           {formatYear(reveal.year)}
-          {mine ? `: +${mine.points} (${mine.km === 0 ? 'spot on' : `${mine.km} km`}, ${formatYear(mine.year)})` : ''}
+          {mine ? translateUiText(`: +${mine.points} (${mine.km === 0 ? 'spot on' : `${mine.km} km`}, ${formatYear(mine.year)})`) : translateUiText('')}
         </p>
       ) : answered ? (
-        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
         <>
           <div className="flex gap-2">
             <input
               inputMode="numeric"
-              placeholder="Year"
+              placeholder={translateUiText("Year")}
               value={yearText}
               onChange={(e) => setYearText(e.target.value.replace(/\D/g, '').slice(0, 4))}
               className="panel min-w-0 flex-1 rounded-xl px-4 py-3 text-center text-2xl font-extrabold tabular-nums outline-none"
             />
-            <button onClick={() => setBc(!bc)} className={`rounded-xl px-4 font-extrabold ${bc ? 'bg-amber text-ink' : 'panel text-white/60'}`}>
-              BC
-            </button>
+            <button onClick={() => setBc(!bc)} className={`rounded-xl px-4 font-extrabold ${bc ? 'bg-amber text-ink' : 'panel text-white/60'}`}>{translateUiText("BC")}</button>
           </div>
           <Button disabled={busy || !pin || !validYear} onClick={() => pin && validYear && submit({ type: 'pinYear', lat: pin[0], lng: pin[1], year: year! })}>
-            {pin ? (validYear ? 'Lock in' : 'Enter a year') : 'Tap the map'}
+            {pin ? (validYear ? translateUiText('Lock in') : translateUiText('Enter a year')) : translateUiText('Tap the map')}
           </Button>
         </>
       )}
@@ -79,20 +77,19 @@ export function PointlessControls({ view, me, state, clockOffset }: ControlProps
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">
-          Question {view.index + 1} / {view.total}
+        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}
         </span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       <div className="text-center text-xl font-extrabold">{view.prompt}</div>
       {view.reveal ? (
         <p className="text-center text-lg font-bold text-amber">
-          {mine ? (mine.label ? `${mine.label}: ${mine.score === 0 ? 'Pointless!' : mine.score} (+${mine.points})` : `"${mine.text}" is not a valid answer`) : 'No answer'}
+          {mine ? (mine.label ? translateUiText(`${mine.label}: ${mine.score === 0 ? 'Pointless!' : mine.score} (+${mine.points})`) : translateUiText(`"${mine.text}" is not a valid answer`)) : translateUiText('No answer')}
         </p>
       ) : answered ? (
-        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
-        <AnswerInput key={view.index} suggestions={null} busy={busy} placeholder="An obscure answer" onSubmit={(text) => submit({ type: 'answer', text })} />
+        <AnswerInput key={view.index} suggestions={null} busy={busy} placeholder={translateUiText("An obscure answer")} onSubmit={(text) => submit({ type: 'answer', text })} />
       )}
       <ErrorText error={error} />
     </div>
@@ -124,8 +121,7 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">
-          Set {view.index + 1} / {view.total}
+        <span className="text-sm font-bold text-white/50">{translateUiText("Set ")}{view.index + 1} / {view.total}
         </span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!reveal} clockOffset={clockOffset} state={state} />
       </div>
@@ -142,7 +138,7 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
             <button key={`${view.index}-${i}`} disabled={locked} onClick={() => setCursor(i)} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-left ${style}`}>
               {item.flagCode && <Flag code={item.flagCode} className={item.label ? 'h-5' : 'h-8'} />}
               <span className="flex-1 font-bold">{item.label}</span>
-              <span className="text-sm font-semibold text-white/80">{pick !== null && pick !== undefined ? `${letterFor(pick)}  ${view.right[pick]}` : '?'}</span>
+              <span className="text-sm font-semibold text-white/80">{pick !== null && pick !== undefined ? translateUiText(`${letterFor(pick)}  ${view.right[pick]}`) : translateUiText('?')}</span>
             </button>
           );
         })}
@@ -152,21 +148,18 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
           {view.right.map((label, r) => (
             <button key={`${view.index}-${r}`} onClick={() => assignRight(r)} className={`rounded-xl px-3 py-2.5 text-left text-sm font-bold ${picks.includes(r) ? 'bg-white/5 text-white/40' : 'panel'}`}>
               <span className="mr-1.5 text-white/40">{letterFor(r)}</span>
-              {label}
+              {translateUiText(label)}
             </button>
           ))}
         </div>
       )}
       {!locked && (
-        <Button disabled={!complete || busy} onClick={() => submit({ type: 'match', pairs: picks as number[] })}>
-          Lock in
-        </Button>
+        <Button disabled={!complete || busy} onClick={() => submit({ type: 'match', pairs: picks as number[] })}>{translateUiText("Lock in")}</Button>
       )}
-      {answered && !reveal && <p className="text-center text-teal">Locked in. Waiting for the others.</p>}
+      {answered && !reveal && <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>}
       {reveal && (
         <p className="text-center font-bold">
-          {(reveal.picks[me.id] ?? []).filter((r, i) => r === reveal.solution[i]).length} / {view.left.length} correct
-        </p>
+          {(reveal.picks[me.id] ?? []).filter((r, i) => r === reveal.solution[i]).length} / {view.left.length}{translateUiText(" correct")}</p>
       )}
       <ErrorText error={error} />
     </div>
@@ -191,7 +184,7 @@ export function Top10Controls({ view, me }: ControlProps & { view: Top10View }) 
           <div key={slot.rank} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${slot.label ? 'bg-teal/15' : 'bg-white/5'}`}>
             <span className="w-5 font-extrabold tabular-nums text-white/40">{slot.rank}</span>
             {slot.flagCode && <Flag code={slot.flagCode} className="h-3.5" />}
-            <span className="truncate font-semibold">{slot.label ?? ''}</span>
+            <span className="truncate font-semibold">{slot.label ?? translateUiText('')}</span>
             {!slot.label && <span className="ml-auto text-xs font-bold text-amber">+{slot.points}</span>}
           </div>
         ))}

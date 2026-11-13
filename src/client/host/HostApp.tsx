@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -41,8 +42,8 @@ export function HostApp() {
   }, []);
 
   let content: ReactNode;
-  if (serverStopped) content = <Centered><p>Geobox has stopped.</p></Centered>;
-  else if (error) content = <Centered><p className="text-coral">{error}</p></Centered>;
+  if (serverStopped) content = <Centered><p>{translateUiText("Geobox has stopped.")}</p></Centered>;
+  else if (error) content = <Centered><p className="text-coral">{translateUiText(error)}</p></Centered>;
   else if (!state) content = <Centered><Logo /></Centered>;
   else if (state.phase === 'lobby') content = <Lobby state={state} />;
   else if (state.phase === 'board') content = <BoardScreen state={state} />;
@@ -59,27 +60,25 @@ export function HostApp() {
           </motion.div>
         </AnimatePresence>
       </div>
-      {!connected && state && !serverStopped && <div className="fixed inset-x-0 top-0 z-50 bg-coral py-2 text-center font-bold text-ink">Reconnecting…</div>}
+      {!connected && state && !serverStopped && <div className="fixed inset-x-0 top-0 z-50 bg-coral py-2 text-center font-bold text-ink">{translateUiText("Reconnecting…")}</div>}
       {!serverStopped && <div className="fixed bottom-3 right-4 z-40 flex gap-5 text-sm text-white/30">
         {state && state.phase !== 'lobby' && state.phase !== 'gameOver' && (
-          <button onClick={() => window.confirm('Abandon this game and go back to the lobby? Scores are lost.') && socket.emit('host:backToLobby')} className="hover:text-coral">
-            Abandon game
-          </button>
+          <button onClick={() => window.confirm(translateUiText('Abandon this game and go back to the lobby? Scores are lost.')) && socket.emit('host:backToLobby')} className="hover:text-coral">{translateUiText("Abandon game")}</button>
         )}
         <button onClick={toggleMuted} className="hover:text-white/70">
-          {muted ? 'Sound off' : 'Sound on'}
+          {muted ? translateUiText('Sound off') : translateUiText('Sound on')}
         </button>
         {canStopServer && <button className="hover:text-coral" onClick={async () => {
-          if (!window.confirm('Stop Geobox? The current game will end for everyone.')) return;
+          if (!window.confirm(translateUiText('Stop Geobox? The current game will end for everyone.'))) return;
           try {
             const response = await fetch('/api/shutdown', { method: 'POST' });
             if (!response.ok) throw new Error('Shutdown failed');
             socket.disconnect();
             setServerStopped(true);
           } catch {
-            window.alert('Could not stop Geobox.');
+            window.alert(translateUiText('Could not stop Geobox.'));
           }
-        }}>Stop Geobox</button>}
+        }}>{translateUiText("Stop Geobox")}</button>}
       </div>}
     </Backdrop>
   );
@@ -116,10 +115,10 @@ function Lobby({ state }: { state: PublicState }) {
       <div className="flex flex-col gap-6">
         <div>
           <Logo className="text-8xl" />
-          <p className="mt-2 text-xl text-white/60">Geography, flags, facts and history. First to {state.settings.targetScore} points wins.</p>
+          <p className="mt-2 text-xl text-white/60">{translateUiText("Geography, flags, facts and history. First to ")}{state.settings.targetScore}{translateUiText(" points wins.")}</p>
         </div>
         <div className="panel flex-1 rounded-3xl p-6">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-white/50">Players ({state.players.length})</h2>
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Players (")}{state.players.length})</h2>
           <div className="grid grid-cols-2 gap-3">
             <AnimatePresence>
               {state.players.map((p) => (
@@ -127,31 +126,23 @@ function Lobby({ state }: { state: PublicState }) {
                   <PlayerAvatar player={p} size={40} />
                   <span className="flex-1 truncate text-xl font-bold">{p.name}</span>
                   {state.hostPlayerId === p.id ? (
-                    <span className="rounded-md bg-amber px-2 text-sm font-bold text-ink">Host phone</span>
+                    <span className="rounded-md bg-amber px-2 text-sm font-bold text-ink">{translateUiText("Host phone")}</span>
                   ) : p.bot ? (
-                    <span className="rounded-md bg-white/10 px-2 text-sm font-bold text-white/60">Bot</span>
+                    <span className="rounded-md bg-white/10 px-2 text-sm font-bold text-white/60">{translateUiText("Bot")}</span>
                   ) : (
-                    <button onClick={() => socket.emit('host:setHostPlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-amber">
-                      Make host
-                    </button>
+                    <button onClick={() => socket.emit('host:setHostPlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-amber">{translateUiText("Make host")}</button>
                   )}
-                  <button onClick={() => socket.emit('host:removePlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-coral">
-                    Remove
-                  </button>
+                  <button onClick={() => socket.emit('host:removePlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-coral">{translateUiText("Remove")}</button>
                 </motion.div>
               ))}
             </AnimatePresence>
-            {state.players.length === 0 && <p className="text-white/40">Scan the QR code to join.</p>}
+            {state.players.length === 0 && <p className="text-white/40">{translateUiText("Scan the QR code to join.")}</p>}
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="px-10 py-4 text-2xl">
-            Start game
-          </Button>
+          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="px-10 py-4 text-2xl">{translateUiText("Start game")}</Button>
           {state.settings.debug && (
-            <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>
-              Add bot
-            </Button>
+            <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>
           )}
           {startError && <span className="text-coral">{startError}</span>}
         </div>
@@ -162,8 +153,8 @@ function Lobby({ state }: { state: PublicState }) {
             <>
               <div className="w-full overflow-hidden rounded-2xl bg-white p-2" dangerouslySetInnerHTML={{ __html: info.qrSvg }} />
               <div className="max-w-full break-all text-center font-mono text-sm text-white/70">{info.joinUrl}</div>
-              {info.joinCode && <div className="text-center text-xl font-bold">Join code: <span className="font-mono text-amber">{info.joinCode}</span></div>}
-              {!info.lanFound && <div className="text-center text-sm text-coral">No network found. Connect the laptop to Wi-Fi.</div>}
+              {info.joinCode && <div className="text-center text-xl font-bold">{translateUiText("Join code: ")}<span className="font-mono text-amber">{info.joinCode}</span></div>}
+              {!info.lanFound && <div className="text-center text-sm text-coral">{translateUiText("No network found. Connect the laptop to Wi-Fi.")}</div>}
             </>
           ) : (
             <div className="aspect-square w-full animate-pulse rounded-2xl bg-white/10" />
@@ -185,7 +176,18 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
 
   return (
     <div className="panel flex flex-col gap-3 rounded-3xl p-6">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">Settings</h2>
+      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Settings")}</h2>
+      <fieldset className="flex items-center justify-between gap-3">
+        <legend className="sr-only">{translateUiText("Language / Språk")}</legend>
+        <span className="text-white/80">{translateUiText("Language / Språk")}</span>
+        <div className="flex rounded-lg bg-white/10 p-1">
+          {([{ id: 'en', label: 'English' }, { id: 'nb', label: 'Norsk' }] as const).map(({ id, label }) => (
+            <button key={id} type="button" aria-pressed={settings.language === id} onClick={() => update({ language: id })} className={`rounded-md px-3 py-1.5 font-bold ${settings.language === id ? 'bg-teal text-ink' : 'text-white/70'}`}>
+              {translateUiText(label)}
+            </button>
+          ))}
+        </div>
+      </fieldset>
       <div className="flex gap-2">
         {GAME_LENGTHS.map(({ label, targetScore }) => (
           <button
@@ -193,14 +195,14 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
             onClick={() => update({ targetScore })}
             className={`flex-1 rounded-xl py-2 font-bold ${settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
           >
-            {label}
+            {translateUiText(label)}
           </button>
         ))}
       </div>
       <Stepper label="Points to win" value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
       <Stepper label="Seconds per turn" value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
       <label className="flex items-center justify-between gap-3">
-        <span className="text-white/80">Points by place</span>
+        <span className="text-white/80">{translateUiText("Points by place")}</span>
         <input
           value={pointsText}
           onChange={(e) => setPointsText(e.target.value)}
@@ -209,7 +211,7 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
         />
       </label>
       <div className="flex flex-col gap-2">
-        <span className="text-white/80">Categories</span>
+        <span className="text-white/80">{translateUiText("Categories")}</span>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map(({ id, label }) => {
             const Icon = CATEGORY_ICONS[id];
@@ -223,17 +225,17 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
                 className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${on ? 'bg-teal text-ink' : 'bg-white/10 text-white/60'}`}
               >
                 <Icon size={16} strokeWidth={2.5} />
-                {label}
+                {translateUiText(label)}
               </button>
             );
           })}
         </div>
       </div>
       {allowDebug && <label className="flex items-center justify-between gap-3">
-        <span className="text-white/80">Debug mode</span>
+        <span className="text-white/80">{translateUiText("Debug mode")}</span>
         <input type="checkbox" checked={settings.debug} onChange={(e) => update({ debug: e.target.checked })} className="h-5 w-5 accent-teal" />
       </label>}
-      {settings.debug && <p className="text-sm text-white/50">Play solo, add bots that answer at random, and pick any topic between rounds.</p>}
+      {settings.debug && <p className="text-sm text-white/50">{translateUiText("Play solo, add bots that answer at random, and pick any topic between rounds.")}</p>}
     </div>
   );
 }
@@ -241,7 +243,7 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
 function Stepper({ label, value, step, onChange }: { label: string; value: number; step: number; onChange: (value: number) => void }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-white/80">{label}</span>
+      <span className="text-white/80">{translateUiText(label)}</span>
       <div className="flex items-center gap-2">
         <button onClick={() => onChange(value - step)} className="h-9 w-9 rounded-xl bg-white/10 text-xl font-bold">−</button>
         <span className="w-10 text-center text-xl font-extrabold tabular-nums">{value}</span>
@@ -255,7 +257,7 @@ function ScoreBoardPanel({ state, highlight }: { state: PublicState; highlight?:
   const sorted = [...state.players].sort((a, b) => b.score - a.score);
   return (
     <div className="panel flex min-h-0 flex-col gap-4 rounded-3xl p-5">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">First to {state.settings.targetScore}</h2>
+      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("First to ")}{state.settings.targetScore}</h2>
       <ScoreTrack players={state.players} targetScore={state.settings.targetScore} maxColumns={6} />
       <div className="flex flex-wrap gap-2">
         {sorted.map((p) => (
@@ -283,12 +285,12 @@ function BoardScreen({ state }: { state: PublicState }) {
           <div>
             <Logo className="text-4xl" />
             <h2 className="mt-2 flex items-center gap-3 text-4xl font-extrabold">
-              <PlayerName player={picker} /> <span className="text-white/70">picks a tile</span>
+              <PlayerName player={picker} /> <span className="text-white/70">{translateUiText("picks a tile")}</span>
             </h2>
           </div>
           <div className="flex items-center gap-3">
             {state.settings.debug && <TopicPicker />}
-            <Button variant="ghost" onClick={() => socket.emit('host:newBoard')}>New board</Button>
+            <Button variant="ghost" onClick={() => socket.emit('host:newBoard')}>{translateUiText("New board")}</Button>
           </div>
         </div>
         <div className="grid flex-1 grid-cols-3 gap-4">
@@ -335,9 +337,7 @@ function TopicPicker() {
           <option key={t.id} value={t.id}>{t.title}</option>
         ))}
       </select>
-      <Button disabled={!topicId} onClick={() => socket.emit('host:playTopic', { modeId, topicId })}>
-        Play
-      </Button>
+      <Button disabled={!topicId} onClick={() => socket.emit('host:playTopic', { modeId, topicId })}>{translateUiText("Play")}</Button>
     </div>
   );
 }
@@ -360,13 +360,13 @@ function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: 
           <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest" style={{ color: accent }}>
             <ModeIcon size={18} strokeWidth={2.5} />
             {round.modeName} · {round.topicTitle}
-            {round.double && <span className="rounded-md bg-amber px-2 text-ink">Double points</span>}
+            {round.double && <span className="rounded-md bg-amber px-2 text-ink">{translateUiText("Double points")}</span>}
           </div>
           <p className="text-white/60">{round.description}</p>
         </div>
         <div className="flex gap-2">
-          {canAdvance && <Button onClick={() => socket.emit('host:next')}>Next</Button>}
-          <Button variant="ghost" onClick={() => socket.emit('host:endRound')}>End round</Button>
+          {canAdvance && <Button onClick={() => socket.emit('host:next')}>{translateUiText("Next")}</Button>}
+          <Button variant="ghost" onClick={() => socket.emit('host:endRound')}>{translateUiText("End round")}</Button>
         </div>
       </div>
       <div className="min-h-0 flex-1">
@@ -395,9 +395,9 @@ function ResultsScreen({ state }: { state: PublicState }) {
         <div>
           <div className="text-sm font-bold uppercase tracking-widest text-teal">
             {result.modeName} · {result.topicTitle}
-            {result.double && <span className="ml-2 rounded-md bg-amber px-2 text-ink">Double points</span>}
+            {result.double && <span className="ml-2 rounded-md bg-amber px-2 text-ink">{translateUiText("Double points")}</span>}
           </div>
-          <h2 className="text-5xl font-extrabold">Round results</h2>
+          <h2 className="text-5xl font-extrabold">{translateUiText("Round results")}</h2>
         </div>
         <div className="panel flex min-h-0 flex-1 items-center justify-center rounded-3xl p-6">
           <div className="w-full max-w-4xl">
@@ -406,7 +406,7 @@ function ResultsScreen({ state }: { state: PublicState }) {
         </div>
         <div>
           <Button onClick={() => socket.emit('host:continue')} className="px-10 py-4 text-2xl">
-            {state.winnerIds.length > 0 ? 'Show the winner' : 'Continue'}
+            {state.winnerIds.length > 0 ? translateUiText('Show the winner') : translateUiText('Continue')}
           </Button>
         </div>
       </div>
@@ -424,14 +424,14 @@ function ResultsScreen({ state }: { state: PublicState }) {
               </div>
               <span className="text-right">
                 <span className="block text-2xl font-extrabold text-teal">+{entry.points}</span>
-                <span className="block text-sm text-white/50 tabular-nums">{player?.score} total</span>
+                <span className="block text-sm text-white/50 tabular-nums">{player?.score}{translateUiText(" total")}</span>
               </span>
             </motion.div>
           );
         })}
         {result.missed.length > 0 && (
           <div className="panel rounded-2xl p-4">
-            <div className="mb-2 text-sm font-bold uppercase tracking-widest text-white/50">Nobody got</div>
+            <div className="mb-2 text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Nobody got")}</div>
             <p className="text-white/80">{result.missed.join(' · ')}</p>
           </div>
         )}
@@ -468,7 +468,7 @@ function GameOverScreen({ state }: { state: PublicState }) {
   return (
     <Centered>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mb-8 text-xl font-bold uppercase tracking-widest text-amber">
-        {winners.length > 1 ? 'Shared victory' : 'Winner'}
+        {winners.length > 1 ? translateUiText('Shared victory') : translateUiText('Winner')}
       </motion.div>
       <div className="flex items-end gap-4">
         {PODIUM.map(({ place, height, delay }) => {
@@ -482,7 +482,7 @@ function GameOverScreen({ state }: { state: PublicState }) {
                     {p.name}
                   </div>
                 ))}
-                <div className="text-xl font-bold text-white/60 tabular-nums">{players[0].score} points</div>
+                <div className="text-xl font-bold text-white/60 tabular-nums">{players[0].score}{translateUiText(" points")}</div>
               </motion.div>
               <motion.div
                 initial={{ height: 0 }}
@@ -520,8 +520,8 @@ function GameOverScreen({ state }: { state: PublicState }) {
         </motion.div>
       )}
       <div className="mt-6 flex gap-3">
-        <Button onClick={() => socket.emit('host:playAgain')}>Play again</Button>
-        <Button variant="ghost" onClick={() => socket.emit('host:backToLobby')}>Back to lobby</Button>
+        <Button onClick={() => socket.emit('host:playAgain')}>{translateUiText("Play again")}</Button>
+        <Button variant="ghost" onClick={() => socket.emit('host:backToLobby')}>{translateUiText("Back to lobby")}</Button>
       </div>
     </Centered>
   );

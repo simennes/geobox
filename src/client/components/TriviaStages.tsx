@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { MatchingView, Player, PointlessAnswerView, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
@@ -76,20 +77,20 @@ export function PointlessStage({ view, ...props }: StageProps & { view: Pointles
               <motion.div key={r.player.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.15 }} className="panel flex items-center gap-4 rounded-2xl px-5 py-3">
                 <PlayerAvatar player={r.player} size={32} />
                 {r.flagCode && <Flag code={r.flagCode} className="h-8" />}
-                <span className={`flex-1 truncate text-2xl font-bold ${r.label ? '' : 'text-coral line-through'}`}>{r.label ?? (r.text || 'No answer')}</span>
+                <span className={`flex-1 truncate text-2xl font-bold ${r.label ? '' : 'text-coral line-through'}`}>{r.label ?? (r.text || translateUiText('No answer'))}</span>
                 <span className={`w-28 text-right text-3xl font-extrabold tabular-nums ${r.score === 0 ? 'text-teal' : r.score === null ? 'text-coral' : 'text-amber'}`}>
-                  {r.score === 0 ? 'Pointless!' : r.score === null ? 'Wrong' : r.score}
+                  {r.score === 0 ? translateUiText('Pointless!') : r.score === null ? translateUiText('Wrong') : r.score}
                 </span>
                 <span className="w-12 text-right text-xl font-extrabold text-teal">+{r.points}</span>
               </motion.div>
             ))}
           </div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} className="flex w-96 shrink-0 flex-col gap-2">
-            <div className="text-sm font-extrabold uppercase tracking-wider text-teal">Most obscure</div>
+            <div className="text-sm font-extrabold uppercase tracking-wider text-teal">{translateUiText("Most obscure")}</div>
             {reveal.obscure.map((a) => (
               <PointlessAnswerRow key={a.label} answer={a} />
             ))}
-            <div className="mt-3 text-sm font-extrabold uppercase tracking-wider text-amber">Best known</div>
+            <div className="mt-3 text-sm font-extrabold uppercase tracking-wider text-amber">{translateUiText("Best known")}</div>
             {reveal.popular.map((a) => (
               <PointlessAnswerRow key={a.label} answer={a} />
             ))}
@@ -140,7 +141,7 @@ export function MatchingStage({ view, ...props }: StageProps & { view: MatchingV
               transition={{ delay: i * 0.05 }}
               className={`flex items-center gap-4 rounded-2xl px-5 py-4 ${reveal ? 'bg-teal/20 ring-2 ring-teal' : 'panel'}`}
             >
-              <span className="w-8 text-2xl font-extrabold text-white/40">{reveal ? '=' : String.fromCharCode(65 + i)}</span>
+              <span className="w-8 text-2xl font-extrabold text-white/40">{reveal ? translateUiText('=') : String.fromCharCode(65 + i)}</span>
               <span className="flex-1 text-2xl font-bold">{right}</span>
               <span className="flex gap-1">
                 {correctPlayers.map((p) => (

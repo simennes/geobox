@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import type { ReactNode } from 'react';
 import { findAvatar, type AvatarId } from '../../shared/avatars';
 
@@ -179,7 +180,7 @@ export function Avatar({ avatar, size = 24, className = '' }: { avatar: string; 
   const found = findAvatar(avatar);
   if (!found) return <span className={`inline-block shrink-0 rounded-full bg-white/20 ${className}`} style={{ width: size, height: size }} />;
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`} role="img" aria-label={found.name}>
+    <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`} role="img" aria-label={translateUiText(found.name)}>
       <circle cx={32} cy={32} r={32} style={{ fill: `color-mix(in srgb, ${found.color} 22%, #2b323d)` }} />
       {DRAWINGS[found.id](found.color)}
     </svg>

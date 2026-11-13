@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AVATARS, findAvatar } from '../../shared/avatars';
@@ -78,11 +79,11 @@ export function PhoneApp() {
       ) : (
         <Centered>
           <Logo className="text-4xl" />
-          <p className="text-white/60">A game is in progress. You can join when the next one starts.</p>
+          <p className="text-white/60">{translateUiText("A game is in progress. You can join when the next one starts.")}</p>
         </Centered>
       );
   } else if (!me) {
-    content = <Centered><p className="text-white/60">Connecting…</p></Centered>;
+    content = <Centered><p className="text-white/60">{translateUiText("Connecting…")}</p></Centered>;
   } else {
     content = (
       <div className="flex h-dvh flex-col">
@@ -100,9 +101,7 @@ export function PhoneApp() {
       {content}
       <AnimatePresence>
         {!connected && state && (
-          <motion.div initial={{ y: -60 }} animate={{ y: 0 }} exit={{ y: -60 }} className="fixed inset-x-0 top-0 z-50 bg-coral py-2 text-center text-sm font-bold text-ink">
-            Reconnecting…
-          </motion.div>
+          <motion.div initial={{ y: -60 }} animate={{ y: 0 }} exit={{ y: -60 }} className="fixed inset-x-0 top-0 z-50 bg-coral py-2 text-center text-sm font-bold text-ink">{translateUiText("Reconnecting…")}</motion.div>
         )}
       </AnimatePresence>
     </Backdrop>
@@ -130,21 +129,21 @@ function JoinScreen({ state, onJoined, notice }: { state: PublicState; onJoined:
   return (
     <form onSubmit={submit} className="flex min-h-dvh flex-col justify-center gap-6 p-6">
       <Logo className="text-center text-5xl" />
-      {notice && <p role="status" className="text-center text-white/60">{notice}</p>}
+      {notice && <p role="status" className="text-center text-white/60">{translateUiText(notice)}</p>}
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-white/50">Your name</label>
+        <label className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Your name")}</label>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={16}
           autoFocus
-          placeholder="Name"
+          placeholder={translateUiText("Name")}
           className="rounded-2xl bg-white/10 px-5 py-4 text-2xl font-bold outline-none"
           style={{ boxShadow: `inset 0 0 0 2px ${chosen.color}` }}
         />
       </div>
       <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-white/50">Pick your animal</label>
+        <label className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Pick your animal")}</label>
         <div className="grid grid-cols-4 gap-3">
           {AVATARS.map((a) => {
             const taken = takenAvatars.has(a.id);
@@ -157,7 +156,7 @@ function JoinScreen({ state, onJoined, notice }: { state: PublicState; onJoined:
                 whileTap={{ scale: 0.85 }}
                 onClick={() => setAvatar(a.id)}
                 animate={{ scale: selected ? 1.08 : 1, opacity: taken ? 0.2 : 1 }}
-                aria-label={a.name}
+                aria-label={translateUiText(a.name)}
                 className="aspect-square rounded-full"
                 style={{ boxShadow: selected ? `0 0 0 3px ${a.color}` : 'none' }}
               >
@@ -167,9 +166,8 @@ function JoinScreen({ state, onJoined, notice }: { state: PublicState; onJoined:
           })}
         </div>
       </div>
-      {error && <p className="text-center text-coral">{error}</p>}
-      <Button type="submit" color={chosen.color} disabled={!name.trim() || busy} className="py-5 text-2xl">
-        Join as {chosen.name.toLowerCase()}
+      {error && <p className="text-center text-coral">{translateUiText(error)}</p>}
+      <Button type="submit" color={chosen.color} disabled={!name.trim() || busy} className="py-5 text-2xl">{translateUiText("Join as ")}{translateUiText(chosen.name).toLowerCase()}
       </Button>
     </form>
   );
@@ -194,8 +192,8 @@ function PhoneGame({ state, me, clockOffset }: { state: PublicState; me: Player;
     case 'lobby':
       return (
         <Centered>
-          <div className="text-3xl font-extrabold">You're in</div>
-          <p className="text-white/60">{state.hostPlayerId === me.id ? 'You are the host. Start the game when everyone is in.' : 'Waiting for the host to start the game.'}</p>
+          <div className="text-3xl font-extrabold">{translateUiText("You're in")}</div>
+          <p className="text-white/60">{state.hostPlayerId === me.id ? translateUiText('You are the host. Start the game when everyone is in.') : translateUiText('Waiting for the host to start the game.')}</p>
         </Centered>
       );
     case 'board':
@@ -216,8 +214,8 @@ function GameOverCard({ state, me }: { state: PublicState; me: Player }) {
   }, []);
   return (
     <Centered>
-      <div className="text-4xl font-extrabold">{won ? 'You won!' : 'Game over'}</div>
-      <p className="text-white/60">Final score: {me.score}</p>
+      <div className="text-4xl font-extrabold">{won ? translateUiText('You won!') : translateUiText('Game over')}</div>
+      <p className="text-white/60">{translateUiText("Final score: ")}{me.score}</p>
     </Centered>
   );
 }
@@ -230,7 +228,7 @@ function BoardPicker({ state, me }: { state: PublicState; me: Player }) {
   }, [picking]);
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-center text-2xl font-extrabold">{picking ? 'Your pick' : <><PlayerName player={picker} /> is picking</>}</h2>
+      <h2 className="text-center text-2xl font-extrabold">{picking ? translateUiText('Your pick') : <><PlayerName player={picker} />{translateUiText(" is picking")}</>}</h2>
       <div className="grid grid-cols-3 gap-2">
         {state.board.map((tile, i) => (
           <TileCard key={tile.id} tile={tile} index={i} compact onPick={picking ? () => socket.emit('player:pickTile', tile.id) : undefined} />
@@ -246,7 +244,7 @@ function RoundResultCard({ state, me }: { state: PublicState; me: Player }) {
     <Centered>
       {entry ? (
         <>
-          <div className="text-sm font-bold uppercase tracking-widest text-white/50">Place {entry.place}</div>
+          <div className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Place ")}{entry.place}</div>
           <motion.div initial={{ scale: 0.4 }} animate={{ scale: 1 }} className="text-7xl font-extrabold text-teal">
             +{entry.points}
           </motion.div>
@@ -255,7 +253,7 @@ function RoundResultCard({ state, me }: { state: PublicState; me: Player }) {
           </p>
         </>
       ) : (
-        <p className="text-white/60">You sat this round out.</p>
+        <p className="text-white/60">{translateUiText("You sat this round out.")}</p>
       )}
     </Centered>
   );

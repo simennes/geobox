@@ -1,6 +1,7 @@
 import type { PlayerAction } from '../shared/events';
 import type { Award, CategoryId, ModeId, RoundView } from '../shared/types';
 import type { Rng } from './util';
+import type { GameLanguage } from '../shared/i18n';
 
 /** A candidate for a game-end award; the highest score per title wins. */
 export interface Highlight extends Award {
@@ -12,6 +13,7 @@ export interface StartContext {
   rng: Rng;
   now: number;
   turnSeconds: number;
+  language?: GameLanguage;
 }
 
 export interface ModeTopic {

@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type {
@@ -122,7 +123,7 @@ export function EventToast({ event, players }: { event: TurnEvent | null; player
           >
             <div className={`flex items-center gap-3 rounded-full px-5 py-2 text-lg font-bold ${event.correct ? 'bg-teal/20 text-teal' : 'bg-coral/20 text-coral'}`}>
               <PlayerName player={findPlayer(players, event.playerId)} />
-              <span>{event.correct ? 'Correct' : event.miss ? 'Miss' : 'Out'}</span>
+              <span>{event.correct ? translateUiText('Correct') : event.miss ? translateUiText('Miss') : translateUiText('Out')}</span>
               <span className="font-medium text-white/80">{event.text}</span>
             </div>
             {event.answer && (
@@ -156,11 +157,9 @@ export function TurnBanner({ turn, players }: { turn: TurnView; players: Player[
         <span className={`font-extrabold ${active ? 'text-5xl' : 'text-3xl'}`}>
           {active ? (
             <>
-              <span style={{ color: player.color }}>{player.name}</span>, your turn
-            </>
+              <span style={{ color: player.color }}>{player.name}</span>{translateUiText(", your turn")}</>
           ) : (
-            <>
-              Up next: <span style={{ color: player.color }}>{player.name}</span>
+            <>{translateUiText("Up next: ")}<span style={{ color: player.color }}>{player.name}</span>
             </>
           )}
         </span>
@@ -173,7 +172,7 @@ export function StageLayout({ question, top, children }: { question: string; top
   return (
     <div className="flex h-full flex-col gap-4">
       {top}
-      <h2 className="text-center text-3xl font-extrabold">{question}</h2>
+      <h2 className="text-center text-3xl font-extrabold">{translateUiText(question)}</h2>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         <div className="my-auto flex flex-col items-center gap-6 py-2">{children}</div>
       </div>
@@ -223,7 +222,7 @@ function ItemCard({
     >
       {position !== undefined && <span className="absolute left-2 top-1 text-xs font-bold tabular-nums text-white/40">{position}</span>}
       {flagCode && <Flag code={flagCode} className={big ? 'h-16' : compact ? 'h-6' : 'h-8'} />}
-      <div className={`font-bold leading-tight ${big ? 'text-3xl' : compact ? 'text-xs' : 'text-sm'}`}>{label}</div>
+      <div className={`font-bold leading-tight ${big ? 'text-3xl' : compact ? 'text-xs' : 'text-sm'}`}>{translateUiText(label)}</div>
       {display && <div className={`font-extrabold tabular-nums text-amber ${big ? 'text-2xl' : compact ? 'text-sm' : 'text-base'}`}>{display}</div>}
     </motion.div>
   );
@@ -351,7 +350,7 @@ function NameItStage({ view, ...props }: StageProps & { view: NameItView }) {
               return (
                 <div key={player.id} className="flex items-center justify-between gap-4 py-2">
                   <PlayerName player={player} />
-                  <span className={`min-w-0 break-words text-right font-bold ${answer?.correct ? 'text-teal' : 'text-coral'}`}>{answer?.text ?? 'No answer'}</span>
+                  <span className={`min-w-0 break-words text-right font-bold ${answer?.correct ? 'text-teal' : 'text-coral'}`}>{answer?.text ?? translateUiText('No answer')}</span>
                 </div>
               );
             })}
@@ -393,7 +392,7 @@ function HigherLowerStage({ view, ...props }: StageProps & { view: HigherLowerVi
     <TurnLayout turn={view.turn} question={view.question} {...props}>
       <div className="flex items-center gap-8">
         <ItemCard big {...view.current} />
-        <span className="text-4xl font-extrabold text-white/40">vs</span>
+        <span className="text-4xl font-extrabold text-white/40">{translateUiText("vs")}</span>
         {view.next && <ItemCard big label={view.next.label} flagCode={view.next.flagCode} display={view.next.display ?? '?'} />}
       </div>
       <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto">
@@ -516,7 +515,7 @@ function ClosestStage({ view, ...props }: StageProps & { view: ClosestView }) {
     <StageLayout question="Closest guess wins" top={<SimultaneousHeader {...view} revealing={!!reveal} {...props} />}>
       {view.audioId && <SongAudio audioId={view.audioId} playKey={String(view.index)} />}
       <div className="max-w-4xl text-center text-4xl font-extrabold">{view.prompt}</div>
-      {view.unit && <div className="text-lg text-white/50">Answer in {view.unit}</div>}
+      {view.unit && <div className="text-lg text-white/50">{translateUiText("Answer in ")}{view.unit}</div>}
       {reveal && (
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-4">
           <div className="text-6xl font-extrabold text-amber">{reveal.display}</div>
@@ -567,7 +566,7 @@ function MapPinStage({ view, ...props }: StageProps & { view: MapPinView }) {
             {results.map(({ player, km }) => (
               <div key={player.id} className="panel flex items-center justify-between gap-4 rounded-xl px-4 py-2">
                 <PlayerName player={player} />
-                <span className={`font-extrabold tabular-nums ${km === 0 ? 'text-teal' : ''}`}>{km === 0 ? 'Spot on' : `${km.toLocaleString('en').replace(/,/g, ' ')} km`}</span>
+                <span className={`font-extrabold tabular-nums ${km === 0 ? 'text-teal' : ''}`}>{km === 0 ? translateUiText('Spot on') : translateUiText(`${km.toLocaleString('en').replace(/,/g, ' ')} km`)}</span>
               </div>
             ))}
           </motion.div>

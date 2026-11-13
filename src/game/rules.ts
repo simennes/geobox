@@ -7,6 +7,7 @@ import type { Highlight, Mode, ModeTopic } from './mode';
 import { MODE_BY_ID, MODES } from './modes';
 import { isTurnPaused, type Turns } from './turns';
 import { RuleError, shuffle, type Rng } from './util';
+import { translatePublicGame } from '../shared/i18n';
 
 export { RuleError };
 
@@ -15,6 +16,7 @@ export const MIN_PLAYERS = 2;
 export const MAX_TILES_PER_MODE = 2;
 
 export const DEFAULT_SETTINGS: Settings = {
+  language: 'en',
   targetScore: 30,
   turnSeconds: 30,
   pointsByPlace: [5, 3, 2, 1],
@@ -106,6 +108,7 @@ export function setHostPlayer(state: GameState, playerId: string): void {
 
 export function updateSettings(state: GameState, patch: Partial<Settings>): void {
   const s = state.settings;
+  if (patch.language === 'en' || patch.language === 'nb') s.language = patch.language;
   if (patch.targetScore !== undefined) s.targetScore = clampInteger(patch.targetScore, 5, 200);
   if (patch.turnSeconds !== undefined) s.turnSeconds = clampInteger(patch.turnSeconds, 5, 180);
   if (patch.boardSize !== undefined) s.boardSize = clampInteger(patch.boardSize, 3, 16);
@@ -281,7 +284,7 @@ function startRound(state: GameState, tile: Tile, picker: Player | null, rng: Rn
   const playerIds = [...active.slice(start), ...active.slice(0, start)].map((p) => p.id);
   if (playerIds.length === 0) throw new RuleError('No players are connected');
   const turnSeconds = Math.round(state.settings.turnSeconds * (mode.turnSecondsFactor ?? 1));
-  const data = mode.start(tile.topicId, { playerIds, rng, now, turnSeconds });
+  const data = mode.start(tile.topicId, { playerIds, rng, now, turnSeconds, language: state.settings.language });
   tile.used = true;
   state.usedTopicKeys.push(topicKey(tile.modeId, tile.topicId));
   state.roundCount++;
@@ -458,7 +461,7 @@ export function toPublicState(state: GameState, now: number): PublicState {
   const publicView = view && 'suggestions' in view
     ? { ...view, suggestions: view.suggestions === COUNTRY_NAMES ? [...new Set(COUNTRIES.flatMap((country) => [country.name, country.nameNb]).filter(Boolean))] : [] }
     : view;
-  return {
+  return translatePublicGame({
     phase: state.phase,
     players: state.players,
     hostPlayerId: state.hostPlayerId,
@@ -473,5 +476,5 @@ export function toPublicState(state: GameState, now: number): PublicState {
     winnerIds: state.winnerIds,
     awards: state.phase === 'gameOver' ? listAwards(state) : [],
     serverNow: now,
-  };
+  }, state.settings.language);
 }

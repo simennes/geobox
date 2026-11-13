@@ -1,4 +1,5 @@
 import { matchAnswer, type AnswerEntry } from '../../shared/answers';
+import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import type { CategoryId, MapRegionId, ModeId } from '../../shared/types';
 import {
   CAPITAL_NAMES,
@@ -24,7 +25,7 @@ export interface ListTopic {
   category?: CategoryId;
   /** Map that fills in with answers; answer ids must be map ids (country codes or US state names). */
   mapRegion?: MapRegionId;
-  build(rng: Rng): {
+  build(rng: Rng, language?: GameLanguage): {
     question: string;
     answers: AnswerEntry[];
     /** Wider set used for matching typos and telling "not on the list" apart from gibberish. */
@@ -117,13 +118,21 @@ export const LIST_TOPICS: ListTopic[] = [
 
 const MIN_ANSWERS_PER_LETTER = 10;
 
-function startsWith(name: string, letter: string): boolean {
-  return normalizeLetter(name) === letter;
+function displayAnswerName(entry: AnswerEntry, language: GameLanguage): string {
+  return translateGameText(entry.names[0], language);
 }
 
-function pickLetter(names: string[], rng: Rng): string {
+function initialLetter(name: string, language: GameLanguage): string {
+  return language === 'nb' ? name.trim()[0].toLocaleLowerCase('nb') : normalizeLetter(name);
+}
+
+function startsWith(name: string, letter: string, language: GameLanguage = 'en'): boolean {
+  return initialLetter(name, language) === letter;
+}
+
+function pickLetter(names: string[], rng: Rng, language: GameLanguage = 'en'): string {
   const counts = new Map<string, number>();
-  for (const name of names) counts.set(normalizeLetter(name), (counts.get(normalizeLetter(name)) ?? 0) + 1);
+  for (const name of names) counts.set(initialLetter(name, language), (counts.get(initialLetter(name, language)) ?? 0) + 1);
   return pickRandom(
     [...counts].filter(([, count]) => count >= MIN_ANSWERS_PER_LETTER).map(([letter]) => letter),
     rng,
@@ -134,11 +143,11 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'countryLetter',
     title: 'Countries by letter',
-    build(rng) {
-      const letter = pickLetter(COUNTRY_NAMES, rng);
+    build(rng, language = 'en') {
+      const letter = pickLetter(COUNTRY_ENTRIES.map((entry) => displayAnswerName(entry, language)), rng, language);
       return {
         question: `Name countries starting with ${letter.toUpperCase()}`,
-        answers: COUNTRY_ENTRIES.filter((e) => startsWith(e.names[0], letter)),
+        answers: COUNTRY_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
         universe: COUNTRY_ENTRIES,
         suggestions: COUNTRY_NAMES,
         flagCodes: true,
@@ -148,11 +157,11 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'capitalLetter',
     title: 'Capitals by letter',
-    build(rng) {
-      const letter = pickLetter(CAPITAL_NAMES, rng);
+    build(rng, language = 'en') {
+      const letter = pickLetter(CAPITAL_ENTRIES.map((entry) => displayAnswerName(entry, language)), rng, language);
       return {
         question: `Name capitals starting with ${letter.toUpperCase()}`,
-        answers: CAPITAL_ENTRIES.filter((e) => startsWith(e.names[0], letter)),
+        answers: CAPITAL_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
         universe: CAPITAL_ENTRIES,
         suggestions: null,
       };
@@ -161,9 +170,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'endsInIa',
     title: 'Countries ending in -ia',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries ending in "-ia"',
-      answers: COUNTRY_ENTRIES.filter((e) => e.names[0].endsWith('ia')),
+      answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language).endsWith('ia')),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -172,9 +181,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'fourLetters',
     title: 'Four-letter countries',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries with exactly four letters',
-      answers: COUNTRY_ENTRIES.filter((e) => /^[A-Za-z]{4}$/.test(e.names[0])),
+      answers: COUNTRY_ENTRIES.filter((e) => /^\p{L}{4}$/u.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -183,9 +192,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'endsInStanOrLand',
     title: 'Countries ending in -stan or -land',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries ending in "-stan", "-land" or "-lands"',
-      answers: COUNTRY_ENTRIES.filter((e) => /(stan|lands?)$/.test(e.names[0])),
+      answers: COUNTRY_ENTRIES.filter((e) => /(stan|lands?)$/.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -194,9 +203,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'fiveLetters',
     title: 'Five-letter countries',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries with exactly five letters',
-      answers: COUNTRY_ENTRIES.filter((e) => /^[A-Za-z]{5}$/.test(e.names[0])),
+      answers: COUNTRY_ENTRIES.filter((e) => /^\p{L}{5}$/u.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -205,9 +214,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'doubleLetter',
     title: 'Double letters',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries with a double letter, like Greece',
-      answers: COUNTRY_ENTRIES.filter((e) => /([a-z])\1/i.test(e.names[0])),
+      answers: COUNTRY_ENTRIES.filter((e) => /(\p{L})\1/iu.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -216,9 +225,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'rareLetters',
     title: 'Z, X or Q',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries containing a Z, X or Q',
-      answers: COUNTRY_ENTRIES.filter((e) => /[zxq]/i.test(e.names[0])),
+      answers: COUNTRY_ENTRIES.filter((e) => /[zxq]/i.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -227,9 +236,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'capitalSameInitial',
     title: 'Capital with the same initial',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name capitals that start with the same letter as their country',
-      answers: CAPITAL_ENTRIES.filter((e) => normalizeLetter(e.names[0]) === normalizeLetter(COUNTRY_BY_CODE.get(e.id)!.name)),
+      answers: CAPITAL_ENTRIES.filter((e) => initialLetter(displayAnswerName(e, language), language) === initialLetter(translateGameText(COUNTRY_BY_CODE.get(e.id)!.name, language), language)),
       universe: CAPITAL_ENTRIES,
       suggestions: null,
     }),
@@ -237,9 +246,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'sameFirstLast',
     title: 'Same first and last letter',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries that start and end with the same letter',
-      answers: COUNTRY_ENTRIES.filter((e) => e.names[0][0].toLowerCase() === e.names[0].at(-1)!.toLowerCase()),
+      answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language)[0].toLowerCase() === displayAnswerName(e, language).at(-1)!.toLowerCase()),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -248,9 +257,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'severalWords',
     title: 'Names with several words',
-    build: () => ({
+    build: (_rng, language = 'en') => ({
       question: 'Name countries whose name has more than one word',
-      answers: COUNTRY_ENTRIES.filter((e) => e.names[0].includes(' ')),
+      answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language).includes(' ')),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
       flagCodes: true,
@@ -308,7 +317,7 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const built = topic.build(ctx.rng);
+      const built = topic.build(ctx.rng, ctx.language);
       return { ...built, mapRegion: topic.mapRegion, flagCodes: built.flagCodes ?? false, turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), found: [] };
     },
     act(round, playerId, action, now) {

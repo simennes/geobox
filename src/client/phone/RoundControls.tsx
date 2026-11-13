@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { Delete } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -127,28 +128,28 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
         {turn.paused && lastEvent ? (
           <>
             <div className={`text-lg font-bold ${lastEvent.correct ? 'text-teal' : 'text-coral'}`}>
-              {lastEvent.playerId === me.id ? 'You' : state.players.find((p) => p.id === lastEvent.playerId)?.name}: {lastEvent.text}
+              {lastEvent.playerId === me.id ? translateUiText('You') : state.players.find((p) => p.id === lastEvent.playerId)?.name}: {lastEvent.text}
             </div>
             {lastEvent.answer && (
               <>
-                <div className="text-sm uppercase tracking-widest text-white/50">Answer</div>
+                <div className="text-sm uppercase tracking-widest text-white/50">{translateUiText("Answer")}</div>
                 <div className="text-3xl font-extrabold text-amber">{lastEvent.answer}</div>
               </>
             )}
             {next && !turn.closing && (
-              <p className="mt-4 text-white/60">{next.id === me.id ? 'You are up next' : <>Next: <PlayerName player={next} /></>}</p>
+              <p className="mt-4 text-white/60">{next.id === me.id ? translateUiText('You are up next') : <>{translateUiText("Next: ")}<PlayerName player={next} /></>}</p>
             )}
           </>
         ) : out ? (
           <>
-            <div className="text-3xl font-extrabold text-coral">You're out</div>
-            {!hideCorrectCount && <p className="text-white/60">{turn.correct[me.id] ?? 0} correct this round.</p>}
+            <div className="text-3xl font-extrabold text-coral">{translateUiText("You're out")}</div>
+            {!hideCorrectCount && <p className="text-white/60">{turn.correct[me.id] ?? 0}{translateUiText(" correct this round.")}</p>}
           </>
         ) : (
           <>
-            <div className="text-white/50">Waiting for</div>
+            <div className="text-white/50">{translateUiText("Waiting for")}</div>
             <div className="text-3xl"><PlayerName player={active} /></div>
-            {!hideCorrectCount && <p className="text-white/60">You have {turn.correct[me.id] ?? 0} correct.</p>}
+            {!hideCorrectCount && <p className="text-white/60">{translateUiText("You have ")}{turn.correct[me.id] ?? 0}{translateUiText(" correct.")}</p>}
           </>
         )}
         {lastEvent && !turn.paused && (
@@ -162,7 +163,7 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <div className="text-2xl font-extrabold text-teal">Your turn</div>
+        <div className="text-2xl font-extrabold text-teal">{translateUiText("Your turn")}</div>
         <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />
       </div>
       {children}
@@ -184,16 +185,14 @@ export function useSubmit() {
 }
 
 export function ErrorText({ error }: { error: string | null }) {
-  return error ? <p className="text-center text-sm text-coral">{error}</p> : null;
+  return error ? <p className="text-center text-sm text-coral">{translateUiText(error)}</p> : null;
 }
 
 function RankingControls({ view }: { view: RankingView }) {
   const { busy, error, submit } = useSubmit();
   const place = (slot: number) => submit({ type: 'place', slot });
   const gap = (slot: number) => (
-    <motion.button whileTap={{ scale: 0.95 }} disabled={busy} onClick={() => place(slot)} className="rounded-xl border-2 border-dashed border-teal/50 py-2 text-sm font-bold text-teal">
-      Place here
-    </motion.button>
+    <motion.button whileTap={{ scale: 0.95 }} disabled={busy} onClick={() => place(slot)} className="rounded-xl border-2 border-dashed border-teal/50 py-2 text-sm font-bold text-teal">{translateUiText("Place here")}</motion.button>
   );
   return (
     <div className="flex flex-col gap-2">
@@ -255,7 +254,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
           ref={inputRef}
           value={text}
           onChange={(e) => change(e.target.value)}
-          placeholder={placeholder}
+          placeholder={translateUiText(placeholder)}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="words"
@@ -263,7 +262,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
           maxLength={60}
           className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-3 text-xl font-bold outline-none focus:ring-2 focus:ring-teal"
         />
-        <Button type="submit" disabled={busy || !text.trim()}>Go</Button>
+        <Button type="submit" disabled={busy || !text.trim()}>{translateUiText("Go")}</Button>
       </div>
       {matches.length > 0 && (
         <div className="flex flex-col gap-1">
@@ -287,7 +286,7 @@ function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimu
         <div className="flex flex-col items-center gap-2">
           {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-28" />}
           {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={180} />}
-          {view.prompt.audioId && <div className="font-bold text-amber">Listen to the TV</div>}
+          {view.prompt.audioId && <div className="font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
           {view.prompt.image && <img src={view.prompt.image.url} alt="" className="max-h-48 rounded-xl object-contain" />}
           {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
         </div>
@@ -341,8 +340,8 @@ function HigherLowerControls({ view }: { view: HigherLowerView }) {
         </div>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <Button disabled={busy} onClick={() => submit({ type: 'higher', higher: true })} className="py-6 text-2xl">Higher</Button>
-        <Button disabled={busy} color="#fbbf24" onClick={() => submit({ type: 'higher', higher: false })} className="py-6 text-2xl">Lower</Button>
+        <Button disabled={busy} onClick={() => submit({ type: 'higher', higher: true })} className="py-6 text-2xl">{translateUiText("Higher")}</Button>
+        <Button disabled={busy} color="#fbbf24" onClick={() => submit({ type: 'higher', higher: false })} className="py-6 text-2xl">{translateUiText("Lower")}</Button>
       </div>
       <ErrorText error={error} />
     </div>
@@ -366,13 +365,13 @@ function GridControls({ view }: { view: GridView }) {
         ))}
       </div>
       {chosen === null ? (
-        <p className="text-center text-white/60">Tap an empty square.</p>
+        <p className="text-center text-white/60">{translateUiText("Tap an empty square.")}</p>
       ) : (
         <AnswerInput
           key={chosen}
           suggestions={view.suggestions}
           busy={busy}
-          placeholder={`${view.rows[Math.floor(chosen / size)]} + ${view.columns[chosen % size]}`}
+          placeholder={translateUiText(`${view.rows[Math.floor(chosen / size)]} + ${view.columns[chosen % size]}`)}
           onSubmit={(text) => submit({ type: 'answer', text, cell: chosen })}
         />
       )}
@@ -425,7 +424,7 @@ function NameItControls({ view, me, state, clockOffset }: ControlProps & { view:
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       <p className="text-center text-white/70">{view.question}</p>
@@ -433,11 +432,11 @@ function NameItControls({ view, me, state, clockOffset }: ControlProps & { view:
       {view.reveal ? (
         <>
           <div className="break-words text-center text-3xl font-extrabold text-amber">{view.reveal.answer}</div>
-          <p className={`text-center font-bold ${mine?.correct ? 'text-teal' : 'text-coral'}`}>{mine?.correct ? 'Correct!' : mine ? 'Wrong' : 'No answer'}</p>
+          <p className={`text-center font-bold ${mine?.correct ? 'text-teal' : 'text-coral'}`}>{mine?.correct ? translateUiText('Correct!') : mine ? translateUiText('Wrong') : translateUiText('No answer')}</p>
           {mine && <p className="break-words text-center text-white/60">{mine.text}</p>}
         </>
       ) : answered ? (
-        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
         <AnswerInput suggestions={view.suggestions} streamDraft={false} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
       )}
@@ -457,7 +456,7 @@ function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: Q
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       <p className="text-center text-white/70">{view.question}</p>
@@ -481,8 +480,8 @@ function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: Q
           );
         })}
       </div>
-      {answered && !view.reveal && <p className="text-center text-teal">Locked in. Waiting for the others.</p>}
-      {view.reveal && <p className="text-center font-bold">{myPick === view.reveal.correctIndex ? 'Correct!' : myPick === undefined ? 'No answer' : 'Wrong'}</p>}
+      {answered && !view.reveal && <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>}
+      {view.reveal && <p className="text-center font-bold">{myPick === view.reveal.correctIndex ? translateUiText('Correct!') : myPick === undefined ? translateUiText('No answer') : translateUiText('Wrong')}</p>}
       <ErrorText error={error} />
     </div>
   );
@@ -500,21 +499,21 @@ function ClosestControls({ view, me, state, clockOffset }: ControlProps & { view
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       <div className="text-center text-2xl font-extrabold">{view.prompt}</div>
       {view.reveal ? (
         <div className="flex flex-col items-center gap-1">
           <div className="text-4xl font-extrabold text-amber">{view.reveal.display}</div>
-          {me.id in view.reveal.guesses && <p className="text-white/60">You guessed {formatNumber(view.reveal.guesses[me.id])}</p>}
+          {me.id in view.reveal.guesses && <p className="text-white/60">{translateUiText("You guessed ")}{formatNumber(view.reveal.guesses[me.id])}</p>}
         </div>
       ) : answered ? (
-        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
         <>
           <NumberKeypad text={text} unit={view.unit} onChange={setText} />
-          <Button onClick={send} disabled={busy || !hasDigit}>Lock in</Button>
+          <Button onClick={send} disabled={busy || !hasDigit}>{translateUiText("Lock in")}</Button>
         </>
       )}
       <ErrorText error={error} />
@@ -549,7 +548,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3">
-        <button type="button" onClick={() => press('sign')} className="rounded-lg bg-white/10 px-2 py-1 text-lg font-bold text-white/70 active:bg-white/25" aria-label="Toggle minus">
+        <button type="button" onClick={() => press('sign')} className="rounded-lg bg-white/10 px-2 py-1 text-lg font-bold text-white/70 active:bg-white/25" aria-label={translateUiText("Toggle minus")}>
           +/−
         </button>
         <span className="min-w-0 flex-1 truncate text-right text-3xl font-extrabold tabular-nums">
@@ -564,7 +563,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
             type="button"
             whileTap={{ scale: 0.93 }}
             onClick={() => press(key)}
-            aria-label={key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key}
+            aria-label={translateUiText(key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key)}
             className="flex items-center justify-center rounded-2xl bg-white/10 py-3 text-2xl font-extrabold active:bg-white/25"
           >
             {key === 'back' ? <Delete className="h-7 w-7" /> : key}
@@ -615,8 +614,8 @@ function MapControls({ view, players }: { view: MapView; players: Player[] }) {
         onTapRegion={(id) => !(id in fills) && setSelected(id)}
         className="h-[55vh] w-full touch-none rounded-2xl bg-white/5"
       />
-      <p className="text-center text-xs text-white/40">Drag to turn, pinch to zoom, tap to select</p>
-      <Button disabled={busy || !selected} onClick={() => selected && submit({ type: 'tapRegion', id: selected })}>Confirm</Button>
+      <p className="text-center text-xs text-white/40">{translateUiText("Drag to turn, pinch to zoom, tap to select")}</p>
+      <Button disabled={busy || !selected} onClick={() => selected && submit({ type: 'tapRegion', id: selected })}>{translateUiText("Confirm")}</Button>
       <ErrorText error={error} />
     </div>
   );
@@ -633,7 +632,7 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">Pin {view.index + 1} / {view.total}</span>
+        <span className="text-sm font-bold text-white/50">{translateUiText("Pin ")}{view.index + 1} / {view.total}</span>
         <SimultaneousTimer deadline={view.deadline} revealing={!!reveal} clockOffset={clockOffset} state={state} />
       </div>
       <div className="text-center text-2xl font-extrabold">{view.question}</div>
@@ -648,12 +647,12 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
       />
       {reveal ? (
         <p className="text-center text-lg font-bold text-amber">
-          {reveal.label}{mine ? (mine.km === 0 ? ': spot on!' : `: ${mine.km.toLocaleString('en').replace(/,/g, ' ')} km away`) : ''}
+          {reveal.label}{mine ? (mine.km === 0 ? translateUiText(': spot on!') : translateUiText(`: ${mine.km.toLocaleString('en').replace(/,/g, ' ')} km away`)) : translateUiText('')}
         </p>
       ) : answered ? (
-        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
-        <Button disabled={busy || !pin} onClick={() => pin && submit({ type: 'pin', lat: pin[0], lng: pin[1] })}>Lock in</Button>
+        <Button disabled={busy || !pin} onClick={() => pin && submit({ type: 'pin', lat: pin[0], lng: pin[1] })}>{translateUiText("Lock in")}</Button>
       )}
       <ErrorText error={error} />
     </div>

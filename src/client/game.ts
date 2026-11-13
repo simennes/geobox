@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { io, type Socket } from 'socket.io-client';
 import type { ClientToServerEvents, MapViewport, PlayerAction, ServerToClientEvents } from '../shared/events';
 import type { PublicState, RoundView } from '../shared/types';
+import { setUiLanguage } from './i18n';
 
 export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({ transports: ['websocket'], autoConnect: false });
 
@@ -24,6 +25,7 @@ export function useGameState() {
 
   useEffect(() => {
     const onState = (next: PublicState) => {
+      setUiLanguage(next.settings.language ?? 'en');
       setClockOffset(next.serverNow - Date.now());
       setState(next);
     };

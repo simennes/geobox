@@ -6,6 +6,7 @@ import { createSeededRng } from './util';
 import { CAPITAL_NAMES, COUNTRIES, COUNTRY_NAMES } from './content/countries';
 import { CLUE_TOPICS } from './content/clues';
 import { letterChallengeMode } from './modes/listRace';
+import { updateSettings } from './rules';
 
 function createStartedGame(playerCount = 3): GameState {
   const state = createGame();
@@ -15,6 +16,17 @@ function createStartedGame(playerCount = 3): GameState {
 }
 
 describe('lobby', () => {
+  it('shares and validates the selected game language', () => {
+    const state = createGame();
+    expect(state.settings.language).toBe('en');
+    updateSettings(state, { language: 'nb' });
+    expect(toPublicState(state, 0).settings.language).toBe('nb');
+    updateSettings(state, { language: 'invalid' } as unknown as Partial<typeof state.settings>);
+    expect(state.settings.language).toBe('nb');
+    updateSettings(state, { language: 'en' });
+    expect(state.settings.language).toBe('en');
+  });
+
   it('rejects duplicate names and needs two players', () => {
     const state = createGame();
     addPlayer(state, { id: 'a', name: 'Kari', avatar: '' });
@@ -148,6 +160,24 @@ describe('public answer suggestions', () => {
 });
 
 describe('round flow', () => {
+  it('applies the selected language when starting and scoring a letter round', () => {
+    const state = createGame();
+    updateSettings(state, { language: 'nb' });
+    addPlayer(state, { id: 'p1', name: 'Next', avatar: 'fox' });
+    addPlayer(state, { id: 'p2', name: 'Player 2', avatar: 'cat' });
+    startGame(state, createSeededRng(42));
+    state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'fourLetters' };
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    const view = toPublicState(state, 0).round!.view;
+    if (view.kind !== 'typed') throw new Error('Expected a typed round');
+    expect(view.question).not.toContain('four letters');
+    act(state, view.turn.activePlayerId!, { type: 'answer', text: 'Kina' }, 1);
+    const answeredView = toPublicState(state, 1).round!.view;
+    if (answeredView.kind !== 'typed') throw new Error('Expected a typed round');
+    expect(answeredView.given).toEqual([expect.objectContaining({ label: 'Kina', flagCode: 'cn' })]);
+    expect(toPublicState(state, 1).players[0].name).toBe('Next');
+  });
+
   it('ends a round from the host, scores it, and rotates the picker', () => {
     const state = createStartedGame();
     const firstPicker = findPicker(state)!.id;

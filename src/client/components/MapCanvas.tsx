@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { geoContains, geoDistance, geoGraticule10, geoInterpolate, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity } from 'd3-zoom';
@@ -294,7 +295,7 @@ function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outline
     if (id && onTapRegion && (!selectableSet || selectableSet.has(id))) onTapRegion(id);
   };
 
-  if (!standard) return <div className={`flex aspect-[1000/760] items-center justify-center text-white/40 ${className}`}>Loading map…</div>;
+  if (!standard) return <div className={`flex aspect-[1000/760] items-center justify-center text-white/40 ${className}`}>{translateUiText("Loading map…")}</div>;
   return (
     <svg
       ref={svgRef}
@@ -327,7 +328,7 @@ function FlatMap({ region, fills = {}, selectable, pulsing = [], outlined = null
   }, [map, path, selectableSet]);
   const highlighted = useHighlightedFeatures(map?.features ?? [], fills, pulsing, outlined);
 
-  if (!map || !path) return <div className={`flex aspect-[2/1] items-center justify-center text-white/40 ${className}`}>Loading map…</div>;
+  if (!map || !path) return <div className={`flex aspect-[2/1] items-center justify-center text-white/40 ${className}`}>{translateUiText("Loading map…")}</div>;
   return (
     <svg
       viewBox={`0 0 ${MAP_WIDTH} ${map.height}`}

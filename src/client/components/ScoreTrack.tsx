@@ -1,3 +1,4 @@
+import { translateUiText } from '../i18n';
 import { Flag } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { Player } from '../../shared/types';
@@ -68,7 +69,7 @@ export function ScoreTrack({ players, targetScore, previousScores = {}, delay = 
               color: isFinish ? '#1c2128' : isMilestone ? color : 'rgba(255,255,255,0.25)',
             }}
           >
-            {square === 0 ? 'Start' : isFinish ? <Flag size={20} strokeWidth={2.5} /> : isMilestone ? square * pointsPerSquare : null}
+            {square === 0 ? translateUiText('Start') : isFinish ? <Flag size={20} strokeWidth={2.5} /> : isMilestone ? square * pointsPerSquare : null}
           </div>
         );
       })}
