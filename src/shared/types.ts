@@ -397,7 +397,20 @@ export interface PointlessView {
   } | null;
 }
 
-export type RoundView = RankingView | TypedAnswerView | PickView | HigherLowerView | GridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | MatchingView | WhereWhenView | PointlessView;
+export interface NameItView {
+  kind: 'nameIt';
+  question: string;
+  prompt: Prompt;
+  suggestions: string[] | null;
+  index: number;
+  total: number;
+  deadline: number | null;
+  answered: string[];
+  scores: Record<string, number>;
+  reveal: { answer: string; answers: Record<string, { text: string; correct: boolean }> } | null;
+}
+
+export type RoundView = RankingView | TypedAnswerView | NameItView | PickView | HigherLowerView | GridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | MatchingView | WhereWhenView | PointlessView;
 
 export interface PublicRound {
   number: number;

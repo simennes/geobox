@@ -2,6 +2,7 @@ import type { AnswerEntry } from '../../shared/answers';
 import type { CategoryId } from '../../shared/types';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, listCountryNames, type Country, type StatKey } from './countries';
 import { COUNTRY_SETS } from './sets';
+import { addNorwegianAnswerAliases } from './norwegian';
 
 export interface Top10Entry {
   id: string;
@@ -65,7 +66,7 @@ function parseEntries(text: string): Top10Entry[] {
 }
 
 function createList(id: string, title: string, category: CategoryId, question: string, text: string): Top10List {
-  const entries = parseEntries(text);
+  const entries = addNorwegianAnswerAliases(parseEntries(text), id);
   return { id, title, category, question, entries, universe: entries, suggestions: null };
 }
 

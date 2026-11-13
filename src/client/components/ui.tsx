@@ -97,8 +97,6 @@ export function Backdrop({ children }: { children: ReactNode }) {
     <div className="relative min-h-full bg-ink">
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="graticule absolute inset-0" />
-        <div className="glow -left-40 -top-40 h-[55vmax] w-[55vmax] bg-teal" />
-        <div className="glow -bottom-48 -right-40 h-[50vmax] w-[50vmax] bg-sky" style={{ animationDelay: '-12s' }} />
       </div>
       <div className="relative z-10 h-full">{children}</div>
     </div>

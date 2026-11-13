@@ -14,11 +14,12 @@ import {
 import { findImage } from '../content/images';
 import { LANDMARKS } from '../content/landmarks';
 import { PEOPLE, type Person, type PersonCategory } from '../content/people';
+import { addNorwegianAnswerAliases } from '../content/norwegian';
 import { MUNICIPALITY_COUNTIES, NORWEGIAN_COUNTIES, US_STATES } from '../content/places';
 import { SONG_NAME_TOPICS } from '../content/songs';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, isTurnPaused, recordTurnResult, toTurnView, type Turns } from '../turns';
 import { RuleError, shuffle, type Rng } from '../util';
+import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
 
 export interface NamePrompt {
   prompt: Prompt;
@@ -56,10 +57,10 @@ const LANDMARK_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
 
 const toCityId = (city: string) => city.toLowerCase();
 const LANDMARK_CITIES = [...new Set(LANDMARKS.filter((l) => l.city).map((l) => l.city))];
-const LANDMARK_CITY_ENTRIES: AnswerEntry[] = [
+const LANDMARK_CITY_ENTRIES: AnswerEntry[] = addNorwegianAnswerAliases([
   ...LANDMARK_CITIES.map((city) => ({ id: toCityId(city), names: [city] })),
   ...CAPITAL_ENTRIES.filter((e) => !LANDMARK_CITIES.some((city) => e.names.includes(city))).map((e) => ({ id: toCityId(e.names[0]), names: e.names })),
-];
+]);
 
 const LANDMARK_CITY_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
   const image = l.city ? findImage('landmarks', l.id) : null;
@@ -69,7 +70,7 @@ const LANDMARK_CITY_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
 const COUNTY_ENTRIES = NORWEGIAN_COUNTIES.map((names) => ({ id: names[0], names }));
 
 const MIN_PEOPLE_PER_TOPIC = 10;
-const PERSON_ENTRIES = addUniqueSurnames(PEOPLE.map((p) => ({ id: p.id, names: [p.name, ...p.altNames] })));
+const PERSON_ENTRIES = addUniqueSurnames(addNorwegianAnswerAliases(PEOPLE.map((p) => ({ id: p.id, names: [p.name, ...p.altNames] }))));
 const PERSON_CATEGORY_TITLES: Record<PersonCategory, string> = {
   leader: 'Leaders and rulers',
   science: 'Scientists',
@@ -223,63 +224,61 @@ export const NAME_TOPICS: NameTopic[] = [
 
 const TOPIC_BY_ID = new Map(NAME_TOPICS.map((t) => [t.id, t]));
 
-interface NameItRound {
-  topic: NameTopic;
-  turns: Turns;
-  prompts: NamePrompt[];
-  current: NamePrompt | null;
-}
+const QUESTIONS_PER_ROUND = 5;
 
-function drawNextPrompt(round: NameItRound): void {
-  round.current = round.prompts.pop() ?? null;
-  if (!round.current) endTurns(round.turns);
-}
+type NameItRound = SimultaneousRound<NamePrompt, { text: string; correct: boolean }> & { topic: NameTopic };
 
-function answerCurrent(round: NameItRound, text: string | null, now: number): void {
-  const current = round.current!;
-  const id = text === null ? null : matchAnswer(text, round.topic.universe);
-  const correct = id !== null && (id === current.answerId || !!current.acceptedIds?.includes(id));
-  const shown = text === null ? "Time's up" : correct ? current.answerLabel : `"${text}" is wrong`;
-  recordTurnResult(round.turns, correct, shown, now, correct ? undefined : current.answerLabel);
-  if (!isTurnPaused(round.turns)) drawNextPrompt(round);
+function scoreNameQuestion(round: SimultaneousRound<NamePrompt, { text: string; correct: boolean }>): void {
+  for (const [playerId, answer] of Object.entries(round.answers)) {
+    if (answer.correct) round.scores[playerId]++;
+  }
 }
 
 export const nameItMode: Mode<NameItRound> = {
   id: 'nameIt',
   name: 'Name it',
-  description: 'Take turns naming what you see. A wrong answer knocks you out.',
+  description: 'Everyone answers five shared questions. Each correct answer earns one point.',
   metricLabel: 'correct answers',
   topics: NAME_TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    const prompts = topic.buildPrompts(ctx.rng);
-    return { topic, turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), prompts, current: prompts.pop() ?? null };
+    const questions = topic.buildPrompts(ctx.rng).slice(0, QUESTIONS_PER_ROUND);
+    if (!questions.length) throw new RuleError('No questions available');
+    return { ...createSimultaneousRound<NamePrompt, { text: string; correct: boolean }>(questions, ctx), topic };
   },
   act(round, playerId, action, now) {
-    assertActivePlayer(round.turns, playerId);
     if (action.type !== 'answer' || typeof action.text !== 'string') throw new RuleError('Type an answer');
-    answerCurrent(round, action.text.slice(0, 100), now);
+    const question = round.questions[round.index];
+    const text = action.text.slice(0, 100).trim();
+    if (!text) throw new RuleError('Type an answer');
+    const id = matchAnswer(text, round.topic.universe);
+    const correct = id !== null && (id === question.answerId || !!question.acceptedIds?.includes(id));
+    recordSimultaneousAnswer(round, playerId, { text, correct }, now, scoreNameQuestion);
   },
-  timeout(round, now) {
-    if (endTurnPause(round.turns, now)) {
-      if (!round.turns.over) drawNextPrompt(round);
-    } else if (round.current) answerCurrent(round, null, now);
+  timeout: (round, now) => advanceSimultaneousRound(round, now, scoreNameQuestion),
+  advance: advanceAfterReveal,
+  deadline: (round) => round.deadline,
+  isFinished: (round) => round.stage === 'done',
+  finish(round) {
+    round.stage = 'done';
+    round.deadline = null;
   },
-  deadline: (round) => round.turns.deadline,
-  isFinished: (round) => round.turns.over,
-  finish: (round) => endTurns(round.turns),
-  addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
-  metrics: (round) => round.turns.correct,
+  addPlayer: addScoredPlayer,
+  metrics: (round) => round.scores,
   view(round) {
+    const question = round.questions[round.index];
     return {
-      kind: 'typed',
-      turn: toTurnView(round.turns),
+      kind: 'nameIt',
       question: round.topic.question,
-      prompt: round.current?.prompt ?? null,
+      prompt: question.prompt,
       suggestions: round.topic.suggestions,
-      given: [],
-      total: null,
+      index: round.index,
+      total: round.questions.length,
+      deadline: round.deadline,
+      answered: Object.keys(round.answers),
+      scores: round.scores,
+      reveal: round.stage === 'answer' ? null : { answer: question.answerLabel, answers: round.answers },
     };
   },
 };

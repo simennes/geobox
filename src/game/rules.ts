@@ -2,6 +2,7 @@ import type { PlayerAction, TopicCatalogMode } from '../shared/events';
 import { AVATARS } from '../shared/avatars';
 import { CATEGORIES, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
 import { BOT_NAMES } from './bots';
+import { COUNTRIES, COUNTRY_NAMES } from './content/countries';
 import type { Highlight, Mode, ModeTopic } from './mode';
 import { MODE_BY_ID, MODES } from './modes';
 import { isTurnPaused, type Turns } from './turns';
@@ -453,6 +454,10 @@ export function findActivePlayerId(state: GameState): string | null {
 
 export function toPublicState(state: GameState, now: number): PublicState {
   const round = state.round;
+  const view = round && state.phase === 'round' ? round.mode.view(round.data) : undefined;
+  const publicView = view && 'suggestions' in view
+    ? { ...view, suggestions: view.suggestions === COUNTRY_NAMES ? [...new Set(COUNTRIES.flatMap((country) => [country.name, country.nameNb]).filter(Boolean))] : [] }
+    : view;
   return {
     phase: state.phase,
     players: state.players,
@@ -462,7 +467,7 @@ export function toPublicState(state: GameState, now: number): PublicState {
     pickerId: state.phase === 'board' ? (findPicker(state)?.id ?? null) : null,
     round:
       round && state.phase === 'round'
-        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, double: !!round.tile.double, turnSeconds: round.turnSeconds, view: round.mode.view(round.data) }
+        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, double: !!round.tile.double, turnSeconds: round.turnSeconds, view: publicView! }
         : null,
     lastResult: state.lastResult,
     winnerIds: state.winnerIds,

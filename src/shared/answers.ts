@@ -116,9 +116,9 @@ export function addUniqueSurnames<T extends AnswerEntry>(entries: T[]): T[] {
 }
 
 /** Display names whose words start with the typed text, best matches first. */
-export function suggestAnswers(text: string, names: string[], limit = 5): string[] {
+export function suggestAnswers(text: string, names: string[], limit = 5, minimumLetters = MIN_AUTOCOMPLETE_LETTERS): string[] {
   const input = normalizeAnswer(text);
-  if (input.length < MIN_AUTOCOMPLETE_LETTERS) return [];
+  if (!input || (text.match(/\p{L}/gu)?.length ?? 0) < minimumLetters) return [];
   const starts: string[] = [];
   const wordStarts: string[] = [];
   for (const name of names) {

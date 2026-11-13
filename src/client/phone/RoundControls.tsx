@@ -9,6 +9,7 @@ import type {
   HigherLowerView,
   MapPinView,
   MapView,
+  NameItView,
   PickView,
   Player,
   PublicState,
@@ -22,6 +23,7 @@ import { sendAction, socket, useRemainingMs, vibrate } from '../game';
 import { CountryShape, describeMapMarks, MapCanvas, type MapTransform } from '../components/MapCanvas';
 import { RoadMap } from '../components/RoadMap';
 import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
+import { IdentificationPrompt } from '../components/RoundStage';
 import { BidControls, BlurControls, BuzzerControls, HotColdControls } from './ExtraModeControls';
 import { MatchingControls, PointlessControls, Top10Controls, WhereWhenControls } from './TriviaControls';
 
@@ -40,7 +42,10 @@ export function RoundControls(props: ControlProps) {
       body = <TurnGate turn={view.turn} {...props}><RankingControls view={view} /></TurnGate>;
       break;
     case 'typed':
-      body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} /></TurnGate>;
+      body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} minimumLetters={round.modeId === 'letterChallenge' ? 3 : 2} /></TurnGate>;
+      break;
+    case 'nameIt':
+      body = <NameItControls key={`${round.number}-${view.index}`} view={view} {...props} />;
       break;
     case 'pick':
       body = <TurnGate turn={view.turn} {...props}><PickControls view={view} /></TurnGate>;
@@ -220,10 +225,10 @@ function RankingControls({ view }: { view: RankingView }) {
 }
 
 /** Text input that streams what is typed to the TV and suggests names. */
-export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type your answer' }: { suggestions: string[] | null; onSubmit: (text: string) => void; busy: boolean; placeholder?: string }) {
+export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type your answer', minimumLetters = 2, streamDraft = true }: { suggestions: string[] | null; onSubmit: (text: string) => void; busy: boolean; placeholder?: string; minimumLetters?: number; streamDraft?: boolean }) {
   const [text, setText] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
-  const matches = suggestions ? suggestAnswers(text, suggestions) : [];
+  const matches = suggestions ? suggestAnswers(text, suggestions, 5, minimumLetters) : [];
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -231,7 +236,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
 
   const change = (next: string) => {
     setText(next);
-    socket.emit('player:draft', next);
+    if (streamDraft) socket.emit('player:draft', next);
   };
   const send = (value: string) => {
     if (!value.trim()) return;
@@ -273,7 +278,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
   );
 }
 
-function TypedControls({ view }: { view: TypedAnswerView }) {
+function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimumLetters: number }) {
   const { busy, error, submit } = useSubmit();
   return (
     <div className="flex flex-col gap-3">
@@ -287,7 +292,7 @@ function TypedControls({ view }: { view: TypedAnswerView }) {
           {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
         </div>
       )}
-      <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
+      <AnswerInput suggestions={view.suggestions} minimumLetters={minimumLetters} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
       <ErrorText error={error} />
     </div>
   );
@@ -408,6 +413,37 @@ export function SimultaneousTimer({ deadline, revealing, clockOffset, state }: {
   const remaining = useRemainingMs(deadline, clockOffset);
   if (deadline === null || revealing) return null;
   return <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />;
+}
+
+function NameItControls({ view, me, state, clockOffset }: ControlProps & { view: NameItView }) {
+  const { busy, error, submit } = useSubmit();
+  const answered = view.answered.includes(me.id);
+  const mine = view.reveal?.answers[me.id];
+  useEffect(() => {
+    if (mine) vibrate(mine.correct ? 40 : [60, 60, 60]);
+  }, [view.reveal]);
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-white/50">Question {view.index + 1} / {view.total}</span>
+        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
+      </div>
+      <p className="text-center text-white/70">{view.question}</p>
+      <IdentificationPrompt prompt={view.prompt} compact silent />
+      {view.reveal ? (
+        <>
+          <div className="break-words text-center text-3xl font-extrabold text-amber">{view.reveal.answer}</div>
+          <p className={`text-center font-bold ${mine?.correct ? 'text-teal' : 'text-coral'}`}>{mine?.correct ? 'Correct!' : mine ? 'Wrong' : 'No answer'}</p>
+          {mine && <p className="break-words text-center text-white/60">{mine.text}</p>}
+        </>
+      ) : answered ? (
+        <p className="text-center text-teal">Locked in. Waiting for the others.</p>
+      ) : (
+        <AnswerInput suggestions={view.suggestions} streamDraft={false} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
+      )}
+      <ErrorText error={error} />
+    </div>
+  );
 }
 
 function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: QuizView }) {

@@ -13,6 +13,8 @@ export function chooseRandomAction(view: RoundView, rng: Rng): PlayerAction | nu
       return { type: 'place', slot: Math.floor(rng() * (view.line.length + 1)) };
     case 'typed':
       return { type: 'answer', text: pick(view.suggestions ?? COUNTRY_NAMES) };
+    case 'nameIt':
+      return view.reveal ? null : { type: 'answer', text: pick(view.suggestions?.length ? view.suggestions : COUNTRY_NAMES) };
     case 'pick': {
       const open = view.options.map((o, i) => (o.state === 'open' ? i : -1)).filter((i) => i >= 0);
       return open.length ? { type: 'pick', index: pick(open) } : null;
@@ -67,6 +69,7 @@ function listAllActingPlayerIds(view: RoundView, playerIds: string[]): string[] 
     return view.stage === 'open' ? playerIds.filter((p) => !view.lockedOut.includes(p)) : [];
   }
   if (view.kind === 'blur' && view.reveal) return [];
+  if (view.kind === 'nameIt' && view.reveal) return [];
   if ('turn' in view) return view.turn.activePlayerId && !view.turn.paused ? [view.turn.activePlayerId] : [];
   return playerIds.filter((p) => !view.answered.includes(p));
 }

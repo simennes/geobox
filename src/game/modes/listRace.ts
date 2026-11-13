@@ -140,7 +140,7 @@ export const LETTER_TOPICS: ListTopic[] = [
         question: `Name countries starting with ${letter.toUpperCase()}`,
         answers: COUNTRY_ENTRIES.filter((e) => startsWith(e.names[0], letter)),
         universe: COUNTRY_ENTRIES,
-        suggestions: null,
+        suggestions: COUNTRY_NAMES,
         flagCodes: true,
       };
     },

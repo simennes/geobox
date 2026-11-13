@@ -2,6 +2,7 @@ import type { AnswerEntry } from '../../shared/answers';
 import type { CategoryId } from '../../shared/types';
 import type { BlurPicture, BlurTopic } from '../modes/blurReveal';
 import { COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES } from './countries';
+import { addNorwegianAnswerAliases } from './norwegian';
 
 const CLUES_PER_ITEM = 5;
 
@@ -19,7 +20,7 @@ function parseClueItems(text: string): { names: string[]; clues: string[] }[] {
 
 function createClueTopic(id: string, title: string, category: CategoryId, question: string, text: string): BlurTopic {
   const items = parseClueItems(text);
-  const universe: AnswerEntry[] = items.map((item) => ({ id: item.names[0], names: item.names }));
+  const universe: AnswerEntry[] = addNorwegianAnswerAliases(items.map((item) => ({ id: item.names[0], names: item.names })), id);
   const pictures: BlurPicture[] = items.map((item) => ({ image: null, flagCode: null, clues: item.clues, answerId: item.names[0], answerLabel: item.names[0] }));
   return { id, title, category, question, universe, suggestions: items.map((item) => item.names[0]), pictures };
 }

@@ -16,8 +16,59 @@ import { cleanSongTitle, findLeadArtist, listArtists, SONG_NAME_TOPICS, SONG_TIM
 import { WIKIDATA_CLOSEST_TOPICS, WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LISTS } from './content/wikidata';
 import { matchAnswer } from '../shared/answers';
 import { createSeededRng, RuleError } from './util';
+import { nameItMode } from './modes/nameIt';
 
 const PLAYERS = ['p1', 'p2', 'p3'];
+
+describe('shared identification questions', () => {
+  it('lets everyone answer the same flag and keeps answers private until reveal', () => {
+    const round = nameItMode.start('flags', { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+    expect(round.questions).toHaveLength(5);
+    const question = round.questions[0];
+    const country = COUNTRY_BY_CODE.get(question.answerId)!;
+    nameItMode.act(round, 'p2', { type: 'answer', text: country.nameNb }, 1);
+    const pending = nameItMode.view(round);
+    expect(pending.kind === 'nameIt' && pending.reveal).toBeNull();
+    expect(pending.kind === 'nameIt' && pending.answered).toEqual(['p2']);
+    expect(nameItMode.metrics(round)).toEqual({ p1: 0, p2: 0, p3: 0 });
+    expect(() => nameItMode.act(round, 'p2', { type: 'answer', text: country.name }, 2)).toThrow('already answered');
+    nameItMode.act(round, 'p1', { type: 'answer', text: 'not a country' }, 3);
+    nameItMode.act(round, 'p3', { type: 'answer', text: country.name }, 4);
+    expect(nameItMode.metrics(round)).toEqual({ p1: 0, p2: 1, p3: 1 });
+    const revealed = nameItMode.view(round);
+    expect(revealed.kind === 'nameIt' && revealed.reveal?.answer).toBe(country.name);
+    expect(listActingPlayerIds(revealed, PLAYERS)).toEqual([]);
+    nameItMode.advance!(round, 5);
+    expect(round.index).toBe(1);
+    expect(round.answers).toEqual({});
+    expect(listActingPlayerIds(nameItMode.view(round), PLAYERS)).toEqual(PLAYERS);
+  });
+
+  it('plays five shared questions with timeouts and no elimination', () => {
+    const round = nameItMode.start('flags', { playerIds: PLAYERS, rng: createSeededRng(2), now: 0, turnSeconds: 30 });
+    for (let index = 0; index < 5; index++) {
+      const country = COUNTRY_BY_CODE.get(round.questions[index].answerId)!;
+      nameItMode.act(round, 'p1', { type: 'answer', text: country.name }, index * 40_000 + 1);
+      nameItMode.timeout(round, index * 40_000 + 30_000);
+      expect(round.stage).toBe('reveal');
+      expect(round.scores.p1).toBe(index + 1);
+      expect(round.scores.p2).toBe(0);
+      nameItMode.advance!(round, (index + 1) * 40_000);
+    }
+    expect(nameItMode.isFinished(round)).toBe(true);
+    expect(round.scores).toEqual({ p1: 5, p2: 0, p3: 0 });
+  });
+
+  it('uses the shared-question flow for song identification too', () => {
+    const topic = SONG_NAME_TOPICS[0];
+    const round = nameItMode.start(topic.id, { playerIds: PLAYERS, rng: createSeededRng(3), now: 0, turnSeconds: 30 });
+    expect(round.questions).toHaveLength(5);
+    expect(round.questions[0].prompt.audioId).toBeTruthy();
+    const answer = topic.universe.find((entry) => entry.id === round.questions[0].answerId)!.names[0];
+    for (const playerId of PLAYERS) nameItMode.act(round, playerId, { type: 'answer', text: answer }, 1);
+    expect(round.scores).toEqual({ p1: 1, p2: 1, p3: 1 });
+  });
+});
 
 function playRandomRound(mode: Mode, topicId: string, seed: number): Record<string, number> {
   const rng = createSeededRng(seed);

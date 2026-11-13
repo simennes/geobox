@@ -3,6 +3,9 @@ import { act, addPlayer, advanceRound, backToLobby, continueGame, createGame, en
 import { CLOSEST_TOPICS } from './content/quizzes';
 import { MODE_BY_ID } from './modes';
 import { createSeededRng } from './util';
+import { CAPITAL_NAMES, COUNTRIES, COUNTRY_NAMES } from './content/countries';
+import { CLUE_TOPICS } from './content/clues';
+import { letterChallengeMode } from './modes/listRace';
 
 function createStartedGame(playerCount = 3): GameState {
   const state = createGame();
@@ -96,6 +99,54 @@ describe('scoring', () => {
   });
 });
 
+describe('public answer suggestions', () => {
+  function createCountrySuggestionRound(): GameState {
+    const state = createStartedGame();
+    state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'countryLetter' };
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    return state;
+  }
+
+  it.each([
+    ['capitals', CAPITAL_NAMES],
+    ['people', ['Albert Einstein', 'Marie Curie']],
+    ['food', CLUE_TOPICS.find((topic) => topic.id === 'food')!.suggestions],
+    ['species', ['Lion', 'Tiger', 'Snow leopard']],
+    ['mixed', [...COUNTRY_NAMES, 'Athens']],
+    ['disabled', null],
+  ])('does not publish %s suggestions', (_name, suggestions) => {
+    const state = createCountrySuggestionRound();
+    const originalMode = state.round!.mode;
+    state.round!.mode = { ...originalMode, view: (data) => {
+      const rawView = originalMode.view(data);
+      if (rawView.kind !== 'typed') throw new Error('Expected a typed round');
+      return { ...rawView, suggestions };
+    } };
+    const view = toPublicState(state, 0).round!.view;
+    expect('suggestions' in view && view.suggestions).toEqual([]);
+    const internalView = state.round!.mode.view(state.round!.data);
+    expect('suggestions' in internalView && internalView.suggestions).toBe(suggestions);
+  });
+
+  it('publishes the full English and Norwegian country dictionary without changing the internal view', () => {
+    const state = createCountrySuggestionRound();
+    const originalMode = state.round!.mode;
+    state.round!.mode = { ...originalMode, view: (data) => ({ ...originalMode.view(data), suggestions: COUNTRY_NAMES }) };
+    const view = toPublicState(state, 0).round!.view;
+    expect('suggestions' in view && view.suggestions).toEqual([...new Set(COUNTRIES.flatMap((country) => [country.name, country.nameNb]).filter(Boolean))]);
+    const internalView = state.round!.mode.view(state.round!.data);
+    expect('suggestions' in internalView && internalView.suggestions).toBe(COUNTRY_NAMES);
+  });
+
+  it('offers every country, not just valid answers, in country-by-letter rounds', () => {
+    const state = createStartedGame();
+    const data = letterChallengeMode.start('countryLetter', { playerIds: state.players.map((player) => player.id), turnSeconds: 30, rng: createSeededRng(1), now: 0 });
+    const view = letterChallengeMode.view(data);
+    expect('suggestions' in view && view.suggestions).toBe(COUNTRY_NAMES);
+    expect(view.kind === 'typed' && view.total).toBeLessThan(COUNTRY_NAMES.length);
+  });
+});
+
 describe('round flow', () => {
   it('ends a round from the host, scores it, and rotates the picker', () => {
     const state = createStartedGame();
@@ -178,22 +229,22 @@ describe('host', () => {
     const state = createStartedGame();
     Object.assign(state.board[0], { modeId: 'nameIt', topicId: MODE_BY_ID.get('nameIt')!.topics[0].id });
     pickTile(state, null, state.board[0].id, Math.random, 0);
-    const active = findActivePlayerIdFromView(state);
-    act(state, active, { type: 'answer', text: 'zzzz not an answer' }, 0);
-    const paused = toPublicState(state, 0).round!.view as { turn: { paused: boolean; deadline: number | null } };
-    expect(paused.turn.paused).toBe(true);
-    expect(paused.turn.deadline).toBeNull();
+    for (const player of state.players) act(state, player.id, { type: 'answer', text: 'zzzz not an answer' }, 0);
+    const paused = toPublicState(state, 0).round!.view;
+    if (paused.kind !== 'nameIt') throw new Error('Expected shared identification');
+    expect(paused.reveal?.answer).toBeTruthy();
+    expect(paused.reveal?.answers.p1.correct).toBe(false);
+    expect(paused.deadline).toBeNull();
     expect(handleDeadline(state, 1e12)).toBe(false);
     advanceRound(state, 10);
-    const resumed = toPublicState(state, 10).round!.view as { turn: { paused: boolean; activePlayerId: string | null } };
-    expect(resumed.turn.paused).toBe(false);
-    expect(resumed.turn.activePlayerId).not.toBe(active);
+    const resumed = toPublicState(state, 10).round!.view;
+    if (resumed.kind !== 'nameIt') throw new Error('Expected shared identification');
+    expect(resumed.reveal).toBeNull();
+    expect(resumed.index).toBe(1);
+    expect(resumed.answered).toEqual([]);
+    expect(resumed.deadline).toBe(30_010);
   });
 });
-
-function findActivePlayerIdFromView(state: GameState): string {
-  return (toPublicState(state, 0).round!.view as { turn: { activePlayerId: string } }).turn.activePlayerId;
-}
 
 function playClosestRound(state: GameState, double: boolean): void {
   const topic = CLOSEST_TOPICS[0];

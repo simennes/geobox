@@ -1,5 +1,6 @@
 import { normalizeAnswer, type AnswerEntry } from '../../shared/answers';
 import rawCountries from '../../content/countries.json';
+import { addNorwegianAnswerAliases } from './norwegian';
 
 export type StatKey =
   | 'area'
@@ -84,7 +85,7 @@ const EXTRA_CAPITAL_NAMES: Record<string, string[]> = {
 };
 
 export function listCountryNames(country: Country): string[] {
-  return [country.name, ...country.altNames, ...(EXTRA_COUNTRY_NAMES[country.code] ?? [])];
+  return [country.name, country.nameNb, ...country.altNames, ...(EXTRA_COUNTRY_NAMES[country.code] ?? [])].filter(Boolean);
 }
 
 export function toCountryEntry(country: Country): AnswerEntry {
@@ -92,7 +93,7 @@ export function toCountryEntry(country: Country): AnswerEntry {
 }
 
 export function toCapitalEntry(country: Country): AnswerEntry {
-  return { id: country.code, names: [country.capital ?? '', ...country.capitalAltNames, ...(EXTRA_CAPITAL_NAMES[country.code] ?? [])] };
+  return addNorwegianAnswerAliases([{ id: country.code, names: [country.capital ?? '', ...country.capitalAltNames, ...(EXTRA_CAPITAL_NAMES[country.code] ?? [])] }])[0];
 }
 
 export const COUNTRY_ENTRIES = COUNTRIES.map(toCountryEntry);

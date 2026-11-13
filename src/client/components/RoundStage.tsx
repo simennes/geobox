@@ -6,9 +6,11 @@ import type {
   HigherLowerView,
   MapPinView,
   MapView,
+  NameItView,
   PickView,
   Player,
   PublicRound,
+  Prompt,
   QuizView,
   RankingView,
   TurnEvent,
@@ -39,6 +41,8 @@ export function RoundStage({ round, ...props }: StageProps & { round: PublicRoun
       return <RankingStage view={view} {...props} />;
     case 'typed':
       return <TypedStage view={view} {...props} />;
+    case 'nameIt':
+      return <NameItStage view={view} {...props} />;
     case 'pick':
       return <PickStage view={view} {...props} />;
     case 'higherLower':
@@ -314,6 +318,47 @@ function TypedStage({ view, ...props }: StageProps & { view: TypedAnswerView }) 
         </div>
       )}
     </TurnLayout>
+  );
+}
+
+export function IdentificationPrompt({ prompt, compact = false, silent = false, playKey }: { prompt: Prompt; compact?: boolean; silent?: boolean; playKey?: string }) {
+  return (
+    <div className="flex max-w-full flex-col items-center gap-3">
+      {prompt.audioId && !silent && <SongAudio audioId={prompt.audioId} playKey={playKey ?? prompt.audioId} />}
+      {prompt.flagCode && <Flag code={prompt.flagCode} className={compact ? 'h-20 max-w-full' : 'h-48 max-w-full'} />}
+      {prompt.shapeCode && <CountryShape code={prompt.shapeCode} size={compact ? 160 : 300} />}
+      {prompt.image && (
+        <figure className="flex max-w-full flex-col items-center gap-1">
+          <img src={prompt.image.url} alt="" className={`${compact ? 'max-h-[24vh]' : 'max-h-[34vh]'} max-w-full rounded-lg object-contain`} />
+          <figcaption className="text-center text-xs text-white/40">{prompt.image.credit}</figcaption>
+        </figure>
+      )}
+      {prompt.text && <div className={`${compact ? 'text-2xl' : 'text-4xl'} max-w-full break-words text-center font-extrabold`}>{prompt.text}</div>}
+    </div>
+  );
+}
+
+function NameItStage({ view, ...props }: StageProps & { view: NameItView }) {
+  return (
+    <StageLayout question={view.question} top={<SimultaneousHeader {...view} revealing={!!view.reveal} {...props} />}>
+      <IdentificationPrompt key={view.index} prompt={view.prompt} playKey={String(view.index)} />
+      {view.reveal && (
+        <>
+          <div className="max-w-full break-words text-center text-4xl font-extrabold text-amber">{view.reveal.answer}</div>
+          <div className="flex w-full max-w-3xl flex-col divide-y divide-white/10">
+            {props.players.filter((player) => player.id in view.scores).map((player) => {
+              const answer = view.reveal!.answers[player.id];
+              return (
+                <div key={player.id} className="flex items-center justify-between gap-4 py-2">
+                  <PlayerName player={player} />
+                  <span className={`min-w-0 break-words text-right font-bold ${answer?.correct ? 'text-teal' : 'text-coral'}`}>{answer?.text ?? 'No answer'}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </StageLayout>
   );
 }
 

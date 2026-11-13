@@ -3,6 +3,7 @@ import type { CategoryId } from '../../shared/types';
 import { COUNTRIES, COUNTRIES_WITH_CAPITAL, listCountryNames, normalizeLetter, speaksLanguage, toCapitalEntry, type Country, type StatKey } from './countries';
 import { US_STATES } from './places';
 import { COUNTRY_SETS } from './sets';
+import { addNorwegianAnswerAliases } from './norwegian';
 
 export interface PointlessAnswer extends AnswerEntry {
   /** English Wikipedia titles to try in order; the first real article is used for page views. */
@@ -36,7 +37,7 @@ function createQuestion(id: string, prompt: string, suffixes: string[], text: st
       const names = namePart.split(';').map((s) => s.trim());
       return { id: names[0], names, titles: title ? [title] : [...suffixes.map((s) => names[0] + s), names[0]] };
     });
-  return { id, prompt, answers };
+  return { id, prompt, answers: addNorwegianAnswerAliases(answers, id) };
 }
 
 function acceptUniqueSurnames(question: PointlessQuestion): PointlessQuestion {
