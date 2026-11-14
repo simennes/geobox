@@ -87,6 +87,26 @@ describe('country data', () => {
 });
 
 describe('Norwegian typed answers', () => {
+  it.each([
+    ['US states by letter', 'Amerikanske stater etter bokstav'],
+    ['Capitals by letter', 'Hovedsteder etter bokstav'],
+    ['New board', 'Nytt brett'],
+    ['Sport and power', 'Sport og makt'],
+    ['Power', 'Makt'],
+    ['Play', 'Spill'],
+    ['Capitals', 'Hovedsteder'],
+    ['World', 'Verden'],
+    ['Hard flags', 'Vanskelige flagg'],
+    ['Norwegian municipality populations', 'Folketall i norske kommuner'],
+    ['Name the artist: 1970s', 'Hvem er artisten? 1970-tallet'],
+    ['In the G20', 'Medlem av G20'],
+    ['English is official', 'Engelsk er offisielt språk'],
+    ['Starts with G', 'Begynner med G'],
+  ])('uses reviewed game terminology for %s', (source, expected) => {
+    expect(translateGameText(source, 'nb')).toBe(expected);
+    expect(translateGameText(source, 'en')).toBe(source);
+  });
+
   it('translates display text without changing player names, IDs or submitted answers', () => {
     const original = { modeId: 'nameIt', players: [{ id: 'Next', name: 'Next' }], question: 'Which country has this flag?', reveal: { answer: 'Next', answers: { player: { text: 'Next', correct: false } } } };
     const localized = translatePublicGame(original, 'nb');
@@ -100,6 +120,13 @@ describe('Norwegian typed answers', () => {
     expect(translateGameText('Start game', 'en')).toBe('Start game');
   });
 
+  it('translates results units without changing scores', () => {
+    const original = { metricLabel: 'squares claimed', entries: [{ playerId: 'Next', metric: 3, points: 5 }] };
+    const translated = translatePublicGame(original, 'nb');
+    expect(translated.metricLabel).toBe('ruter fylt');
+    expect(translated.entries).toEqual(original.entries);
+  });
+
   it('keeps song names and artist credits unchanged while translating music questions', () => {
     const original = { kind: 'nameIt', question: 'What is this song called?', prompt: { text: '', audioId: '123' }, reveal: { answer: 'Hello – Adele', answers: { player: { text: 'Hello', correct: true } } } };
     const localized = translatePublicGame(original, 'nb');
@@ -109,6 +136,8 @@ describe('Norwegian typed answers', () => {
   });
 
   it('translates variable text while keeping the inserted values intact', () => {
+    expect(translateGameText('Fill the grid · 9 turns each', 'nb')).toBe('Fyll rutenettet · 9 turer hver');
+    expect(translateGameText('Fill the grid · 1 turn each', 'nb')).toBe('Fyll rutenettet · 1 tur hver');
     expect(translateGameText('Geobox', 'nb')).toBe('Geobox');
     expect(translateGameText('Fox', 'nb')).toBe('Rev');
     expect(translateGameText('Question 2 / 5', 'nb')).toBe('Spørsmål 2 / 5');

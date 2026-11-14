@@ -1,4 +1,5 @@
 import { matchAnswer } from '../../shared/answers';
+import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, speaksLanguage, type Country, type StatKey } from '../content/countries';
 import { COUNTRY_SET_BY_ID } from '../content/sets';
 import type { Mode } from '../mode';
@@ -14,7 +15,7 @@ interface Condition {
   label: string;
   /** Conditions in one group are never crossed with each other, so every grid mixes kinds of clues. */
   group: string;
-  test: (c: Country) => boolean;
+  test: (c: Country, language: GameLanguage) => boolean;
 }
 
 const inSet = (id: string, label: string, group: string): Condition => {
@@ -27,7 +28,7 @@ const subregion = (name: string): Condition => ({ label: name, group: 'subregion
 const startsWith = (letter: string): Condition => ({
   label: `Starts with ${letter}`,
   group: 'firstLetter',
-  test: (c) => c.name.startsWith(letter),
+  test: (c, language) => translateGameText(c.name, language).startsWith(letter),
 });
 const official = (language: string): Condition => ({
   label: `${language} is official`,
@@ -64,9 +65,9 @@ const CONDITIONS: Condition[] = [
   inSet('driveLeft', 'Drives on the left', 'driving'),
   ...['English', 'French', 'Spanish', 'Arabic', 'Portuguese'].map(official),
   ...['A', 'B', 'C', 'G', 'M', 'N', 'S', 'T'].map(startsWith),
-  { label: 'Name ends in "-ia"', group: 'nameShape', test: (c) => c.name.endsWith('ia') },
-  { label: 'Name has 6 letters or fewer', group: 'nameShape', test: (c) => c.name.replace(/[^A-Za-z]/g, '').length <= 6 },
-  { label: 'Name has two or more words', group: 'nameShape', test: (c) => c.name.trim().includes(' ') },
+  { label: 'Name ends in "-ia"', group: 'nameShape', test: (c, language) => translateGameText(c.name, language).endsWith('ia') },
+  { label: 'Name has 6 letters or fewer', group: 'nameShape', test: (c, language) => translateGameText(c.name, language).replace(/[^\p{L}]/gu, '').length <= 6 },
+  { label: 'Name has two or more words', group: 'nameShape', test: (c, language) => translateGameText(c.name, language).trim().includes(' ') },
   stat('lifeExpectancy', 'Life expectancy over 80', 'living', (v) => v > 80),
   stat('lifeExpectancy', 'Life expectancy under 65', 'living', (v) => v < 65),
   stat('medianAge', 'Median age over 40', 'living', (v) => v > 40),
@@ -117,6 +118,7 @@ const GRID_TOPICS: GridTopic[] = [
 ];
 
 interface GridRound {
+  language: GameLanguage;
   turns: Turns;
   size: number;
   scope: GridTopic['scope'];
@@ -140,7 +142,7 @@ function pickConditionsFromDistinctGroups(conditions: Condition[], count: number
   return picked;
 }
 
-export function buildGrid(topic: GridTopic, size: number, rng: Rng): { rows: Condition[]; columns: Condition[] } | null {
+export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: GameLanguage = 'en'): { rows: Condition[]; columns: Condition[] } | null {
   const countries = topic.scope ? COUNTRIES.filter(topic.scope.test) : COUNTRIES;
   const themeLabels = new Set(topic.theme.map((c) => c.label));
   const pool = CONDITIONS.filter((c) => !themeLabels.has(c.label) && !(topic.scope && c.group === 'continent'));
@@ -148,7 +150,7 @@ export function buildGrid(topic: GridTopic, size: number, rng: Rng): { rows: Con
   const listMatches = (condition: Condition) => {
     let codes = matchesByLabel.get(condition.label);
     if (!codes) {
-      codes = new Set(countries.filter(condition.test).map((c) => c.code));
+      codes = new Set(countries.filter((country) => condition.test(country, language)).map((c) => c.code));
       matchesByLabel.set(condition.label, codes);
     }
     return codes;
@@ -184,7 +186,7 @@ export function findExampleAnswer(round: GridRound, cell: number): Country | und
   const row = round.rows[Math.floor(cell / round.size)];
   const column = round.columns[cell % round.size];
   return COUNTRIES.filter(
-    (c) => (!round.scope || round.scope.test(c)) && row.test(c) && column.test(c) && !round.cells.some((x) => x?.code === c.code),
+    (c) => (!round.scope || round.scope.test(c)) && row.test(c, round.language) && column.test(c, round.language) && !round.cells.some((x) => x?.code === c.code),
   ).sort((a, b) => population(b) - population(a))[0];
 }
 
@@ -197,7 +199,7 @@ function submitCell(round: GridRound, playerId: string, text: string | null, cel
   const row = round.rows[Math.floor(cell / round.size)];
   const column = round.columns[cell % round.size];
   const used = !!country && round.cells.some((c) => c?.code === country.code);
-  const correct = !!country && !used && row.test(country) && column.test(country);
+  const correct = !!country && !used && row.test(country, round.language) && column.test(country, round.language);
   if (correct) round.cells[cell] = { code: country.code, playerId };
   let shown = country?.name ?? `"${text}"`;
   if (text === null) shown = "Time's up";
@@ -227,10 +229,12 @@ export const gridMode: Mode<GridRound> = {
     const topic = GRID_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
     let size = ctx.playerIds.length >= LARGE_GRID_PLAYERS ? 4 : 3;
-    let grid = buildGrid(topic, size, ctx.rng);
-    if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng);
+    const language = ctx.language ?? 'en';
+    let grid = buildGrid(topic, size, ctx.rng, language);
+    if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng, language);
     if (!grid) throw new RuleError('Could not build a grid');
     return {
+      language,
       turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds),
       size,
       scope: topic.scope,

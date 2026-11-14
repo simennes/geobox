@@ -16,6 +16,20 @@ function createStartedGame(playerCount = 3): GameState {
 }
 
 describe('lobby', () => {
+  it('offers the same board modes and topics in Norwegian and English', () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const boards = (['en', 'nb'] as const).map((language) => {
+        const state = createGame();
+        updateSettings(state, { language });
+        addPlayer(state, { id: 'p1', name: 'Player 1', avatar: 'fox' });
+        addPlayer(state, { id: 'p2', name: 'Player 2', avatar: 'cat' });
+        startGame(state, createSeededRng(seed));
+        return toPublicState(state, 0).board.map((tile) => ({ modeId: tile.modeId, topicId: tile.topicId }));
+      });
+      expect(boards[1]).toEqual(boards[0]);
+    }
+  });
+
   it('shares and validates the selected game language', () => {
     const state = createGame();
     expect(state.settings.language).toBe('en');

@@ -329,12 +329,12 @@ function TopicPicker() {
         className={selectClass}
       >
         {modes.map((m) => (
-          <option key={m.id} value={m.id}>{m.name}</option>
+          <option key={m.id} value={m.id}>{translateUiText(m.name)}</option>
         ))}
       </select>
       <select value={topicId} onChange={(e) => setTopicId(e.target.value)} className={`${selectClass} max-w-64`}>
         {mode?.topics.map((t) => (
-          <option key={t.id} value={t.id}>{t.title}</option>
+          <option key={t.id} value={t.id}>{translateUiText(t.title)}</option>
         ))}
       </select>
       <Button disabled={!topicId} onClick={() => socket.emit('host:playTopic', { modeId, topicId })}>{translateUiText("Play")}</Button>

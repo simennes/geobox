@@ -29,7 +29,7 @@ export function TileCard({ tile, index, onPick, compact = false }: { tile: Tile;
         <Icon className="shrink-0" size={compact ? 12 : 20} strokeWidth={2.5} />
         {tile.modeName}
       </span>
-      <span className={`relative font-extrabold leading-tight hyphens-auto ${compact ? 'text-[13px] [overflow-wrap:anywhere]' : 'text-[clamp(1rem,2.2vw,1.875rem)]'}`} lang="en">
+      <span className={`relative font-extrabold leading-tight hyphens-auto ${compact ? 'text-[13px] [overflow-wrap:anywhere]' : 'text-[clamp(1rem,2.2vw,1.875rem)]'}`}>
         {tile.topicTitle}
       </span>
       {tile.double && !tile.used && (

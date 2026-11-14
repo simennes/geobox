@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { chooseRandomAction, listActingPlayerIds } from './bots';
 import type { Mode } from './mode';
 import { MODES } from './modes';
-import { findExampleAnswer } from './modes/grid';
+import { findExampleAnswer, gridMode } from './modes/grid';
 import { LETTER_TOPICS, LIST_TOPICS } from './modes/listRace';
 import { measureDistanceKm, measurePinErrorKm } from './modes/map';
-import { COUNTRY_BY_CODE } from './content/countries';
+import { COUNTRIES, COUNTRY_BY_CODE } from './content/countries';
 import { TOP10_LISTS } from './content/top10';
 import { WHERE_WHEN_TOPICS } from './content/whereWhen';
 import { scorePinYear } from './modes/whereWhen';
@@ -17,11 +17,32 @@ import { WIKIDATA_CLOSEST_TOPICS, WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LIST
 import { matchAnswer } from '../shared/answers';
 import { createSeededRng, RuleError } from './util';
 import { nameItMode } from './modes/nameIt';
-import { translateGameText } from '../shared/i18n';
+import { translateGameText, type GameLanguage } from '../shared/i18n';
+import norwegian from '../shared/nb.json';
 
 const PLAYERS = ['p1', 'p2', 'p3'];
 
 describe('Norwegian letter rules', () => {
+  it('uses Norwegian country spellings for grid name conditions', () => {
+    const checkedRules = new Set<string>();
+    for (let seed = 1; seed <= 20; seed++) {
+      const round = gridMode.start('letters', { playerIds: PLAYERS, rng: createSeededRng(seed), now: 0, turnSeconds: 30, language: 'nb' });
+      for (const condition of [...round.rows, ...round.columns]) {
+        if (!['firstLetter', 'nameShape'].includes(condition.group)) continue;
+        checkedRules.add(condition.group === 'firstLetter' ? 'firstLetter' : condition.label);
+        for (const country of COUNTRIES) {
+          const name = translateGameText(country.name, 'nb');
+          const expected = condition.group === 'firstLetter' ? name.startsWith(condition.label.at(-1)!)
+            : condition.label === 'Name ends in "-ia"' ? name.endsWith('ia')
+            : condition.label === 'Name has 6 letters or fewer' ? name.replace(/[^\p{L}]/gu, '').length <= 6
+            : name.trim().includes(' ');
+          expect(condition.test(country, round.language), `${condition.label}: ${name}`).toBe(expected);
+        }
+      }
+    }
+    expect(checkedRules.size).toBe(4);
+  });
+
   it('uses Norwegian initials without changing accepted answer IDs', () => {
     const topic = LETTER_TOPICS.find((entry) => entry.id === 'countryLetter')!;
     for (let seed = 1; seed <= 50; seed++) {
@@ -90,10 +111,10 @@ describe('shared identification questions', () => {
   });
 });
 
-function playRandomRound(mode: Mode, topicId: string, seed: number): Record<string, number> {
+function playRandomRound(mode: Mode, topicId: string, seed: number, language: GameLanguage = 'en'): Record<string, number> {
   const rng = createSeededRng(seed);
   let now = 1_000_000;
-  const round = mode.start(topicId, { playerIds: PLAYERS, rng, now, turnSeconds: 30 });
+  const round = mode.start(topicId, { playerIds: PLAYERS, rng, now, turnSeconds: 30, language });
   for (let step = 0; step < 2000 && !mode.isFinished(round); step++) {
     const view = mode.view(round);
     expect(() => JSON.stringify(view)).not.toThrow();
@@ -114,6 +135,20 @@ function playRandomRound(mode: Mode, topicId: string, seed: number): Record<stri
   expect(mode.isFinished(round)).toBe(true);
   return mode.metrics(round);
 }
+
+describe('Norwegian mode support', () => {
+  for (const mode of MODES) {
+    it(`plays every ${mode.id} topic in Norwegian`, () => {
+      expect(Object.hasOwn(norwegian, mode.name), mode.name).toBe(true);
+      expect(Object.hasOwn(norwegian, mode.description), mode.description).toBe(true);
+      expect(Object.hasOwn(norwegian, mode.metricLabel), mode.metricLabel).toBe(true);
+      for (const topic of mode.topics) {
+        expect(Object.hasOwn(norwegian, topic.title), `${mode.id}/${topic.id}: ${topic.title}`).toBe(true);
+        playRandomRound(mode, topic.id, 7919, 'nb');
+      }
+    });
+  }
+});
 
 describe('every mode and topic', () => {
   for (const mode of MODES) {

@@ -46,7 +46,7 @@ export function translateGameText(text: string, language: GameLanguage): string 
   return text.replace(trimmed, translated);
 }
 
-const DISPLAY_KEYS = new Set(['modeName', 'topicTitle', 'description', 'question', 'prompt', 'text', 'label', 'answer', 'explanation', 'lowLabel', 'highLabel', 'unit', 'title', 'detail', 'display']);
+const DISPLAY_KEYS = new Set(['modeName', 'topicTitle', 'description', 'metricLabel', 'question', 'prompt', 'text', 'label', 'answer', 'explanation', 'lowLabel', 'highLabel', 'unit', 'title', 'detail', 'display']);
 const DISPLAY_ARRAY_KEYS = new Set(['suggestions', 'rows', 'columns', 'left', 'right', 'missed']);
 
 export function translatePublicGame<T>(value: T, language: GameLanguage): T {

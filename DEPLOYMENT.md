@@ -34,7 +34,10 @@ rules. Player names, submitted answers and music titles keep their original text
 Translations are bundled locally; gameplay makes no translation-service calls.
 Run `npm run build:translations -- --check` to verify catalog coverage without
 network requests or file changes. `npm run build:translations` saves reviewed
-overrides and requests only missing strings from Google's translation endpoint.
+overrides locally and reports missing strings for review. It does not call an
+external service by default. `npm run build:translations -- --machine-translate`
+explicitly opts into Google's endpoint for draft translations; review those
+before publishing. Both languages offer the same registered modes and topics.
 
 ## Access and sessions
 
