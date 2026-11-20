@@ -6,6 +6,37 @@ import { setUiLanguage } from './i18n';
 
 export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({ transports: ['websocket'], autoConnect: false });
 
+const HOST_TOKEN_PREFIX = 'geobox.hostToken:';
+
+export function normalizeLobbyCode(code: string): string {
+  return code.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+export function loadHostToken(code: string): string | null {
+  return localStorage.getItem(HOST_TOKEN_PREFIX + code);
+}
+
+/** Creates a lobby and remembers this browser as its host. Returns the new lobby code. */
+export async function createLobby(): Promise<string> {
+  const response = await fetch('/api/lobbies', { method: 'POST' });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result.error ?? (response.status === 429 ? 'Too many lobbies created. Try again later.' : 'Could not create a lobby'));
+  localStorage.setItem(HOST_TOKEN_PREFIX + result.code, result.hostToken);
+  return result.code;
+}
+
+let currentLobby = '';
+
+export function getLobbyCode(): string {
+  return currentLobby;
+}
+
+export function connectToLobby(code: string, hostToken?: string | null): void {
+  currentLobby = code;
+  socket.auth = hostToken ? { lobby: code, hostToken } : { lobby: code };
+  socket.connect();
+}
+
 export const GAME_LENGTHS = [
   { label: 'Quick', targetScore: 15 },
   { label: 'Normal', targetScore: 30 },

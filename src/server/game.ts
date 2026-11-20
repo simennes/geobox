@@ -7,7 +7,6 @@ import type { ClientToServerEvents, MapViewport, PlayerAction, ServerToClientEve
 type GameIO = Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
 type GameSocket = Socket<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
 
-const LOOPBACK_ADDRESSES = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const MAX_TEXT_LENGTH = 100;
 const BOT_DELAY_MS = { min: 1200, max: 3500 };
 
@@ -74,13 +73,16 @@ export class GameServer {
   private timer: NodeJS.Timeout | undefined;
   private botTimer: NodeJS.Timeout | undefined;
 
-  constructor(private readonly io: GameIO, private readonly options = { hosted: false }) {
-    io.on('connection', (socket) => this.attachSocket(socket));
+  constructor(private readonly io: GameIO, private readonly room: string, private readonly options = { hosted: false }) {}
+
+  dispose(): void {
+    clearTimeout(this.timer);
+    clearTimeout(this.botTimer);
   }
 
   private broadcast(): void {
     const now = Date.now();
-    this.io.emit('state', rules.toPublicState(this.state, now));
+    this.io.to(this.room).emit('state', rules.toPublicState(this.state, now));
     this.scheduleDeadline(now);
     this.scheduleBotMove();
   }
@@ -154,7 +156,7 @@ export class GameServer {
     rules.addPlayerToRound(this.state, playerId);
   }
 
-  private attachSocket(socket: GameSocket): void {
+  attachSocket(socket: GameSocket): void {
     socket.emit('state', rules.toPublicState(this.state, Date.now()));
 
     // The laptop screen, or the phone of the player chosen as host.
@@ -165,11 +167,7 @@ export class GameServer {
 
     socket.on('host:hello', (ack) => {
       if (typeof ack !== 'function') return;
-      if (this.options.hosted ? !socket.data.isHost : !LOOPBACK_ADDRESSES.has(socket.handshake.address)) {
-        return ack({ ok: false, error: this.options.hosted ? 'Host sign-in required' : 'The host screen must be opened on this laptop at http://127.0.0.1' });
-      }
-      socket.data.isHost = true;
-      ack({ ok: true });
+      ack(socket.data.isHost ? { ok: true } : { ok: false, error: 'This lobby is hosted on another screen' });
     });
     socket.on('host:updateSettings', (patch, ack) => {
       if (!isHost()) {
@@ -278,14 +276,14 @@ export class GameServer {
     socket.on('player:draft', (text) => {
       const playerId = socket.data.playerId;
       if (!playerId || playerId !== rules.findActivePlayerId(this.state)) return;
-      this.io.emit('draft', { playerId, text: String(text ?? '').slice(0, MAX_TEXT_LENGTH) });
+      this.io.to(this.room).emit('draft', { playerId, text: String(text ?? '').slice(0, MAX_TEXT_LENGTH) });
     });
 
     socket.on('player:mapView', (input) => {
       const playerId = socket.data.playerId;
       const view = sanitizeMapViewport(input);
       if (!playerId || !view || playerId !== rules.findActivePlayerId(this.state)) return;
-      socket.broadcast.emit('mapView', { playerId, view });
+      socket.to(this.room).emit('mapView', { playerId, view });
     });
 
     socket.on('disconnect', () => {

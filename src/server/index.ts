@@ -3,17 +3,15 @@ import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import QRCode from 'qrcode';
 import { Server } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents, SocketData } from '../shared/events';
-import { GameServer } from './game';
-import { installHostedAccess, readHostedAccess, requireHostAccess } from './access';
+import { LobbyManager, readPublicOrigin } from './lobbies';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
 const production = process.env.NODE_ENV === 'production';
 const launchedByApp = !production && process.env.GEOBOX_LAUNCHER === '1';
-const hostedAccess = readHostedAccess(process.env);
+const publicOrigin = readPublicOrigin(process.env);
 
 function findLanAddress(): string | null {
   const candidates = Object.entries(networkInterfaces()).flatMap(([name, infos]) =>
@@ -30,8 +28,13 @@ const io = new Server<ClientToServerEvents, ServerToClientEvents, Record<string,
   destroyUpgrade: false,
   maxHttpBufferSize: 16 * 1024,
 });
-installHostedAccess(app, io, hostedAccess);
-new GameServer(io, { hosted: hostedAccess !== null });
+new LobbyManager(io, {
+  publicOrigin,
+  localJoinOrigin: () => {
+    const lanAddress = findLanAddress();
+    return { origin: `http://${lanAddress ?? '127.0.0.1'}:${PORT}`, lanFound: lanAddress !== null };
+  },
+}).install(app);
 
 app.get('/api/launcher-status', (_req, res) => {
   res.json({ launchedByApp });
@@ -48,14 +51,6 @@ app.post('/api/shutdown', (req, res) => {
     execFile('/bin/launchctl', ['remove', 'local.geobox.game'], () => process.exit(0));
   });
   res.sendStatus(200);
-});
-
-app.get('/api/join-info', requireHostAccess(hostedAccess), async (_req, res) => {
-  res.set('Cache-Control', 'no-store');
-  const lanAddress = findLanAddress();
-  const joinUrl = hostedAccess ? `${hostedAccess.publicOrigin}/join` : `http://${lanAddress ?? '127.0.0.1'}:${PORT}/join`;
-  const qrSvg = await QRCode.toString(joinUrl, { type: 'svg', margin: 1, color: { dark: '#0b1424', light: '#ffffff' } });
-  res.json({ joinUrl, qrSvg, lanFound: hostedAccess !== null || lanAddress !== null, joinCode: hostedAccess?.joinCode });
 });
 
 // Deezer preview URLs expire, so look them up on demand and cache briefly.
@@ -94,7 +89,7 @@ app.get('/health', (_req, res) => res.json({ ok: true }));
 
 if (production) {
   app.use(express.static(`${projectRoot}dist/client`));
-  app.get(['/', '/host', '/join'], (_req, res) => res.sendFile(`${projectRoot}dist/client/index.html`));
+  app.get(['/', '/host', '/host/:code', '/join', '/join/:code'], (_req, res) => res.sendFile(`${projectRoot}dist/client/index.html`));
 } else {
   const { createServer: createViteServer } = await import('vite');
   const vite = await createViteServer({
@@ -108,6 +103,6 @@ if (production) {
 httpServer.listen(PORT, '0.0.0.0', () => {
   const lanAddress = findLanAddress();
   console.log(`\n  Geobox is running`);
-  console.log(`  Host screen: ${hostedAccess?.publicOrigin ?? `http://127.0.0.1:${PORT}`}/host`);
-  console.log(`  Phones join: ${hostedAccess?.publicOrigin ?? `http://${lanAddress ?? '<no network found>'}:${PORT}`}/join\n`);
+  console.log(`  Open ${publicOrigin ?? `http://127.0.0.1:${PORT}`} and click Host a lobby`);
+  console.log(`  Phones join: ${publicOrigin ?? `http://${lanAddress ?? '<no network found>'}:${PORT}`}/join\n`);
 });

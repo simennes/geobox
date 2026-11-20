@@ -9,21 +9,19 @@
 2. Sign in to https://dashboard.render.com and connect that repository through
    **New > Blueprint**. Review the configuration before creating the service:
    one Node web service, Free compute, Frankfurt, no database or disk.
-3. Enter a unique `GEOBOX_HOST_PASSWORD` of 16-256 characters and a
-   `GEOBOX_JOIN_CODE` of 6-256 characters directly in Render. Do not share the
-   host password with players. Render generates `GEOBOX_SESSION_SECRET`.
-4. Render's `RENDER_EXTERNAL_URL` supplies the public HTTPS origin automatically.
+3. Render's `RENDER_EXTERNAL_URL` supplies the public HTTPS origin automatically.
    For a custom domain, set `GEOBOX_PUBLIC_URL` to that exact HTTPS origin, without
-   paths or query parameters. Host and phones must use the same origin.
-5. Wait for the initial deploy. Open `https://<service>.onrender.com/host` on the
-   laptop and sign in. Phones scan the QR code and enter the displayed join code.
-   Only an authenticated host can retrieve the join code through the API.
-6. Join two players, check avatars and maps, start a round and test reconnecting
+   paths or query parameters. Host and phones must use the same origin. No
+   passwords or other secrets are needed.
+4. Wait for the initial deploy. Open `https://<service>.onrender.com` on the
+   laptop and click **Host a lobby**. Phones scan the QR code on the lobby screen
+   and join directly. The lobby code is also shown, for typing at `/join`.
+5. Join two players, check avatars and maps, start a round and test reconnecting
    a phone. Repeat joining over mobile data to verify access outside your Wi-Fi.
 
-The root page is the phone entry point on public hostnames. `/host` selects the
-laptop screen and `/join` selects the phone. Local development remains
-`npm run dev`; open the host on `http://127.0.0.1:3000` and phones at the LAN URL.
+`/` is the home page, `/host/<CODE>` the lobby's TV screen and `/join/<CODE>` the
+phone screen. Local development remains `npm run dev`; open
+`http://127.0.0.1:3000`, host a lobby, and phones join through the LAN QR code.
 
 ## Game language
 
@@ -106,20 +104,19 @@ to refresh them. Statistics older than 2015 are dropped, and average temperature
 uses the 1991–2020 normal. Top 10 lists throw on load if 10th and 11th
 place would display the same value.
 
-## Access and sessions
+## Lobbies and access
 
-Signed, HTTP-only, SameSite cookies expire after eight hours. Public deployments
-require HTTPS. HTTP loopback origins are supported only for local verification.
-Login attempts and socket event traffic are rate-limited. Hosted mode does not
-trust loopback connections or proxy headers as host authorization.
+Anyone who opens the site can host a lobby; there are no passwords. Each lobby
+is a separate in-memory game with a six-character code. Creating a lobby returns
+a random host token that only that browser stores, so only it controls the TV
+screen. Anyone with the code or QR link can join as a player, and the host can
+remove players in the lobby. The host can also delegate controls to a phone.
 
-The first player does not automatically become host online. An authenticated
-host can explicitly delegate controls to a joined phone. Removing that phone
-does not appoint another host. Debug topic previews are local-only.
-
-Access cookies contain role and expiry, not passwords or join codes. To revoke
-all existing access cookies, rotate `GEOBOX_SESSION_SECRET` and redeploy. Changing
-only the join code or host password does not revoke already-issued cookies.
+Lobby creation is rate-limited and must come from the site's own origin. At most
+100 lobbies are open at once. A lobby is removed after two hours with no
+connected screens or phones, and every lobby is lost when the server restarts or
+Render puts it to sleep. Socket event traffic is rate-limited. Debug topic
+previews are local-only.
 
 ## Optional uptime monitoring
 

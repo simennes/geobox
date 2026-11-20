@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { TopicCatalogMode } from '../../shared/events';
 import { CATEGORIES, MIN_PARTY_PLAYERS, type Player, type PublicState, type Settings } from '../../shared/types';
-import { canAdvanceRound, GAME_LENGTHS, socket, useGameState } from '../game';
+import { canAdvanceRound, GAME_LENGTHS, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
 import { useGameSounds, useMuted } from '../sound';
 import { RoundStage } from '../components/RoundStage';
 import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
@@ -104,10 +104,14 @@ function saveSettings(patch: Partial<Settings>): void {
 }
 
 function useJoinInfo() {
-  const [info, setInfo] = useState<{ joinUrl: string; qrSvg: string; lanFound: boolean; joinCode?: string } | null>(null);
+  const [info, setInfo] = useState<{ code: string; joinUrl: string; qrSvg: string; lanFound: boolean; hosted: boolean } | null>(null);
   useEffect(() => {
-    fetch('/api/join-info')
-      .then((r) => r.json())
+    const code = getLobbyCode();
+    fetch(`/api/lobbies/${code}/join-info`, { headers: { 'X-Host-Token': loadHostToken(code) ?? '' } })
+      .then((r) => {
+        if (!r.ok) throw new Error('Could not load join information');
+        return r.json();
+      })
       .then(setInfo)
       .catch(() => setInfo(null));
   }, []);
@@ -162,14 +166,14 @@ function Lobby({ state }: { state: PublicState }) {
             <>
               <div className="w-full overflow-hidden rounded-2xl bg-white p-2" dangerouslySetInnerHTML={{ __html: info.qrSvg }} />
               <div className="max-w-full break-all text-center font-mono text-sm text-white/70">{info.joinUrl}</div>
-              {info.joinCode && <div className="text-center text-xl font-bold">{translateUiText("Join code: ")}<span className="font-mono text-amber">{info.joinCode}</span></div>}
+              <div className="text-center text-xl font-bold">{translateUiText("Lobby code: ")}<span className="font-mono tracking-widest text-amber">{info.code}</span></div>
               {!info.lanFound && <div className="text-center text-sm text-coral">{translateUiText("No network found. Connect the laptop to Wi-Fi.")}</div>}
             </>
           ) : (
             <div className="aspect-square w-full animate-pulse rounded-2xl bg-white/10" />
           )}
         </div>
-        <SettingsPanel settings={state.settings} modes={state.modes} playerCount={state.players.length} allowDebug={info !== null && !info.joinCode} />
+        <SettingsPanel settings={state.settings} modes={state.modes} playerCount={state.players.length} allowDebug={info !== null && !info.hosted} />
       </div>
     </div>
   );

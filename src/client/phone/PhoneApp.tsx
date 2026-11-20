@@ -11,29 +11,29 @@ import { Backdrop, Button, Centered, Logo, PlayerAvatar, PlayerName } from '../c
 import { RoundControls } from './RoundControls';
 import { HostControls } from './HostControls';
 
-const IDENTITY_KEY = 'geobox.player';
+const identityKey = (lobbyCode: string) => `geobox.player:${lobbyCode}`;
 
 interface Identity {
   playerId: string;
   secret: string;
 }
 
-function loadIdentity(): Identity | null {
+function loadIdentity(lobbyCode: string): Identity | null {
   try {
-    return JSON.parse(localStorage.getItem(IDENTITY_KEY) ?? 'null');
+    return JSON.parse(localStorage.getItem(identityKey(lobbyCode)) ?? 'null');
   } catch {
     return null;
   }
 }
 
-export function PhoneApp() {
+export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
   const { state, clockOffset, connected } = useGameState();
-  const [identity, setIdentity] = useState<Identity | null>(loadIdentity);
+  const [identity, setIdentity] = useState<Identity | null>(() => loadIdentity(lobbyCode));
   const [verified, setVerified] = useState(false);
   const [sessionEnded, setSessionEnded] = useState(false);
 
   const forget = () => {
-    localStorage.removeItem(IDENTITY_KEY);
+    localStorage.removeItem(identityKey(lobbyCode));
     setIdentity(null);
     setVerified(false);
   };
@@ -71,7 +71,7 @@ export function PhoneApp() {
           sessionEnded={sessionEnded}
           state={state}
           onJoined={(id) => {
-            localStorage.setItem(IDENTITY_KEY, JSON.stringify(id));
+            localStorage.setItem(identityKey(lobbyCode), JSON.stringify(id));
             setIdentity(id);
             setVerified(true);
             setSessionEnded(false);

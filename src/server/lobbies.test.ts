@@ -10,18 +10,16 @@ import { translateGameText } from '../shared/i18n';
 import { SURVEY_TOPICS } from '../game/content/pointlessSurvey';
 import { createSeededRng } from '../game/util';
 import { RuleError } from '../game/rules';
-import { installHostedAccess, readHostedAccess, requireHostAccess, type HostedAccess } from './access';
-import { GameServer } from './game';
+import { LobbyManager, LOBBY_CODE_PATTERN, readPublicOrigin } from './lobbies';
 
 type GameClient = Socket<ServerToClientEvents, ClientToServerEvents>;
-const config: HostedAccess = {
-  publicOrigin: 'https://geobox.example', hostPassword: 'test-host-password-only',
-  joinCode: 'test-code', sessionSecret: 'test-session-secret-not-for-deployment',
-};
+const publicOrigin = 'https://geobox.example';
 let httpServer: HttpServer;
 let gameIo: Server;
+let lobbies: LobbyManager;
 let serverUrl: string;
 let clients: GameClient[];
+let lobby: { code: string; hostToken: string };
 
 beforeEach(async () => {
   clients = [];
@@ -29,34 +27,36 @@ beforeEach(async () => {
   httpServer = createServer(app);
   const typedIo = new Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>(httpServer);
   gameIo = typedIo;
-  installHostedAccess(app, typedIo, config);
-  new GameServer(typedIo, { hosted: true });
-  app.get('/api/join-info', requireHostAccess(config), (_request, response) => response.json({ joinCode: config.joinCode }));
+  lobbies = new LobbyManager(typedIo, { publicOrigin, maxLobbies: 3 });
+  lobbies.install(app);
   await new Promise<void>((resolve) => httpServer.listen(0, '127.0.0.1', resolve));
   const address = httpServer.address();
   if (!address || typeof address === 'string') throw new Error('Missing test address');
   serverUrl = `http://127.0.0.1:${address.port}`;
+  lobby = await createLobby();
 });
 
 afterEach(async () => {
   vi.restoreAllMocks();
   for (const client of clients) client.disconnect();
+  lobbies.close();
   await new Promise<void>((resolve) => gameIo.close(() => resolve()));
 });
 
-async function signIn(role: 'host' | 'player', credential = role === 'host' ? config.hostPassword : config.joinCode, origin = config.publicOrigin) {
-  const response = await fetch(`${serverUrl}/api/access`, {
-    method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'X-Forwarded-Proto': 'https' },
-    body: JSON.stringify({ role, credential }),
-  });
-  const cookie = response.headers.getSetCookie().map((value) => value.split(';')[0]).join('; ');
-  return { response, cookie };
+async function requestLobby(origin = publicOrigin) {
+  return fetch(`${serverUrl}/api/lobbies`, { method: 'POST', headers: { Origin: origin } });
 }
 
-function createGameClient(cookie = '', origin = config.publicOrigin): GameClient {
+async function createLobby(): Promise<{ code: string; hostToken: string }> {
+  const response = await requestLobby();
+  if (!response.ok) throw new Error(`Lobby creation failed: ${response.status}`);
+  return response.json();
+}
+
+function createGameClient(auth: Record<string, string> = { lobby: lobby.code }, origin = publicOrigin): GameClient {
   const client: GameClient = createClient(serverUrl, {
     transports: ['websocket'], autoConnect: false, reconnection: false, timeout: 1500,
-    extraHeaders: { Cookie: cookie, Origin: origin },
+    extraHeaders: { Origin: origin }, auth,
   });
   clients.push(client);
   return client;
@@ -73,56 +73,89 @@ function receiveState(client: GameClient, matches: (state: PublicState) => boole
   });
 }
 
-async function connectPlayer(role: 'host' | 'player') {
-  const { cookie } = await signIn(role);
-  const client = createGameClient(cookie);
+async function connectPlayer(role: 'host' | 'player', target = lobby) {
+  const client = createGameClient(role === 'host' ? { lobby: target.code, hostToken: target.hostToken } : { lobby: target.code });
   const statePromise = receiveState(client);
   client.connect();
   return { client, state: await statePromise };
 }
 
-describe('hosted access', () => {
-  it('requires safe production configuration and preserves local mode', () => {
-    expect(readHostedAccess({})).toBeNull();
-    expect(() => readHostedAccess({ NODE_ENV: 'production' })).toThrow('GEOBOX_PUBLIC_URL');
-    expect(() => readHostedAccess({ GEOBOX_PUBLIC_URL: 'http://example.com' })).toThrow('HTTPS');
-    expect(() => readHostedAccess({ GEOBOX_PUBLIC_URL: config.publicOrigin })).toThrow('GEOBOX_HOST_PASSWORD');
-    expect(readHostedAccess({ RENDER_EXTERNAL_URL: config.publicOrigin, GEOBOX_HOST_PASSWORD: config.hostPassword, GEOBOX_JOIN_CODE: config.joinCode, GEOBOX_SESSION_SECRET: config.sessionSecret })).toEqual(config);
+function expectConnectionError(client: GameClient): Promise<string> {
+  const errorPromise = new Promise<Error>((resolve) => client.once('connect_error', resolve));
+  client.connect();
+  return errorPromise.then((error) => error.message);
+}
+
+describe('lobbies', () => {
+  it('requires a safe public origin in production and preserves local mode', () => {
+    expect(readPublicOrigin({})).toBeNull();
+    expect(() => readPublicOrigin({ NODE_ENV: 'production' })).toThrow('GEOBOX_PUBLIC_URL');
+    expect(() => readPublicOrigin({ GEOBOX_PUBLIC_URL: 'http://example.com' })).toThrow('HTTPS');
+    expect(readPublicOrigin({ NODE_ENV: 'production', RENDER_EXTERNAL_URL: publicOrigin })).toBe(publicOrigin);
   });
 
-  it('rejects incorrect credentials and cross-origin sign-in', async () => {
-    expect((await signIn('host', 'wrong')).response.status).toBe(401);
-    expect((await signIn('player', 'wrong')).response.status).toBe(401);
-    expect((await signIn('host', config.hostPassword, 'https://stranger.example')).response.status).toBe(403);
+  it('creates lobbies without a password but only from the game site', async () => {
+    expect(lobby.code).toMatch(LOBBY_CODE_PATTERN);
+    expect(lobby.hostToken.length).toBeGreaterThanOrEqual(40);
+    expect((await requestLobby('https://stranger.example')).status).toBe(403);
+    expect((await fetch(`${serverUrl}/api/lobbies`, { method: 'POST' })).status).toBe(403);
+    await createLobby();
+    await createLobby();
+    expect((await requestLobby()).status).toBe(503);
   });
 
-  it('issues secure signed cookies and protects join information', async () => {
-    const { cookie, response } = await signIn('host');
-    expect(response.status).toBe(200);
-    expect(response.headers.getSetCookie()[0]).toMatch(/httponly/i);
-    expect(response.headers.getSetCookie()[0]).toMatch(/secure/i);
-    expect(response.headers.getSetCookie()[0]).toMatch(/samesite=strict/i);
-    expect(await (await fetch(`${serverUrl}/api/access`, { headers: { Cookie: cookie } })).json()).toEqual({ hosted: true, host: true, member: true });
-    expect((await fetch(`${serverUrl}/api/join-info`)).status).toBe(403);
-    expect((await fetch(`${serverUrl}/api/join-info`, { headers: { Cookie: (await signIn('player')).cookie } })).status).toBe(403);
-    expect((await fetch(`${serverUrl}/api/join-info`, { headers: { Cookie: cookie } })).status).toBe(200);
-    const tampered = cookie.replace('geobox-access=', 'geobox-access=invalid');
-    expect((await fetch(`${serverUrl}/api/join-info`, { headers: { Cookie: tampered } })).status).toBe(403);
+  it('only gives the QR join information to the lobby host', async () => {
+    const url = `${serverUrl}/api/lobbies/${lobby.code}/join-info`;
+    expect((await fetch(url)).status).toBe(403);
+    expect((await fetch(url, { headers: { 'X-Host-Token': 'wrong' } })).status).toBe(403);
+    expect((await fetch(`${serverUrl}/api/lobbies/ZZZZZZ/join-info`, { headers: { 'X-Host-Token': lobby.hostToken } })).status).toBe(404);
+    const info = await (await fetch(url, { headers: { 'X-Host-Token': lobby.hostToken } })).json();
+    expect(info).toMatchObject({ code: lobby.code, joinUrl: `${publicOrigin}/join/${lobby.code}`, hosted: true });
+    expect(info.qrSvg).toContain('<svg');
   });
 
-  it('rejects unauthenticated and cross-origin socket connections without exposing state', async () => {
-    const cookie = (await signIn('host')).cookie;
-    for (const client of [createGameClient(), createGameClient(cookie, 'https://stranger.example')]) {
+  it('rejects unknown lobbies and cross-origin sockets without exposing state', async () => {
+    for (const client of [createGameClient({ lobby: 'ZZZZZZ' }), createGameClient({}), createGameClient({ lobby: lobby.code }, 'https://stranger.example')]) {
       const receivePublicState = vi.fn();
       client.on('state', receivePublicState);
-      const errorPromise = new Promise<Error>((resolve) => client.once('connect_error', resolve));
-      client.connect();
-      expect((await errorPromise).message).toBe('Sign in to Geobox again');
+      expect(await expectConnectionError(client)).toMatch(/Lobby not found|Invalid origin/);
       expect(receivePublicState).not.toHaveBeenCalled();
     }
   });
 
-  it('does not grant host privileges to the first player or trust loopback in hosted mode', async () => {
+  it('keeps lobbies separate', async () => {
+    const other = await createLobby();
+    const firstHost = (await connectPlayer('host')).client;
+    const otherPlayer = (await connectPlayer('player', other)).client;
+    const receivedByFirst = vi.fn();
+    firstHost.on('state', receivedByFirst);
+    const otherHost = (await connectPlayer('host', other)).client;
+    expect((await otherPlayer.emitWithAck('player:join', { name: 'Other', avatar: 'fox' })).ok).toBe(true);
+    expect((await firstHost.emitWithAck('host:hello')).ok).toBe(true);
+    expect(await otherPlayer.emitWithAck('host:startGame')).toEqual({ ok: false, error: 'Not the host' });
+    const hostOfOther = createGameClient({ lobby: other.code, hostToken: lobby.hostToken });
+    const statePromise = receiveState(hostOfOther);
+    hostOfOther.connect();
+    await statePromise;
+    expect((await hostOfOther.emitWithAck('host:hello')).ok).toBe(false);
+    expect((await otherHost.emitWithAck('host:hello')).ok).toBe(true);
+    expect(receivedByFirst).not.toHaveBeenCalled();
+  });
+
+  it('removes idle lobbies once nobody is connected', async () => {
+    const { client } = await connectPlayer('player');
+    lobbies.sweep(Date.now() + 3 * 60 * 60 * 1000);
+    expect(lobbies.has(lobby.code)).toBe(true);
+    const disconnected = new Promise((resolve) => client.once('disconnect', resolve));
+    client.disconnect();
+    await disconnected;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    lobbies.sweep(Date.now() + 3 * 60 * 60 * 1000);
+    expect(lobbies.has(lobby.code)).toBe(false);
+    expect(await expectConnectionError(createGameClient())).toBe('Lobby not found');
+  });
+
+  it('does not grant host privileges to players', async () => {
     const { client } = await connectPlayer('player');
     expect((await client.emitWithAck('host:hello')).ok).toBe(false);
     const statePromise = receiveState(client);
@@ -153,28 +186,6 @@ describe('hosted access', () => {
     expect((await guest.emitWithAck('host:startGame')).ok).toBe(false);
   });
 
-  it('rejects expired signed cookies on HTTP and WebSocket access', async () => {
-    const { cookie } = await signIn('host');
-    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 9 * 60 * 60 * 1000);
-    expect((await fetch(`${serverUrl}/api/join-info`, { headers: { Cookie: cookie } })).status).toBe(403);
-    const client = createGameClient(cookie);
-    const errorPromise = new Promise<Error>((resolve) => client.once('connect_error', resolve));
-    client.connect();
-    expect((await errorPromise).message).toBe('Sign in to Geobox again');
-  });
-
-  it('rate-limits unsuccessful sign-ins', async () => {
-    for (let attempt = 0; attempt < 10; attempt++) expect((await signIn('host', 'wrong')).response.status).toBe(401);
-    expect((await signIn('host', 'wrong')).response.status).toBe(429);
-  });
-
-  it('clears access cookies on same-origin sign-out', async () => {
-    const { cookie } = await signIn('host');
-    const response = await fetch(`${serverUrl}/api/access/logout`, { method: 'POST', headers: { Cookie: cookie, Origin: config.publicOrigin, 'X-Forwarded-Proto': 'https' } });
-    expect(response.status).toBe(200);
-    expect(response.headers.getSetCookie().some((value) => value.startsWith('geobox-access=;'))).toBe(true);
-    expect((await fetch(`${serverUrl}/api/access/logout`, { method: 'POST', headers: { Cookie: cookie, Origin: 'https://stranger.example' } })).status).toBe(403);
-  });
 
   it('runs a hosted round with two players and verifies reconnect secrets', async () => {
     const host = (await connectPlayer('host')).client;
@@ -281,13 +292,9 @@ describe('hosted access', () => {
   it('runs a simultaneous round with eleven connected players', async () => {
     const host = (await connectPlayer('host')).client;
     expect((await host.emitWithAck('host:hello')).ok).toBe(true);
-    const playerCookie = (await signIn('player')).cookie;
     const players: { client: GameClient; id: string }[] = [];
     for (let i = 1; i <= 11; i++) {
-      const client = createGameClient(playerCookie);
-      const connected = receiveState(client);
-      client.connect();
-      await connected;
+      const { client } = await connectPlayer('player');
       const joined = await client.emitWithAck('player:join', { name: `Player ${i}`, avatar: '' });
       if (!joined.ok) throw new Error(joined.error);
       players.push({ client, id: joined.playerId });
@@ -340,13 +347,9 @@ describe('hosted access', () => {
   it('reveals survey answers together for eleven hosted Party Mode players', async () => {
     const host = (await connectPlayer('host')).client;
     expect((await host.emitWithAck('host:hello')).ok).toBe(true);
-    const playerCookie = (await signIn('player')).cookie;
     const players: { client: GameClient; id: string }[] = [];
     for (let i = 1; i <= 11; i++) {
-      const client = createGameClient(playerCookie);
-      const connected = receiveState(client);
-      client.connect();
-      await connected;
+      const { client } = await connectPlayer('player');
       const joined = await client.emitWithAck('player:join', { name: `Player ${i}`, avatar: '' });
       if (!joined.ok) throw new Error(joined.error);
       players.push({ client, id: joined.playerId });

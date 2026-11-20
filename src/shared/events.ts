@@ -72,5 +72,6 @@ export interface ClientToServerEvents {
 
 export interface SocketData {
   isHost?: boolean;
+  lobby?: string;
   playerId?: string;
 }
