@@ -8,6 +8,13 @@ import type {
   MapPinView,
   MapView,
   NameItView,
+  PartyGridView,
+  PartyTop10View,
+  PartyPickView,
+  PartyMapView,
+  PartyHigherLowerView,
+  PartyRankingView,
+  PartyStatusView,
   PickView,
   Player,
   PublicRound,
@@ -24,7 +31,7 @@ import { BidStage, BlurStage, BuzzerStage, HotColdStage } from './ExtraModeStage
 import { CountryShape, describeMapMarks, MapCanvas } from './MapCanvas';
 import { RoadMap } from './RoadMap';
 import { SongAudio } from './SongAudio';
-import { MatchingStage, PointlessStage, Top10Stage, WhereWhenStage } from './TriviaStages';
+import { MatchingStage, PointlessStage, Top10Board, Top10Stage, WhereWhenStage } from './TriviaStages';
 import { Flag, PlayerAvatar, PlayerName, TimerRing } from './ui';
 
 export interface StageProps {
@@ -40,6 +47,13 @@ export function RoundStage({ round, ...props }: StageProps & { round: PublicRoun
   switch (view.kind) {
     case 'ranking':
       return <RankingStage view={view} {...props} />;
+    case 'partyRanking':
+    case 'partyHigherLower':
+    case 'partyGrid':
+    case 'partyTop10':
+    case 'partyPick':
+    case 'partyMap':
+      return <PartyStage view={view} {...props} />;
     case 'typed':
       return <TypedStage view={view} {...props} />;
     case 'nameIt':
@@ -204,6 +218,7 @@ function ItemCard({
   big = false,
   compact = false,
   position,
+  revealed = false,
 }: {
   label: string;
   flagCode?: string;
@@ -211,6 +226,8 @@ function ItemCard({
   big?: boolean;
   compact?: boolean;
   position?: number;
+  /** The item just placed in its correct spot, highlighted during a reveal. */
+  revealed?: boolean;
 }) {
   const size = big ? 'min-w-64 px-8 py-6' : compact ? 'w-28 px-2 py-2' : 'w-36 px-3 py-3';
   return (
@@ -218,11 +235,11 @@ function ItemCard({
       layout
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
-      className={`panel relative flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl text-center ${size}`}
+      className={`panel relative flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-2xl text-center ${size} ${revealed ? 'ring-4 ring-amber' : ''}`}
     >
       {position !== undefined && <span className="absolute left-2 top-1 text-xs font-bold tabular-nums text-white/40">{position}</span>}
       {flagCode && <Flag code={flagCode} className={big ? 'h-16' : compact ? 'h-6' : 'h-8'} />}
-      <div className={`font-bold leading-tight ${big ? 'text-3xl' : compact ? 'text-xs' : 'text-sm'}`}>{translateUiText(label)}</div>
+      <div className={`font-bold leading-tight ${big ? 'text-3xl' : compact ? 'text-xs' : 'text-sm'}`}>{label}</div>
       {display && <div className={`font-extrabold tabular-nums text-amber ${big ? 'text-2xl' : compact ? 'text-sm' : 'text-base'}`}>{display}</div>}
     </motion.div>
   );
@@ -232,9 +249,17 @@ function ItemCard({
 const LONG_LINE_ITEMS = 8;
 
 function RankingStage({ view, ...props }: StageProps & { view: RankingView }) {
-  const long = view.line.length > LONG_LINE_ITEMS;
   return (
     <TurnLayout turn={view.turn} question={view.question} {...props}>
+      <RankingItems view={view} />
+    </TurnLayout>
+  );
+}
+
+function RankingItems({ view }: { view: RankingView | PartyRankingView }) {
+  const long = view.line.length > LONG_LINE_ITEMS;
+  return (
+    <>
       {view.current?.audioId && <SongAudio audioId={view.current.audioId} playKey={view.current.audioId} />}
       {view.current && <ItemCard big label={view.current.label} flagCode={view.current.flagCode} />}
       <div className="flex w-full items-center gap-3">
@@ -246,7 +271,7 @@ function RankingStage({ view, ...props }: StageProps & { view: RankingView }) {
         </div>
         <span className="shrink-0 text-sm font-bold uppercase tracking-widest text-white/50">{view.highLabel}</span>
       </div>
-    </TurnLayout>
+    </>
   );
 }
 
@@ -371,25 +396,57 @@ const OPTION_STYLES = {
 function PickStage({ view, ...props }: StageProps & { view: PickView }) {
   return (
     <TurnLayout turn={view.turn} question={view.question} {...props}>
-      <div className="grid w-full max-w-5xl grid-cols-4 gap-3">
-        {view.options.map((o) => {
-          const picker = findPlayer(props.players, o.pickedBy);
-          return (
-            <motion.div key={o.label} layout className={`relative flex items-center gap-3 rounded-2xl px-4 py-3 ${OPTION_STYLES[o.state]}`}>
-              {o.flagCode && <Flag code={o.flagCode} className="h-7" />}
-              <span className="text-lg font-bold leading-tight">{o.label}</span>
-              {picker && <span className="absolute right-2 top-2"><PlayerAvatar player={picker} size={20} /></span>}
-            </motion.div>
-          );
-        })}
-      </div>
+      <PickOptions options={view.options} players={props.players} />
     </TurnLayout>
+  );
+}
+
+function PickOptions({ options, players }: { options: PickView['options']; players: Player[] }) {
+  return (
+    <div className="grid w-full max-w-5xl grid-cols-4 gap-3">
+      {options.map((o) => {
+        const pickers = (o.pickers ?? (o.pickedBy ? [o.pickedBy] : [])).map((id) => findPlayer(players, id)).filter((p) => p !== undefined);
+        return (
+          <motion.div key={o.label} layout className={`relative flex items-center gap-3 rounded-2xl px-4 py-3 ${OPTION_STYLES[o.state]}`}>
+            {o.flagCode && <Flag code={o.flagCode} className="h-7" />}
+            <span className="text-lg font-bold leading-tight">{o.label}</span>
+            {pickers.length > 0 && (
+              <span className="absolute -right-1 -top-2 flex -space-x-2">
+                {pickers.slice(0, 5).map((p) => <PlayerAvatar key={p.id} player={p} size={20} />)}
+              </span>
+            )}
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PartyMapBoard({ view, players }: { view: PartyMapView; players: Player[] }) {
+  const { fills, pulsing } = describeMapMarks(view.marks, players);
+  return (
+    <>
+      {view.prompt && (
+        <motion.div key={view.prompt.text} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="text-5xl font-extrabold text-amber">
+          {view.prompt.text}
+        </motion.div>
+      )}
+      <MapCanvas region={view.region} selectable={view.selectable} fills={fills} pulsing={pulsing} className={`${view.reveal ? 'max-h-[38vh]' : 'max-h-[52vh]'} w-full max-w-6xl rounded-2xl`} />
+    </>
   );
 }
 
 function HigherLowerStage({ view, ...props }: StageProps & { view: HigherLowerView }) {
   return (
     <TurnLayout turn={view.turn} question={view.question} {...props}>
+      <HigherLowerItems view={view} />
+    </TurnLayout>
+  );
+}
+
+function HigherLowerItems({ view }: { view: HigherLowerView | PartyHigherLowerView }) {
+  return (
+    <>
       <div className="flex items-center gap-8">
         <ItemCard big {...view.current} />
         <span className="text-4xl font-extrabold text-white/40">{translateUiText("vs")}</span>
@@ -400,25 +457,98 @@ function HigherLowerStage({ view, ...props }: StageProps & { view: HigherLowerVi
           <ItemCard key={`${item.label}-${i}`} {...item} />
         ))}
       </div>
-    </TurnLayout>
+    </>
   );
 }
 
 function GridStage({ view, ...props }: StageProps & { view: GridView }) {
-  const size = view.columns.length;
   return (
     <TurnLayout turn={view.turn} question={`Fill the grid · ${view.turnsEach} ${view.turnsEach === 1 ? 'turn' : 'turns'} each`} {...props}>
       <DraftText activePlayerId={view.turn.activePlayerId} turnKey={view.turn.lastEvent?.seq} players={props.players} />
-      <div className="grid gap-2" style={{ gridTemplateColumns: `12rem repeat(${size}, 13rem)` }}>
-        <div />
-        {view.columns.map((c) => (
-          <div key={c} className="flex items-end justify-center p-2 text-center font-bold text-amber">{c}</div>
-        ))}
-        {view.rows.map((row, r) => (
-          <GridRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} players={props.players} />
-        ))}
-      </div>
+      <GridBoard view={view} players={props.players} />
     </TurnLayout>
+  );
+}
+
+function GridBoard({ view, players }: { view: GridView | PartyGridView; players: Player[] }) {
+  const size = view.columns.length;
+  return (
+    <div className="grid w-full max-w-[64rem] gap-2" style={{ gridTemplateColumns: `minmax(7rem, 12rem) repeat(${size}, minmax(0, 1fr))` }}>
+      <div />
+      {view.columns.map((c) => (
+        <div key={c} className="flex items-end justify-center p-2 text-center font-bold text-amber [overflow-wrap:anywhere]">{c}</div>
+      ))}
+      {view.rows.map((row, r) => (
+        <GridRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} players={players} />
+      ))}
+    </div>
+  );
+}
+
+type PartyView = PartyGridView | PartyRankingView | PartyHigherLowerView | PartyTop10View | PartyPickView | PartyMapView;
+
+function PartyStage({ view, ...props }: StageProps & { view: PartyView }) {
+  const question = view.kind === 'partyGrid' ? 'Fill the grid together' : view.question;
+  return (
+    <StageLayout question={question} top={<PartyStrip view={view} {...props} />}>
+      {view.kind === 'partyGrid' && <GridBoard view={view} players={props.players} />}
+      {view.kind === 'partyRanking' && <RankingItems view={view} />}
+      {view.kind === 'partyHigherLower' && <HigherLowerItems view={view} />}
+      {view.kind === 'partyTop10' && <Top10Board slots={view.slots} players={props.players} />}
+      {view.kind === 'partyPick' && <PickOptions options={view.options} players={props.players} />}
+      {view.kind === 'partyMap' && <PartyMapBoard view={view} players={props.players} />}
+      {view.reveal && <PartyReveal view={view} players={props.players} />}
+    </StageLayout>
+  );
+}
+
+function PartyStrip({ view, players, clockOffset, turnMs }: StageProps & { view: PartyStatusView }) {
+  const remaining = useRemainingMs(view.deadline, clockOffset);
+  return (
+    <div className="flex items-center gap-3">
+      <div className="flex flex-1 flex-wrap gap-2">
+        {view.order.map((id) => {
+          const player = findPlayer(players, id);
+          if (!player) return null;
+          const result = view.reveal?.answers[id];
+          const out = view.eliminated.includes(id);
+          return (
+            <div key={id} className={`panel flex items-center gap-2 rounded-full px-3 py-2 ${out && !result ? 'opacity-40' : ''}`}
+              style={{ boxShadow: result ? `0 0 0 2px ${result.correct ? '#2dd4bf' : '#fb7185'}` : view.answered.includes(id) ? `0 0 0 2px ${player.color}` : undefined }}>
+              <PlayerAvatar player={player} size={24} />
+              <span className={`font-bold ${out ? 'line-through' : ''}`}>{player.name}</span>
+              <span className="font-extrabold tabular-nums text-teal">{view.scores[id] ?? 0}</span>
+            </div>
+          );
+        })}
+      </div>
+      {view.deadline !== null && <TimerRing remainingMs={remaining} totalMs={turnMs} size={72} />}
+    </div>
+  );
+}
+
+function PartyReveal({ view, players }: { view: PartyStatusView; players: Player[] }) {
+  const reveal = view.reveal!;
+  return (
+    <div className="flex w-full max-w-4xl flex-col items-center gap-3">
+      {view.closing && <div className="rounded-full bg-amber px-4 py-1 text-sm font-extrabold uppercase tracking-widest text-ink">{translateUiText('Round over')}</div>}
+      {reveal.answer && <div className="text-center text-3xl font-extrabold text-amber">{reveal.answer.label}: {reveal.answer.display}</div>}
+      <div className="grid w-full grid-cols-2 gap-2">
+        {Object.entries(reveal.answers).map(([id, result]) => {
+          const player = findPlayer(players, id);
+          if (!player) return null;
+          return (
+            <div key={id} className="panel flex items-center justify-between gap-3 rounded-xl px-4 py-2">
+              <PlayerName player={player} />
+              <span className={`min-w-0 break-words text-right font-bold ${result.correct ? 'text-teal' : 'text-coral'}`}>
+                {result.cell !== undefined && <>{translateUiText("Square ")}{result.cell + 1}: </>}
+                {result.text ?? (result.answered ? result.correct ? translateUiText('Correct') : translateUiText('Wrong') : translateUiText('No answer'))}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -437,7 +567,7 @@ function GridRow({ row, cells, startIndex, players }: { row: string; cells: Grid
             {cell ? (
               <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex flex-col items-center gap-1">
                 {cell.flagCode && <Flag code={cell.flagCode} className="h-10" />}
-                <span className={`text-center font-bold leading-tight ${cell.revealed ? 'text-amber' : ''}`}>{cell.label}</span>
+                <span className={`text-center font-bold leading-tight [overflow-wrap:anywhere] ${cell.revealed ? 'text-amber' : ''}`}>{cell.label}</span>
               </motion.div>
             ) : (
               <span className="text-3xl font-extrabold text-white/15">{startIndex + i + 1}</span>

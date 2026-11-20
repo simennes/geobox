@@ -1,6 +1,6 @@
 import { translateUiText } from '../i18n';
 import type { ReactNode } from 'react';
-import { findAvatar, type AvatarId } from '../../shared/avatars';
+import { findAvatar, type AvatarId, type EyewearId, type HatId, type PlayerLook } from '../../shared/avatars';
 
 const INK = '#1c2128';
 const WHITE = '#fffaf3';
@@ -175,14 +175,159 @@ const DRAWINGS: Record<AvatarId, (color: string) => ReactNode> = {
   ),
 };
 
-/** A round illustrated animal badge. */
-export function Avatar({ avatar, size = 24, className = '' }: { avatar: string; size?: number; className?: string }) {
+/** Where accessories sit on each animal: hat brim y, eye centre y, half the distance between the eyes and a lens radius. */
+const ANCHORS: Record<AvatarId, { hat: number; eyeY: number; dx: number; r: number }> = {
+  fox: { hat: 20, eyeY: 33, dx: 8, r: 5.5 },
+  cat: { hat: 18, eyeY: 34, dx: 7, r: 5 },
+  frog: { hat: 17, eyeY: 24, dx: 11, r: 6.5 },
+  penguin: { hat: 14, eyeY: 33, dx: 6, r: 4.6 },
+  owl: { hat: 17, eyeY: 32, dx: 8, r: 7.5 },
+  rabbit: { hat: 23, eyeY: 37, dx: 6, r: 4.6 },
+  bear: { hat: 17, eyeY: 33, dx: 7, r: 5 },
+  panda: { hat: 17, eyeY: 34, dx: 8, r: 6 },
+  koala: { hat: 20, eyeY: 34, dx: 7, r: 5 },
+  turtle: { hat: 19, eyeY: 38, dx: 6, r: 4.6 },
+  crab: { hat: 16, eyeY: 20, dx: 8, r: 5 },
+  octopus: { hat: 13, eyeY: 29, dx: 7, r: 5 },
+};
+
+/** Hats are drawn with the brim centre at the origin, growing upwards. */
+const HAT_DRAWINGS: Record<Exclude<HatId, 'none'>, ReactNode> = {
+  party: (
+    <g transform="rotate(-14)">
+      <path d="M-9 0 L0 -21 L9 0 Z" fill="#ff5fa2" />
+      <path d="M-6 -7 L6 -7 M-3.2 -14 L3.2 -14" stroke="#ffe066" strokeWidth={2.4} />
+      <circle cx={0} cy={-21} r={3} fill="#ffe066" />
+    </g>
+  ),
+  crown: (
+    <>
+      <path d="M-12 1 L-13 -11 L-6 -5 L0 -14 L6 -5 L13 -11 L12 1 Z" fill="#ffd23f" stroke="#c99a00" strokeWidth={1.2} strokeLinejoin="round" />
+      <circle cx={0} cy={-3} r={2} fill="#e8434f" />
+      <circle cx={-7} cy={-2.5} r={1.5} fill="#5b8cff" />
+      <circle cx={7} cy={-2.5} r={1.5} fill="#4fcf7f" />
+    </>
+  ),
+  cap: (
+    <>
+      <path d="M4 -1 Q18 -2 23 2 Q15 4.5 4 2.5 Z" fill="#c8283a" />
+      <path d="M-13 1 Q-13 -14 0 -14 Q13 -14 13 1 Z" fill="#e8434f" />
+      <path d="M0 -14 L0 0" stroke="#c8283a" strokeWidth={1} />
+      <circle cx={0} cy={-14} r={1.8} fill="#c8283a" />
+    </>
+  ),
+  viking: (
+    <>
+      <path d="M-11 -5 Q-22 -8 -20 -22 Q-16 -12 -8 -11 Z M11 -5 Q22 -8 20 -22 Q16 -12 8 -11 Z" fill="#f3ead2" stroke="#b9ab86" strokeWidth={0.8} />
+      <path d="M-13 1 Q-13 -15 0 -15 Q13 -15 13 1 Z" fill="#c9d1db" />
+      <rect x={-13.5} y={-3} width={27} height={4.5} rx={2} fill="#a0703c" />
+      <path d="M0 -15 L0 -3" stroke="#a0703c" strokeWidth={2.4} />
+      <circle cx={-7} cy={-0.8} r={0.9} fill="#f3ead2" />
+      <circle cx={7} cy={-0.8} r={0.9} fill="#f3ead2" />
+    </>
+  ),
+  tophat: (
+    <>
+      <rect x={-9} y={-19} width={18} height={19} rx={1.5} fill="#22262e" />
+      <rect x={-9} y={-6} width={18} height={4} fill="#e8434f" />
+      <ellipse cx={0} cy={0} rx={15} ry={2.8} fill="#22262e" />
+    </>
+  ),
+  wizard: (
+    <>
+      <path d="M-11 0 L1 -24 Q4 -26 6 -22 L3 -19 L11 0 Z" fill="#5b3fa8" />
+      <ellipse cx={0} cy={0} rx={15} ry={2.8} fill="#4a3290" />
+      <path d="M-2 -9 l1 2 2 .3 -1.5 1.4 .4 2 -1.9 -1 -1.9 1 .4 -2 -1.5 -1.4 2 -.3 Z" fill="#ffe066" />
+      <circle cx={4} cy={-5} r={1.1} fill="#ffe066" />
+      <circle cx={0} cy={-16} r={0.9} fill="#ffe066" />
+    </>
+  ),
+  beanie: (
+    <>
+      <path d="M-13 1 Q-13 -15 0 -15 Q13 -15 13 1 Z" fill="#3fa3e0" />
+      <rect x={-14} y={-4} width={28} height={6} rx={2.5} fill="#2b7fb5" />
+      <path d="M-9 -4 L-9 2 M-4.5 -4 L-4.5 2 M0 -4 L0 2 M4.5 -4 L4.5 2 M9 -4 L9 2" stroke="#3fa3e0" strokeWidth={1} />
+      <circle cx={0} cy={-16} r={4} fill="#fffaf3" />
+    </>
+  ),
+  flower: (
+    <g transform="translate(9 -1)">
+      <path d="M-2 3 Q-9 3 -10 -2 Q-4 -2 -2 3 Z" fill="#4fcf7f" />
+      {[0, 72, 144, 216, 288].map((angle) => (
+        <circle key={angle} cx={0} cy={-4.2} r={3.4} fill="#ff8fb8" transform={`rotate(${angle})`} />
+      ))}
+      <circle cx={0} cy={0} r={2.8} fill="#ffd23f" />
+    </g>
+  ),
+  headphones: (
+    <>
+      <path d="M-18 11 Q-19 -13 0 -13 Q19 -13 18 11" fill="none" stroke="#2b2f38" strokeWidth={3.2} strokeLinecap="round" />
+      <rect x={-23} y={5} width={8} height={14} rx={3.5} fill="#e8434f" stroke="#2b2f38" strokeWidth={1.2} />
+      <rect x={15} y={5} width={8} height={14} rx={3.5} fill="#e8434f" stroke="#2b2f38" strokeWidth={1.2} />
+    </>
+  ),
+};
+
+/** With a hat on, the animal shrinks towards the bottom of the badge to make headroom. */
+const HAT_SHRINK = 0.84;
+
+const HEART = 'M0 0.85 C-1.25 0 -1.1 -0.9 -0.5 -0.9 C-0.2 -0.9 0 -0.65 0 -0.45 C0 -0.65 0.2 -0.9 0.5 -0.9 C1.1 -0.9 1.25 0 0 0.85 Z';
+
+function Eyewear({ kind, eyeY: y, dx, r }: { kind: Exclude<EyewearId, 'none'> } & (typeof ANCHORS)[AvatarId]) {
+  const left = 32 - dx;
+  const right = 32 + dx;
+  const bridge = <path d={`M${left + r * 0.9} ${y - 0.5} Q32 ${y - 2.5} ${right - r * 0.9} ${y - 0.5}`} stroke={INK} strokeWidth={1.4} fill="none" />;
+  switch (kind) {
+    case 'glasses':
+      return (
+        <>
+          {[left, right].map((x) => <circle key={x} cx={x} cy={y} r={r} fill="#fff" fillOpacity={0.18} stroke={INK} strokeWidth={1.6} />)}
+          {bridge}
+        </>
+      );
+    case 'sunglasses':
+      return (
+        <>
+          {[left, right].map((x) => <rect key={x} x={x - r * 1.05} y={y - r * 0.8} width={r * 2.1} height={r * 1.6} rx={r * 0.6} fill="#14171c" />)}
+          {[left, right].map((x) => <path key={x} d={`M${x - r * 0.55} ${y - r * 0.2} L${x - r * 0.1} ${y - r * 0.55}`} stroke="#fff" strokeOpacity={0.55} strokeWidth={1.2} strokeLinecap="round" />)}
+          {bridge}
+        </>
+      );
+    case 'hearts':
+      return (
+        <>
+          {[left, right].map((x) => (
+            <path key={x} d={HEART} transform={`translate(${x} ${y}) scale(${r * 1.25})`} fill="#ff4f8b" fillOpacity={0.9} stroke="#b0124f" strokeWidth={1.2 / (r * 1.25)} />
+          ))}
+          {bridge}
+        </>
+      );
+    case 'monocle':
+      return (
+        <>
+          <path d={`M${right + r * 0.7} ${y + r * 0.7} Q${right + r + 4} ${y + 10} ${right + 1} ${y + 17}`} stroke="#e0b84a" strokeWidth={0.9} fill="none" />
+          <circle cx={right} cy={y} r={r} fill="#fff" fillOpacity={0.2} stroke="#e0b84a" strokeWidth={1.8} />
+        </>
+      );
+  }
+}
+
+/** A round illustrated animal badge, tinted with the player's colour and wearing their hat and eyewear. */
+export function Avatar({ avatar, color, look, size = 24, className = '' }: { avatar: string; color?: string; look?: Partial<PlayerLook>; size?: number; className?: string }) {
   const found = findAvatar(avatar);
   if (!found) return <span className={`inline-block shrink-0 rounded-full bg-white/20 ${className}`} style={{ width: size, height: size }} />;
+  const tint = color ?? found.color;
+  const anchor = ANCHORS[found.id];
+  const hat = look?.hat && look.hat !== 'none' ? HAT_DRAWINGS[look.hat] : null;
+  const eyes = look?.eyes && look.eyes !== 'none' && ['glasses', 'sunglasses', 'hearts', 'monocle'].includes(look.eyes) ? look.eyes : null;
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={`shrink-0 ${className}`} role="img" aria-label={translateUiText(found.name)}>
-      <circle cx={32} cy={32} r={32} style={{ fill: `color-mix(in srgb, ${found.color} 22%, #2b323d)` }} />
-      {DRAWINGS[found.id](found.color)}
+      <circle cx={32} cy={32} r={32} style={{ fill: `color-mix(in srgb, ${tint} 22%, #2b323d)` }} />
+      <g transform={hat ? `translate(32 60) scale(${HAT_SHRINK}) translate(-32 -60)` : undefined}>
+        {DRAWINGS[found.id](tint)}
+        {eyes && <Eyewear kind={eyes} {...anchor} />}
+      </g>
+      {hat && <g transform={`translate(32 ${60 - (60 - anchor.hat) * HAT_SHRINK}) scale(${0.92 * HAT_SHRINK})`}>{hat}</g>}
     </svg>
   );
 }

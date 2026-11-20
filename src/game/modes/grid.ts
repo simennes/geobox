@@ -2,9 +2,9 @@ import { matchAnswer } from '../../shared/answers';
 import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, speaksLanguage, type Country, type StatKey } from '../content/countries';
 import { COUNTRY_SET_BY_ID } from '../content/sets';
-import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, recordTurnResult, toTurnView, type Turns } from '../turns';
-import { RuleError, shuffle, type Rng } from '../util';
+import type { Mode, StartContext } from '../mode';
+import { pickRandom, RuleError, shuffle, type Rng } from '../util';
+import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 
 const MIN_ANSWERS_PER_CELL = 2;
 const MAX_ATTEMPTS = 400;
@@ -119,14 +119,11 @@ const GRID_TOPICS: GridTopic[] = [
 
 interface GridRound {
   language: GameLanguage;
-  turns: Turns;
   size: number;
   scope: GridTopic['scope'];
   rows: Condition[];
   columns: Condition[];
   cells: ({ code: string; playerId: string } | null)[];
-  /** Turns each player has had, so the round can stop once everyone has had the same number. */
-  taken: Record<string, number>;
 }
 
 /** Takes conditions in order, skipping any whose group is already used. */
@@ -176,11 +173,6 @@ export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: Ga
   return null;
 }
 
-/** Equal turns for everyone: leftover squares stay empty rather than giving early players an extra go. */
-function countTurnsEach(round: GridRound): number {
-  return Math.max(1, Math.floor(round.cells.length / round.turns.order.length));
-}
-
 /** An unused country that fits an empty cell, preferring populous (better known) ones. */
 export function findExampleAnswer(round: GridRound, cell: number): Country | undefined {
   const row = round.rows[Math.floor(cell / round.size)];
@@ -190,92 +182,101 @@ export function findExampleAnswer(round: GridRound, cell: number): Country | und
   ).sort((a, b) => population(b) - population(a))[0];
 }
 
-function submitCell(round: GridRound, playerId: string, text: string | null, cell: number, now: number): void {
-  const code = text === null ? null : matchAnswer(text, COUNTRY_ENTRIES);
-  const country = code ? COUNTRY_BY_CODE.get(code) : undefined;
-  if (country && round.scope && !round.scope.test(country)) {
-    throw new RuleError(`${country.name} is not in ${round.scope.name}. Try another country`);
-  }
-  const row = round.rows[Math.floor(cell / round.size)];
-  const column = round.columns[cell % round.size];
-  const used = !!country && round.cells.some((c) => c?.code === country.code);
-  const correct = !!country && !used && row.test(country, round.language) && column.test(country, round.language);
-  if (correct) round.cells[cell] = { code: country.code, playerId };
-  let shown = country?.name ?? `"${text}"`;
-  if (text === null) shown = "Time's up";
-  else if (used) shown = `${shown} is already on the grid`;
-  else if (!correct) shown = `${shown} doesn't fit ${row.label} + ${column.label}`;
-  const example = correct ? undefined : findExampleAnswer(round, cell);
-  const isLastPlayer = round.turns.order.filter((id) => !round.turns.eliminated.includes(id)).length === 1;
-  round.taken[playerId] = (round.taken[playerId] ?? 0) + 1;
-  recordTurnResult(round.turns, correct, shown, now, !correct && isLastPlayer && example ? `Could have been ${example.name}` : undefined);
-  const turnsEach = countTurnsEach(round);
-  const everyoneDone = round.turns.order
-    .filter((id) => !round.turns.eliminated.includes(id))
-    .every((id) => (round.taken[id] ?? 0) >= turnsEach);
-  if (round.turns.over || !(everyoneDone || round.cells.every(Boolean))) return;
-  if (round.turns.paused) round.turns.closing = true;
-  else endTurns(round.turns);
+function viewGridCells(round: GridRound, revealing: boolean) {
+  return round.cells.map((c, i) => {
+    if (c) return { label: COUNTRY_BY_CODE.get(c.code)!.name, playerId: c.playerId, flagCode: c.code };
+    const example = revealing ? findExampleAnswer(round, i) : undefined;
+    return example ? { label: example.name, playerId: '', flagCode: example.code, revealed: true } : null;
+  });
 }
 
-export const gridMode: Mode<GridRound> = {
+function startGrid(topicId: string, ctx: StartContext): GridRound {
+  const topic = GRID_TOPICS.find((t) => t.id === topicId);
+  if (!topic) throw new RuleError('Unknown topic');
+  let size = ctx.playerIds.length >= LARGE_GRID_PLAYERS ? 4 : 3;
+  const language = ctx.language ?? 'en';
+  let grid = buildGrid(topic, size, ctx.rng, language);
+  if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng, language);
+  if (!grid) throw new RuleError('Could not build a grid');
+  return { language, size, scope: topic.scope, rows: grid.rows, columns: grid.columns, cells: Array(size * size).fill(null) };
+}
+
+interface PartyGridAnswer {
+  text: string;
+  cell: number;
+  code: string | null;
+}
+
+interface PartyGridRound {
+  grid: GridRound;
+  party: PartyRound<PartyGridAnswer>;
+  rng: Rng;
+}
+
+function revealGridAnswers(round: PartyGridRound): void {
+  const votes = new Map<number, Map<string, number>>();
+  revealPartyAnswers(round.party, ({ code, cell, text }) => {
+    const country = code ? COUNTRY_BY_CODE.get(code) : undefined;
+    const row = round.grid.rows[Math.floor(cell / round.grid.size)];
+    const column = round.grid.columns[cell % round.grid.size];
+    const correct = !!country && (!round.grid.scope || round.grid.scope.test(country))
+      && row.test(country, round.grid.language) && column.test(country, round.grid.language);
+    if (correct) {
+      const byCountry = votes.get(cell) ?? new Map<string, number>();
+      byCountry.set(country.code, (byCountry.get(country.code) ?? 0) + 1);
+      votes.set(cell, byCountry);
+    }
+    return { correct, text, cell };
+  });
+  for (const [cell, byCountry] of votes) {
+    const mostVotes = Math.max(...byCountry.values());
+    const tied = [...byCountry].filter(([, count]) => count === mostVotes).map(([code]) => code);
+    const code = tied.length === 1 ? tied[0] : pickRandom(tied, round.rng);
+    round.grid.cells[cell] = { code, playerId: '' };
+  }
+  settlePartyReveal(round.party, round.grid.cells.every(Boolean));
+}
+
+export const gridMode: Mode<PartyGridRound> = {
   id: 'grid',
   name: 'Grid',
-  description: 'Claim a square with a country that fits both its row and column. A miss knocks you out.',
-  metricLabel: 'squares claimed',
-  turnSecondsFactor: 2,
   topics: GRID_TOPICS.map((t) => ({ id: t.id, title: t.title, theme: `grid-${t.id}` })),
+  turnSecondsFactor: 2,
+  description: 'Everyone picks a square at once. Correct players stay in; the most common answer fills each square.',
+  metricLabel: 'correct answers',
   start(topicId, ctx) {
-    const topic = GRID_TOPICS.find((t) => t.id === topicId);
-    if (!topic) throw new RuleError('Unknown topic');
-    let size = ctx.playerIds.length >= LARGE_GRID_PLAYERS ? 4 : 3;
-    const language = ctx.language ?? 'en';
-    let grid = buildGrid(topic, size, ctx.rng, language);
-    if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng, language);
-    if (!grid) throw new RuleError('Could not build a grid');
-    return {
-      language,
-      turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds),
-      size,
-      scope: topic.scope,
-      rows: grid.rows,
-      columns: grid.columns,
-      cells: Array(size * size).fill(null),
-      taken: {},
-    };
+    return { grid: startGrid(topicId, ctx), party: createPartyRound(ctx), rng: ctx.rng };
   },
   act(round, playerId, action, now) {
-    assertActivePlayer(round.turns, playerId);
     if (action.type !== 'answer' || typeof action.text !== 'string') throw new RuleError('Type a country');
     const cell = action.cell;
-    if (cell === undefined || !Number.isInteger(cell) || cell < 0 || cell >= round.cells.length) throw new RuleError('Choose a square');
-    if (round.cells[cell]) throw new RuleError('That square is taken');
-    submitCell(round, playerId, action.text.slice(0, 100), cell, now);
+    if (cell === undefined || !Number.isInteger(cell) || cell < 0 || cell >= round.grid.cells.length) throw new RuleError('Choose a square');
+    if (round.grid.cells[cell]) throw new RuleError('That square is taken');
+    const text = action.text.slice(0, 100);
+    const code = matchAnswer(text, COUNTRY_ENTRIES);
+    const country = code ? COUNTRY_BY_CODE.get(code) : undefined;
+    if (country && round.grid.scope && !round.grid.scope.test(country)) {
+      throw new RuleError(`${country.name} is not in ${round.grid.scope.name}. Try another country`);
+    }
+    recordPartyAnswer(round.party, playerId, { text, cell, code }, now, () => revealGridAnswers(round));
   },
-  timeout(round, now) {
-    if (endTurnPause(round.turns, now) || round.turns.over) return;
-    const playerId = round.turns.order[round.turns.index];
-    submitCell(round, playerId, null, round.cells.findIndex((c) => !c), now);
+  timeout: (round) => revealGridAnswers(round),
+  deadline: (round) => round.party.deadline,
+  advance(round, now) {
+    advancePartyRound(round.party, now);
   },
-  deadline: (round) => round.turns.deadline,
-  isFinished: (round) => round.turns.over,
-  finish: (round) => endTurns(round.turns),
-  addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
-  metrics: (round) => round.turns.correct,
+  isFinished: (round) => round.party.stage === 'done',
+  finish: (round) => finishPartyRound(round.party),
+  addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  metrics: (round) => round.party.scores,
   view(round) {
-    const revealing = round.turns.closing || round.turns.over;
     return {
-      kind: 'grid',
-      turn: toTurnView(round.turns),
-      rows: round.rows.map((r) => r.label),
-      columns: round.columns.map((c) => c.label),
-      cells: round.cells.map((c, i) => {
-        if (c) return { label: COUNTRY_BY_CODE.get(c.code)!.name, playerId: c.playerId, flagCode: c.code };
-        const example = revealing ? findExampleAnswer(round, i) : undefined;
-        return example ? { label: example.name, playerId: '', flagCode: example.code, revealed: true } : null;
-      }),
+      kind: 'partyGrid',
+      ...toPartyView(round.party),
+      rows: round.grid.rows.map((r) => r.label),
+      columns: round.grid.columns.map((c) => c.label),
+      cells: viewGridCells(round.grid, round.party.closing || round.party.stage === 'done'),
       suggestions: COUNTRY_NAMES,
-      turnsEach: countTurnsEach(round),
     };
   },
 };

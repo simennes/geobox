@@ -14,6 +14,8 @@ export interface StartContext {
   now: number;
   turnSeconds: number;
   language?: GameLanguage;
+  /** Minimum answer pool for a turn-based Party Mode topic. */
+  minimumAnswers?: number;
 }
 
 export interface ModeTopic {
@@ -33,6 +35,8 @@ export interface Mode<R = any> {
   /** Multiplies the turn timer for modes that take longer to answer. Defaults to 1. */
   turnSecondsFactor?: number;
   topics: ModeTopic[];
+  /** Whether a turn-based topic can offer the required number of answers. */
+  partyEligible?(topicId: string, minimumAnswers: number, language: GameLanguage): boolean;
   start(topicId: string, ctx: StartContext): R;
   act(round: R, playerId: string, action: PlayerAction, now: number): void;
   /** Called when the round deadline passes. */

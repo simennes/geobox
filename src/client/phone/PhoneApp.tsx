@@ -1,12 +1,13 @@
 import { translateUiText } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { AVATARS, findAvatar } from '../../shared/avatars';
+import { AVATARS, EYEWEAR, findAvatar, HATS, normalizeLook, PALETTE, pickFreeColor } from '../../shared/avatars';
 import type { Player, PublicState } from '../../shared/types';
 import { socket, useGameState, vibrate } from '../game';
 import { Avatar } from '../components/Avatar';
 import { TileCard } from '../components/TileCard';
-import { Backdrop, Button, Centered, Logo, PlayerName } from '../components/ui';
+import { RoundIntro } from '../components/RoundIntro';
+import { Backdrop, Button, Centered, Logo, PlayerAvatar, PlayerName } from '../components/ui';
 import { RoundControls } from './RoundControls';
 import { HostControls } from './HostControls';
 
@@ -29,7 +30,7 @@ export function PhoneApp() {
   const { state, clockOffset, connected } = useGameState();
   const [identity, setIdentity] = useState<Identity | null>(loadIdentity);
   const [verified, setVerified] = useState(false);
-  const [sessionNotice, setSessionNotice] = useState<string | null>(null);
+  const [sessionEnded, setSessionEnded] = useState(false);
 
   const forget = () => {
     localStorage.removeItem(IDENTITY_KEY);
@@ -42,7 +43,7 @@ export function PhoneApp() {
     const rejoin = () => socket.emit('player:rejoin', identity, (res) => {
       if (res.ok) setVerified(true);
       else {
-        setSessionNotice('Your previous session ended. Join the new game.');
+        setSessionEnded(true);
         forget();
       }
     });
@@ -67,13 +68,13 @@ export function PhoneApp() {
     content =
       state.phase === 'lobby' ? (
         <JoinScreen
-          notice={sessionNotice}
+          sessionEnded={sessionEnded}
           state={state}
           onJoined={(id) => {
             localStorage.setItem(IDENTITY_KEY, JSON.stringify(id));
             setIdentity(id);
             setVerified(true);
-            setSessionNotice(null);
+            setSessionEnded(false);
           }}
         />
       ) : (
@@ -108,66 +109,143 @@ export function PhoneApp() {
   );
 }
 
-function JoinScreen({ state, onJoined, notice }: { state: PublicState; onJoined: (identity: Identity) => void; notice?: string | null }) {
-  const takenAvatars = new Set(state.players.map((p) => p.avatar));
+const LOOK_KEY = 'geobox.look';
+
+interface Design {
+  avatar: string;
+  color: string;
+  hat: string;
+  eyes: string;
+}
+
+function loadDesign(): Partial<Design> {
+  try {
+    return JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}') ?? {};
+  } catch {
+    return {};
+  }
+}
+
+type DesignTab = 'animal' | 'color' | 'hat' | 'eyes';
+const DESIGN_TABS: { id: DesignTab; label: string }[] = [
+  { id: 'animal', label: 'Animal' },
+  { id: 'color', label: 'Colour' },
+  { id: 'hat', label: 'Hat' },
+  { id: 'eyes', label: 'Glasses' },
+];
+
+const randomItem = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
+
+function JoinScreen({ state, onJoined, sessionEnded }: { state: PublicState; onJoined: (identity: Identity) => void; sessionEnded: boolean }) {
+  const takenColors = new Set(state.players.map((p) => p.color));
   const [name, setName] = useState('');
-  const [avatar, setAvatar] = useState<string>(() => AVATARS.find((a) => !takenAvatars.has(a.id))?.id ?? AVATARS[0].id);
+  const [design, setDesign] = useState<Design>(() => {
+    const saved = loadDesign();
+    const avatar = findAvatar(saved.avatar ?? '')?.id ?? randomItem(AVATARS).id;
+    const look = normalizeLook(saved);
+    return { avatar, color: saved.color ?? '', ...look };
+  });
+  const [tab, setTab] = useState<DesignTab>('animal');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const chosen = findAvatar(avatar) && !takenAvatars.has(avatar) ? findAvatar(avatar)! : (AVATARS.find((a) => !takenAvatars.has(a.id)) ?? AVATARS[0]);
+  const animal = findAvatar(design.avatar) ?? AVATARS[0];
+  const color = pickFreeColor(takenColors, design.color, animal.id) ?? animal.color;
+  const look = normalizeLook(design);
+  const update = (patch: Partial<Design>) => setDesign((d) => ({ ...d, ...patch }));
+
+  useEffect(() => {
+    localStorage.setItem(LOOK_KEY, JSON.stringify({ ...design, color }));
+  }, [design, color]);
+
+  const surprise = () => {
+    const freeColors = PALETTE.filter((c) => !takenColors.has(c.hex));
+    update({ avatar: randomItem(AVATARS).id, color: randomItem(freeColors.length ? freeColors : PALETTE).hex, hat: randomItem(HATS).id, eyes: randomItem(EYEWEAR).id });
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
-    socket.emit('player:join', { name, avatar: chosen.id }, (res) => {
+    socket.emit('player:join', { name, avatar: animal.id, color, look }, (res) => {
       setBusy(false);
       if (res.ok) onJoined({ playerId: res.playerId, secret: res.secret });
       else setError(res.error);
     });
   };
 
+  const option = (key: string, selected: boolean, label: string, onClick: () => void, child: ReactNode, disabled = false, ring = color) => (
+    <motion.button
+      key={key}
+      type="button"
+      disabled={disabled}
+      whileTap={{ scale: 0.85 }}
+      onClick={onClick}
+      animate={{ scale: selected ? 1.08 : 1, opacity: disabled ? 0.18 : 1 }}
+      aria-label={translateUiText(label)}
+      aria-pressed={selected}
+      className="aspect-square rounded-full"
+      style={{ boxShadow: selected ? `0 0 0 3px ${ring}` : 'none' }}
+    >
+      {child}
+    </motion.button>
+  );
+
   return (
-    <form onSubmit={submit} className="flex min-h-dvh flex-col justify-center gap-6 p-6">
-      <Logo className="text-center text-5xl" />
-      {notice && <p role="status" className="text-center text-white/60">{translateUiText(notice)}</p>}
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Your name")}</label>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={16}
-          autoFocus
-          placeholder={translateUiText("Name")}
-          className="rounded-2xl bg-white/10 px-5 py-4 text-2xl font-bold outline-none"
-          style={{ boxShadow: `inset 0 0 0 2px ${chosen.color}` }}
-        />
+    <form onSubmit={submit} className="flex min-h-dvh flex-col justify-center gap-4 px-5 py-5">
+      <Logo className="text-center text-4xl" />
+      {sessionEnded && <p role="status" className="text-center text-white/60">{translateUiText('Your previous session ended. Join the new game.')}</p>}
+      <div className="flex items-center gap-4">
+        <motion.div key={`${animal.id}-${look.hat}-${look.eyes}`} initial={{ scale: 0.8, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.6 }} className="relative shrink-0">
+          <Avatar avatar={animal.id} color={color} look={look} size={104} />
+          <button type="button" onClick={surprise} aria-label={translateUiText('Surprise me')} className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-lg shadow-lg backdrop-blur">
+            🎲
+          </button>
+        </motion.div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <label htmlFor="player-name" className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Your name")}</label>
+          <input
+            id="player-name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={16}
+            autoFocus
+            placeholder={translateUiText("Name")}
+            className="w-full min-w-0 rounded-2xl bg-white/10 px-4 py-3 text-2xl font-bold outline-none"
+            style={{ boxShadow: `inset 0 0 0 2px ${color}`, color }}
+          />
+        </div>
       </div>
-      <div className="flex flex-col gap-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Pick your animal")}</label>
-        <div className="grid grid-cols-4 gap-3">
-          {AVATARS.map((a) => {
-            const taken = takenAvatars.has(a.id);
-            const selected = a.id === chosen.id;
-            return (
-              <motion.button
-                key={a.id}
-                type="button"
-                disabled={taken}
-                whileTap={{ scale: 0.85 }}
-                onClick={() => setAvatar(a.id)}
-                animate={{ scale: selected ? 1.08 : 1, opacity: taken ? 0.2 : 1 }}
-                aria-label={translateUiText(a.name)}
-                className="aspect-square rounded-full"
-                style={{ boxShadow: selected ? `0 0 0 3px ${a.color}` : 'none' }}
-              >
-                <Avatar avatar={a.id} size={64} className="h-full w-full" />
-              </motion.button>
-            );
-          })}
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-4 gap-1 rounded-2xl bg-white/5 p-1" role="tablist">
+          {DESIGN_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`rounded-xl py-2 text-sm font-bold ${tab === t.id ? 'bg-white/15 text-white' : 'text-white/50'}`}
+            >
+              {translateUiText(t.label)}
+            </button>
+          ))}
+        </div>
+        <div className="grid min-h-[8.5rem] grid-cols-5 content-start gap-2.5">
+          {tab === 'animal' &&
+            AVATARS.map((a) => option(a.id, a.id === animal.id, a.name, () => update({ avatar: a.id }), <Avatar avatar={a.id} color={color} look={look} size={64} className="h-full w-full" />))}
+          {tab === 'color' && (
+            <div className="col-span-5 grid grid-cols-8 gap-2.5">
+              {PALETTE.map((c) => {
+                const taken = takenColors.has(c.hex);
+                return option(c.id, c.hex === color, c.name, () => update({ color: c.hex }), <span className="block h-full w-full rounded-full" style={{ background: c.hex }} />, taken, '#fffaf3');
+              })}
+            </div>
+          )}
+          {tab === 'hat' && HATS.map((h) => option(h.id, h.id === look.hat, h.name, () => update({ hat: h.id }), <Avatar avatar={animal.id} color={color} look={{ ...look, hat: h.id }} size={64} className="h-full w-full" />))}
+          {tab === 'eyes' && EYEWEAR.map((g) => option(g.id, g.id === look.eyes, g.name, () => update({ eyes: g.id }), <Avatar avatar={animal.id} color={color} look={{ ...look, eyes: g.id }} size={64} className="h-full w-full" />))}
         </div>
       </div>
       {error && <p className="text-center text-coral">{translateUiText(error)}</p>}
-      <Button type="submit" color={chosen.color} disabled={!name.trim() || busy} className="py-5 text-2xl">{translateUiText("Join as ")}{translateUiText(chosen.name).toLowerCase()}
+      <Button type="submit" color={color} disabled={!name.trim() || busy} className="py-4 text-2xl">{translateUiText("Join as ")}{translateUiText(animal.name).toLowerCase()}
       </Button>
     </form>
   );
@@ -198,6 +276,8 @@ function PhoneGame({ state, me, clockOffset }: { state: PublicState; me: Player;
       );
     case 'board':
       return <BoardPicker state={state} me={me} />;
+    case 'intro':
+      return <RoundIntro intro={state.intro!} compact />;
     case 'round':
       return <RoundControls state={state} me={me} clockOffset={clockOffset} />;
     case 'results':
@@ -209,12 +289,21 @@ function PhoneGame({ state, me, clockOffset }: { state: PublicState; me: Player;
 
 function GameOverCard({ state, me }: { state: PublicState; me: Player }) {
   const won = state.winnerIds.includes(me.id);
+  const place = 1 + state.players.filter((p) => p.score > me.score).length;
   useEffect(() => {
     vibrate(won ? [100, 60, 100, 60, 300] : 200);
   }, []);
   return (
     <Centered>
+      <PlayerAvatar player={me} size={96} />
       <div className="text-4xl font-extrabold">{won ? translateUiText('You won!') : translateUiText('Game over')}</div>
+      <div className="flex items-baseline gap-2">
+        <span className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText('Your place')}</span>
+        <motion.span initial={{ scale: 0.4 }} animate={{ scale: 1 }} className={`text-6xl font-extrabold tabular-nums ${place === 1 ? 'text-amber' : 'text-teal'}`}>
+          {place}.
+        </motion.span>
+        <span className="text-white/50">/ {state.players.length}</span>
+      </div>
       <p className="text-white/60">{translateUiText("Final score: ")}{me.score}</p>
     </Centered>
   );

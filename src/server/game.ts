@@ -88,7 +88,7 @@ export class GameServer {
   /** Bots make one move after a short pause; every broadcast reschedules, so they keep going until nothing is left for them. */
   private scheduleBotMove(): void {
     clearTimeout(this.botTimer);
-    if (!this.state.players.some((p) => p.bot)) return;
+    if (this.state.phase !== 'round' || !this.state.players.some((p) => p.bot)) return;
     const delay = BOT_DELAY_MS.min + Math.random() * (BOT_DELAY_MS.max - BOT_DELAY_MS.min);
     this.botTimer = setTimeout(() => this.makeBotMove(), delay);
   }
@@ -111,9 +111,20 @@ export class GameServer {
     const deadline = rules.findRoundDeadline(this.state);
     if (deadline === null) return;
     this.timer = setTimeout(() => {
-      if (rules.handleDeadline(this.state, Date.now())) this.broadcast();
-      else this.scheduleDeadline(Date.now());
+      const currentTime = Date.now();
+      if (rules.handleDeadline(this.state, currentTime)) this.broadcast();
+      else this.scheduleDeadline(currentTime);
     }, Math.max(0, deadline - now));
+  }
+
+  private applyRoundStart(expectedPhase: 'board' | 'intro', action: () => void): string | null {
+    const canStart = this.state.phase === expectedPhase;
+    const error = this.apply(action);
+    if (canStart && error && this.state.phase === 'intro' && this.state.intro) {
+      this.state.intro.error = error;
+      this.broadcast();
+    }
+    return error;
   }
 
   /** Runs a rule action, broadcasting on success. Returns an error message on failure. */
@@ -160,14 +171,29 @@ export class GameServer {
       socket.data.isHost = true;
       ack({ ok: true });
     });
-    socket.on('host:updateSettings', (patch) => asHost(() => rules.updateSettings(this.state, this.options.hosted ? { ...patch, debug: false } : patch ?? {})));
+    socket.on('host:updateSettings', (patch, ack) => {
+      if (!isHost()) {
+        if (typeof ack === 'function') ack({ ok: false, error: 'Not the host' });
+        return;
+      }
+      const error = this.apply(() => rules.updateSettings(this.state, this.options.hosted ? { ...patch, debug: false } : patch ?? {}));
+      if (typeof ack === 'function') ack(error ? { ok: false, error } : { ok: true });
+    });
     socket.on('host:startGame', (ack) => {
       if (typeof ack !== 'function') return;
       if (!isHost()) return ack({ ok: false, error: 'Not the host' });
       const error = this.apply(() => rules.startGame(this.state, Math.random));
       ack(error ? { ok: false, error } : { ok: true });
     });
-    socket.on('host:pickTile', (tileId) => asHost(() => rules.pickTile(this.state, null, String(tileId), Math.random, Date.now())));
+    socket.on('host:pickTile', (tileId) => {
+      if (isHost()) this.applyRoundStart('board', () => rules.pickTile(this.state, null, String(tileId), Math.random, Date.now()));
+    });
+    socket.on('host:skipIntro', (ack) => {
+      if (typeof ack !== 'function') return;
+      if (!isHost()) return ack({ ok: false, error: 'Not the host' });
+      const error = this.applyRoundStart('intro', () => rules.skipIntro(this.state, Date.now()));
+      ack(error ? { ok: false, error } : { ok: true });
+    });
     socket.on('host:endRound', () => asHost(() => rules.endRound(this.state)));
     socket.on('host:next', () => asHost(() => rules.advanceRound(this.state, Date.now())));
     socket.on('host:continue', () => asHost(() => rules.continueGame(this.state, Math.random)));
@@ -192,10 +218,10 @@ export class GameServer {
     );
     socket.on('host:listTopics', (ack) => {
       if (typeof ack !== 'function') return;
-      ack(isHost() && !this.options.hosted ? { ok: true, modes: rules.listTopicCatalog() } : { ok: false, error: 'Topic preview is local-only' });
+      ack(isHost() && !this.options.hosted ? { ok: true, modes: rules.listTopicCatalog(this.state) } : { ok: false, error: 'Topic preview is local-only' });
     });
     socket.on('host:playTopic', (input) => {
-      if (!this.options.hosted) asHost(() => rules.playTopic(this.state, String(input?.modeId), String(input?.topicId), Math.random, Date.now()));
+      if (!this.options.hosted && isHost()) this.applyRoundStart('board', () => rules.playTopic(this.state, String(input?.modeId), String(input?.topicId), Math.random, Date.now()));
     });
 
     socket.on('player:join', (input, ack) => {
@@ -204,7 +230,7 @@ export class GameServer {
       const id = randomUUID();
       const error = this.apply(() => {
         const hostPlayerId = this.state.hostPlayerId;
-        rules.addPlayer(this.state, { id, name: String(input?.name ?? ''), avatar: String(input?.avatar ?? '') });
+        rules.addPlayer(this.state, { id, name: String(input?.name ?? ''), avatar: String(input?.avatar ?? ''), color: typeof input?.color === 'string' ? input.color : undefined, look: input?.look });
         if (this.options.hosted) this.state.hostPlayerId = hostPlayerId;
       });
       if (error) return ack({ ok: false, error });
@@ -229,7 +255,7 @@ export class GameServer {
 
     socket.on('player:pickTile', (tileId) => {
       const playerId = socket.data.playerId;
-      if (playerId) this.apply(() => rules.pickTile(this.state, playerId, String(tileId), Math.random, Date.now()));
+      if (playerId) this.applyRoundStart('board', () => rules.pickTile(this.state, playerId, String(tileId), Math.random, Date.now()));
     });
 
     socket.on('player:act', (input, ack) => {
@@ -238,6 +264,14 @@ export class GameServer {
       if (typeof ack !== 'function') return;
       if (!playerId || !action) return ack({ ok: false, error: 'Invalid action' });
       const error = this.apply(() => rules.act(this.state, playerId, action, Date.now()));
+      ack(error ? { ok: false, error } : { ok: true });
+    });
+
+    socket.on('player:useDouble', (ack) => {
+      const playerId = socket.data.playerId;
+      if (typeof ack !== 'function') return;
+      if (!playerId) return ack({ ok: false, error: 'Player not found' });
+      const error = this.apply(() => rules.useDouble(this.state, playerId, Date.now()));
       ack(error ? { ok: false, error } : { ok: true });
     });
 

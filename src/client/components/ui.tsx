@@ -143,8 +143,8 @@ export function PlayerDot({ player, size = 12 }: { player: Pick<Player, 'color'>
   return <span className="inline-block shrink-0 rounded-full" style={{ width: size, height: size, background: player.color, boxShadow: `0 0 10px ${player.color}aa` }} />;
 }
 
-export function PlayerAvatar({ player, size = 24, className = '' }: { player: Pick<Player, 'avatar'>; size?: number; className?: string }) {
-  return <Avatar avatar={player.avatar} size={size} className={className} />;
+export function PlayerAvatar({ player, size = 24, className = '' }: { player: Pick<Player, 'avatar'> & Partial<Pick<Player, 'color' | 'look'>>; size?: number; className?: string }) {
+  return <Avatar avatar={player.avatar} color={player.color} look={player.look} size={size} className={className} />;
 }
 
 export function PlayerName({ player, className = '' }: { player: Player | undefined; className?: string }) {

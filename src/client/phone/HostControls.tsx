@@ -1,8 +1,10 @@
 import { translateUiText } from '../i18n';
 import { useState } from 'react';
-import type { PublicState } from '../../shared/types';
+import { MIN_PARTY_PLAYERS, type PublicState } from '../../shared/types';
 import { canAdvanceRound, GAME_LENGTHS, socket } from '../game';
 import { Button } from '../components/ui';
+import { ModeToggles } from '../components/ModeToggles';
+import { RoundIntroControls } from '../components/RoundIntro';
 
 /** Lets the host player run the game from their phone, like the buttons on the TV screen. */
 export function HostControls({ state }: { state: PublicState }) {
@@ -26,6 +28,31 @@ export function HostControls({ state }: { state: PublicState }) {
               </button>
             ))}
           </div>
+          <label className="flex items-center justify-between gap-3">
+            <span className="font-bold">{translateUiText('Show round tutorials')}</span>
+            <input
+              type="checkbox"
+              checked={state.settings.showTutorials}
+              onChange={(e) => socket.emit('host:updateSettings', { showTutorials: e.target.checked }, (response) => setError(response.ok ? null : response.error))}
+              className="h-5 w-5 accent-teal"
+            />
+          </label>
+          <label className="flex items-center justify-between gap-3">
+            <span className="font-bold">{translateUiText("Party Mode")}</span>
+            <input
+              type="checkbox"
+              checked={state.settings.partyMode}
+              disabled={state.players.length < MIN_PARTY_PLAYERS}
+              onChange={(e) => socket.emit('host:updateSettings', { partyMode: e.target.checked }, (response) => setError(response.ok ? null : response.error))}
+              className="h-5 w-5 accent-teal"
+            />
+          </label>
+          {state.players.length < MIN_PARTY_PLAYERS && <p className="text-sm text-white/50">{translateUiText("Available with 6 or more players.")}</p>}
+          <ModeToggles
+            settings={state.settings}
+            modes={state.modes}
+            onChange={(disabledModes) => socket.emit('host:updateSettings', { disabledModes }, (response) => setError(response.ok ? null : response.error))}
+          />
           {state.settings.debug && <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>}
           <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="py-4 text-xl">{translateUiText("Start game")}</Button>
         </>
@@ -33,6 +60,9 @@ export function HostControls({ state }: { state: PublicState }) {
       break;
     case 'board':
       buttons = <Button variant="ghost" onClick={() => socket.emit('host:newBoard')}>{translateUiText("New board")}</Button>;
+      break;
+    case 'intro':
+      buttons = <RoundIntroControls intro={state.intro!} />;
       break;
     case 'round':
       buttons = (

@@ -1,4 +1,4 @@
-import type { CategoryId, MapMark, MapRegionId } from '../../shared/types';
+import type { CategoryId, MapMark, MapRegionId, PartyMapView } from '../../shared/types';
 import { COUNTRIES_WITH_CAPITAL, COUNTRY_BY_CODE, isWellKnownCountry, speaksLanguage, type Country } from '../content/countries';
 import {
   HISTORIC_EVENTS,
@@ -21,7 +21,7 @@ import {
 import { US_STATES } from '../content/places';
 import { COUNTRY_SET_BY_ID } from '../content/sets';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, isTurnPaused, recordTurnResult, toTurnView, type Turns } from '../turns';
+import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 import { RuleError, sample, shuffle, type Rng } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
 
@@ -92,17 +92,6 @@ const FIND_TOPICS: FindTopic[] = [
       ).map((c) => ({ id: c.code, prompt: c.capital! })),
   },
   {
-    id: 'norwegianNames',
-    title: 'Countries in Norwegian',
-    region: 'world',
-    question: 'Find this country (Norwegian name)',
-    buildTargets: (rng) =>
-      shuffle(
-        listRegionCountries('world').filter((c) => isWellKnownCountry(c) && c.nameNb && c.nameNb !== c.name),
-        rng,
-      ).map((c) => ({ id: c.code, prompt: c.nameNb })),
-  },
-  {
     id: 'usStates',
     title: 'US states',
     region: 'usa',
@@ -113,38 +102,32 @@ const FIND_TOPICS: FindTopic[] = [
 
 interface FindRound {
   topic: FindTopic;
-  turns: Turns;
   selectable: string[];
   targets: FindTarget[];
-  current: FindTarget | null;
+  current: FindTarget;
   found: MapMark[];
-  /** Marks shown only during the reveal pause. */
+  /** Marks shown only during the reveal. */
   revealMarks: MapMark[];
+  party: PartyRound<string>;
 }
 
-function drawNextTarget(round: FindRound): void {
-  round.revealMarks = [];
-  round.current = round.targets.pop() ?? null;
-  if (!round.current) endTurns(round.turns);
-}
-
-function tapForTarget(round: FindRound, playerId: string, id: string | null, now: number): void {
-  const target = round.current!;
-  const correct = id === target.id;
-  if (correct) round.found.push({ id, state: 'correct', playerId });
-  else {
-    round.revealMarks = [{ id: target.id, state: 'answer' }];
-    if (id) round.revealMarks.push({ id, state: 'wrong', playerId });
+function revealFindAnswers(round: FindRound): void {
+  if (round.party.stage !== 'answer') return;
+  const target = round.current;
+  revealPartyAnswers(round.party, (id) => ({ correct: id === target.id, text: labelMapId(id) }), { label: labelMapId(target.id), display: '' });
+  const finders = Object.keys(round.party.answers).filter((playerId) => round.party.answers[playerId] === target.id);
+  if (finders.length > 0) round.found.push({ id: target.id, state: 'correct', playerId: finders.length === 1 ? finders[0] : undefined });
+  else round.revealMarks.push({ id: target.id, state: 'answer' });
+  for (const [playerId, id] of Object.entries(round.party.answers)) {
+    if (id !== target.id && !round.revealMarks.some((m) => m.id === id)) round.revealMarks.push({ id, state: 'wrong', playerId });
   }
-  const text = correct ? labelMapId(target.id) : id ? `That was ${labelMapId(id)}` : "Time's up";
-  recordTurnResult(round.turns, correct, text, now, correct ? undefined : labelMapId(target.id));
-  if (!isTurnPaused(round.turns)) drawNextTarget(round);
+  settlePartyReveal(round.party, round.targets.length === 0);
 }
 
 export const findOnMapMode: Mode<FindRound> = {
   id: 'findOnMap',
   name: 'Find on map',
-  description: 'Take turns tapping the place on the map. A wrong tap knocks you out.',
+  description: 'Everyone taps the place on the map at once. A wrong tap knocks you out.',
   metricLabel: 'places found',
   turnSecondsFactor: MAP_TURN_FACTOR,
   topics: FIND_TOPICS.map((t) => ({ id: t.id, title: t.title })),
@@ -152,39 +135,34 @@ export const findOnMapMode: Mode<FindRound> = {
     const topic = FIND_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
     const targets = topic.buildTargets(ctx.rng);
-    return {
-      topic,
-      turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds),
-      selectable: listSelectableIds(topic.region),
-      targets,
-      current: targets.pop() ?? null,
-      found: [],
-      revealMarks: [],
-    };
+    const current = targets.pop();
+    if (!current) throw new RuleError('Not enough places for this round');
+    return { topic, selectable: listSelectableIds(topic.region), targets, current, found: [], revealMarks: [], party: createPartyRound(ctx) };
   },
   act(round, playerId, action, now) {
-    assertActivePlayer(round.turns, playerId);
     if (action.type !== 'tapRegion') throw new RuleError('Tap the map');
     if (!round.selectable.includes(action.id)) throw new RuleError('Tap a highlighted area');
-    tapForTarget(round, playerId, action.id, now);
+    recordPartyAnswer(round.party, playerId, action.id, now, () => revealFindAnswers(round));
   },
-  timeout(round, now) {
-    if (endTurnPause(round.turns, now)) {
-      if (!round.turns.over) drawNextTarget(round);
-    } else if (round.current) tapForTarget(round, round.turns.order[round.turns.index], null, now);
+  timeout: (round) => revealFindAnswers(round),
+  deadline: (round) => round.party.deadline,
+  advance(round, now) {
+    advancePartyRound(round.party, now);
+    if (round.party.stage !== 'answer') return;
+    round.revealMarks = [];
+    round.current = round.targets.pop()!;
   },
-  deadline: (round) => round.turns.deadline,
-  isFinished: (round) => round.turns.over,
-  finish: (round) => endTurns(round.turns),
-  addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
-  metrics: (round) => round.turns.correct,
-  view(round) {
+  isFinished: (round) => round.party.stage === 'done',
+  finish: (round) => finishPartyRound(round.party),
+  addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  metrics: (round) => round.party.scores,
+  view(round): PartyMapView {
     return {
-      kind: 'map',
-      turn: toTurnView(round.turns),
+      kind: 'partyMap',
+      ...toPartyView(round.party),
       region: round.topic.region,
       question: round.topic.question,
-      prompt: round.current ? { text: round.current.prompt } : null,
+      prompt: { text: round.current.prompt },
       marks: [...round.found, ...round.revealMarks],
       selectable: round.selectable,
     };
@@ -239,24 +217,27 @@ const MINEFIELD_TOPICS: MinefieldTopic[] = [
 
 interface MinefieldRound {
   topic: MinefieldTopic;
-  turns: Turns;
   selectable: string[];
   safe: Set<string>;
   marks: MapMark[];
+  party: PartyRound<string>;
 }
 
-function tapMinefield(round: MinefieldRound, playerId: string, id: string | null, now: number): void {
-  const correct = id !== null && round.safe.has(id);
-  if (id) round.marks.push({ id, state: correct ? 'correct' : 'mine', playerId });
-  const text = id === null ? "Time's up" : correct ? labelMapId(id) : `${labelMapId(id)} is a mine`;
-  recordTurnResult(round.turns, correct, text, now);
-  if (round.marks.filter((m) => m.state === 'correct').length === round.safe.size) endTurns(round.turns);
+function revealMinefield(round: MinefieldRound): void {
+  if (round.party.stage !== 'answer') return;
+  revealPartyAnswers(round.party, (id) => ({ correct: round.safe.has(id), text: labelMapId(id) }));
+  const tappers = new Map<string, string[]>();
+  for (const [playerId, id] of Object.entries(round.party.answers)) tappers.set(id, [...(tappers.get(id) ?? []), playerId]);
+  for (const [id, players] of tappers) {
+    round.marks.push({ id, state: round.safe.has(id) ? 'correct' : 'mine', playerId: players.length === 1 ? players[0] : undefined });
+  }
+  settlePartyReveal(round.party, round.marks.filter((m) => m.state === 'correct').length === round.safe.size);
 }
 
 export const minefieldMode: Mode<MinefieldRound> = {
   id: 'minefield',
   name: 'Minefield',
-  description: 'Take turns tapping countries that fit. Tap a mine and you are out.',
+  description: 'Everyone taps a country that fits at once. Tap a mine and you are out.',
   metricLabel: 'safe taps',
   turnSecondsFactor: MAP_TURN_FACTOR,
   topics: MINEFIELD_TOPICS.map((t) => ({ id: t.id, title: t.title, theme: t.theme, category: t.category })),
@@ -266,34 +247,32 @@ export const minefieldMode: Mode<MinefieldRound> = {
     const countries = listRegionCountries(topic.region);
     return {
       topic,
-      turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds),
       selectable: countries.map((c) => c.code),
       safe: new Set(countries.filter(topic.isSafe).map((c) => c.code)),
       marks: [],
+      party: createPartyRound(ctx),
     };
   },
   act(round, playerId, action, now) {
-    assertActivePlayer(round.turns, playerId);
     if (action.type !== 'tapRegion') throw new RuleError('Tap the map');
     if (!round.selectable.includes(action.id)) throw new RuleError('Tap a highlighted country');
     if (round.marks.some((m) => m.id === action.id)) throw new RuleError('Already tapped');
-    tapMinefield(round, playerId, action.id, now);
+    recordPartyAnswer(round.party, playerId, action.id, now, () => revealMinefield(round));
   },
-  timeout(round, now) {
-    if (!endTurnPause(round.turns, now) && !round.turns.over) tapMinefield(round, round.turns.order[round.turns.index], null, now);
-  },
-  deadline: (round) => round.turns.deadline,
-  isFinished: (round) => round.turns.over,
-  finish: (round) => endTurns(round.turns),
-  addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
-  metrics: (round) => round.turns.correct,
-  view(round) {
-    const revealing = round.turns.over || round.turns.closing;
+  timeout: (round) => revealMinefield(round),
+  deadline: (round) => round.party.deadline,
+  advance: (round, now) => advancePartyRound(round.party, now),
+  isFinished: (round) => round.party.stage === 'done',
+  finish: (round) => finishPartyRound(round.party),
+  addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  metrics: (round) => round.party.scores,
+  view(round): PartyMapView {
+    const revealing = round.party.closing || round.party.stage === 'done';
     const tapped = new Set(round.marks.map((m) => m.id));
     const missed: MapMark[] = revealing ? [...round.safe].filter((id) => !tapped.has(id)).map((id) => ({ id, state: 'answer' })) : [];
     return {
-      kind: 'map',
-      turn: toTurnView(round.turns),
+      kind: 'partyMap',
+      ...toPartyView(round.party),
       region: round.topic.region,
       question: round.topic.question,
       prompt: null,

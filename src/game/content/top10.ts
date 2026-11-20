@@ -15,6 +15,8 @@ export interface Top10Entry {
 export interface Top10List {
   id: string;
   title: string;
+  /** Shared with other modes' topics about the same statistic, so a game asks about it only once. */
+  theme?: string;
   category: CategoryId;
   question: string;
   /** Ranked, number one first. */
@@ -26,7 +28,8 @@ export interface Top10List {
 
 const spaced = (value: number) => Math.round(value).toLocaleString('en-US').replace(/,/g, ' ');
 const millions = (value: number) => `${(value / 1e6).toFixed(1)} million`;
-const formatTonnes = (value: number) => (value >= 1e6 ? `${(value / 1e6).toFixed(1)} million t` : `${spaced(value)} t`);
+const formatTonnes = (value: number) =>
+  value >= 1e9 ? `${(value / 1e9).toFixed(1)} billion t` : value >= 1e6 ? `${(value / 1e6).toFixed(1)} million t` : `${spaced(value)} t`;
 
 function rankCountries(
   id: string,
@@ -34,23 +37,38 @@ function rankCountries(
   question: string,
   stat: StatKey,
   format: (value: number) => string,
-  options: { lowest?: boolean; filter?: (c: Country) => boolean; category?: CategoryId } = {},
+  options: { lowest?: boolean; filter?: (c: Country) => boolean; category?: CategoryId; place?: (c: Country) => string | undefined } = {},
 ): Top10List {
-  const ranked = COUNTRIES.filter((c) => c.unMember && c.stats[stat] !== undefined && (options.filter?.(c) ?? true))
-    .sort((a, b) => (options.lowest ? a.stats[stat]! - b.stats[stat]! : b.stats[stat]! - a.stats[stat]!))
-    .slice(0, 10);
+  const sorted = COUNTRIES.filter((c) => c.unMember && c.stats[stat] !== undefined && (options.filter?.(c) ?? true))
+    .sort((a, b) => (options.lowest ? a.stats[stat]! - b.stats[stat]! : b.stats[stat]! - a.stats[stat]!));
+  // A tie at the cutoff would make a correct 11th answer count as wrong.
+  if (sorted.length > 10 && format(sorted[9].stats[stat]!) === format(sorted[10].stats[stat]!)) {
+    throw new Error(`Top 10 list ${id} has a tie at 10th place`);
+  }
+  const ranked = sorted.slice(0, 10);
   return {
     id,
     title,
+    theme: `stat-${stat}`,
     category: options.category ?? 'geography',
     question,
-    entries: ranked.map((c) => ({ id: c.code, names: listCountryNames(c), display: format(c.stats[stat]!), flagCode: c.code })),
+    entries: ranked.map((c) => {
+      const place = options.place?.(c);
+      const value = format(c.stats[stat]!);
+      return { id: c.code, names: listCountryNames(c), display: place ? `${place}, ${value}` : value, flagCode: c.code };
+    }),
     universe: COUNTRY_ENTRIES,
     suggestions: COUNTRY_NAMES,
   };
 }
 
 const inContinent = (continent: string) => (c: Country) => c.continent === continent;
+const inAmericas = (c: Country) => c.continent === 'North America' || c.continent === 'South America';
+const percent = (v: number) => `${v.toFixed(0)} %`;
+const metres = (v: number) => `${spaced(v)} m`;
+const kilometres = (v: number) => `${spaced(v)} km`;
+const celsius = (v: number) => `${v.toFixed(1)} °C`;
+const highestPlace = { place: (c: Country) => c.highestPoint };
 const EU_CODES = new Set(COUNTRY_SETS.find((s) => s.id === 'eu')!.codes);
 
 /** Lines are "name;alt;alt|display", number one first. */
@@ -80,6 +98,14 @@ function createCountryList(id: string, title: string, category: CategoryId, ques
   return { id, title, category, question, entries, universe: COUNTRY_ENTRIES, suggestions: COUNTRY_NAMES };
 }
 
+// Top 10 lists that cover the same facts as a ranking or higher/lower topic share its theme, so a board never offers both.
+const SHARED_THEMES: Record<string, string> = {
+  tourism: 'stat-tourists',
+  usStatePopulation: 'usStates',
+  norwegianMunicipalities: 'norwegianTowns',
+  buildings: 'tallBuildings',
+};
+
 export const TOP10_LISTS: Top10List[] = [
   rankCountries('population', 'Most populous countries', 'Name the 10 countries with the most people', 'population', millions),
   rankCountries('area', 'Largest countries', 'Name the 10 largest countries by area', 'area', (v) => `${spaced(v)} km²`),
@@ -106,6 +132,31 @@ export const TOP10_LISTS: Top10List[] = [
   rankCountries('cocoa', 'Cocoa producers', 'Name the 10 biggest cocoa producers', 'cocoa', formatTonnes, { category: 'food' }),
   rankCountries('bananas', 'Banana producers', 'Name the 10 biggest banana producers', 'bananas', formatTonnes, { category: 'food' }),
   rankCountries('wine', 'Wine producers', 'Name the 10 biggest wine producers', 'wine', formatTonnes, { category: 'food' }),
+  rankCountries('leastPopulous', 'Least populous countries', 'Name the 10 countries with the fewest people', 'population', (v) => spaced(v), { lowest: true }),
+  rankCountries('leastCrowded', 'Most sparsely populated', 'Name the 10 countries with the fewest people per km²', 'populationDensity', (v) => `${v.toFixed(1)} per km²`, { lowest: true }),
+  rankCountries('smallestEurope', 'Smallest in Europe', 'Name the 10 smallest European countries by area', 'area', (v) => `${spaced(v)} km²`, { lowest: true, filter: inContinent('Europe') }),
+  rankCountries('americasArea', 'Largest in the Americas', 'Name the 10 largest countries in the Americas by area', 'area', (v) => `${spaced(v)} km²`, { filter: inAmericas }),
+  rankCountries('highestPoints', 'Highest points', 'Name the 10 countries with the highest mountain peaks', 'highestPoint', metres, highestPlace),
+  rankCountries('africaHighestPoints', 'Highest points in Africa', 'Name the 10 African countries with the highest mountain peaks', 'highestPoint', metres, { ...highestPlace, filter: inContinent('Africa') }),
+  rankCountries('americasHighestPoints', 'Highest points in the Americas', 'Name the 10 countries in the Americas with the highest mountain peaks', 'highestPoint', metres, { ...highestPlace, filter: inAmericas }),
+  rankCountries('flattest', 'Lowest highest points', 'Name the 10 countries whose highest point is the lowest', 'highestPoint', metres, { lowest: true }),
+  rankCountries('lowestPoints', 'Deepest depressions', 'Name the 10 countries with the lowest point on land', 'lowestPoint', metres, { lowest: true, place: (c) => c.lowestPoint }),
+  rankCountries('meanElevation', 'Highest average elevation', 'Name the 10 countries with the highest average elevation', 'meanElevation', metres),
+  rankCountries('coastline', 'Longest coastlines', 'Name the 10 countries with the longest coastline', 'coastline', kilometres),
+  rankCountries('europeCoastline', 'Longest coastlines in Europe', 'Name the 10 European countries with the longest coastline', 'coastline', kilometres, { filter: inContinent('Europe') }),
+  rankCountries('landBorders', 'Longest land borders', 'Name the 10 countries with the longest total land borders', 'landBorders', kilometres),
+  rankCountries('coldest', 'Coldest countries', 'Name the 10 countries with the lowest average temperature (1991–2020)', 'temperature', celsius, { lowest: true, category: 'nature' }),
+  rankCountries('europeWarmest', 'Warmest in Europe', 'Name the 10 European countries with the highest average temperature (1991–2020)', 'temperature', celsius, { filter: inContinent('Europe'), category: 'nature' }),
+  rankCountries('wettest', 'Wettest countries', 'Name the 10 countries with the most rain and snow per year', 'precipitation', (v) => `${spaced(v)} mm`, { category: 'nature' }),
+  rankCountries('driest', 'Driest countries', 'Name the 10 countries with the least rain and snow per year', 'precipitation', (v) => `${spaced(v)} mm`, { lowest: true, category: 'nature' }),
+  rankCountries('rural', 'Most rural countries', 'Name the 10 countries with the smallest share of people in towns and cities', 'urbanShare', percent, { lowest: true }),
+  rankCountries('fertility', 'Most children per woman', 'Name the 10 countries with the most children born per woman', 'fertilityRate', (v) => `${v.toFixed(1)} children`),
+  rankCountries('co2Total', 'Biggest CO₂ emitters', 'Name the 10 countries with the highest total CO₂ emissions', 'co2Total', formatTonnes, { category: 'science' }),
+  rankCountries('electricity', 'Most electricity per person', 'Name the 10 countries that generate the most electricity per person', 'electricityPerCapita', (v) => `${spaced(v)} kWh`, { category: 'science' }),
+  rankCountries('meat', 'Biggest meat eaters', 'Name the 10 countries that eat the most meat per person', 'meatPerCapita', (v) => `${v.toFixed(1)} kg`, { category: 'food' }),
+  rankCountries('alcohol', 'Biggest drinkers', 'Name the 10 countries that drink the most alcohol per adult', 'alcohol', (v) => `${v.toFixed(1)} l`, { category: 'food' }),
+  rankCountries('rice', 'Rice producers', 'Name the 10 biggest rice producers', 'rice', formatTonnes, { category: 'food' }),
+  rankCountries('potatoes', 'Potato producers', 'Name the 10 biggest potato producers', 'potatoes', formatTonnes, { category: 'food' }),
   createCountryList(
     'tourism',
     'Most visited countries',
@@ -412,4 +463,4 @@ Jensen|about 21 000
 Karlsen|about 19 000
 `,
   ),
-];
+].map((list) => (SHARED_THEMES[list.id] ? { ...list, theme: SHARED_THEMES[list.id] } : list));

@@ -32,9 +32,6 @@ export function TileCard({ tile, index, onPick, compact = false }: { tile: Tile;
       <span className={`relative font-extrabold leading-tight hyphens-auto ${compact ? 'text-[13px] [overflow-wrap:anywhere]' : 'text-[clamp(1rem,2.2vw,1.875rem)]'}`}>
         {tile.topicTitle}
       </span>
-      {tile.double && !tile.used && (
-        <span className={`absolute right-0 top-0 rounded-bl-xl bg-amber font-extrabold text-ink ${compact ? 'px-1.5 py-0.5 text-[10px]' : 'px-3 py-1 text-sm'}`}>2×</span>
-      )}
     </motion.button>
   );
 }

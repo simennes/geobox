@@ -1,8 +1,8 @@
-import type { CategoryId } from '../../shared/types';
+import type { CategoryId, PartyPickView } from '../../shared/types';
 import { COUNTRIES, COUNTRY_BY_CODE, isWellKnownCountry, speaksLanguage, type Country } from '../content/countries';
 import { COUNTRY_SETS } from '../content/sets';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, recordTurnResult, toTurnView, type Turns } from '../turns';
+import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 import { pickRandom, RuleError, sample, shuffle, type Rng } from '../util';
 
 const OPTION_COUNT = 16;
@@ -12,7 +12,7 @@ interface PickOption {
   country: Country;
   correct: boolean;
   state: 'open' | 'correct' | 'wrong';
-  pickedBy?: string;
+  pickedBy: string[];
 }
 
 interface PickTopic {
@@ -69,64 +69,67 @@ function buildOptions(members: Country[], rng: Rng): PickOption[] {
   return shuffle(
     [...correct.map((country) => ({ country, correct: true })), ...wrong.map((country) => ({ country, correct: false }))],
     rng,
-  ).map((o) => ({ ...o, state: 'open' as const }));
+  ).map((o) => ({ ...o, state: 'open' as const, pickedBy: [] }));
 }
 
 interface PickRound {
   question: string;
-  turns: Turns;
   options: PickOption[];
+  party: PartyRound<number>;
 }
 
-function pickOption(round: PickRound, index: number | null, now: number): void {
-  const playerId = round.turns.order[round.turns.index];
-  const option = index === null ? null : round.options[index];
-  if (option) {
+function revealPicks(round: PickRound): void {
+  if (round.party.stage !== 'answer') return;
+  revealPartyAnswers(round.party, (index) => {
+    const option = round.options[index];
+    return { correct: option.correct, text: option.country.name };
+  });
+  for (const [playerId, index] of Object.entries(round.party.answers)) {
+    const option = round.options[index];
     option.state = option.correct ? 'correct' : 'wrong';
-    option.pickedBy = playerId;
+    option.pickedBy.push(playerId);
   }
-  const text = !option ? "Time's up" : option.correct ? option.country.name : `${option.country.name} is wrong`;
-  recordTurnResult(round.turns, option?.correct ?? false, text, now);
-  if (round.options.every((o) => !o.correct || o.state === 'correct')) endTurns(round.turns);
+  settlePartyReveal(round.party, round.options.every((o) => !o.correct || o.state === 'correct'));
 }
 
 export const pickUntilWrongMode: Mode<PickRound> = {
   id: 'pickUntilWrong',
   name: 'Pick until wrong',
-  description: 'Take turns picking right answers from the grid. A wrong pick knocks you out.',
+  description: 'Everyone picks a right answer from the grid at once. A wrong pick knocks you out.',
   metricLabel: 'correct picks',
   topics: PICK_TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
     const { question, members } = topic.build(ctx.rng);
-    return { question, turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), options: buildOptions(members, ctx.rng) };
+    return { question, options: buildOptions(members, ctx.rng), party: createPartyRound(ctx) };
   },
   act(round, playerId, action, now) {
-    assertActivePlayer(round.turns, playerId);
     if (action.type !== 'pick') throw new RuleError('Pick an option');
     if (round.options[action.index]?.state !== 'open') throw new RuleError('That one is taken');
-    pickOption(round, action.index, now);
+    recordPartyAnswer(round.party, playerId, action.index, now, () => revealPicks(round));
   },
-  timeout(round, now) {
-    if (!endTurnPause(round.turns, now) && !round.turns.over) pickOption(round, null, now);
-  },
-  deadline: (round) => round.turns.deadline,
-  isFinished: (round) => round.turns.over,
-  finish: (round) => endTurns(round.turns),
-  addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
-  metrics: (round) => round.turns.correct,
-  view(round) {
+  timeout: (round) => revealPicks(round),
+  deadline: (round) => round.party.deadline,
+  advance: (round, now) => advancePartyRound(round.party, now),
+  isFinished: (round) => round.party.stage === 'done',
+  finish: (round) => finishPartyRound(round.party),
+  addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  metrics: (round) => round.party.scores,
+  view(round): PartyPickView {
+    const showMissed = round.party.closing || round.party.stage === 'done';
     return {
-      kind: 'pick',
-      turn: toTurnView(round.turns),
+      kind: 'partyPick',
+      ...toPartyView(round.party),
       question: round.question,
       options: round.options.map((o) => ({
         label: o.country.name,
         flagCode: o.country.code,
-        state: (round.turns.over || round.turns.closing) && o.correct && o.state === 'open' ? 'missed' : o.state,
-        pickedBy: o.pickedBy,
+        state: showMissed && o.correct && o.state === 'open' ? 'missed' : o.state,
+        pickedBy: o.pickedBy[0],
+        pickers: o.pickedBy,
       })),
     };
   },
+  missed: (round) => round.options.filter((o) => o.correct && o.state === 'open').map((o) => o.country.name),
 };

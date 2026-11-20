@@ -1,9 +1,9 @@
 import type { PlayerAction, TopicCatalogMode } from '../shared/events';
-import { AVATARS } from '../shared/avatars';
-import { CATEGORIES, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
+import { AVATARS, EYEWEAR, findAvatar, HATS, normalizeLook, PALETTE, pickFreeColor } from '../shared/avatars';
+import { CATEGORIES, MIN_PARTY_PLAYERS, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
 import { BOT_NAMES } from './bots';
 import { COUNTRIES, COUNTRY_NAMES } from './content/countries';
-import type { Highlight, Mode, ModeTopic } from './mode';
+import type { Highlight, Mode, ModeTopic, StartContext } from './mode';
 import { MODE_BY_ID, MODES } from './modes';
 import { isTurnPaused, type Turns } from './turns';
 import { RuleError, shuffle, type Rng } from './util';
@@ -11,7 +11,7 @@ import { translatePublicGame } from '../shared/i18n';
 
 export { RuleError };
 
-export const MAX_PLAYERS = AVATARS.length;
+export const MAX_PLAYERS = PALETTE.length;
 export const MIN_PLAYERS = 2;
 export const MAX_TILES_PER_MODE = 2;
 
@@ -23,6 +23,9 @@ export const DEFAULT_SETTINGS: Settings = {
   boardSize: 9,
   categories: CATEGORIES.map((c) => c.id),
   debug: false,
+  partyMode: false,
+  showTutorials: true,
+  disabledModes: [],
 };
 
 export interface ActiveRound {
@@ -31,6 +34,16 @@ export interface ActiveRound {
   mode: Mode;
   data: unknown;
   turnSeconds: number;
+  startedAt: number;
+  doubledPlayerIds: string[];
+}
+
+export interface PendingRound {
+  number: number;
+  tile: Tile;
+  mode: Mode;
+  context: Omit<StartContext, 'now'>;
+  error: string | null;
 }
 
 export interface GameState {
@@ -41,6 +54,7 @@ export interface GameState {
   settings: Settings;
   board: Tile[];
   pickerIndex: number;
+  intro: PendingRound | null;
   round: ActiveRound | null;
   roundCount: number;
   usedTopicKeys: string[];
@@ -50,6 +64,8 @@ export interface GameState {
   winnerIds: string[];
   history: RoundResult[];
   highlights: Highlight[];
+  /** Players who have spent their one 2x token this game. */
+  doubleUsedBy: string[];
 }
 
 export function createGame(): GameState {
@@ -57,9 +73,10 @@ export function createGame(): GameState {
     phase: 'lobby',
     players: [],
     hostPlayerId: null,
-    settings: { ...DEFAULT_SETTINGS, pointsByPlace: [...DEFAULT_SETTINGS.pointsByPlace], categories: [...DEFAULT_SETTINGS.categories] },
+    settings: { ...DEFAULT_SETTINGS, pointsByPlace: [...DEFAULT_SETTINGS.pointsByPlace], categories: [...DEFAULT_SETTINGS.categories], disabledModes: [] },
     board: [],
     pickerIndex: 0,
+    intro: null,
     round: null,
     roundCount: 0,
     usedTopicKeys: [],
@@ -68,17 +85,19 @@ export function createGame(): GameState {
     winnerIds: [],
     history: [],
     highlights: [],
+    doubleUsedBy: [],
   };
 }
 
-export function addPlayer(state: GameState, input: { id: string; name: string; avatar: string }): Player {
+export function addPlayer(state: GameState, input: { id: string; name: string; avatar: string; color?: string; look?: unknown }): Player {
   const name = input.name.trim().slice(0, 16);
   if (!name) throw new RuleError('Enter a name');
   if (state.players.length >= MAX_PLAYERS) throw new RuleError('The game is full');
   if (state.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) throw new RuleError('That name is taken');
   const takenAvatars = new Set(state.players.map((p) => p.avatar));
-  const avatar = AVATARS.find((a) => a.id === input.avatar && !takenAvatars.has(a.id)) ?? AVATARS.find((a) => !takenAvatars.has(a.id))!;
-  const player: Player = { id: input.id, name, avatar: avatar.id, color: avatar.color, score: 0, connected: true };
+  const avatar = findAvatar(input.avatar) ?? AVATARS.find((a) => !takenAvatars.has(a.id)) ?? AVATARS[0];
+  const color = pickFreeColor(state.players.map((p) => p.color), input.color, avatar.id)!;
+  const player: Player = { id: input.id, name, avatar: avatar.id, look: normalizeLook(input.look), color, score: 0, connected: true };
   state.players.push(player);
   state.hostPlayerId ??= player.id;
   return player;
@@ -90,7 +109,11 @@ export function addBot(state: GameState, id: string): Player {
   const name = BOT_NAMES.map((n) => `Bot ${n}`).find((n) => !takenNames.has(n.toLowerCase()));
   if (!name) throw new RuleError('No more bots');
   const hostPlayerId = state.hostPlayerId;
-  const bot = addPlayer(state, { id, name, avatar: '' });
+  const pick = <T extends { id: string }>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)].id;
+  const taken = new Set(state.players.map((p) => p.color));
+  const freeColors = PALETTE.filter((c) => !taken.has(c.hex));
+  const color = freeColors[Math.floor(Math.random() * freeColors.length)]?.hex;
+  const bot = addPlayer(state, { id, name, avatar: pick(AVATARS), color, look: { hat: pick(HATS), eyes: pick(EYEWEAR) } });
   bot.bot = true;
   state.hostPlayerId = hostPlayerId;
   return bot;
@@ -99,6 +122,7 @@ export function addBot(state: GameState, id: string): Player {
 export function removePlayer(state: GameState, playerId: string): void {
   state.players = state.players.filter((p) => p.id !== playerId);
   if (state.hostPlayerId === playerId) state.hostPlayerId = state.players[0]?.id ?? null;
+  if (state.phase === 'lobby' && state.players.length < MIN_PARTY_PLAYERS) state.settings.partyMode = false;
 }
 
 export function setHostPlayer(state: GameState, playerId: string): void {
@@ -108,11 +132,16 @@ export function setHostPlayer(state: GameState, playerId: string): void {
 
 export function updateSettings(state: GameState, patch: Partial<Settings>): void {
   const s = state.settings;
+  if (typeof patch.partyMode === 'boolean' && patch.partyMode !== s.partyMode) {
+    if (state.phase !== 'lobby') throw new RuleError('Party Mode can only be changed in the lobby');
+    if (patch.partyMode && state.players.length < MIN_PARTY_PLAYERS) throw new RuleError('Party Mode requires at least 6 players');
+  }
   if (patch.language === 'en' || patch.language === 'nb') s.language = patch.language;
   if (patch.targetScore !== undefined) s.targetScore = clampInteger(patch.targetScore, 5, 200);
   if (patch.turnSeconds !== undefined) s.turnSeconds = clampInteger(patch.turnSeconds, 5, 180);
   if (patch.boardSize !== undefined) s.boardSize = clampInteger(patch.boardSize, 3, 16);
   if (typeof patch.debug === 'boolean') s.debug = patch.debug;
+  if (typeof patch.showTutorials === 'boolean') s.showTutorials = patch.showTutorials;
   if (Array.isArray(patch.categories)) {
     const categories = CATEGORIES.map((c) => c.id).filter((id) => patch.categories!.includes(id));
     if (categories.length > 0) s.categories = categories;
@@ -120,6 +149,15 @@ export function updateSettings(state: GameState, patch: Partial<Settings>): void
   if (Array.isArray(patch.pointsByPlace)) {
     const points = patch.pointsByPlace.slice(0, MAX_PLAYERS).map((p) => clampInteger(p, 0, 50));
     if (points.length > 0) s.pointsByPlace = points;
+  }
+  if (typeof patch.partyMode === 'boolean') s.partyMode = patch.partyMode;
+  if (Array.isArray(patch.disabledModes)) {
+    const disabled = MODES.map((m) => m.id).filter((id) => patch.disabledModes!.includes(id));
+    if (disabled.join() !== s.disabledModes.join()) {
+      if (state.phase !== 'lobby') throw new RuleError('Modes can only be changed in the lobby');
+      if (disabled.length >= MODES.length) throw new RuleError('Keep at least one mode on');
+      s.disabledModes = disabled;
+    }
   }
 }
 
@@ -136,6 +174,13 @@ const CATEGORY_WEIGHTS: Partial<Record<CategoryId, number>> = { geography: 1.5 }
 
 export const getTopicCategory = (topic: ModeTopic): CategoryId => topic.category ?? 'geography';
 
+/** Every mode is simultaneous except list modes, which in Party Mode need at least two answers per player. */
+function isPartyTopicEligible(state: GameState, mode: Mode, topic: ModeTopic): boolean {
+  return mode.partyEligible?.(topic.id, state.players.length * 2, state.settings.language) ?? true;
+}
+
+const listEnabledModes = (state: GameState) => MODES.filter((mode) => !state.settings.disabledModes.includes(mode.id));
+
 function getTopicTheme(modeId: string, topicId: string): string {
   const topic = MODE_BY_ID.get(modeId as Mode['id'])?.topics.find((t) => t.id === topicId);
   return topic?.theme ?? topicId;
@@ -147,9 +192,11 @@ export function drawBoard(state: GameState, rng: Rng): void {
   const playedThemes = new Set(state.usedTopicKeys.map((key) => getTopicTheme(...(key.split('/') as [string, string]))));
   const categories = new Set(state.settings.categories);
   // Queues end with the topic not shown for the longest; ties stay shuffled.
+  const enabledModes = listEnabledModes(state);
   const freshTopicsByMode = new Map(
-    MODES.map((mode) => {
-      const allowed = mode.topics.filter((topic) => categories.has(getTopicCategory(topic)));
+    enabledModes.map((mode) => {
+      const allowed = mode.topics.filter((topic) => categories.has(getTopicCategory(topic))
+        && (!state.settings.partyMode || isPartyTopicEligible(state, mode, topic)));
       const fresh = allowed.filter((topic) => !playedThemes.has(topic.theme ?? topic.id));
       const queue = shuffle(fresh.length > 0 ? fresh : allowed, rng).sort(
         (a, b) => (lastShown.get(topicKey(mode.id, b.id)) ?? -1) - (lastShown.get(topicKey(mode.id, a.id)) ?? -1),
@@ -160,7 +207,7 @@ export function drawBoard(state: GameState, rng: Rng): void {
   const boardThemes = new Set<string>();
   const isOpen = (topic: ModeTopic) => !boardThemes.has(topic.theme ?? topic.id);
   const weightByMode = new Map(
-    MODES.map((mode) => {
+    enabledModes.map((mode) => {
       const timesPlayed = state.usedTopicKeys.filter((key) => key.startsWith(`${mode.id}/`)).length;
       return [mode, 1 / (1 + timesPlayed)] as const;
     }),
@@ -170,7 +217,7 @@ export function drawBoard(state: GameState, rng: Rng): void {
   const hasOpenTopic = (mode: Mode, category: CategoryId) => freshTopicsByMode.get(mode)!.some((t) => isOpen(t) && getTopicCategory(t) === category);
   const picked: { mode: Mode; topic: ModeTopic }[] = [];
   while (picked.length < state.settings.boardSize) {
-    const modesWithRoom = MODES.filter((mode) => picked.filter((p) => p.mode === mode).length < MAX_TILES_PER_MODE);
+    const modesWithRoom = enabledModes.filter((mode) => picked.filter((p) => p.mode === mode).length < MAX_TILES_PER_MODE);
     const categoryOptions = state.settings.categories.filter((c) => modesWithRoom.some((mode) => hasOpenTopic(mode, c)));
     if (categoryOptions.length === 0) break;
     const categoryWeight = (c: CategoryId) => (CATEGORY_WEIGHTS[c] ?? 1) / (1 + (tileCountByCategory.get(c) ?? 0)) ** 2;
@@ -196,6 +243,7 @@ export function drawBoard(state: GameState, rng: Rng): void {
     weightByMode.set(mode, weightByMode.get(mode)! / 4);
     tileCountByCategory.set(category, (tileCountByCategory.get(category) ?? 0) + 1);
   }
+  if (state.settings.partyMode && picked.length === 0) throw new RuleError('No Party Mode topics in the selected categories');
   state.board = shuffle(picked, rng).map(({ mode, topic }, i) => ({
     id: `${state.roundCount}-${i}-${topic.id}`,
     modeId: mode.id,
@@ -205,7 +253,6 @@ export function drawBoard(state: GameState, rng: Rng): void {
     category: getTopicCategory(topic),
     used: false,
   }));
-  if (state.board.length > 0) state.board[Math.floor(rng() * state.board.length)].double = true;
   const shown = new Set(state.board.map((t) => topicKey(t.modeId, t.topicId)));
   state.shownTopicKeys = [...state.shownTopicKeys.filter((key) => !shown.has(key)), ...shown].slice(-MAX_SHOWN_TOPIC_KEYS);
 }
@@ -223,6 +270,7 @@ function pickWeighted<T>(items: T[], weightOf: (item: T) => number, rng: Rng): T
 export function startGame(state: GameState, rng: Rng): void {
   if (state.phase !== 'lobby') throw new RuleError('The game has already started');
   if (state.players.length < (state.settings.debug ? 1 : MIN_PLAYERS)) throw new RuleError(`At least ${MIN_PLAYERS} players are needed`);
+  if (state.settings.partyMode && state.players.length < MIN_PARTY_PLAYERS) throw new RuleError('Party Mode requires at least 6 players');
   for (const player of state.players) player.score = 0;
   state.roundCount = 0;
   state.usedTopicKeys = [];
@@ -230,6 +278,7 @@ export function startGame(state: GameState, rng: Rng): void {
   state.winnerIds = [];
   state.history = [];
   state.highlights = [];
+  state.doubleUsedBy = [];
   state.pickerIndex = Math.floor(rng() * state.players.length);
   drawBoard(state, rng);
   state.phase = 'board';
@@ -251,7 +300,7 @@ export function pickTile(state: GameState, playerId: string | null, tileId: stri
   if (playerId !== null && picker?.id !== playerId) throw new RuleError("It's not your pick");
   const tile = state.board.find((t) => t.id === tileId);
   if (!tile || tile.used) throw new RuleError('That tile is not available');
-  startRound(state, tile, picker, rng, now);
+  prepareRound(state, tile, picker, rng, now);
 }
 
 /** Debug only: plays any topic without using a board tile. */
@@ -270,32 +319,76 @@ export function playTopic(state: GameState, modeId: string, topicId: string, rng
     category: getTopicCategory(topic),
     used: false,
   };
-  startRound(state, tile, findPicker(state), rng, now);
+  prepareRound(state, tile, findPicker(state), rng, now);
 }
 
-export function listTopicCatalog(): TopicCatalogMode[] {
-  return MODES.map((mode) => ({ id: mode.id, name: mode.name, topics: mode.topics.map((t) => ({ id: t.id, title: t.title })) }));
+export function listTopicCatalog(state: GameState): TopicCatalogMode[] {
+  return listEnabledModes(state).map((mode) => ({
+    id: mode.id,
+    name: mode.name,
+    topics: mode.topics.filter((topic) => !state.settings.partyMode || isPartyTopicEligible(state, mode, topic)).map((t) => ({ id: t.id, title: t.title })),
+  })).filter((mode) => mode.topics.length > 0);
 }
 
-function startRound(state: GameState, tile: Tile, picker: Player | null, rng: Rng, now: number): void {
+function prepareRound(state: GameState, tile: Tile, picker: Player | null, rng: Rng, now: number): void {
   const mode = MODE_BY_ID.get(tile.modeId)!;
+  const topic = mode.topics.find((entry) => entry.id === tile.topicId);
+  if (!topic) throw new RuleError('Unknown topic');
+  if (state.settings.partyMode && !isPartyTopicEligible(state, mode, topic)) throw new RuleError('This topic is not available in Party Mode');
   const active = state.players.filter((p) => p.connected);
   const start = Math.max(0, active.findIndex((p) => p.id === picker?.id));
   const playerIds = [...active.slice(start), ...active.slice(0, start)].map((p) => p.id);
   if (playerIds.length === 0) throw new RuleError('No players are connected');
   const turnSeconds = Math.round(state.settings.turnSeconds * (mode.turnSecondsFactor ?? 1));
-  const data = mode.start(tile.topicId, { playerIds, rng, now, turnSeconds, language: state.settings.language });
   tile.used = true;
   state.usedTopicKeys.push(topicKey(tile.modeId, tile.topicId));
   state.roundCount++;
-  state.round = { number: state.roundCount, tile, mode, data, turnSeconds };
+  state.intro = {
+    number: state.roundCount, tile, mode,
+    context: {
+      playerIds, rng, turnSeconds, language: state.settings.language,
+      minimumAnswers: state.settings.partyMode ? state.players.length * 2 : undefined,
+    },
+    error: null,
+  };
+  state.phase = 'intro';
+  if (!state.settings.showTutorials) skipIntro(state, now);
+}
+
+/** Starts the prepared round when the host is ready, or immediately with tutorials off. */
+export function skipIntro(state: GameState, now: number): void {
+  const intro = state.intro;
+  if (state.phase !== 'intro' || !intro) throw new RuleError('No round introduction');
+  const { number, tile, mode, context } = intro;
+  const data = mode.start(tile.topicId, { ...context, now });
+  state.round = { number, tile, mode, data, turnSeconds: context.turnSeconds, startedAt: now, doubledPlayerIds: [] };
+  state.intro = null;
   state.phase = 'round';
   finishRoundIfDone(state);
 }
 
+/** How long after a round starts players may still spend their 2x token. */
+export const DOUBLE_WINDOW_MS = 10_000;
+
+/** Spends a player's one 2x token on the running round, doubling the points they earn from it. */
+export function useDouble(state: GameState, playerId: string, now: number): void {
+  const round = state.round;
+  if (state.phase !== 'round' || !round) throw new RuleError('No round is running');
+  if (!state.players.some((p) => p.id === playerId)) throw new RuleError('Unknown player');
+  if (state.doubleUsedBy.includes(playerId)) throw new RuleError('You have already used your 2x');
+  if (now > round.startedAt + DOUBLE_WINDOW_MS) throw new RuleError('Too late to use 2x this round');
+  state.doubleUsedBy.push(playerId);
+  round.doubledPlayerIds.push(playerId);
+}
+
 /** Lets a player who was away when the round started play, if the mode still allows it. */
 export function addPlayerToRound(state: GameState, playerId: string): void {
-  if (state.phase !== 'round' || !state.round || !state.players.some((p) => p.id === playerId)) return;
+  if (!state.players.some((p) => p.id === playerId)) return;
+  if (state.phase === 'intro' && state.intro) {
+    if (!state.intro.context.playerIds.includes(playerId)) state.intro.context.playerIds.push(playerId);
+    return;
+  }
+  if (state.phase !== 'round' || !state.round) return;
   state.round.mode.addPlayer?.(state.round.data, playerId);
 }
 
@@ -350,9 +443,11 @@ function finishRoundIfDone(state: GameState): void {
   const round = state.round;
   if (!round || !round.mode.isFinished(round.data)) return;
   const entries = rankPlayers(round.mode.metrics(round.data), state.settings.pointsByPlace);
-  const double = !!round.tile.double;
   for (const entry of entries) {
-    if (double) entry.points *= 2;
+    if (round.doubledPlayerIds.includes(entry.playerId)) {
+      entry.points *= 2;
+      entry.doubled = true;
+    }
     const player = state.players.find((p) => p.id === entry.playerId);
     if (player) player.score += entry.points;
   }
@@ -362,7 +457,6 @@ function finishRoundIfDone(state: GameState): void {
     metricLabel: round.mode.metricLabel,
     entries,
     missed: round.mode.missed?.(round.data) ?? [],
-    double,
   };
   state.history.push(state.lastResult);
   state.highlights.push(...collectRoundHighlights(round, state.lastResult));
@@ -392,6 +486,7 @@ export function newBoard(state: GameState, rng: Rng): void {
 
 export function backToLobby(state: GameState): void {
   state.phase = 'lobby';
+  state.intro = null;
   state.round = null;
   state.board = [];
   state.lastResult = null;
@@ -456,6 +551,7 @@ export function findActivePlayerId(state: GameState): string | null {
 }
 
 export function toPublicState(state: GameState, now: number): PublicState {
+  const intro = state.intro;
   const round = state.round;
   const view = round && state.phase === 'round' ? round.mode.view(round.data) : undefined;
   const publicView = view && 'suggestions' in view
@@ -468,12 +564,17 @@ export function toPublicState(state: GameState, now: number): PublicState {
     settings: state.settings,
     board: state.board,
     pickerId: state.phase === 'board' ? (findPicker(state)?.id ?? null) : null,
+    intro: intro && state.phase === 'intro'
+      ? { number: intro.number, modeId: intro.mode.id, modeName: intro.mode.name, description: intro.mode.description, topicTitle: intro.tile.topicTitle, error: intro.error }
+      : null,
     round:
       round && state.phase === 'round'
-        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, double: !!round.tile.double, turnSeconds: round.turnSeconds, view: publicView! }
+        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
         : null,
     lastResult: state.lastResult,
     winnerIds: state.winnerIds,
+    doubleUsedBy: state.doubleUsedBy,
+    modes: MODES.map((mode) => ({ id: mode.id, modeName: mode.name })),
     awards: state.phase === 'gameOver' ? listAwards(state) : [],
     serverNow: now,
   }, state.settings.language);

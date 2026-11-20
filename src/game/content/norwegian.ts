@@ -148,6 +148,7 @@ export const NORWEGIAN_NAMES: Record<string, string[]> = {
   Thulium: ['Thulium'],
   Tantalum: ['Tantal'],
   Tungsten: ['Wolfram'],
+  Actinium: ['Aktinium'],
   Platinum: ['Platina'],
   Gold: ['Gull'],
   Thallium: ['Tallium'],

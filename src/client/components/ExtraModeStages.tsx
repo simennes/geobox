@@ -63,7 +63,7 @@ export function HotColdStage({ view, ...props }: StageProps & { view: HotColdVie
                   <Flag code={g.code} className="h-5" />
                   <span className="flex-1 truncate font-bold">{g.label}</span>
                   <span className="text-sm font-extrabold tabular-nums" style={{ color: heat.color }}>
-                    {g.neighbour ? heat.label : translateUiText(`${g.km.toLocaleString('en')} km`)}
+                    {g.neighbour ? translateUiText(heat.label) : translateUiText(`${g.km.toLocaleString('en')} km`)}
                   </span>
                 </motion.div>
               );

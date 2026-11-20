@@ -36,6 +36,8 @@
    "cn"
   ],
   "unMember": true,
+  "highestPoint": "Noshak",
+  "lowestPoint": "Amu Darya",
   "stats": {
    "area": 652230,
    "population": 41454762,
@@ -45,7 +47,27 @@
    "medianAge": 16.94,
    "co2PerCapita": 0.25384834,
    "forestShare": 1.8543152,
-   "heightMen": 161.4
+   "heightMen": 161.4,
+   "urbanShare": 25.940165,
+   "internetShare": 16.095,
+   "fertilityRate": 4.84,
+   "obesity": 18.774118,
+   "alcohol": 0.011,
+   "meatPerCapita": 6.39,
+   "rice": 654000,
+   "potatoes": 908218.1,
+   "precipitation": 266.2364,
+   "agriculturalLand": 58.439507,
+   "protectedLand": 3.6,
+   "co2Total": 11199162,
+   "renewableElectricity": 86.86869,
+   "electricityPerCapita": 23.213552,
+   "temperature": 12.53,
+   "highestPoint": 7492,
+   "lowestPoint": 258,
+   "meanElevation": 1884,
+   "coastline": 0,
+   "landBorders": 5987
   }
  },
  {
@@ -82,6 +104,8 @@
    "mk"
   ],
   "unMember": true,
+  "highestPoint": "Maja e Korabit",
+  "lowestPoint": "Adriatic Sea",
   "stats": {
    "area": 28748,
    "population": 2811660,
@@ -93,7 +117,26 @@
    "forestShare": 34.343067,
    "tourists": 11483000,
    "wine": 2319.36,
-   "heightMen": 167.9
+   "heightMen": 167.9,
+   "urbanShare": 58.871475,
+   "internetShare": 85.8639,
+   "fertilityRate": 1.348,
+   "obesity": 27.267296,
+   "alcohol": 4.47,
+   "meatPerCapita": 56.68,
+   "potatoes": 277823.5,
+   "precipitation": 1288.8385,
+   "agriculturalLand": 38.12409,
+   "protectedLand": 23.6,
+   "co2Total": 4635882,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 2987.3672,
+   "temperature": 12.63,
+   "highestPoint": 2764,
+   "lowestPoint": 0,
+   "meanElevation": 708,
+   "coastline": 362,
+   "landBorders": 691
   }
  },
  {
@@ -135,6 +178,8 @@
    "ma"
   ],
   "unMember": true,
+  "highestPoint": "Tahat",
+  "lowestPoint": "Chott Melrhir",
   "stats": {
    "area": 2381741,
    "population": 46164222,
@@ -146,7 +191,27 @@
    "forestShare": 0.7101363,
    "bananas": 234.77,
    "wine": 10967.72,
-   "heightMen": 169.5
+   "heightMen": 169.5,
+   "urbanShare": 75.81873,
+   "internetShare": 77.4178,
+   "fertilityRate": 2.766,
+   "obesity": 24.27218,
+   "alcohol": 0.54,
+   "meatPerCapita": 22.269999,
+   "rice": 313.12,
+   "potatoes": 4596493,
+   "precipitation": 65.329315,
+   "agriculturalLand": 17.359032,
+   "protectedLand": 4.7,
+   "co2Total": 206628830,
+   "renewableElectricity": 1.0689082,
+   "electricityPerCapita": 2058.3455,
+   "temperature": 23.71,
+   "highestPoint": 2908,
+   "lowestPoint": -40,
+   "meanElevation": 800,
+   "coastline": 998,
+   "landBorders": 6734
   }
  },
  {
@@ -181,6 +246,8 @@
    "es"
   ],
   "unMember": true,
+  "highestPoint": "Pic de Coma Pedrosa",
+  "lowestPoint": "Riu Runer",
   "stats": {
    "area": 468,
    "population": 80869,
@@ -190,7 +257,22 @@
    "medianAge": 43.162,
    "co2PerCapita": 5.1816607,
    "forestShare": 38.765957,
-   "tourists": 4167600
+   "tourists": 4167600,
+   "urbanShare": 88.949265,
+   "internetShare": 94.3976,
+   "fertilityRate": 1.082,
+   "obesity": 19.546759,
+   "alcohol": 9.68,
+   "precipitation": 956.7146,
+   "agriculturalLand": 39.874043,
+   "protectedLand": 27.3,
+   "co2Total": 456709,
+   "temperature": 5.45,
+   "highestPoint": 2946,
+   "lowestPoint": 840,
+   "meanElevation": 1996,
+   "coastline": 0,
+   "landBorders": 118
   }
  },
  {
@@ -227,6 +309,8 @@
    "na"
   ],
   "unMember": true,
+  "highestPoint": "Moco",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 1246700,
    "population": 36749909,
@@ -240,7 +324,27 @@
    "coffee": 7584,
    "cocoa": 464.93,
    "bananas": 5213106,
-   "heightMen": 166.7
+   "heightMen": 166.7,
+   "urbanShare": 71.46159,
+   "internetShare": 40.7048,
+   "fertilityRate": 5.124,
+   "obesity": 11.779685,
+   "alcohol": 4.13,
+   "meatPerCapita": 18.59,
+   "rice": 48340,
+   "potatoes": 528284,
+   "precipitation": 1071.493,
+   "agriculturalLand": 36.94794,
+   "protectedLand": 10.8,
+   "co2Total": 23562476,
+   "renewableElectricity": 73.70109,
+   "electricityPerCapita": 411.49924,
+   "temperature": 22.23,
+   "highestPoint": 2620,
+   "lowestPoint": 0,
+   "meanElevation": 1112,
+   "coastline": 1600,
+   "landBorders": 5369
   }
  },
  {
@@ -268,6 +372,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Obama",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 442,
    "population": 93331,
@@ -278,7 +384,24 @@
    "co2PerCapita": 7.092406,
    "forestShare": 17.704546,
    "tourists": 330200,
-   "bananas": 2.37
+   "bananas": 2.37,
+   "urbanShare": 24.333483,
+   "internetShare": 72.7304,
+   "fertilityRate": 1.578,
+   "obesity": 35.407063,
+   "alcohol": 6.66,
+   "meatPerCapita": 96.35864,
+   "precipitation": 891.6321,
+   "agriculturalLand": 20.454546,
+   "protectedLand": 16.5,
+   "co2Total": 665462,
+   "renewableElectricity": 8.108108,
+   "electricityPerCapita": 3945.32,
+   "temperature": 26.18,
+   "highestPoint": 402,
+   "lowestPoint": 0,
+   "coastline": 153,
+   "landBorders": 0
   }
  },
  {
@@ -317,6 +440,8 @@
    "uy"
   ],
   "unMember": true,
+  "highestPoint": "Cerro Aconcagua",
+  "lowestPoint": "Laguna del Carbon",
   "stats": {
    "area": 2780400,
    "population": 45538402,
@@ -329,7 +454,27 @@
    "tourists": 6603877,
    "bananas": 177081.84,
    "wine": 881305,
-   "heightMen": 174.4
+   "heightMen": 174.4,
+   "urbanShare": 92.35192,
+   "internetShare": 89.66715,
+   "fertilityRate": 1.5,
+   "obesity": 38.05664,
+   "alcohol": 8.05,
+   "meatPerCapita": 114.94999,
+   "rice": 1264770,
+   "potatoes": 2111561.2,
+   "precipitation": 656.9378,
+   "agriculturalLand": 42.43679,
+   "protectedLand": 8.8,
+   "co2Total": 176174850,
+   "renewableElectricity": 34.58048,
+   "electricityPerCapita": 3340.1394,
+   "temperature": 14.69,
+   "highestPoint": 6962,
+   "lowestPoint": -105,
+   "meanElevation": 595,
+   "coastline": 4989,
+   "landBorders": 11968
   }
  },
  {
@@ -369,6 +514,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Aragats Lerrnagagat'",
+  "lowestPoint": "Debed River",
   "stats": {
    "area": 29743,
    "population": 2943398,
@@ -380,7 +527,26 @@
    "forestShare": 11.847754,
    "tourists": 2208000,
    "wine": 14261.6,
-   "heightMen": 172.2
+   "heightMen": 172.2,
+   "urbanShare": 65.9287,
+   "internetShare": 81.3393,
+   "fertilityRate": 1.714,
+   "obesity": 28.567013,
+   "alcohol": 4.28,
+   "meatPerCapita": 54.66985,
+   "potatoes": 337683,
+   "precipitation": 704.17676,
+   "agriculturalLand": 58.59336,
+   "protectedLand": 38.9,
+   "co2Total": 6383718,
+   "renewableElectricity": 38.991768,
+   "electricityPerCapita": 3292.287,
+   "temperature": 6.49,
+   "highestPoint": 4090,
+   "lowestPoint": 400,
+   "meanElevation": 1792,
+   "coastline": 0,
+   "landBorders": 1570
   }
  },
  {
@@ -409,6 +575,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Kosciuszko",
+  "lowestPoint": "Lake Eyre",
   "stats": {
    "area": 7692024,
    "population": 26451126,
@@ -418,10 +586,29 @@
    "medianAge": 37.751,
    "co2PerCapita": 14.477199,
    "forestShare": 17.363657,
-   "tourists": 5064000,
    "bananas": 368735,
    "wine": 964000,
-   "heightMen": 178.4
+   "heightMen": 178.4,
+   "urbanShare": 87.71927,
+   "internetShare": 96.1314,
+   "fertilityRate": 1.638,
+   "obesity": 32.365864,
+   "alcohol": 10.29,
+   "meatPerCapita": 116.77997,
+   "rice": 619180,
+   "potatoes": 1530163,
+   "precipitation": 454.91373,
+   "agriculturalLand": 47.223446,
+   "protectedLand": 22,
+   "co2Total": 378771140,
+   "renewableElectricity": 38.618427,
+   "electricityPerCapita": 10615.397,
+   "temperature": 22.17,
+   "highestPoint": 2228,
+   "lowestPoint": -15,
+   "meanElevation": 330,
+   "coastline": 25760,
+   "landBorders": 0
   }
  },
  {
@@ -466,6 +653,8 @@
    "ch"
   ],
   "unMember": true,
+  "highestPoint": "Grossglockner",
+  "lowestPoint": "Neusiedler See",
   "stats": {
    "area": 83871,
    "population": 9130434,
@@ -478,7 +667,26 @@
    "tourists": 26215000,
    "bananas": 0,
    "wine": 233072,
-   "heightMen": 178.8
+   "heightMen": 178.8,
+   "urbanShare": 69.71522,
+   "internetShare": 91.925735,
+   "fertilityRate": 1.317,
+   "obesity": 18.280964,
+   "alcohol": 11.51,
+   "meatPerCapita": 73.70996,
+   "potatoes": 693640,
+   "precipitation": 1079.3225,
+   "agriculturalLand": 31.474346,
+   "protectedLand": 29.6,
+   "co2Total": 55155732,
+   "renewableElectricity": 83.597374,
+   "electricityPerCapita": 8034.1665,
+   "temperature": 6.86,
+   "highestPoint": 3798,
+   "lowestPoint": 115,
+   "meanElevation": 910,
+   "coastline": 0,
+   "landBorders": 2524
   }
  },
  {
@@ -518,6 +726,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Bazarduzu Dagi",
+  "lowestPoint": "Caspian Sea",
   "stats": {
    "area": 86600,
    "population": 10318209,
@@ -529,7 +739,27 @@
    "forestShare": 14.684332,
    "tourists": 1508000,
    "wine": 12720,
-   "heightMen": 171.8
+   "heightMen": 171.8,
+   "urbanShare": 58.637104,
+   "internetShare": 90.8,
+   "fertilityRate": 1.67,
+   "obesity": 29.259365,
+   "alcohol": 2.49,
+   "meatPerCapita": 39.430004,
+   "rice": 15290.57,
+   "potatoes": 954005.1,
+   "precipitation": 508.2181,
+   "agriculturalLand": 57.829403,
+   "protectedLand": 22.1,
+   "co2Total": 38390656,
+   "renewableElectricity": 12.139552,
+   "electricityPerCapita": 2701.556,
+   "temperature": 12.16,
+   "highestPoint": 4466,
+   "lowestPoint": -28,
+   "meanElevation": 384,
+   "coastline": 0,
+   "landBorders": 2468
   }
  },
  {
@@ -560,6 +790,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "1.3 km NE of Old Bight on Cat Island",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 13943,
    "population": 399452,
@@ -570,7 +802,24 @@
    "co2PerCapita": 7.64968,
    "forestShare": 50.935066,
    "tourists": 1869133,
-   "bananas": 10540.86
+   "bananas": 10540.86,
+   "urbanShare": 81.33092,
+   "internetShare": 92.4727,
+   "fertilityRate": 1.373,
+   "obesity": 48.412167,
+   "alcohol": 3.65,
+   "meatPerCapita": 114.906555,
+   "precipitation": 966.54816,
+   "agriculturalLand": 1.2987013,
+   "protectedLand": 34.6,
+   "co2Total": 2596470,
+   "renewableElectricity": 0.8888889,
+   "electricityPerCapita": 5607.0293,
+   "temperature": 25.5,
+   "highestPoint": 64,
+   "lowestPoint": 0,
+   "coastline": 3542,
+   "landBorders": 0
   }
  },
  {
@@ -602,6 +851,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Jabal ad Dukhan",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 765,
    "population": 1569674,
@@ -612,8 +863,25 @@
    "co2PerCapita": 24.270082,
    "forestShare": 5.4625,
    "tourists": 6618000,
-   "bananas": 710,
-   "heightMen": 164
+   "heightMen": 164,
+   "urbanShare": 100,
+   "internetShare": 100,
+   "fertilityRate": 1.824,
+   "obesity": 35.539623,
+   "alcohol": 1.25,
+   "meatPerCapita": 76.25981,
+   "potatoes": 80,
+   "precipitation": 42.614937,
+   "agriculturalLand": 10.125,
+   "protectedLand": 11.7,
+   "co2Total": 36980560,
+   "renewableElectricity": 0.26350462,
+   "electricityPerCapita": 23614.566,
+   "temperature": 26.06,
+   "highestPoint": 135,
+   "lowestPoint": 0,
+   "coastline": 161,
+   "landBorders": 0
   }
  },
  {
@@ -648,6 +916,8 @@
    "in"
   ],
   "unMember": true,
+  "highestPoint": "Mowdok Taung",
+  "lowestPoint": "Bay of Bengal",
   "stats": {
    "area": 147570,
    "population": 171466986,
@@ -659,7 +929,27 @@
    "forestShare": 14.41314,
    "tourists": 135000,
    "bananas": 813560,
-   "heightMen": 163.3
+   "heightMen": 163.3,
+   "urbanShare": 33.239586,
+   "internetShare": 53.421715,
+   "fertilityRate": 2.163,
+   "obesity": 5.73164,
+   "alcohol": 0.092,
+   "meatPerCapita": 4.49,
+   "rice": 60570452,
+   "potatoes": 10601182,
+   "precipitation": 2080.886,
+   "agriculturalLand": 72.31113,
+   "protectedLand": 4.2,
+   "co2Total": 115909620,
+   "renewableElectricity": 2.1373308,
+   "electricityPerCapita": 588.547,
+   "temperature": 25.37,
+   "highestPoint": 1060,
+   "lowestPoint": 0,
+   "meanElevation": 85,
+   "coastline": 580,
+   "landBorders": 4413
   }
  },
  {
@@ -688,6 +978,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Hillaby",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 430,
    "population": 282347,
@@ -698,7 +990,22 @@
    "co2PerCapita": 4.8328743,
    "forestShare": 14.651163,
    "tourists": 704340,
-   "bananas": 981.37
+   "bananas": 981.37,
+   "urbanShare": 59.699623,
+   "internetShare": 70.3647,
+   "fertilityRate": 1.708,
+   "obesity": 39.637245,
+   "alcohol": 8.22,
+   "meatPerCapita": 76.24811,
+   "agriculturalLand": 23.255814,
+   "protectedLand": 1.1,
+   "co2Total": 1369827,
+   "renewableElectricity": 9.009009,
+   "electricityPerCapita": 3929.5374,
+   "highestPoint": 336,
+   "lowestPoint": 0,
+   "coastline": 97,
+   "landBorders": 0
   }
  },
  {
@@ -739,6 +1046,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Dzyarzhynskaya Hara",
+  "lowestPoint": "Nyoman River",
   "stats": {
    "area": 207600,
    "population": 9115679,
@@ -750,7 +1059,26 @@
    "forestShare": 44.217495,
    "tourists": 1492000,
    "wine": 30700,
-   "heightMen": 176.4
+   "heightMen": 176.4,
+   "urbanShare": 79.49458,
+   "internetShare": 94.26182,
+   "fertilityRate": 1.208,
+   "obesity": 26.100504,
+   "alcohol": 11.63,
+   "meatPerCapita": 111.72001,
+   "potatoes": 3110894,
+   "precipitation": 751.70044,
+   "agriculturalLand": 39.57967,
+   "protectedLand": 9.2,
+   "co2Total": 53104984,
+   "renewableElectricity": 4.8307095,
+   "electricityPerCapita": 5153.5957,
+   "temperature": 7.32,
+   "highestPoint": 346,
+   "lowestPoint": 90,
+   "meanElevation": 160,
+   "coastline": 0,
+   "landBorders": 3599
   }
  },
  {
@@ -798,6 +1126,8 @@
    "nl"
   ],
   "unMember": true,
+  "highestPoint": "Botrange",
+  "lowestPoint": "North Sea",
   "stats": {
    "area": 30528,
    "population": 11712891,
@@ -810,7 +1140,27 @@
    "tourists": 9638000,
    "bananas": 0,
    "wine": 15998.77,
-   "heightMen": 176.8
+   "heightMen": 176.8,
+   "urbanShare": 87.67261,
+   "internetShare": 95.775795,
+   "fertilityRate": 1.379,
+   "obesity": 22.877806,
+   "alcohol": 9.43,
+   "meatPerCapita": 59.969994,
+   "rice": 0,
+   "potatoes": 3977850,
+   "precipitation": 761.48584,
+   "agriculturalLand": 44.379223,
+   "protectedLand": 16.4,
+   "co2Total": 86996480,
+   "renewableElectricity": 38.935383,
+   "electricityPerCapita": 6198.8667,
+   "temperature": 10.31,
+   "highestPoint": 694,
+   "lowestPoint": 0,
+   "meanElevation": 181,
+   "coastline": 66.5,
+   "landBorders": 1297
   }
  },
  {
@@ -844,6 +1194,8 @@
    "mx"
   ],
   "unMember": true,
+  "highestPoint": "Doyle's Delight",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 22966,
    "population": 411112,
@@ -856,7 +1208,27 @@
    "tourists": 372600,
    "coffee": 89.57,
    "cocoa": 225,
-   "bananas": 85071.99
+   "bananas": 85071.99,
+   "urbanShare": 41.562145,
+   "internetShare": 80.00582,
+   "fertilityRate": 2.007,
+   "obesity": 43.223587,
+   "alcohol": 3.67,
+   "meatPerCapita": 68.179665,
+   "rice": 16777,
+   "potatoes": 1395,
+   "precipitation": 1620.0369,
+   "agriculturalLand": 7.9789567,
+   "protectedLand": 37.3,
+   "co2Total": 853307,
+   "renewableElectricity": 87.23404,
+   "electricityPerCapita": 1126.8903,
+   "temperature": 25.6,
+   "highestPoint": 1124,
+   "lowestPoint": 0,
+   "meanElevation": 173,
+   "coastline": 386,
+   "landBorders": 542
   }
  },
  {
@@ -893,6 +1265,8 @@
    "tg"
   ],
   "unMember": true,
+  "highestPoint": "unnamed elevation",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 112622,
    "population": 14111035,
@@ -904,9 +1278,28 @@
    "forestShare": 27.78707,
    "tourists": 325000,
    "coffee": 55.13,
-   "cocoa": 100,
    "bananas": 20972.97,
-   "heightMen": 169.163
+   "heightMen": 169.163,
+   "urbanShare": 53.362007,
+   "internetShare": 33.9838,
+   "fertilityRate": 4.556,
+   "obesity": 10.914997,
+   "alcohol": 8.83,
+   "meatPerCapita": 17.283646,
+   "rice": 500605.34,
+   "potatoes": 405.56,
+   "precipitation": 934.8047,
+   "agriculturalLand": 41.830013,
+   "protectedLand": 36.1,
+   "co2Total": 8314776.5,
+   "renewableElectricity": 3.960396,
+   "electricityPerCapita": 69.83472,
+   "temperature": 27.58,
+   "highestPoint": 675,
+   "lowestPoint": 0,
+   "meanElevation": 273,
+   "coastline": 121,
+   "landBorders": 2123
   }
  },
  {
@@ -940,6 +1333,8 @@
    "in"
   ],
   "unMember": true,
+  "highestPoint": "Gangkar Puensum",
+  "lowestPoint": "Drangeme Chhu",
   "stats": {
    "area": 38394,
    "population": 786386,
@@ -950,7 +1345,27 @@
    "co2PerCapita": 2.0939395,
    "forestShare": 70.129524,
    "tourists": 20900,
-   "bananas": 2049.66
+   "bananas": 2049.66,
+   "urbanShare": 43.430183,
+   "internetShare": 91.2774,
+   "fertilityRate": 1.462,
+   "obesity": 13.037041,
+   "alcohol": 0.18,
+   "meatPerCapita": 14.659888,
+   "rice": 41536.79,
+   "potatoes": 37777.83,
+   "precipitation": 2741.2915,
+   "agriculturalLand": 13.817514,
+   "protectedLand": 51.6,
+   "co2Total": 1837227,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 13897.136,
+   "temperature": 8.28,
+   "highestPoint": 7570,
+   "lowestPoint": 97,
+   "meanElevation": 2220,
+   "coastline": 0,
+   "landBorders": 1136
   }
  },
  {
@@ -999,6 +1414,8 @@
    "pe"
   ],
   "unMember": true,
+  "highestPoint": "Nevado Sajama",
+  "lowestPoint": "Rio Paraguay",
   "stats": {
    "area": 1098581,
    "population": 12244161,
@@ -1013,7 +1430,27 @@
    "cocoa": 5825.18,
    "bananas": 301638.28,
    "wine": 8000,
-   "heightMen": 168.7
+   "heightMen": 168.7,
+   "urbanShare": 71.5631,
+   "internetShare": 79.7047,
+   "fertilityRate": 2.547,
+   "obesity": 28.832285,
+   "alcohol": 3.59,
+   "meatPerCapita": 84.42999,
+   "rice": 434028.22,
+   "potatoes": 1382382.5,
+   "precipitation": 1481.6212,
+   "agriculturalLand": 35.8307,
+   "protectedLand": 30.9,
+   "co2Total": 26064598,
+   "renewableElectricity": 36.096844,
+   "electricityPerCapita": 1083.3068,
+   "temperature": 20.27,
+   "highestPoint": 6542,
+   "lowestPoint": 90,
+   "meanElevation": 1192,
+   "coastline": 0,
+   "landBorders": 7252
   }
  },
  {
@@ -1052,6 +1489,8 @@
    "rs"
   ],
   "unMember": true,
+  "highestPoint": "Maglic",
+  "lowestPoint": "Adriatic Sea",
   "stats": {
    "area": 51209,
    "population": 3185072,
@@ -1063,7 +1502,26 @@
    "forestShare": 42.228127,
    "tourists": 1388775,
    "wine": 4087.34,
-   "heightMen": 173.2
+   "heightMen": 173.2,
+   "urbanShare": 52.691544,
+   "internetShare": 86.100914,
+   "fertilityRate": 1.486,
+   "obesity": 26.082817,
+   "alcohol": 5.87,
+   "meatPerCapita": 51.87997,
+   "potatoes": 387349,
+   "precipitation": 1054.0455,
+   "agriculturalLand": 21.738281,
+   "protectedLand": 9.5,
+   "co2Total": 18717076,
+   "renewableElectricity": 43.55956,
+   "electricityPerCapita": 4598.5825,
+   "temperature": 10.32,
+   "highestPoint": 2386,
+   "lowestPoint": 0,
+   "meanElevation": 500,
+   "coastline": 20,
+   "landBorders": 1543
   }
  },
  {
@@ -1101,6 +1559,8 @@
    "zw"
   ],
   "unMember": true,
+  "highestPoint": "Manyelanong Hill",
+  "lowestPoint": "junction of the Limpopo and Shashe Rivers",
   "stats": {
    "area": 582000,
    "population": 2480242,
@@ -1111,8 +1571,26 @@
    "co2PerCapita": 2.9596071,
    "forestShare": 27.756075,
    "tourists": 314000,
-   "wine": 0,
-   "heightMen": 167.1
+   "heightMen": 167.1,
+   "urbanShare": 67.955956,
+   "internetShare": 57.4595,
+   "fertilityRate": 2.732,
+   "obesity": 18.091343,
+   "alcohol": 7.27,
+   "meatPerCapita": 43.269966,
+   "potatoes": 3631.9,
+   "precipitation": 685.72626,
+   "agriculturalLand": 45.633724,
+   "protectedLand": 27.6,
+   "co2Total": 6928206,
+   "renewableElectricity": 0.29154518,
+   "electricityPerCapita": 1360.4929,
+   "temperature": 22.11,
+   "highestPoint": 1495,
+   "lowestPoint": 513,
+   "meanElevation": 1013,
+   "coastline": 0,
+   "landBorders": 4347.15
   }
  },
  {
@@ -1155,6 +1633,8 @@
    "ve"
   ],
   "unMember": true,
+  "highestPoint": "Pico da Neblina",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 8515767,
    "population": 211140731,
@@ -1169,7 +1649,27 @@
    "cocoa": 297509,
    "bananas": 7046345,
    "wine": 263943,
-   "heightMen": 173
+   "heightMen": 173,
+   "urbanShare": 88.1773,
+   "internetShare": 84.46347,
+   "fertilityRate": 1.619,
+   "obesity": 30.891365,
+   "alcohol": 7.7,
+   "meatPerCapita": 104.57,
+   "rice": 10671490,
+   "potatoes": 4183933,
+   "precipitation": 1608.6211,
+   "agriculturalLand": 28.326733,
+   "protectedLand": 30.6,
+   "co2Total": 496686180,
+   "renewableElectricity": 86.60146,
+   "electricityPerCapita": 3526.7214,
+   "temperature": 25,
+   "highestPoint": 2994,
+   "lowestPoint": 0,
+   "meanElevation": 320,
+   "coastline": 7491,
+   "landBorders": 16145
   }
  },
  {
@@ -1204,6 +1704,8 @@
    "my"
   ],
   "unMember": true,
+  "highestPoint": "Bukit Pagon",
+  "lowestPoint": "South China Sea",
   "stats": {
    "area": 5765,
    "population": 458959,
@@ -1215,7 +1717,25 @@
    "forestShare": 72.10626,
    "tourists": 3500,
    "bananas": 1988.43,
-   "wine": 0
+   "wine": 0,
+   "urbanShare": 75.01099,
+   "internetShare": 96.29829,
+   "fertilityRate": 1.747,
+   "obesity": 37.722565,
+   "alcohol": 0.51,
+   "rice": 3612.05,
+   "precipitation": 3512.1536,
+   "agriculturalLand": 2.5426946,
+   "protectedLand": 39.9,
+   "co2Total": 10819246,
+   "renewableElectricity": 0.1798561,
+   "electricityPerCapita": 12015.542,
+   "temperature": 26.38,
+   "highestPoint": 1850,
+   "lowestPoint": 0,
+   "meanElevation": 478,
+   "coastline": 161,
+   "landBorders": 266
   }
  },
  {
@@ -1253,6 +1773,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Musala",
+  "lowestPoint": "Black Sea",
   "stats": {
    "area": 110879,
    "population": 6795805,
@@ -1265,7 +1787,27 @@
    "tourists": 5557000,
    "bananas": 0,
    "wine": 79001.35,
-   "heightMen": 172.9
+   "heightMen": 172.9,
+   "urbanShare": 74.17275,
+   "internetShare": 82.43896,
+   "fertilityRate": 1.749,
+   "obesity": 23.971733,
+   "alcohol": 11.62,
+   "meatPerCapita": 63.739952,
+   "rice": 65840,
+   "potatoes": 113940,
+   "precipitation": 689.31396,
+   "agriculturalLand": 46.085022,
+   "protectedLand": 44.3,
+   "co2Total": 33817730,
+   "renewableElectricity": 32.797684,
+   "electricityPerCapita": 5653.389,
+   "temperature": 11.44,
+   "highestPoint": 2925,
+   "lowestPoint": 0,
+   "meanElevation": 472,
+   "coastline": 354,
+   "landBorders": 1806
   }
  },
  {
@@ -1301,6 +1843,8 @@
    "tg"
   ],
   "unMember": true,
+  "highestPoint": "Tena Kourou",
+  "lowestPoint": "Mouhoun River",
   "stats": {
    "area": 272967,
    "population": 23025777,
@@ -1312,7 +1856,27 @@
    "forestShare": 11.831031,
    "tourists": 132000,
    "bananas": 46922.05,
-   "heightMen": 172.829
+   "heightMen": 172.829,
+   "urbanShare": 28.922636,
+   "internetShare": 28.2527,
+   "fertilityRate": 4.186,
+   "obesity": 6.9935656,
+   "alcohol": 11.27,
+   "meatPerCapita": 23.080002,
+   "rice": 513234.03,
+   "potatoes": 33440.33,
+   "precipitation": 542.0887,
+   "agriculturalLand": 53.402004,
+   "protectedLand": 16.8,
+   "co2Total": 7770442,
+   "renewableElectricity": 17.159761,
+   "electricityPerCapita": 71.76592,
+   "temperature": 28.64,
+   "highestPoint": 749,
+   "lowestPoint": 200,
+   "meanElevation": 297,
+   "coastline": 0,
+   "landBorders": 3611
   }
  },
  {
@@ -1350,6 +1914,8 @@
    "tz"
   ],
   "unMember": true,
+  "highestPoint": "unnamed elevation on Mukike Range",
+  "lowestPoint": "Lake Tanganyika",
   "stats": {
    "area": 27834,
    "population": 13689455,
@@ -1362,7 +1928,27 @@
    "tourists": 299000,
    "coffee": 6900,
    "bananas": 1207926.4,
-   "heightMen": 169.355
+   "heightMen": 169.355,
+   "urbanShare": 25.68702,
+   "internetShare": 8.596,
+   "fertilityRate": 4.878,
+   "obesity": 4.6996183,
+   "alcohol": 4.16,
+   "meatPerCapita": 3.5607905,
+   "rice": 136000,
+   "potatoes": 420223.56,
+   "precipitation": 1732.273,
+   "agriculturalLand": 83.88656,
+   "protectedLand": 7.6,
+   "co2Total": 791168,
+   "renewableElectricity": 75.5102,
+   "electricityPerCapita": 34.880936,
+   "temperature": 20.59,
+   "highestPoint": 2685,
+   "lowestPoint": 772,
+   "meanElevation": 1504,
+   "coastline": 0,
+   "landBorders": 1140
   }
  },
  {
@@ -1398,6 +1984,8 @@
    "vn"
   ],
   "unMember": true,
+  "highestPoint": "Phnum Aoral",
+  "lowestPoint": "Gulf of Thailand",
   "stats": {
    "area": 181035,
    "population": 17423884,
@@ -1410,7 +1998,26 @@
    "tourists": 2276600,
    "coffee": 362.68,
    "bananas": 374922.78,
-   "heightMen": 163.9
+   "heightMen": 163.9,
+   "urbanShare": 41.105618,
+   "internetShare": 68.4753,
+   "fertilityRate": 2.579,
+   "obesity": 4.9309635,
+   "alcohol": 6.67,
+   "meatPerCapita": 16.129995,
+   "rice": 14200000,
+   "precipitation": 1898.0344,
+   "agriculturalLand": 34.86483,
+   "protectedLand": 39.8,
+   "co2Total": 27719128,
+   "renewableElectricity": 40.87838,
+   "electricityPerCapita": 995.07056,
+   "temperature": 27.42,
+   "highestPoint": 1810,
+   "lowestPoint": 0,
+   "meanElevation": 126,
+   "coastline": 443,
+   "landBorders": 2530
   }
  },
  {
@@ -1451,6 +2058,8 @@
    "ng"
   ],
   "unMember": true,
+  "highestPoint": "Fako on Mont Cameroun",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 475442,
    "population": 28372690,
@@ -1460,11 +2069,30 @@
    "medianAge": 17.752,
    "co2PerCapita": 0.33071235,
    "forestShare": 40.496754,
-   "tourists": 812000,
    "coffee": 29774.37,
    "cocoa": 320000,
    "bananas": 805352.56,
-   "heightMen": 170.967
+   "heightMen": 170.967,
+   "urbanShare": 55.669205,
+   "internetShare": 46.2588,
+   "fertilityRate": 4.322,
+   "obesity": 14.587797,
+   "alcohol": 9.6,
+   "meatPerCapita": 14.76,
+   "rice": 345582.88,
+   "potatoes": 370206.22,
+   "precipitation": 1611.0422,
+   "agriculturalLand": 20.936516,
+   "protectedLand": 11,
+   "co2Total": 8246861.5,
+   "renewableElectricity": 73.140495,
+   "electricityPerCapita": 249.28111,
+   "temperature": 24.55,
+   "highestPoint": 4045,
+   "lowestPoint": 0,
+   "meanElevation": 667,
+   "coastline": 402,
+   "landBorders": 5018
   }
  },
  {
@@ -1496,6 +2124,8 @@
    "us"
   ],
   "unMember": true,
+  "highestPoint": "Mount Logan",
+  "lowestPoint": "Atlantic/Pacific/Arctic Oceans",
   "stats": {
    "area": 9984670,
    "population": 39299098,
@@ -1507,7 +2137,26 @@
    "forestShare": 41.96512,
    "tourists": 19913000,
    "wine": 62731.87,
-   "heightMen": 179.6
+   "heightMen": 179.6,
+   "urbanShare": 82.8757,
+   "internetShare": 94.3533,
+   "fertilityRate": 1.349,
+   "obesity": 27.114014,
+   "alcohol": 9.89,
+   "meatPerCapita": 94.79001,
+   "potatoes": 6511540,
+   "precipitation": 669.8656,
+   "agriculturalLand": 6.471378,
+   "protectedLand": 12.9,
+   "co2Total": 547318600,
+   "renewableElectricity": 63.900127,
+   "electricityPerCapita": 16259.486,
+   "temperature": -3.7,
+   "highestPoint": 5959,
+   "lowestPoint": 0,
+   "meanElevation": 487,
+   "coastline": 202080,
+   "landBorders": 8892
   }
  },
  {
@@ -1540,6 +2189,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mt. Fogo",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 4033,
    "population": 522335,
@@ -1552,8 +2203,25 @@
    "tourists": 785000,
    "coffee": 14,
    "bananas": 3903,
-   "wine": 0,
-   "heightMen": 168.986
+   "heightMen": 168.986,
+   "urbanShare": 77.630066,
+   "internetShare": 74.7352,
+   "fertilityRate": 1.522,
+   "obesity": 16.530994,
+   "alcohol": 6.01,
+   "meatPerCapita": 43.84958,
+   "potatoes": 2212,
+   "precipitation": 175.38216,
+   "agriculturalLand": 19.602978,
+   "protectedLand": 17.6,
+   "co2Total": 676045,
+   "renewableElectricity": 30.769232,
+   "electricityPerCapita": 990.70636,
+   "temperature": 22.75,
+   "highestPoint": 2829,
+   "lowestPoint": 0,
+   "coastline": 965,
+   "landBorders": 0
   }
  },
  {
@@ -1594,6 +2262,8 @@
    "sd"
   ],
   "unMember": true,
+  "highestPoint": "Mont Ngaoui",
+  "lowestPoint": "Oubangui River",
   "stats": {
    "area": 622984,
    "population": 5152415,
@@ -1607,7 +2277,27 @@
    "coffee": 324923,
    "cocoa": 135.72,
    "bananas": 57239.58,
-   "heightMen": 169.9
+   "heightMen": 169.9,
+   "urbanShare": 44.553215,
+   "internetShare": 13.7825,
+   "fertilityRate": 6.012,
+   "obesity": 8.858062,
+   "alcohol": 1.75,
+   "meatPerCapita": 39.10184,
+   "rice": 52867.55,
+   "potatoes": 1396.34,
+   "precipitation": 967.184,
+   "agriculturalLand": 9.099489,
+   "protectedLand": 14.8,
+   "co2Total": 435677,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 27.171724,
+   "temperature": 25.81,
+   "highestPoint": 1410,
+   "lowestPoint": 335,
+   "meanElevation": 635,
+   "coastline": 0,
+   "landBorders": 5920
   }
  },
  {
@@ -1649,6 +2339,8 @@
    "sd"
   ],
   "unMember": true,
+  "highestPoint": "Emi Koussi",
+  "lowestPoint": "Djourab",
   "stats": {
    "area": 1284000,
    "population": 19319075,
@@ -1659,7 +2351,27 @@
    "co2PerCapita": 0.13948385,
    "forestShare": 2.8679478,
    "tourists": 40000,
-   "heightMen": 173.3
+   "heightMen": 173.3,
+   "urbanShare": 27.565878,
+   "internetShare": 12.6269,
+   "fertilityRate": 6.12,
+   "obesity": 6.32354,
+   "alcohol": 2.91,
+   "meatPerCapita": 46.99885,
+   "rice": 347187,
+   "potatoes": 34501.84,
+   "precipitation": 208.01869,
+   "agriculturalLand": 39.97562,
+   "protectedLand": 21,
+   "co2Total": 2449047,
+   "renewableElectricity": 5.405405,
+   "electricityPerCapita": 18.22738,
+   "temperature": 27.15,
+   "highestPoint": 3445,
+   "lowestPoint": 160,
+   "meanElevation": 543,
+   "coastline": 0,
+   "landBorders": 6406
   }
  },
  {
@@ -1697,6 +2409,8 @@
    "pe"
   ],
   "unMember": true,
+  "highestPoint": "Nevado Ojos del Salado",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 756102,
    "population": 19658833,
@@ -1708,7 +2422,27 @@
    "forestShare": 24.44955,
    "tourists": 5239233,
    "wine": 1103023,
-   "heightMen": 175
+   "heightMen": 175,
+   "urbanShare": 89.177284,
+   "internetShare": 95.59024,
+   "fertilityRate": 1.167,
+   "obesity": 41.095345,
+   "alcohol": 7.56,
+   "meatPerCapita": 98.539986,
+   "rice": 118673.23,
+   "potatoes": 1246277.9,
+   "precipitation": 1414.9108,
+   "agriculturalLand": 14.401025,
+   "protectedLand": 21.6,
+   "co2Total": 76272830,
+   "renewableElectricity": 66.37289,
+   "electricityPerCapita": 4456.2114,
+   "temperature": 9.09,
+   "highestPoint": 6893,
+   "lowestPoint": 0,
+   "meanElevation": 1871,
+   "coastline": 6435,
+   "landBorders": 7801
   }
  },
  {
@@ -1761,6 +2495,8 @@
    "vn"
   ],
   "unMember": true,
+  "highestPoint": "Mount Everest",
+  "lowestPoint": "Turpan Pendi",
   "stats": {
    "area": 9706961,
    "population": 1422584930,
@@ -1774,7 +2510,27 @@
    "coffee": 114000,
    "bananas": 11759700,
    "wine": 1761138.9,
-   "heightMen": 171.5
+   "heightMen": 171.5,
+   "urbanShare": 66.342995,
+   "internetShare": 91.6,
+   "fertilityRate": 0.999,
+   "obesity": 9.071113,
+   "alcohol": 4.58,
+   "meatPerCapita": 73.54,
+   "rice": 207530000,
+   "potatoes": 94806520,
+   "precipitation": 833.23737,
+   "agriculturalLand": 55.432613,
+   "protectedLand": 15.6,
+   "co2Total": 12417493000,
+   "renewableElectricity": 37.043716,
+   "electricityPerCapita": 7473.617,
+   "temperature": 7.19,
+   "highestPoint": 8849,
+   "lowestPoint": -154,
+   "meanElevation": 1840,
+   "coastline": 14500,
+   "landBorders": 22457
   }
  },
  {
@@ -1812,6 +2568,8 @@
    "ve"
   ],
   "unMember": true,
+  "highestPoint": "Pico Cristobal Colon",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 1141748,
    "population": 52321152,
@@ -1826,7 +2584,27 @@
    "cocoa": 67678,
    "bananas": 2638063.8,
    "wine": 2271.9,
-   "heightMen": 172.2
+   "heightMen": 172.2,
+   "urbanShare": 78.78279,
+   "internetShare": 79.345436,
+   "fertilityRate": 1.645,
+   "obesity": 25.265074,
+   "alcohol": 4.24,
+   "meatPerCapita": 62.589996,
+   "rice": 2823000,
+   "potatoes": 2492099,
+   "precipitation": 3459.6794,
+   "agriculturalLand": 36.487606,
+   "protectedLand": 17.2,
+   "co2Total": 96066940,
+   "renewableElectricity": 77.02523,
+   "electricityPerCapita": 1691.3231,
+   "temperature": 23.86,
+   "highestPoint": 5730,
+   "lowestPoint": 0,
+   "meanElevation": 593,
+   "coastline": 3208,
+   "landBorders": 6672
   }
  },
  {
@@ -1864,6 +2642,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Karthala",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 1862,
    "population": 850390,
@@ -1877,7 +2657,26 @@
    "coffee": 142.1,
    "cocoa": 43.68,
    "bananas": 80028.66,
-   "heightMen": 167
+   "heightMen": 167,
+   "urbanShare": 33.941547,
+   "internetShare": 32.5175,
+   "fertilityRate": 3.878,
+   "obesity": 16.108927,
+   "alcohol": 0.23,
+   "meatPerCapita": 26.59,
+   "rice": 5,
+   "potatoes": 3641.69,
+   "precipitation": 947.06433,
+   "agriculturalLand": 71.46695,
+   "protectedLand": 33.7,
+   "co2Total": 586077,
+   "renewableElectricity": 0,
+   "electricityPerCapita": 164.63034,
+   "temperature": 25,
+   "highestPoint": 2360,
+   "lowestPoint": 0,
+   "coastline": 340,
+   "landBorders": 0
   }
  },
  {
@@ -1918,6 +2717,8 @@
    "ga"
   ],
   "unMember": true,
+  "highestPoint": "Mont Nabeba",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 342000,
    "population": 6182890,
@@ -1931,7 +2732,27 @@
    "coffee": 3177.37,
    "cocoa": 15000,
    "bananas": 86253.57,
-   "heightMen": 168.369
+   "heightMen": 168.369,
+   "urbanShare": 64.12366,
+   "internetShare": 47.2516,
+   "fertilityRate": 4.157,
+   "obesity": 11.525214,
+   "alcohol": 6.05,
+   "meatPerCapita": 55.8,
+   "rice": 1000,
+   "potatoes": 7114.28,
+   "precipitation": 1480.6074,
+   "agriculturalLand": 31.190044,
+   "protectedLand": 36.6,
+   "co2Total": 8358735,
+   "renewableElectricity": 20.87912,
+   "electricityPerCapita": 862.15485,
+   "temperature": 24.72,
+   "highestPoint": 1020,
+   "lowestPoint": 0,
+   "meanElevation": 430,
+   "coastline": 169,
+   "landBorders": 5554
   }
  },
  {
@@ -1966,6 +2787,8 @@
    "pa"
   ],
   "unMember": true,
+  "highestPoint": "Cerro Chirripo",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 51100,
    "population": 5105526,
@@ -1979,7 +2802,27 @@
    "coffee": 62153.98,
    "cocoa": 1000,
    "bananas": 2630020,
-   "heightMen": 173.6
+   "heightMen": 173.6,
+   "urbanShare": 79.726814,
+   "internetShare": 87.1702,
+   "fertilityRate": 1.33,
+   "obesity": 33.371555,
+   "alcohol": 3.4,
+   "meatPerCapita": 64.12005,
+   "rice": 64213.75,
+   "potatoes": 75241.92,
+   "precipitation": 3314.3284,
+   "agriculturalLand": 33.144,
+   "protectedLand": 26.6,
+   "co2Total": 9551652,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 2485.9553,
+   "temperature": 23.01,
+   "highestPoint": 3819,
+   "lowestPoint": 0,
+   "meanElevation": 746,
+   "coastline": 1290,
+   "landBorders": 661
   }
  },
  {
@@ -2019,6 +2862,8 @@
    "si"
   ],
   "unMember": true,
+  "highestPoint": "Dinara",
+  "lowestPoint": "Adriatic Sea",
   "stats": {
    "area": 56594,
    "population": 3896023,
@@ -2031,7 +2876,27 @@
    "tourists": 15324000,
    "bananas": 0,
    "wine": 45500,
-   "heightMen": 178.2
+   "heightMen": 178.2,
+   "urbanShare": 57.814453,
+   "internetShare": 83.6324,
+   "fertilityRate": 1.468,
+   "obesity": 36.46207,
+   "alcohol": 7.65,
+   "meatPerCapita": 99.70992,
+   "rice": 0,
+   "potatoes": 133860,
+   "precipitation": 987.54987,
+   "agriculturalLand": 26.554682,
+   "protectedLand": 38.4,
+   "co2Total": 19218840,
+   "renewableElectricity": 76.25851,
+   "electricityPerCapita": 3820.0034,
+   "temperature": 12.14,
+   "highestPoint": 1831,
+   "lowestPoint": 0,
+   "meanElevation": 331,
+   "coastline": 5835,
+   "landBorders": 2237
   }
  },
  {
@@ -2065,6 +2930,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Pico Turquino",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 109884,
    "population": 11019932,
@@ -2078,7 +2945,27 @@
    "cocoa": 1463.13,
    "bananas": 155957.02,
    "wine": 8920,
-   "heightMen": 169.2
+   "heightMen": 169.2,
+   "urbanShare": 77.22707,
+   "internetShare": 70.477,
+   "fertilityRate": 1.439,
+   "obesity": 24.951302,
+   "alcohol": 5.38,
+   "meatPerCapita": 65.72002,
+   "rice": 84331.03,
+   "potatoes": 79054.48,
+   "precipitation": 843.1729,
+   "agriculturalLand": 61.666668,
+   "protectedLand": 15.6,
+   "co2Total": 23708706,
+   "renewableElectricity": 4.0144105,
+   "electricityPerCapita": 1769.6163,
+   "temperature": 25.49,
+   "highestPoint": 1974,
+   "lowestPoint": 0,
+   "meanElevation": 108,
+   "coastline": 3735,
+   "landBorders": 28.5
   }
  },
  {
@@ -2117,6 +3004,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Olympus",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 9251,
    "population": 1344981,
@@ -2128,7 +3017,27 @@
    "forestShare": 18.58225,
    "tourists": 4040200,
    "bananas": 5870,
-   "wine": 9141.95
+   "wine": 9141.95,
+   "urbanShare": 66.69503,
+   "internetShare": 89.60099,
+   "fertilityRate": 1.389,
+   "obesity": 23.68733,
+   "alcohol": 6.36,
+   "meatPerCapita": 77.949936,
+   "rice": 0,
+   "potatoes": 81750,
+   "precipitation": 288.48236,
+   "agriculturalLand": 13.960639,
+   "protectedLand": 38.6,
+   "co2Total": 7294032,
+   "renewableElectricity": 27.749577,
+   "electricityPerCapita": 4311.4956,
+   "temperature": 19.73,
+   "highestPoint": 1951,
+   "lowestPoint": 0,
+   "meanElevation": 91,
+   "coastline": 648,
+   "landBorders": 156
   }
  },
  {
@@ -2169,6 +3078,8 @@
    "sk"
   ],
   "unMember": true,
+  "highestPoint": "Snezka",
+  "lowestPoint": "Labe River",
   "stats": {
    "area": 78865,
    "population": 10809722,
@@ -2181,7 +3092,27 @@
    "tourists": 3768000,
    "bananas": 0,
    "wine": 48800,
-   "heightMen": 178.7
+   "heightMen": 178.7,
+   "urbanShare": 72.875435,
+   "internetShare": 87.68776,
+   "fertilityRate": 1.448,
+   "obesity": 31.630459,
+   "alcohol": 11.99,
+   "meatPerCapita": 82.289986,
+   "rice": 0,
+   "potatoes": 655510,
+   "precipitation": 669.2219,
+   "agriculturalLand": 45.80196,
+   "protectedLand": 21.9,
+   "co2Total": 77975660,
+   "renewableElectricity": 16.847683,
+   "electricityPerCapita": 7116.4375,
+   "temperature": 8.55,
+   "highestPoint": 1602,
+   "lowestPoint": 115,
+   "meanElevation": 433,
+   "coastline": 0,
+   "landBorders": 2046
   }
  },
  {
@@ -2218,6 +3149,8 @@
    "de"
   ],
   "unMember": true,
+  "highestPoint": "Store Mollehoj",
+  "lowestPoint": "Lammefjord",
   "stats": {
    "area": 43094,
    "population": 5948134,
@@ -2229,7 +3162,27 @@
    "forestShare": 16.064,
    "tourists": 14190000,
    "bananas": 0,
-   "heightMen": 183.2
+   "heightMen": 183.2,
+   "urbanShare": 88.84584,
+   "internetShare": 99.76915,
+   "fertilityRate": 1.511,
+   "obesity": 15.22675,
+   "alcohol": 9.49,
+   "meatPerCapita": 101.2701,
+   "rice": 0,
+   "potatoes": 2997600,
+   "precipitation": 722.9919,
+   "agriculturalLand": 65.525,
+   "protectedLand": 16.4,
+   "co2Total": 24355630,
+   "renewableElectricity": 91.17117,
+   "electricityPerCapita": 5547.6743,
+   "temperature": 8.89,
+   "highestPoint": 171,
+   "lowestPoint": -7,
+   "meanElevation": 34,
+   "coastline": 7314,
+   "landBorders": 141
   }
  },
  {
@@ -2270,6 +3223,8 @@
    "so"
   ],
   "unMember": true,
+  "highestPoint": "Moussa Ali",
+  "lowestPoint": "Lac Assal",
   "stats": {
    "area": 23200,
    "population": 1152951,
@@ -2280,8 +3235,25 @@
    "co2PerCapita": 0.48264864,
    "forestShare": 0.255824,
    "tourists": 145000,
-   "wine": 0,
-   "heightMen": 168.893
+   "heightMen": 168.893,
+   "urbanShare": 72.97587,
+   "internetShare": 65.2989,
+   "fertilityRate": 2.609,
+   "obesity": 11.18856,
+   "alcohol": 0.38,
+   "meatPerCapita": 14.069864,
+   "precipitation": 123.707695,
+   "agriculturalLand": 73.50733,
+   "protectedLand": 1.6,
+   "co2Total": 637533,
+   "renewableElectricity": 35,
+   "electricityPerCapita": 171.12651,
+   "temperature": 28.36,
+   "highestPoint": 2021,
+   "lowestPoint": -155,
+   "meanElevation": 430,
+   "coastline": 314,
+   "landBorders": 528
   }
  },
  {
@@ -2314,6 +3286,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Morne Diablotins",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 751,
    "population": 66531,
@@ -2327,7 +3301,22 @@
    "coffee": 361.65,
    "cocoa": 1000,
    "bananas": 11535.15,
-   "wine": 0
+   "urbanShare": 73.98616,
+   "internetShare": 82.0469,
+   "fertilityRate": 1.484,
+   "obesity": 32.945557,
+   "alcohol": 5.02,
+   "meatPerCapita": 86.44315,
+   "potatoes": 150.03,
+   "agriculturalLand": 33.333332,
+   "protectedLand": 21.4,
+   "co2Total": 180790,
+   "renewableElectricity": 13.333332,
+   "electricityPerCapita": 2254.5881,
+   "highestPoint": 1447,
+   "lowestPoint": 0,
+   "coastline": 148,
+   "landBorders": 0
   }
  },
  {
@@ -2361,6 +3350,8 @@
    "ht"
   ],
   "unMember": true,
+  "highestPoint": "Pico Duarte",
+  "lowestPoint": "Lago Enriquillo",
   "stats": {
    "area": 48671,
    "population": 11331269,
@@ -2374,7 +3365,27 @@
    "coffee": 24838,
    "cocoa": 57461,
    "bananas": 2038904.6,
-   "heightMen": 173.7
+   "heightMen": 173.7,
+   "urbanShare": 72.51769,
+   "internetShare": 91.00224,
+   "fertilityRate": 2.243,
+   "obesity": 30.681557,
+   "alcohol": 6.5,
+   "meatPerCapita": 61.600002,
+   "rice": 958000,
+   "potatoes": 123505.02,
+   "precipitation": 1019.0446,
+   "agriculturalLand": 55.35308,
+   "protectedLand": 26.3,
+   "co2Total": 34509190,
+   "renewableElectricity": 23.809525,
+   "electricityPerCapita": 1968.6675,
+   "temperature": 24.24,
+   "highestPoint": 3098,
+   "lowestPoint": -46,
+   "meanElevation": 424,
+   "coastline": 1288,
+   "landBorders": 376
   }
  },
  {
@@ -2423,6 +3434,8 @@
    "zm"
   ],
   "unMember": true,
+  "highestPoint": "Pic Marguerite on Mont Ngaliema",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 2344858,
    "population": 105789733,
@@ -2436,8 +3449,27 @@
    "coffee": 65701.24,
    "cocoa": 50000,
    "bananas": 811021,
-   "wine": 0,
-   "heightMen": 167.542
+   "heightMen": 167.542,
+   "urbanShare": 45.113564,
+   "internetShare": 19.6735,
+   "fertilityRate": 6.051,
+   "obesity": 5.856162,
+   "alcohol": 1.92,
+   "meatPerCapita": 3.4899998,
+   "rice": 1940592,
+   "potatoes": 109367,
+   "precipitation": 1382.6354,
+   "agriculturalLand": 15.480763,
+   "protectedLand": 14.9,
+   "co2Total": 4501117,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 145.6858,
+   "temperature": 24.09,
+   "highestPoint": 5110,
+   "lowestPoint": 0,
+   "meanElevation": 726,
+   "coastline": 37,
+   "landBorders": 11027
   }
  },
  {
@@ -2472,6 +3504,7 @@
    "pe"
   ],
   "unMember": true,
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 276841,
    "population": 17980079,
@@ -2484,7 +3517,26 @@
    "coffee": 5465.05,
    "cocoa": 403698.84,
    "bananas": 7585653,
-   "heightMen": 168.1
+   "heightMen": 168.1,
+   "urbanShare": 63.39182,
+   "internetShare": 77.17273,
+   "fertilityRate": 1.823,
+   "obesity": 28.725157,
+   "alcohol": 2.54,
+   "meatPerCapita": 56.240005,
+   "rice": 1560200,
+   "potatoes": 221186.6,
+   "precipitation": 3271.9358,
+   "agriculturalLand": 21.541311,
+   "protectedLand": 23.8,
+   "co2Total": 45675296,
+   "renewableElectricity": 79.39891,
+   "electricityPerCapita": 2001.1046,
+   "temperature": 20.6,
+   "lowestPoint": 0,
+   "meanElevation": 1117,
+   "coastline": 2237,
+   "landBorders": 2237
   }
  },
  {
@@ -2522,6 +3574,8 @@
    "sd"
   ],
   "unMember": true,
+  "highestPoint": "Mount Catherine",
+  "lowestPoint": "Qattara Depression",
   "stats": {
    "area": 1002450,
    "population": 114535772,
@@ -2534,7 +3588,27 @@
    "tourists": 11625000,
    "bananas": 1251943,
    "wine": 8079.62,
-   "heightMen": 171.7
+   "heightMen": 171.7,
+   "urbanShare": 42.90432,
+   "internetShare": 74.6484,
+   "fertilityRate": 2.75,
+   "obesity": 42.83759,
+   "alcohol": 0.13,
+   "meatPerCapita": 27.62,
+   "rice": 6430000,
+   "potatoes": 8082291,
+   "precipitation": 6.3507485,
+   "agriculturalLand": 4.076548,
+   "protectedLand": 13.1,
+   "co2Total": 247312450,
+   "renewableElectricity": 13.015343,
+   "electricityPerCapita": 2075.8496,
+   "temperature": 23.05,
+   "highestPoint": 2629,
+   "lowestPoint": -133,
+   "meanElevation": 321,
+   "coastline": 2450,
+   "landBorders": 2612
   }
  },
  {
@@ -2569,6 +3643,8 @@
    "hn"
   ],
   "unMember": true,
+  "highestPoint": "Cerro El Pital",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 21041,
    "population": 6309629,
@@ -2582,7 +3658,27 @@
    "coffee": 28487.64,
    "cocoa": 370.06,
    "bananas": 20053.72,
-   "heightMen": 170.7
+   "heightMen": 170.7,
+   "urbanShare": 75.52371,
+   "internetShare": 66.4777,
+   "fertilityRate": 1.775,
+   "obesity": 31.41292,
+   "alcohol": 3.15,
+   "meatPerCapita": 45.649937,
+   "rice": 11000,
+   "potatoes": 6048.15,
+   "precipitation": 1357.9285,
+   "agriculturalLand": 57.707527,
+   "protectedLand": 8.3,
+   "co2Total": 9488666,
+   "renewableElectricity": 86.53251,
+   "electricityPerCapita": 1014.8447,
+   "temperature": 26.02,
+   "highestPoint": 2730,
+   "lowestPoint": 0,
+   "meanElevation": 442,
+   "coastline": 307,
+   "landBorders": 590
   }
  },
  {
@@ -2622,6 +3718,8 @@
    "ga"
   ],
   "unMember": true,
+  "highestPoint": "Pico Basile",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 28051,
    "population": 1847556,
@@ -2634,7 +3732,24 @@
    "coffee": 4034.35,
    "cocoa": 600,
    "bananas": 31433.66,
-   "heightMen": 169
+   "heightMen": 169,
+   "urbanShare": 71.5761,
+   "internetShare": 63.2993,
+   "fertilityRate": 4.081,
+   "obesity": 18.801716,
+   "alcohol": 6.56,
+   "precipitation": 2681.7727,
+   "agriculturalLand": 3.7333333,
+   "protectedLand": 19,
+   "co2Total": 6079375,
+   "renewableElectricity": 26.845638,
+   "electricityPerCapita": 787.3088,
+   "temperature": 23.77,
+   "highestPoint": 3008,
+   "lowestPoint": 0,
+   "meanElevation": 577,
+   "coastline": 296,
+   "landBorders": 528
   }
  },
  {
@@ -2675,6 +3790,8 @@
    "sd"
   ],
   "unMember": true,
+  "highestPoint": "Soira",
+  "lowestPoint": "near Kulul within the Danakil Depression",
   "stats": {
    "area": 117600,
    "population": 3470391,
@@ -2683,7 +3800,25 @@
    "medianAge": 18.651,
    "co2PerCapita": 0.21004777,
    "forestShare": 11.899995,
-   "heightMen": 156
+   "heightMen": 156,
+   "urbanShare": 34.54045,
+   "internetShare": 14.3494,
+   "fertilityRate": 3.713,
+   "obesity": 3.7152503,
+   "alcohol": 1.07,
+   "potatoes": 58.47,
+   "precipitation": 290.50995,
+   "agriculturalLand": 62.65153,
+   "protectedLand": 0,
+   "co2Total": 779804,
+   "renewableElectricity": 11.111112,
+   "electricityPerCapita": 127.27648,
+   "temperature": 26.9,
+   "highestPoint": 3018,
+   "lowestPoint": -75,
+   "meanElevation": 853,
+   "coastline": 2234,
+   "landBorders": 1840
   }
  },
  {
@@ -2720,6 +3855,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Suur Munamagi",
+  "lowestPoint": "Baltic Sea",
   "stats": {
    "area": 45227,
    "population": 1367195,
@@ -2732,7 +3869,27 @@
    "tourists": 2166000,
    "bananas": 0,
    "wine": 2135.02,
-   "heightMen": 179.1
+   "heightMen": 179.1,
+   "urbanShare": 70.720856,
+   "internetShare": 92.23796,
+   "fertilityRate": 1.35,
+   "obesity": 25.049427,
+   "alcohol": 10.68,
+   "meatPerCapita": 64.73024,
+   "rice": 0,
+   "potatoes": 69330,
+   "precipitation": 845.3773,
+   "agriculturalLand": 23.12193,
+   "protectedLand": 21.6,
+   "co2Total": 7545274,
+   "renewableElectricity": 59.574467,
+   "electricityPerCapita": 4545.333,
+   "temperature": 6.34,
+   "highestPoint": 318,
+   "lowestPoint": 0,
+   "meanElevation": 61,
+   "coastline": 3794,
+   "landBorders": 657
   }
  },
  {
@@ -2774,6 +3931,8 @@
    "za"
   ],
   "unMember": true,
+  "highestPoint": "Emlembe",
+  "lowestPoint": "Great Usutu River",
   "stats": {
    "area": 17364,
    "population": 1230507,
@@ -2785,7 +3944,27 @@
    "forestShare": 25.178488,
    "tourists": 393000,
    "bananas": 30362.68,
-   "heightMen": 170.238
+   "heightMen": 170.238,
+   "urbanShare": 26.72137,
+   "internetShare": 63.4031,
+   "fertilityRate": 2.753,
+   "obesity": 27.06063,
+   "alcohol": 6.79,
+   "meatPerCapita": 22.380054,
+   "rice": 1000,
+   "potatoes": 8617.83,
+   "precipitation": 1007.6322,
+   "agriculturalLand": 69.476746,
+   "protectedLand": 4.2,
+   "co2Total": 1100393,
+   "renewableElectricity": 96.721306,
+   "electricityPerCapita": 490.81573,
+   "temperature": 19.73,
+   "highestPoint": 1862,
+   "lowestPoint": 21,
+   "meanElevation": 305,
+   "coastline": 0,
+   "landBorders": 546
   }
  },
  {
@@ -2828,6 +4007,8 @@
    "sd"
   ],
   "unMember": true,
+  "highestPoint": "Ras Dejen",
+  "lowestPoint": "Danakil Depression",
   "stats": {
    "area": 1104300,
    "population": 128691695,
@@ -2841,7 +4022,27 @@
    "coffee": 575696.2,
    "bananas": 1190101.2,
    "wine": 329.42,
-   "heightMen": 167.253
+   "heightMen": 167.253,
+   "urbanShare": 24.109695,
+   "internetShare": 21.9413,
+   "fertilityRate": 3.989,
+   "obesity": 2.534389,
+   "alcohol": 3.06,
+   "meatPerCapita": 6.9099994,
+   "rice": 282719.5,
+   "potatoes": 4089165.8,
+   "precipitation": 829.1347,
+   "agriculturalLand": 34.077957,
+   "protectedLand": 17,
+   "co2Total": 19029836,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 246.32387,
+   "temperature": 23.37,
+   "highestPoint": 4550,
+   "lowestPoint": -125,
+   "meanElevation": 1330,
+   "coastline": 0,
+   "landBorders": 5925
   }
  },
  {
@@ -2877,6 +4078,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Tomanivi",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 18272,
    "population": 924150,
@@ -2890,7 +4093,25 @@
    "coffee": 14.23,
    "cocoa": 215.9,
    "bananas": 13388.3,
-   "wine": 0
+   "urbanShare": 59.544456,
+   "internetShare": 74.7052,
+   "fertilityRate": 2.281,
+   "obesity": 39.286118,
+   "alcohol": 3.58,
+   "meatPerCapita": 63.16,
+   "rice": 8597.5,
+   "potatoes": 0,
+   "precipitation": 2520.4573,
+   "agriculturalLand": 17.055283,
+   "protectedLand": 3.9,
+   "co2Total": 1800974,
+   "renewableElectricity": 63.478264,
+   "electricityPerCapita": 1238.1567,
+   "temperature": 24.33,
+   "highestPoint": 1324,
+   "lowestPoint": 0,
+   "coastline": 1129,
+   "landBorders": 0
   }
  },
  {
@@ -2931,6 +4152,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Halti",
+  "lowestPoint": "Baltic Sea",
   "stats": {
    "area": 338424,
    "population": 5601185,
@@ -2942,7 +4165,27 @@
    "forestShare": 74.16436,
    "tourists": 4475000,
    "bananas": 0,
-   "heightMen": 178.2
+   "heightMen": 178.2,
+   "urbanShare": 74.52479,
+   "internetShare": 93.72405,
+   "fertilityRate": 1.28,
+   "obesity": 26.24301,
+   "alcohol": 9.08,
+   "meatPerCapita": 69.39006,
+   "rice": 0,
+   "potatoes": 553100,
+   "precipitation": 729.8687,
+   "agriculturalLand": 7.4417686,
+   "protectedLand": 13.9,
+   "co2Total": 29122394,
+   "renewableElectricity": 56.464153,
+   "electricityPerCapita": 14635.462,
+   "temperature": 2.93,
+   "highestPoint": 1328,
+   "lowestPoint": 0,
+   "meanElevation": 164,
+   "coastline": 1250,
+   "landBorders": 2563
   }
  },
  {
@@ -2984,6 +4227,7 @@
    "ch"
   ],
   "unMember": true,
+  "lowestPoint": "Rhone River delta",
   "stats": {
    "area": 551695,
    "population": 66438828,
@@ -2996,7 +4240,26 @@
    "tourists": 48395000,
    "bananas": 210920,
    "wine": 4762507,
-   "heightMen": 176.5
+   "heightMen": 176.5,
+   "urbanShare": 78.84496,
+   "internetShare": 88.65382,
+   "fertilityRate": 1.639,
+   "obesity": 12.524594,
+   "alcohol": 10.32,
+   "meatPerCapita": 80.30999,
+   "rice": 71960,
+   "potatoes": 9237460,
+   "precipitation": 1137.8484,
+   "agriculturalLand": 52.5044,
+   "protectedLand": 28.8,
+   "co2Total": 255347300,
+   "renewableElectricity": 26.064074,
+   "electricityPerCapita": 8551.734,
+   "temperature": 13.44,
+   "lowestPoint": -2,
+   "meanElevation": 375,
+   "coastline": 4853,
+   "landBorders": 3956
   }
  },
  {
@@ -3032,6 +4295,8 @@
    "gq"
   ],
   "unMember": true,
+  "highestPoint": "Mont Bengoue",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 267668,
    "population": 2484790,
@@ -3041,12 +4306,29 @@
    "medianAge": 21.503,
    "co2PerCapita": 2.126386,
    "forestShare": 91.41658,
-   "tourists": 269000,
    "coffee": 103.97,
    "cocoa": 100,
    "bananas": 17628.61,
-   "wine": 0,
-   "heightMen": 169.7
+   "heightMen": 169.7,
+   "urbanShare": 92.08767,
+   "internetShare": 68.7209,
+   "fertilityRate": 3.647,
+   "obesity": 21.782225,
+   "alcohol": 8.14,
+   "meatPerCapita": 63.08,
+   "rice": 1761.51,
+   "precipitation": 1888.3695,
+   "agriculturalLand": 8.3565645,
+   "protectedLand": 22.6,
+   "co2Total": 4533453,
+   "renewableElectricity": 35.384617,
+   "electricityPerCapita": 1024.0441,
+   "temperature": 24.57,
+   "highestPoint": 1050,
+   "lowestPoint": 0,
+   "meanElevation": 377,
+   "coastline": 885,
+   "landBorders": 3261
   }
  },
  {
@@ -3079,6 +4361,8 @@
    "sn"
   ],
   "unMember": true,
+  "highestPoint": "unnamed elevation",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 10689,
    "population": 2697846,
@@ -3089,8 +4373,26 @@
    "co2PerCapita": 0.29086024,
    "forestShare": 20.698616,
    "tourists": 570000,
-   "wine": 0,
-   "heightMen": 166.6
+   "heightMen": 166.6,
+   "urbanShare": 64.98849,
+   "internetShare": 49.4943,
+   "fertilityRate": 4.006,
+   "obesity": 11.152413,
+   "alcohol": 0.61,
+   "meatPerCapita": 19.140028,
+   "rice": 52548,
+   "precipitation": 845.6597,
+   "agriculturalLand": 62.64822,
+   "protectedLand": 7.7,
+   "co2Total": 912253,
+   "renewableElectricity": 0,
+   "electricityPerCapita": 184.78267,
+   "temperature": 27.77,
+   "highestPoint": 63,
+   "lowestPoint": 0,
+   "meanElevation": 34,
+   "coastline": 80,
+   "landBorders": 749
   }
  },
  {
@@ -3126,6 +4428,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Mt'a Shkhara",
+  "lowestPoint": "Black Sea",
   "stats": {
    "area": 69700,
    "population": 3807494,
@@ -3137,7 +4441,26 @@
    "forestShare": 44.61793,
    "tourists": 5092000,
    "wine": 123493,
-   "heightMen": 173.2
+   "heightMen": 173.2,
+   "urbanShare": 61.178135,
+   "internetShare": 83.79855,
+   "fertilityRate": 1.81,
+   "obesity": 40.122147,
+   "alcohol": 14.41,
+   "meatPerCapita": 45.41995,
+   "potatoes": 221500,
+   "precipitation": 1192.1282,
+   "agriculturalLand": 34.13297,
+   "protectedLand": 22.8,
+   "co2Total": 12099266,
+   "renewableElectricity": 79.62963,
+   "electricityPerCapita": 3546.4077,
+   "temperature": 8.08,
+   "highestPoint": 5193,
+   "lowestPoint": 0,
+   "meanElevation": 1432,
+   "coastline": 310,
+   "landBorders": 1814
   }
  },
  {
@@ -3180,6 +4503,8 @@
    "ch"
   ],
   "unMember": true,
+  "highestPoint": "Zugspitze",
+  "lowestPoint": "Neuendorf bei Wilster",
   "stats": {
    "area": 357114,
    "population": 84548233,
@@ -3192,7 +4517,27 @@
    "tourists": 37420000,
    "bananas": 0,
    "wine": 472195.5,
-   "heightMen": 180.5
+   "heightMen": 180.5,
+   "urbanShare": 82.13822,
+   "internetShare": 93.49999,
+   "fertilityRate": 1.441,
+   "obesity": 24.485092,
+   "alcohol": 11.84,
+   "meatPerCapita": 70.66999,
+   "rice": 0,
+   "potatoes": 12703300,
+   "precipitation": 734.108,
+   "agriculturalLand": 47.465874,
+   "protectedLand": 39.2,
+   "co2Total": 573465700,
+   "renewableElectricity": 59.09245,
+   "electricityPerCapita": 5952.6562,
+   "temperature": 9.4,
+   "highestPoint": 2963,
+   "lowestPoint": -3.5,
+   "meanElevation": 263,
+   "coastline": 2389,
+   "landBorders": 3694
   }
  },
  {
@@ -3225,6 +4570,8 @@
    "tg"
   ],
   "unMember": true,
+  "highestPoint": "Mount Afadjato",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 238533,
    "population": 33787916,
@@ -3238,7 +4585,26 @@
    "coffee": 736,
    "cocoa": 530000,
    "bananas": 135062.73,
-   "heightMen": 170.005
+   "heightMen": 170.005,
+   "urbanShare": 58.924686,
+   "internetShare": 72.1757,
+   "fertilityRate": 3.397,
+   "obesity": 13.796952,
+   "alcohol": 4.26,
+   "meatPerCapita": 17.369997,
+   "rice": 1721200,
+   "precipitation": 875.5571,
+   "agriculturalLand": 55.39302,
+   "protectedLand": 15.3,
+   "co2Total": 25593954,
+   "renewableElectricity": 36.217552,
+   "electricityPerCapita": 704.9614,
+   "temperature": 27.38,
+   "highestPoint": 885,
+   "lowestPoint": 0,
+   "meanElevation": 190,
+   "coastline": 539,
+   "landBorders": 2420
   }
  },
  {
@@ -3279,6 +4645,7 @@
    "mk"
   ],
   "unMember": true,
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 131990,
    "population": 10242910,
@@ -3291,7 +4658,26 @@
    "tourists": 27836000,
    "bananas": 1090,
    "wine": 256909,
-   "heightMen": 177.3
+   "heightMen": 177.3,
+   "urbanShare": 79.22461,
+   "internetShare": 86.26969,
+   "fertilityRate": 1.334,
+   "obesity": 33.693115,
+   "alcohol": 5.81,
+   "meatPerCapita": 81.99,
+   "rice": 250090,
+   "potatoes": 332910,
+   "precipitation": 759.5219,
+   "agriculturalLand": 41.676018,
+   "protectedLand": 35,
+   "co2Total": 53843580,
+   "renewableElectricity": 49.699673,
+   "electricityPerCapita": 5862.853,
+   "temperature": 14.95,
+   "lowestPoint": 0,
+   "meanElevation": 498,
+   "coastline": 13676,
+   "landBorders": 1110
   }
  },
  {
@@ -3320,6 +4706,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Saint Catherine",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 344,
    "population": 117094,
@@ -3332,7 +4720,21 @@
    "tourists": 149000,
    "cocoa": 203,
    "bananas": 1502,
-   "wine": 0
+   "urbanShare": 36.670807,
+   "internetShare": 70.1616,
+   "fertilityRate": 1.487,
+   "obesity": 31.874004,
+   "alcohol": 7.33,
+   "meatPerCapita": 80.45038,
+   "agriculturalLand": 23.529411,
+   "protectedLand": 8.8,
+   "co2Total": 377230,
+   "renewableElectricity": 0,
+   "electricityPerCapita": 2047.467,
+   "highestPoint": 840,
+   "lowestPoint": 0,
+   "coastline": 121,
+   "landBorders": 0
   }
  },
  {
@@ -3368,6 +4770,8 @@
    "mx"
   ],
   "unMember": true,
+  "highestPoint": "Volcan Tajumulco",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 108889,
    "population": 18124841,
@@ -3381,7 +4785,27 @@
    "coffee": 224860,
    "cocoa": 11700.7,
    "bananas": 2843486.8,
-   "heightMen": 163.6
+   "heightMen": 163.6,
+   "urbanShare": 56.297203,
+   "internetShare": 60.2214,
+   "fertilityRate": 2.311,
+   "obesity": 26.683573,
+   "alcohol": 1.54,
+   "meatPerCapita": 54.259995,
+   "rice": 31700.25,
+   "potatoes": 550783.1,
+   "precipitation": 1721.1931,
+   "agriculturalLand": 43.03845,
+   "protectedLand": 20.1,
+   "co2Total": 21324644,
+   "renewableElectricity": 68.33439,
+   "electricityPerCapita": 857.85535,
+   "temperature": 22.94,
+   "highestPoint": 4220,
+   "lowestPoint": 0,
+   "meanElevation": 759,
+   "coastline": 400,
+   "landBorders": 1667
   }
  },
  {
@@ -3420,6 +4844,8 @@
    "sl"
   ],
   "unMember": true,
+  "highestPoint": "Mont Nimba",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 245857,
    "population": 14405469,
@@ -3433,7 +4859,27 @@
    "coffee": 174847.19,
    "cocoa": 24221.57,
    "bananas": 231171.27,
-   "heightMen": 169.49
+   "heightMen": 169.49,
+   "urbanShare": 38.516533,
+   "internetShare": 33.3047,
+   "fertilityRate": 4.217,
+   "obesity": 9.371598,
+   "alcohol": 0.52,
+   "meatPerCapita": 15.180001,
+   "rice": 3680000,
+   "potatoes": 607048.7,
+   "precipitation": 1861.1604,
+   "agriculturalLand": 73.22925,
+   "protectedLand": 42.6,
+   "co2Total": 4728813,
+   "renewableElectricity": 75.1861,
+   "electricityPerCapita": 273.13187,
+   "temperature": 25.94,
+   "highestPoint": 1752,
+   "lowestPoint": 0,
+   "meanElevation": 472,
+   "coastline": 320,
+   "landBorders": 4046
   }
  },
  {
@@ -3469,6 +4915,8 @@
    "sn"
   ],
   "unMember": true,
+  "highestPoint": "Dongol Ronde",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 36125,
    "population": 2153343,
@@ -3480,7 +4928,26 @@
    "forestShare": 74.66536,
    "tourists": 52400,
    "bananas": 8717.78,
-   "heightMen": 168.9
+   "heightMen": 168.9,
+   "urbanShare": 46.65103,
+   "internetShare": 29.7774,
+   "fertilityRate": 3.836,
+   "obesity": 11.410214,
+   "alcohol": 3.73,
+   "meatPerCapita": 14.009981,
+   "rice": 243900,
+   "precipitation": 1621.0073,
+   "agriculturalLand": 29.890842,
+   "protectedLand": 26.2,
+   "co2Total": 407256,
+   "renewableElectricity": 0,
+   "electricityPerCapita": 36.34117,
+   "temperature": 27.54,
+   "highestPoint": 277,
+   "lowestPoint": 0,
+   "meanElevation": 70,
+   "coastline": 350,
+   "landBorders": 762
   }
  },
  {
@@ -3515,6 +4982,8 @@
    "ve"
   ],
   "unMember": true,
+  "highestPoint": "Laberintos del Norte on Mount Roraima",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 214969,
    "population": 826357,
@@ -3528,7 +4997,26 @@
    "coffee": 151,
    "cocoa": 487.74,
    "bananas": 21136,
-   "heightMen": 172.9
+   "heightMen": 172.9,
+   "urbanShare": 26.491388,
+   "internetShare": 83.0008,
+   "fertilityRate": 2.412,
+   "obesity": 29.77462,
+   "alcohol": 5.04,
+   "meatPerCapita": 88.719246,
+   "rice": 1115800,
+   "precipitation": 2266.9116,
+   "agriculturalLand": 3.4100597,
+   "protectedLand": 8.4,
+   "co2Total": 4244443,
+   "renewableElectricity": 2.8985507,
+   "electricityPerCapita": 1660.466,
+   "temperature": 25.28,
+   "highestPoint": 2775,
+   "lowestPoint": 0,
+   "meanElevation": 207,
+   "coastline": 459,
+   "landBorders": 2933
   }
  },
  {
@@ -3564,6 +5052,8 @@
    "do"
   ],
   "unMember": true,
+  "highestPoint": "Pic la Selle",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 27750,
    "population": 11637402,
@@ -3577,7 +5067,27 @@
    "coffee": 4371.49,
    "cocoa": 3000,
    "bananas": 264881.28,
-   "heightMen": 171.494
+   "heightMen": 171.494,
+   "urbanShare": 55.614887,
+   "internetShare": 47.8614,
+   "fertilityRate": 2.656,
+   "obesity": 10.717843,
+   "alcohol": 3.11,
+   "meatPerCapita": 20.729996,
+   "rice": 135000,
+   "potatoes": 35010.53,
+   "precipitation": 933.4713,
+   "agriculturalLand": 65.13062,
+   "protectedLand": 8.6,
+   "co2Total": 1484403,
+   "renewableElectricity": 18.60465,
+   "electricityPerCapita": 73.051216,
+   "temperature": 25,
+   "highestPoint": 2674,
+   "lowestPoint": 0,
+   "meanElevation": 470,
+   "coastline": 1771,
+   "landBorders": 376
   }
  },
  {
@@ -3613,6 +5123,8 @@
    "ni"
   ],
   "unMember": true,
+  "highestPoint": "Cerro Las Minas",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 112492,
    "population": 10644853,
@@ -3626,7 +5138,27 @@
    "coffee": 324015.03,
    "cocoa": 2000,
    "bananas": 550868.6,
-   "heightMen": 167.6
+   "heightMen": 167.6,
+   "urbanShare": 59.25171,
+   "internetShare": 58.6227,
+   "fertilityRate": 2.5,
+   "obesity": 30.836645,
+   "alcohol": 3.08,
+   "meatPerCapita": 37.689987,
+   "rice": 23432.61,
+   "potatoes": 27045.21,
+   "precipitation": 1668.3716,
+   "agriculturalLand": 31.95996,
+   "protectedLand": 23,
+   "co2Total": 13597712,
+   "renewableElectricity": 55.44872,
+   "electricityPerCapita": 1152.8118,
+   "temperature": 23.5,
+   "highestPoint": 2870,
+   "lowestPoint": 0,
+   "meanElevation": 684,
+   "coastline": 823,
+   "landBorders": 1575
   }
  },
  {
@@ -3665,6 +5197,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Kekes",
+  "lowestPoint": "Tisza River",
   "stats": {
    "area": 93028,
    "population": 9686465,
@@ -3677,7 +5211,27 @@
    "tourists": 13155000,
    "bananas": 0,
    "wine": 292277,
-   "heightMen": 178.8
+   "heightMen": 178.8,
+   "urbanShare": 70.69368,
+   "internetShare": 93.778984,
+   "fertilityRate": 1.486,
+   "obesity": 36.90997,
+   "alcohol": 9.93,
+   "meatPerCapita": 76.32996,
+   "rice": 8560,
+   "potatoes": 234350,
+   "precipitation": 553.02954,
+   "agriculturalLand": 55.69851,
+   "protectedLand": 22.3,
+   "co2Total": 38234504,
+   "renewableElectricity": 35.31312,
+   "electricityPerCapita": 4177.617,
+   "temperature": 11.3,
+   "highestPoint": 1014,
+   "lowestPoint": 78,
+   "meanElevation": 143,
+   "coastline": 0,
+   "landBorders": 2106
   }
  },
  {
@@ -3712,6 +5266,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Hvannadalshnukur",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 103000,
    "population": 387559,
@@ -3722,7 +5278,26 @@
    "co2PerCapita": 9.666935,
    "forestShare": 0.6097392,
    "tourists": 698000,
-   "wine": 0
+   "wine": 0,
+   "urbanShare": 94.21793,
+   "internetShare": 98.2092,
+   "fertilityRate": 1.54,
+   "obesity": 23.508463,
+   "alcohol": 7.94,
+   "meatPerCapita": 98.050255,
+   "potatoes": 5514,
+   "precipitation": 1409.0576,
+   "agriculturalLand": 16.245165,
+   "protectedLand": 20.9,
+   "co2Total": 3486204,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 48423.5,
+   "temperature": 1.82,
+   "highestPoint": 2110,
+   "lowestPoint": 0,
+   "meanElevation": 557,
+   "coastline": 4970,
+   "landBorders": 0
   }
  },
  {
@@ -3765,6 +5340,8 @@
    "pk"
   ],
   "unMember": true,
+  "highestPoint": "Kanchenjunga",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 3287590,
    "population": 1438069597,
@@ -3778,7 +5355,27 @@
    "coffee": 363000,
    "cocoa": 30388,
    "bananas": 37614360,
-   "heightMen": 164.437
+   "heightMen": 164.437,
+   "urbanShare": 35.689156,
+   "internetShare": 70,
+   "fertilityRate": 1.975,
+   "obesity": 7.9803705,
+   "alcohol": 4.1,
+   "meatPerCapita": 8.12,
+   "rice": 217867870,
+   "potatoes": 57053344,
+   "precipitation": 1404.35,
+   "agriculturalLand": 60.060406,
+   "protectedLand": 7.7,
+   "co2Total": 3203406600,
+   "renewableElectricity": 24.067062,
+   "electricityPerCapita": 1421.9886,
+   "temperature": 24.17,
+   "highestPoint": 8586,
+   "lowestPoint": 0,
+   "meanElevation": 160,
+   "coastline": 7000,
+   "landBorders": 13888
   }
  },
  {
@@ -3814,6 +5411,8 @@
    "pg"
   ],
   "unMember": true,
+  "highestPoint": "Puncak Jaya",
+  "lowestPoint": "Indian/Pacific Oceans",
   "stats": {
    "area": 1904569,
    "population": 281190068,
@@ -3827,7 +5426,27 @@
    "coffee": 807578,
    "cocoa": 632702,
    "bananas": 9260387,
-   "heightMen": 165.853
+   "heightMen": 165.853,
+   "urbanShare": 59.392906,
+   "internetShare": 72.780754,
+   "fertilityRate": 2.127,
+   "obesity": 12.031367,
+   "alcohol": 0.074,
+   "meatPerCapita": 19.95,
+   "rice": 53142730,
+   "potatoes": 1270449,
+   "precipitation": 3661.6367,
+   "agriculturalLand": 29.125805,
+   "protectedLand": 12,
+   "co2Total": 821803400,
+   "renewableElectricity": 18.089573,
+   "electricityPerCapita": 1310.6025,
+   "temperature": 25.13,
+   "highestPoint": 4884,
+   "lowestPoint": 0,
+   "meanElevation": 367,
+   "coastline": 54716,
+   "landBorders": 2958
   }
  },
  {
@@ -3870,6 +5489,8 @@
    "tm"
   ],
   "unMember": true,
+  "highestPoint": "Kuh-e Damavand",
+  "lowestPoint": "Caspian Sea",
   "stats": {
    "area": 1648195,
    "population": 90608708,
@@ -3881,7 +5502,27 @@
    "forestShare": 6.626194,
    "tourists": 882000,
    "bananas": 135294.08,
-   "heightMen": 171.1
+   "heightMen": 171.1,
+   "urbanShare": 77.37615,
+   "internetShare": 85.3404,
+   "fertilityRate": 1.695,
+   "obesity": 25.695902,
+   "alcohol": 0.51,
+   "meatPerCapita": 29.900002,
+   "rice": 3478820,
+   "potatoes": 2921903.8,
+   "precipitation": 212.23701,
+   "agriculturalLand": 29.008936,
+   "protectedLand": 7.8,
+   "co2Total": 855278340,
+   "renewableElectricity": 3.843044,
+   "electricityPerCapita": 4282.5137,
+   "temperature": 18.33,
+   "highestPoint": 5625,
+   "lowestPoint": -28,
+   "meanElevation": 1305,
+   "coastline": 2440,
+   "landBorders": 5894
   }
  },
  {
@@ -3925,6 +5566,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Cheekha Dar",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 438317,
    "population": 45074055,
@@ -3934,7 +5577,27 @@
    "medianAge": 20.345,
    "co2PerCapita": 5.074398,
    "forestShare": 1.5952594,
-   "heightMen": 169.6
+   "heightMen": 169.6,
+   "urbanShare": 69.939674,
+   "internetShare": 81.4745,
+   "fertilityRate": 3.249,
+   "obesity": 36.82938,
+   "alcohol": 0.24,
+   "meatPerCapita": 21.074165,
+   "rice": 227508,
+   "potatoes": 195785.06,
+   "precipitation": 169.54193,
+   "agriculturalLand": 21.830788,
+   "protectedLand": 1.5,
+   "co2Total": 254994300,
+   "renewableElectricity": 1.6229213,
+   "electricityPerCapita": 3252.0295,
+   "temperature": 23.04,
+   "highestPoint": 3611,
+   "lowestPoint": 0,
+   "meanElevation": 312,
+   "coastline": 58,
+   "landBorders": 3809
   }
  },
  {
@@ -3971,6 +5634,8 @@
    "gb"
   ],
   "unMember": true,
+  "highestPoint": "Carrauntoohil",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 70273,
    "population": 5196629,
@@ -3982,7 +5647,27 @@
    "forestShare": 12.089563,
    "tourists": 10951000,
    "bananas": 0,
-   "heightMen": 176.6
+   "heightMen": 176.6,
+   "urbanShare": 64.58758,
+   "internetShare": 97.1877,
+   "fertilityRate": 1.598,
+   "obesity": 30.614647,
+   "alcohol": 10.77,
+   "meatPerCapita": 98.38001,
+   "rice": 0,
+   "potatoes": 368340,
+   "precipitation": 1124.4802,
+   "agriculturalLand": 60.807083,
+   "protectedLand": 14.2,
+   "co2Total": 31699866,
+   "renewableElectricity": 48.142162,
+   "electricityPerCapita": 5830.783,
+   "temperature": 9.87,
+   "highestPoint": 1041,
+   "lowestPoint": 0,
+   "meanElevation": 118,
+   "coastline": 1448,
+   "landBorders": 490
   }
  },
  {
@@ -4021,6 +5706,8 @@
    "sy"
   ],
   "unMember": true,
+  "highestPoint": "Mitspe Shlagim",
+  "lowestPoint": "Dead Sea",
   "stats": {
    "area": 20770,
    "population": 9256311,
@@ -4033,7 +5720,26 @@
    "tourists": 961000,
    "bananas": 197001,
    "wine": 2945.39,
-   "heightMen": 165.746
+   "heightMen": 165.746,
+   "urbanShare": 91.57831,
+   "internetShare": 88.18242,
+   "fertilityRate": 2.83,
+   "obesity": 23.252857,
+   "alcohol": 2.84,
+   "meatPerCapita": 108.72999,
+   "potatoes": 475010,
+   "precipitation": 154.13364,
+   "agriculturalLand": 24.801294,
+   "protectedLand": 27.6,
+   "co2Total": 58874310,
+   "renewableElectricity": 16.930573,
+   "electricityPerCapita": 8626.503,
+   "temperature": 20.29,
+   "highestPoint": 2224,
+   "lowestPoint": -431,
+   "meanElevation": 508,
+   "coastline": 273,
+   "landBorders": 1068
   }
  },
  {
@@ -4075,6 +5781,8 @@
    "va"
   ],
   "unMember": true,
+  "highestPoint": "Mont Blanc de Courmayeur",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 301336,
    "population": 59499452,
@@ -4087,7 +5795,27 @@
    "tourists": 57725000,
    "bananas": 0,
    "wine": 4249948,
-   "heightMen": 174.48
+   "heightMen": 174.48,
+   "urbanShare": 69.68086,
+   "internetShare": 89.22072,
+   "fertilityRate": 1.198,
+   "obesity": 17.900866,
+   "alcohol": 6.97,
+   "meatPerCapita": 71.2,
+   "rice": 1448760,
+   "potatoes": 1412700,
+   "precipitation": 1028.2156,
+   "agriculturalLand": 44.256584,
+   "protectedLand": 21.5,
+   "co2Total": 293920100,
+   "renewableElectricity": 48.77597,
+   "electricityPerCapita": 4475.346,
+   "temperature": 13.1,
+   "highestPoint": 4748,
+   "lowestPoint": 0,
+   "meanElevation": 538,
+   "coastline": 7600,
+   "landBorders": 1836.4
   }
  },
  {
@@ -4129,6 +5857,8 @@
    "ml"
   ],
   "unMember": true,
+  "highestPoint": "Monts Nimba",
+  "lowestPoint": "Gulf of Guinea",
   "stats": {
    "area": 322463,
    "population": 31165653,
@@ -4141,7 +5871,26 @@
    "coffee": 72133,
    "cocoa": 1890442,
    "bananas": 534242.9,
-   "heightMen": 171
+   "heightMen": 171,
+   "urbanShare": 54.54895,
+   "internetShare": 41.432198,
+   "fertilityRate": 4.283,
+   "obesity": 11.999025,
+   "alcohol": 2.85,
+   "meatPerCapita": 12.0199995,
+   "rice": 2381129,
+   "precipitation": 1035.1581,
+   "agriculturalLand": 86.475815,
+   "protectedLand": 22.9,
+   "co2Total": 18733304,
+   "renewableElectricity": 28.91566,
+   "electricityPerCapita": 337.88196,
+   "temperature": 26.37,
+   "highestPoint": 1752,
+   "lowestPoint": 0,
+   "meanElevation": 250,
+   "coastline": 515,
+   "landBorders": 3458
   }
  },
  {
@@ -4171,6 +5920,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Blue Mountain Peak",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 10991,
    "population": 2839785,
@@ -4184,7 +5935,27 @@
    "coffee": 6521,
    "cocoa": 201,
    "bananas": 62997.8,
-   "heightMen": 173.2
+   "heightMen": 173.2,
+   "urbanShare": 59.425404,
+   "internetShare": 90.1087,
+   "fertilityRate": 1.358,
+   "obesity": 35.688538,
+   "alcohol": 3.1,
+   "meatPerCapita": 66.96012,
+   "rice": 0,
+   "potatoes": 11121,
+   "precipitation": 1149.1962,
+   "agriculturalLand": 38.504154,
+   "protectedLand": 19.9,
+   "co2Total": 8291764.5,
+   "renewableElectricity": 12.601625,
+   "electricityPerCapita": 1732.8936,
+   "temperature": 25.68,
+   "highestPoint": 2256,
+   "lowestPoint": 0,
+   "meanElevation": 18,
+   "coastline": 1022,
+   "landBorders": 0
   }
  },
  {
@@ -4216,6 +5987,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Fuji",
+  "lowestPoint": "Hachiro-gata",
   "stats": {
    "area": 377930,
    "population": 124370947,
@@ -4228,7 +6001,27 @@
    "tourists": 36870000,
    "bananas": 17.99,
    "wine": 47958.29,
-   "heightMen": 171.66
+   "heightMen": 171.66,
+   "urbanShare": 92.30015,
+   "internetShare": 85.541534,
+   "fertilityRate": 1.208,
+   "obesity": 5.1900277,
+   "alcohol": 6.38,
+   "meatPerCapita": 59.914444,
+   "rice": 10142000,
+   "potatoes": 2236458.8,
+   "precipitation": 1641.5981,
+   "agriculturalLand": 12.63683,
+   "protectedLand": 29.7,
+   "co2Total": 960244800,
+   "renewableElectricity": 23.569223,
+   "electricityPerCapita": 8365.808,
+   "temperature": 12,
+   "highestPoint": 3776,
+   "lowestPoint": -4,
+   "meanElevation": 438,
+   "coastline": 29751,
+   "landBorders": 0
   }
  },
  {
@@ -4266,6 +6059,8 @@
    "sy"
   ],
   "unMember": true,
+  "highestPoint": "Jabal Umm ad Dami",
+  "lowestPoint": "Dead Sea",
   "stats": {
    "area": 89342,
    "population": 11439220,
@@ -4278,7 +6073,26 @@
    "tourists": 5217000,
    "bananas": 58437.52,
    "wine": 238.6,
-   "heightMen": 173.5
+   "heightMen": 173.5,
+   "urbanShare": 93.20851,
+   "internetShare": 95.62245,
+   "fertilityRate": 2.639,
+   "obesity": 33.215923,
+   "alcohol": 0.23,
+   "meatPerCapita": 35.08997,
+   "potatoes": 161367.06,
+   "precipitation": 74.18082,
+   "agriculturalLand": 11.5323105,
+   "protectedLand": 5.4,
+   "co2Total": 27185174,
+   "renewableElectricity": 24.081114,
+   "electricityPerCapita": 2048.8389,
+   "temperature": 19.38,
+   "highestPoint": 1854,
+   "lowestPoint": -431,
+   "meanElevation": 812,
+   "coastline": 26,
+   "landBorders": 1744
   }
  },
  {
@@ -4323,6 +6137,8 @@
    "uz"
   ],
   "unMember": true,
+  "highestPoint": "Pik Khan-Tengri",
+  "lowestPoint": "Qauyndy Oyysy",
   "stats": {
    "area": 2724900,
    "population": 20330109,
@@ -4334,7 +6150,27 @@
    "forestShare": 1.3040375,
    "tourists": 10381566,
    "wine": 25795,
-   "heightMen": 171.3
+   "heightMen": 171.3,
+   "urbanShare": 62.385555,
+   "internetShare": 93.39167,
+   "fertilityRate": 3.012,
+   "obesity": 22.442575,
+   "alcohol": 4.52,
+   "meatPerCapita": 64.89997,
+   "rice": 512982.22,
+   "potatoes": 2634610,
+   "precipitation": 309.42154,
+   "agriculturalLand": 79.366486,
+   "protectedLand": 10.1,
+   "co2Total": 310004030,
+   "renewableElectricity": 14.859729,
+   "electricityPerCapita": 5934.151,
+   "temperature": 6.97,
+   "highestPoint": 7010,
+   "lowestPoint": -132,
+   "meanElevation": 387,
+   "coastline": 0,
+   "landBorders": 13364
   }
  },
  {
@@ -4373,6 +6209,8 @@
    "ug"
   ],
   "unMember": true,
+  "highestPoint": "Mount Kenya",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 580367,
    "population": 55339007,
@@ -4385,7 +6223,27 @@
    "tourists": 1364000,
    "coffee": 49500,
    "bananas": 2061285,
-   "heightMen": 171.221
+   "heightMen": 171.221,
+   "urbanShare": 32.21212,
+   "internetShare": 34.976227,
+   "fertilityRate": 3.208,
+   "obesity": 10.391328,
+   "alcohol": 2.47,
+   "meatPerCapita": 10.179999,
+   "rice": 282152,
+   "potatoes": 2188110,
+   "precipitation": 613.41644,
+   "agriculturalLand": 49.52632,
+   "protectedLand": 13.9,
+   "co2Total": 22947514,
+   "renewableElectricity": 90.028496,
+   "electricityPerCapita": 244.03601,
+   "temperature": 25.23,
+   "highestPoint": 5199,
+   "lowestPoint": 0,
+   "meanElevation": 762,
+   "coastline": 536,
+   "landBorders": 3457
   }
  },
  {
@@ -4418,6 +6276,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "unnamed elevation on Banaba",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 811,
    "population": 132540,
@@ -4428,7 +6288,25 @@
    "co2PerCapita": 0.5386222,
    "forestShare": 1.3209877,
    "tourists": 1800,
-   "bananas": 7411.62
+   "bananas": 7411.62,
+   "urbanShare": 63.385086,
+   "internetShare": 89.4403,
+   "fertilityRate": 3.147,
+   "obesity": 45.300896,
+   "alcohol": 0.72,
+   "meatPerCapita": 45.086597,
+   "precipitation": 592.82684,
+   "agriculturalLand": 41.975307,
+   "protectedLand": 22.9,
+   "co2Total": 79862,
+   "renewableElectricity": 25,
+   "electricityPerCapita": 297.35135,
+   "temperature": 26.44,
+   "highestPoint": 81,
+   "lowestPoint": 0,
+   "meanElevation": 2,
+   "coastline": 1143,
+   "landBorders": 0
   }
  },
  {
@@ -4465,6 +6343,8 @@
    "sa"
   ],
   "unMember": true,
+  "highestPoint": "3.6 km W. of Al-Salmi Border Post",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 17818,
    "population": 4838781,
@@ -4475,8 +6355,26 @@
    "co2PerCapita": 26.24753,
    "forestShare": 0.35353535,
    "tourists": 122456,
-   "bananas": 0,
-   "heightMen": 172.9
+   "heightMen": 172.9,
+   "urbanShare": 100,
+   "internetShare": 100,
+   "fertilityRate": 1.525,
+   "obesity": 41.318832,
+   "alcohol": 0,
+   "meatPerCapita": 62.539986,
+   "potatoes": 15979.6,
+   "precipitation": 106.55076,
+   "agriculturalLand": 8.417508,
+   "protectedLand": 17.1,
+   "co2Total": 112863300,
+   "renewableElectricity": 2.2380798,
+   "electricityPerCapita": 18402.018,
+   "temperature": 26.22,
+   "highestPoint": 300,
+   "lowestPoint": 0,
+   "meanElevation": 108,
+   "coastline": 499,
+   "landBorders": 475
   }
  },
  {
@@ -4519,6 +6417,8 @@
    "uz"
   ],
   "unMember": true,
+  "highestPoint": "Jengish Chokusu",
+  "lowestPoint": "Kara-Daryya",
   "stats": {
    "area": 199951,
    "population": 7073523,
@@ -4530,7 +6430,27 @@
    "forestShare": 6.545777,
    "tourists": 345700,
    "wine": 2017,
-   "heightMen": 170.6
+   "heightMen": 170.6,
+   "urbanShare": 34.746353,
+   "internetShare": 92.0286,
+   "fertilityRate": 2.8,
+   "obesity": 21.54275,
+   "alcohol": 3.63,
+   "meatPerCapita": 39.969986,
+   "rice": 48092,
+   "potatoes": 1190214,
+   "precipitation": 796.3017,
+   "agriculturalLand": 54.00857,
+   "protectedLand": 6.8,
+   "co2Total": 12422774,
+   "renewableElectricity": 84.7275,
+   "electricityPerCapita": 2163.1145,
+   "temperature": 0.43,
+   "highestPoint": 7439,
+   "lowestPoint": 132,
+   "meanElevation": 2988,
+   "coastline": 0,
+   "landBorders": 4573
   }
  },
  {
@@ -4568,6 +6488,8 @@
    "vn"
   ],
   "unMember": true,
+  "highestPoint": "Phu Bia",
+  "lowestPoint": "Mekong River",
   "stats": {
    "area": 236800,
    "population": 7665001,
@@ -4580,7 +6502,27 @@
    "tourists": 811600,
    "coffee": 174900,
    "bananas": 766200,
-   "heightMen": 163.5
+   "heightMen": 163.5,
+   "urbanShare": 40.312984,
+   "internetShare": 65.5927,
+   "fertilityRate": 2.421,
+   "obesity": 8.9831505,
+   "alcohol": 10.82,
+   "meatPerCapita": 31.079956,
+   "rice": 3750740,
+   "potatoes": 1522.4,
+   "precipitation": 2107.771,
+   "agriculturalLand": 9.909879,
+   "protectedLand": 18.8,
+   "co2Total": 24119286,
+   "renewableElectricity": 76.71574,
+   "electricityPerCapita": 6732.457,
+   "temperature": 23.1,
+   "highestPoint": 2817,
+   "lowestPoint": 70,
+   "meanElevation": 710,
+   "coastline": 0,
+   "landBorders": 5274
   }
  },
  {
@@ -4617,6 +6559,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Gaizina Kalns",
+  "lowestPoint": "Baltic Sea",
   "stats": {
    "area": 64559,
    "population": 1882399,
@@ -4629,7 +6573,27 @@
    "tourists": 478000,
    "bananas": 0,
    "wine": 2163.64,
-   "heightMen": 174.211
+   "heightMen": 174.211,
+   "urbanShare": 68.63257,
+   "internetShare": 92.70757,
+   "fertilityRate": 1.338,
+   "obesity": 27.86605,
+   "alcohol": 12.87,
+   "meatPerCapita": 82.65005,
+   "rice": 0,
+   "potatoes": 130700,
+   "precipitation": 833.2055,
+   "agriculturalLand": 31.672827,
+   "protectedLand": 18.8,
+   "co2Total": 6267076,
+   "renewableElectricity": 73.04625,
+   "electricityPerCapita": 3382.6797,
+   "temperature": 6.77,
+   "highestPoint": 312,
+   "lowestPoint": 0,
+   "meanElevation": 87,
+   "coastline": 498,
+   "landBorders": 1370
   }
  },
  {
@@ -4666,6 +6630,8 @@
    "sy"
   ],
   "unMember": true,
+  "highestPoint": "Qornet es Saouda",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 10452,
    "population": 5773494,
@@ -4678,7 +6644,26 @@
    "tourists": 1466000,
    "bananas": 40600,
    "wine": 5780.87,
-   "heightMen": 169.352
+   "heightMen": 169.352,
+   "urbanShare": 90.96023,
+   "internetShare": 80.634,
+   "fertilityRate": 2.239,
+   "obesity": 31.483232,
+   "alcohol": 1.26,
+   "meatPerCapita": 38.189972,
+   "potatoes": 610700,
+   "precipitation": 421.58176,
+   "agriculturalLand": 65.905556,
+   "protectedLand": 13,
+   "co2Total": 16668203,
+   "renewableElectricity": 43.82022,
+   "electricityPerCapita": 919.74426,
+   "temperature": 15.59,
+   "highestPoint": 3088,
+   "lowestPoint": 0,
+   "meanElevation": 1250,
+   "coastline": 225,
+   "landBorders": 484
   }
  },
  {
@@ -4713,6 +6698,8 @@
    "za"
   ],
   "unMember": true,
+  "highestPoint": "Thabana Ntlenyana",
+  "lowestPoint": "junction of the Orange and Makhaleng Rivers",
   "stats": {
    "area": 30355,
    "population": 2311476,
@@ -4722,8 +6709,26 @@
    "medianAge": 21.427,
    "co2PerCapita": 1.100255,
    "forestShare": 1.1370224,
-   "tourists": 320000,
-   "heightMen": 167.386
+   "heightMen": 167.386,
+   "urbanShare": 44.669586,
+   "internetShare": 51.7966,
+   "fertilityRate": 2.694,
+   "obesity": 20.241024,
+   "alcohol": 4.3,
+   "meatPerCapita": 18.789951,
+   "potatoes": 132750.34,
+   "precipitation": 1328.9198,
+   "agriculturalLand": 77.7585,
+   "protectedLand": 23.4,
+   "co2Total": 758459,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 0,
+   "temperature": 11.32,
+   "highestPoint": 3482,
+   "lowestPoint": 1400,
+   "meanElevation": 2161,
+   "coastline": 0,
+   "landBorders": 1106
   }
  },
  {
@@ -4758,6 +6763,8 @@
    "sl"
   ],
   "unMember": true,
+  "highestPoint": "Mount Wuteve",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 111369,
    "population": 5493035,
@@ -4770,7 +6777,26 @@
    "coffee": 653.22,
    "cocoa": 30000,
    "bananas": 142551.39,
-   "heightMen": 167.264
+   "heightMen": 167.264,
+   "urbanShare": 56.081974,
+   "internetShare": 32.2336,
+   "fertilityRate": 3.95,
+   "obesity": 16.71261,
+   "alcohol": 2.86,
+   "meatPerCapita": 12.319988,
+   "rice": 322400,
+   "precipitation": 2397.8242,
+   "agriculturalLand": 19.965117,
+   "protectedLand": 4,
+   "co2Total": 841671,
+   "renewableElectricity": 54.385967,
+   "electricityPerCapita": 101.55335,
+   "temperature": 25.06,
+   "highestPoint": 1447,
+   "lowestPoint": 0,
+   "meanElevation": 243,
+   "coastline": 579,
+   "landBorders": 1667
   }
  },
  {
@@ -4809,6 +6835,8 @@
    "tn"
   ],
   "unMember": true,
+  "highestPoint": "Bikku Bitti",
+  "lowestPoint": "Sabkhat Ghuzayyil",
   "stats": {
    "area": 1759540,
    "population": 7305659,
@@ -4818,10 +6846,26 @@
    "medianAge": 27.196,
    "co2PerCapita": 8.841596,
    "forestShare": 0.11669527,
-   "tourists": 34000,
-   "bananas": 0,
-   "wine": 0,
-   "heightMen": 165.11
+   "heightMen": 165.11,
+   "urbanShare": 87.91124,
+   "internetShare": 81.9545,
+   "fertilityRate": 2.355,
+   "obesity": 33.52539,
+   "alcohol": 0.012,
+   "meatPerCapita": 43.680008,
+   "potatoes": 369146.7,
+   "precipitation": 16.523796,
+   "agriculturalLand": 8.723871,
+   "protectedLand": 0.1,
+   "co2Total": 77599144,
+   "renewableElectricity": 0.02891009,
+   "electricityPerCapita": 4686.3384,
+   "temperature": 22.37,
+   "highestPoint": 2267,
+   "lowestPoint": -47,
+   "meanElevation": 423,
+   "coastline": 1770,
+   "landBorders": 4339
   }
  },
  {
@@ -4856,6 +6900,8 @@
    "ch"
   ],
   "unMember": true,
+  "highestPoint": "Vorder-Grauspitz",
+  "lowestPoint": "Ruggeller Riet",
   "stats": {
    "area": 160,
    "population": 39622,
@@ -4864,7 +6910,17 @@
    "medianAge": 44.199,
    "co2PerCapita": 3.2992606,
    "forestShare": 37.375,
-   "tourists": 117789
+   "tourists": 117789,
+   "urbanShare": 14.6299,
+   "internetShare": 98.2642,
+   "fertilityRate": 1.537,
+   "agriculturalLand": 32.3125,
+   "protectedLand": 44.8,
+   "co2Total": 113855,
+   "highestPoint": 2599,
+   "lowestPoint": 430,
+   "coastline": 0,
+   "landBorders": 75
   }
  },
  {
@@ -4902,6 +6958,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Aukstojas",
+  "lowestPoint": "Baltic Sea",
   "stats": {
    "area": 65300,
    "population": 2854104,
@@ -4914,7 +6972,27 @@
    "tourists": 2383300,
    "bananas": 0,
    "wine": 3758.89,
-   "heightMen": 173.725
+   "heightMen": 173.725,
+   "urbanShare": 69.081635,
+   "internetShare": 89.16116,
+   "fertilityRate": 1.201,
+   "obesity": 26.120031,
+   "alcohol": 12.1,
+   "meatPerCapita": 80.869896,
+   "rice": 0,
+   "potatoes": 265330,
+   "precipitation": 782.48596,
+   "agriculturalLand": 45.89457,
+   "protectedLand": 18,
+   "co2Total": 11846532,
+   "renewableElectricity": 77.615295,
+   "electricityPerCapita": 3141.1763,
+   "temperature": 7.33,
+   "highestPoint": 294,
+   "lowestPoint": 0,
+   "meanElevation": 110,
+   "coastline": 90,
+   "landBorders": 1545
   }
  },
  {
@@ -4956,6 +7034,8 @@
    "de"
   ],
   "unMember": true,
+  "highestPoint": "Buurgplaatz",
+  "lowestPoint": "Moselle River",
   "stats": {
    "area": 2586,
    "population": 665101,
@@ -4967,7 +7047,27 @@
    "forestShare": 34.453827,
    "tourists": 1013000,
    "bananas": 0,
-   "wine": 8100
+   "wine": 8100,
+   "urbanShare": 94.88417,
+   "internetShare": 99.12902,
+   "fertilityRate": 1.396,
+   "obesity": 20.874977,
+   "alcohol": 10.82,
+   "meatPerCapita": 83.02987,
+   "rice": 0,
+   "potatoes": 17730,
+   "precipitation": 836.72424,
+   "agriculturalLand": 51.66062,
+   "protectedLand": 39.1,
+   "co2Total": 6288607,
+   "renewableElectricity": 91.55844,
+   "electricityPerCapita": 2263.1948,
+   "temperature": 9.59,
+   "highestPoint": 559,
+   "lowestPoint": 133,
+   "meanElevation": 325,
+   "coastline": 0,
+   "landBorders": 327
   }
  },
  {
@@ -5002,6 +7102,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Maromokotro",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 587041,
    "population": 31195937,
@@ -5016,7 +7118,27 @@
    "cocoa": 21000,
    "bananas": 399939.78,
    "wine": 7708.21,
-   "heightMen": 162.874
+   "heightMen": 162.874,
+   "urbanShare": 32.901707,
+   "internetShare": 18.6779,
+   "fertilityRate": 3.972,
+   "obesity": 4.0713115,
+   "alcohol": 0.99,
+   "meatPerCapita": 5.3399987,
+   "rice": 4970000,
+   "potatoes": 248207.69,
+   "precipitation": 1464.8566,
+   "agriculturalLand": 70.29048,
+   "protectedLand": 12.8,
+   "co2Total": 4611034,
+   "renewableElectricity": 42.38683,
+   "electricityPerCapita": 76.020744,
+   "temperature": 22.63,
+   "highestPoint": 2876,
+   "lowestPoint": 0,
+   "meanElevation": 615,
+   "coastline": 4828,
+   "landBorders": 0
   }
  },
  {
@@ -5052,6 +7174,8 @@
    "zm"
   ],
   "unMember": true,
+  "highestPoint": "Sapitwa",
+  "lowestPoint": "junction of the Shire River and international boundary with Mozambique",
   "stats": {
    "area": 118484,
    "population": 21104480,
@@ -5064,7 +7188,27 @@
    "tourists": 432000,
    "coffee": 11223.46,
    "bananas": 1131259.4,
-   "heightMen": 166.244
+   "heightMen": 166.244,
+   "urbanShare": 17.594986,
+   "internetShare": 18.9616,
+   "fertilityRate": 3.648,
+   "obesity": 6.6965714,
+   "alcohol": 3.61,
+   "meatPerCapita": 28.23,
+   "rice": 127000,
+   "potatoes": 1457542.4,
+   "precipitation": 1548.9197,
+   "agriculturalLand": 64.170555,
+   "protectedLand": 23.1,
+   "co2Total": 1932226,
+   "renewableElectricity": 95.62841,
+   "electricityPerCapita": 84.50592,
+   "temperature": 22.15,
+   "highestPoint": 3002,
+   "lowestPoint": 37,
+   "meanElevation": 779,
+   "coastline": 0,
+   "landBorders": 2857
   }
  },
  {
@@ -5098,6 +7242,8 @@
    "th"
   ],
   "unMember": true,
+  "highestPoint": "Gunung Kinabalu",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 330803,
    "population": 35126295,
@@ -5111,7 +7257,26 @@
    "coffee": 2861.29,
    "cocoa": 445,
    "bananas": 335443.97,
-   "heightMen": 168.8
+   "heightMen": 168.8,
+   "urbanShare": 77.39488,
+   "internetShare": 98.02061,
+   "fertilityRate": 1.55,
+   "obesity": 23.608307,
+   "alcohol": 0.74,
+   "meatPerCapita": 69.07001,
+   "rice": 2102960,
+   "precipitation": 3150.0896,
+   "agriculturalLand": 26.087353,
+   "protectedLand": 13.3,
+   "co2Total": 306414460,
+   "renewableElectricity": 20.652445,
+   "electricityPerCapita": 5589.275,
+   "temperature": 25.53,
+   "highestPoint": 4095,
+   "lowestPoint": 0,
+   "meanElevation": 419,
+   "coastline": 4675,
+   "landBorders": 2742
   }
  },
  {
@@ -5146,6 +7311,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "8th tee, golf course, Villingi Island",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 300,
    "population": 526009,
@@ -5156,7 +7323,23 @@
    "co2PerCapita": 4.3694687,
    "forestShare": 12.483221,
    "tourists": 1675000,
-   "bananas": 686.52
+   "bananas": 686.52,
+   "urbanShare": 42.506157,
+   "internetShare": 85.24,
+   "fertilityRate": 1.575,
+   "obesity": 18.14865,
+   "alcohol": 1.49,
+   "meatPerCapita": 29.61893,
+   "agriculturalLand": 19.798658,
+   "protectedLand": 3,
+   "co2Total": 2535606,
+   "renewableElectricity": 7.058823,
+   "electricityPerCapita": 1610.4554,
+   "highestPoint": 5,
+   "lowestPoint": 0,
+   "meanElevation": 2,
+   "coastline": 644,
+   "landBorders": 0
   }
  },
  {
@@ -5196,6 +7379,8 @@
    "sn"
   ],
   "unMember": true,
+  "highestPoint": "Hombori Tondo",
+  "lowestPoint": "Senegal River",
   "stats": {
    "area": 1240192,
    "population": 23769130,
@@ -5207,7 +7392,27 @@
    "forestShare": 8.588212,
    "tourists": 168000,
    "bananas": 629819.75,
-   "heightMen": 172.238
+   "heightMen": 172.238,
+   "urbanShare": 32.212715,
+   "internetShare": 36.8015,
+   "fertilityRate": 5.614,
+   "obesity": 11.601271,
+   "alcohol": 5.32,
+   "meatPerCapita": 7.5009575,
+   "rice": 2756344,
+   "potatoes": 234244.11,
+   "precipitation": 240.64636,
+   "agriculturalLand": 35.469467,
+   "protectedLand": 7.5,
+   "co2Total": 7824466,
+   "renewableElectricity": 19.463087,
+   "electricityPerCapita": 243.47801,
+   "temperature": 28.68,
+   "highestPoint": 1155,
+   "lowestPoint": 23,
+   "meanElevation": 343,
+   "coastline": 0,
+   "landBorders": 7908
   }
  },
  {
@@ -5240,6 +7445,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Ta'Dmejrek on Dingli Cliffs",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 316,
    "population": 532964,
@@ -5251,7 +7458,23 @@
    "forestShare": 1.46875,
    "tourists": 3563600,
    "bananas": 0,
-   "wine": 2450
+   "urbanShare": 95.68059,
+   "internetShare": 93.8603,
+   "fertilityRate": 1.098,
+   "obesity": 33.296562,
+   "alcohol": 7.11,
+   "meatPerCapita": 71.75947,
+   "rice": 0,
+   "potatoes": 6910,
+   "agriculturalLand": 25.909374,
+   "protectedLand": 29,
+   "co2Total": 1688775,
+   "renewableElectricity": 15.981734,
+   "electricityPerCapita": 4015.3574,
+   "highestPoint": 253,
+   "lowestPoint": 0,
+   "coastline": 196.8,
+   "landBorders": 0
   }
  },
  {
@@ -5286,6 +7509,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "East-central Airik Island, Maloelap Atoll",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 181,
    "population": 38849,
@@ -5295,7 +7520,20 @@
    "medianAge": 20.699,
    "co2PerCapita": 4.1115723,
    "forestShare": 53.944443,
-   "tourists": 35
+   "tourists": 35,
+   "urbanShare": 79.10551,
+   "internetShare": 65.9158,
+   "fertilityRate": 2.919,
+   "obesity": 41.153957,
+   "meatPerCapita": 125.61854,
+   "agriculturalLand": 38.88889,
+   "protectedLand": 16.1,
+   "co2Total": 163716,
+   "highestPoint": 14,
+   "lowestPoint": 0,
+   "meanElevation": 2,
+   "coastline": 370.4,
+   "landBorders": 0
   }
  },
  {
@@ -5331,6 +7569,8 @@
    "sn"
   ],
   "unMember": true,
+  "highestPoint": "Kediet Ijill",
+  "lowestPoint": "Sebkhet Te-n-Dghamcha",
   "stats": {
    "area": 1030700,
    "population": 5022442,
@@ -5340,8 +7580,27 @@
    "medianAge": 17.119,
    "co2PerCapita": 1.0134012,
    "forestShare": 0.9887746,
-   "tourists": 30000,
-   "heightMen": 170.149
+   "heightMen": 170.149,
+   "urbanShare": 61.48882,
+   "internetShare": 45.7794,
+   "fertilityRate": 4.697,
+   "obesity": 22.10354,
+   "alcohol": 0,
+   "meatPerCapita": 36.529984,
+   "rice": 431700,
+   "potatoes": 2393.42,
+   "precipitation": 55.55486,
+   "agriculturalLand": 38.527214,
+   "protectedLand": 0.6,
+   "co2Total": 5812938,
+   "renewableElectricity": 22.705315,
+   "electricityPerCapita": 400.43307,
+   "temperature": 27.54,
+   "highestPoint": 915,
+   "lowestPoint": -5,
+   "meanElevation": 276,
+   "coastline": 754,
+   "landBorders": 5002
   }
  },
  {
@@ -5375,6 +7634,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mont Piton",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 2040,
    "population": 1273591,
@@ -5385,9 +7646,27 @@
    "co2PerCapita": 3.6766226,
    "forestShare": 19.173761,
    "tourists": 1382000,
-   "coffee": 0,
    "bananas": 10843.1,
-   "wine": 2821
+   "wine": 2821,
+   "urbanShare": 39.03697,
+   "internetShare": 73.30794,
+   "fertilityRate": 1.241,
+   "obesity": 21.11496,
+   "alcohol": 6.86,
+   "meatPerCapita": 64.54995,
+   "rice": 0,
+   "potatoes": 13667.8,
+   "precipitation": 949.5179,
+   "agriculturalLand": 43.043266,
+   "protectedLand": 5,
+   "co2Total": 4940830,
+   "renewableElectricity": 17.888563,
+   "electricityPerCapita": 2682.566,
+   "temperature": 23.53,
+   "highestPoint": 828,
+   "lowestPoint": 0,
+   "coastline": 177,
+   "landBorders": 0
   }
  },
  {
@@ -5426,6 +7705,8 @@
    "us"
   ],
   "unMember": true,
+  "highestPoint": "Volcan Pico de Orizaba",
+  "lowestPoint": "Laguna Salada",
   "stats": {
    "area": 1964375,
    "population": 129739761,
@@ -5440,7 +7721,27 @@
    "cocoa": 28447.64,
    "bananas": 2670291,
    "wine": 46169.56,
-   "heightMen": 170.3
+   "heightMen": 170.3,
+   "urbanShare": 80.04089,
+   "internetShare": 83.12234,
+   "fertilityRate": 1.91,
+   "obesity": 37.38528,
+   "alcohol": 4.79,
+   "meatPerCapita": 78.22,
+   "rice": 219587.88,
+   "potatoes": 2123718.2,
+   "precipitation": 809.08466,
+   "agriculturalLand": 50.69339,
+   "protectedLand": 15.3,
+   "co2Total": 470882340,
+   "renewableElectricity": 23.091576,
+   "electricityPerCapita": 2705.4065,
+   "temperature": 20.86,
+   "highestPoint": 5636,
+   "lowestPoint": -10,
+   "meanElevation": 1111,
+   "coastline": 9330,
+   "landBorders": 4389
   }
  },
  {
@@ -5473,6 +7774,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Nanlaud on Pohnpei",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 702,
    "population": 112646,
@@ -5484,7 +7787,21 @@
    "forestShare": 92.24286,
    "tourists": 18000,
    "cocoa": 31.08,
-   "bananas": 2041.46
+   "bananas": 2041.46,
+   "urbanShare": 22.480928,
+   "internetShare": 39.5236,
+   "fertilityRate": 2.748,
+   "obesity": 46.823303,
+   "alcohol": 2.02,
+   "meatPerCapita": 63.98091,
+   "rice": 181.81,
+   "agriculturalLand": 7.142857,
+   "protectedLand": 0,
+   "co2Total": 159723,
+   "highestPoint": 782,
+   "lowestPoint": 0,
+   "coastline": 6112,
+   "landBorders": 0
   }
  },
  {
@@ -5520,6 +7837,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Dealul Balanesti",
+  "lowestPoint": "Dniester",
   "stats": {
    "area": 33846,
    "population": 3067072,
@@ -5531,7 +7850,26 @@
    "forestShare": 11.245066,
    "tourists": 254020,
    "wine": 133370,
-   "heightMen": 174.225
+   "heightMen": 174.225,
+   "urbanShare": 43.733624,
+   "internetShare": 77.3688,
+   "fertilityRate": 1.731,
+   "obesity": 27.02022,
+   "alcohol": 11.08,
+   "meatPerCapita": 33.897587,
+   "potatoes": 135372,
+   "precipitation": 458.8486,
+   "agriculturalLand": 74.096565,
+   "protectedLand": 11.5,
+   "co2Total": 5522242,
+   "renewableElectricity": 11.201299,
+   "electricityPerCapita": 2056.0034,
+   "temperature": 10.48,
+   "highestPoint": 430,
+   "lowestPoint": 2,
+   "meanElevation": 139,
+   "coastline": 0,
+   "landBorders": 1885
   }
  },
  {
@@ -5565,6 +7903,8 @@
    "fr"
   ],
   "unMember": true,
+  "highestPoint": "Chemin des Revoires on Mont Agel",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 2.02,
    "population": 38979,
@@ -5572,7 +7912,15 @@
    "lifeExpectancy": 86.3724,
    "medianAge": 54.356,
    "forestShare": 0,
-   "tourists": 348258
+   "tourists": 348258,
+   "urbanShare": 100,
+   "internetShare": 99.0449,
+   "fertilityRate": 2.11,
+   "protectedLand": 20.9,
+   "highestPoint": 162,
+   "lowestPoint": 0,
+   "coastline": 4.1,
+   "landBorders": 6
   }
  },
  {
@@ -5604,6 +7952,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Nayramadlin Orgil",
+  "lowestPoint": "Hoh Nuur",
   "stats": {
    "area": 1564110,
    "population": 3431938,
@@ -5615,7 +7965,26 @@
    "forestShare": 9.097422,
    "tourists": 727000,
    "wine": 434.97,
-   "heightMen": 164.8
+   "heightMen": 164.8,
+   "urbanShare": 71.14507,
+   "internetShare": 85.1235,
+   "fertilityRate": 2.685,
+   "obesity": 25.520426,
+   "alcohol": 7.68,
+   "meatPerCapita": 136.13968,
+   "potatoes": 251405.31,
+   "precipitation": 246.0205,
+   "agriculturalLand": 68.955574,
+   "protectedLand": 19.8,
+   "co2Total": 41699630,
+   "renewableElectricity": 8.359134,
+   "electricityPerCapita": 2755.113,
+   "temperature": 1.44,
+   "highestPoint": 4374,
+   "lowestPoint": 560,
+   "meanElevation": 1528,
+   "coastline": 0,
+   "landBorders": 8082
   }
  },
  {
@@ -5651,6 +8020,8 @@
    "rs"
   ],
   "unMember": true,
+  "highestPoint": "Zia Kolata",
+  "lowestPoint": "Adriatic Sea",
   "stats": {
    "area": 13812,
    "population": 633553,
@@ -5661,7 +8032,26 @@
    "co2PerCapita": 3.7217364,
    "forestShare": 61.486988,
    "tourists": 2036000,
-   "wine": 8971.8
+   "wine": 8971.8,
+   "urbanShare": 65.608505,
+   "internetShare": 88.88258,
+   "fertilityRate": 1.803,
+   "obesity": 20.559843,
+   "alcohol": 10.34,
+   "meatPerCapita": 96.85954,
+   "potatoes": 33178.5,
+   "precipitation": 1525.0591,
+   "agriculturalLand": 19.592566,
+   "protectedLand": 22.2,
+   "co2Total": 2597203,
+   "renewableElectricity": 75.60976,
+   "electricityPerCapita": 3887.9143,
+   "temperature": 9.69,
+   "highestPoint": 2534,
+   "lowestPoint": 0,
+   "meanElevation": 1086,
+   "coastline": 293.5,
+   "landBorders": 680
   }
  },
  {
@@ -5698,6 +8088,8 @@
    "es"
   ],
   "unMember": true,
+  "highestPoint": "Jebel Toubkal",
+  "lowestPoint": "Sebkha Tah",
   "stats": {
    "area": 446550,
    "population": 37712516,
@@ -5710,7 +8102,27 @@
    "tourists": 10869000,
    "bananas": 310110,
    "wine": 30503.03,
-   "heightMen": 171.2
+   "heightMen": 171.2,
+   "urbanShare": 63.12786,
+   "internetShare": 91.2,
+   "fertilityRate": 2.23,
+   "obesity": 21.973063,
+   "alcohol": 0.5,
+   "meatPerCapita": 32.789986,
+   "rice": 6006,
+   "potatoes": 2194126,
+   "precipitation": 282.36255,
+   "agriculturalLand": 66.74494,
+   "protectedLand": 2.1,
+   "co2Total": 71828710,
+   "renewableElectricity": 23.955055,
+   "electricityPerCapita": 1157.9261,
+   "temperature": 18.44,
+   "highestPoint": 4165,
+   "lowestPoint": -59,
+   "meanElevation": 909,
+   "coastline": 2945,
+   "landBorders": 3523.5
   }
  },
  {
@@ -5750,6 +8162,8 @@
    "zw"
   ],
   "unMember": true,
+  "highestPoint": "Monte Binga",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 801590,
    "population": 33635163,
@@ -5762,8 +8176,27 @@
    "tourists": 492000,
    "coffee": 803.7,
    "bananas": 387740,
-   "wine": 0,
-   "heightMen": 165.15
+   "heightMen": 165.15,
+   "urbanShare": 37.207794,
+   "internetShare": 20.5273,
+   "fertilityRate": 4.763,
+   "obesity": 9.360762,
+   "alcohol": 1.89,
+   "meatPerCapita": 10.349999,
+   "rice": 169311,
+   "potatoes": 552561,
+   "precipitation": 1102.543,
+   "agriculturalLand": 52.78915,
+   "protectedLand": 29.5,
+   "co2Total": 8732601,
+   "renewableElectricity": 83.42597,
+   "electricityPerCapita": 571.4407,
+   "temperature": 23.91,
+   "highestPoint": 2436,
+   "lowestPoint": 0,
+   "meanElevation": 345,
+   "coastline": 2470,
+   "landBorders": 4783
   }
  },
  {
@@ -5804,6 +8237,8 @@
    "th"
   ],
   "unMember": true,
+  "highestPoint": "Gamlang Razi",
+  "lowestPoint": "Andaman Sea/Bay of Bengal",
   "stats": {
    "area": 676578,
    "population": 54133800,
@@ -5815,7 +8250,27 @@
    "forestShare": 41.51458,
    "tourists": 808000,
    "coffee": 8903.66,
-   "heightMen": 167.1
+   "heightMen": 167.1,
+   "urbanShare": 30.58369,
+   "internetShare": 45.4477,
+   "fertilityRate": 2.115,
+   "obesity": 8.286294,
+   "alcohol": 1.93,
+   "meatPerCapita": 20.88,
+   "rice": 27650000,
+   "potatoes": 422110.53,
+   "precipitation": 2469.0354,
+   "agriculturalLand": 19.914095,
+   "protectedLand": 6.7,
+   "co2Total": 35170684,
+   "renewableElectricity": 47.858135,
+   "electricityPerCapita": 398.348,
+   "temperature": 23.64,
+   "highestPoint": 5870,
+   "lowestPoint": 0,
+   "meanElevation": 702,
+   "coastline": 1930,
+   "landBorders": 6522
   }
  },
  {
@@ -5860,6 +8315,8 @@
    "zm"
   ],
   "unMember": true,
+  "highestPoint": "Konigstein on Brandberg",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 825615,
    "population": 2963102,
@@ -5870,7 +8327,26 @@
    "co2PerCapita": 1.1448735,
    "forestShare": 9.769292,
    "tourists": 864000,
-   "heightMen": 171.343
+   "heightMen": 171.343,
+   "urbanShare": 50.8667,
+   "internetShare": 64.8746,
+   "fertilityRate": 3.212,
+   "obesity": 16.661446,
+   "alcohol": 5.05,
+   "meatPerCapita": 24.189903,
+   "potatoes": 14555.56,
+   "precipitation": 450.17026,
+   "agriculturalLand": 47.142563,
+   "protectedLand": 39.9,
+   "co2Total": 3548817,
+   "renewableElectricity": 97.560974,
+   "electricityPerCapita": 541.23145,
+   "temperature": 21.51,
+   "highestPoint": 2573,
+   "lowestPoint": 0,
+   "meanElevation": 1141,
+   "coastline": 1572,
+   "landBorders": 4220
   }
  },
  {
@@ -5905,6 +8381,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Command Ridge",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 21,
    "population": 11900,
@@ -5913,7 +8391,22 @@
    "lifeExpectancy": 62.1094,
    "medianAge": 20.434,
    "co2PerCapita": 5.129512,
-   "forestShare": 0
+   "forestShare": 0,
+   "urbanShare": 100,
+   "internetShare": 83.0117,
+   "fertilityRate": 3.331,
+   "obesity": 71.44844,
+   "alcohol": 2.79,
+   "meatPerCapita": 109.22612,
+   "agriculturalLand": 20,
+   "protectedLand": 0,
+   "co2Total": 63888.996,
+   "renewableElectricity": 20,
+   "electricityPerCapita": 4177.8076,
+   "highestPoint": 70,
+   "lowestPoint": 0,
+   "coastline": 30,
+   "landBorders": 0
   }
  },
  {
@@ -5950,6 +8443,8 @@
    "in"
   ],
   "unMember": true,
+  "highestPoint": "Mount Everest",
+  "lowestPoint": "Kanchan Kalan",
   "stats": {
    "area": 147181,
    "population": 29694614,
@@ -5962,7 +8457,27 @@
    "tourists": 614800,
    "coffee": 501.3,
    "bananas": 383285,
-   "heightMen": 162
+   "heightMen": 162,
+   "urbanShare": 66.99943,
+   "internetShare": 46.3219,
+   "fertilityRate": 1.984,
+   "obesity": 7.677125,
+   "alcohol": 1.06,
+   "meatPerCapita": 14.479998,
+   "rice": 5955500,
+   "potatoes": 3521794,
+   "precipitation": 2130.9087,
+   "agriculturalLand": 26.118591,
+   "protectedLand": 23.6,
+   "co2Total": 16119518,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 375.3661,
+   "temperature": 13.17,
+   "highestPoint": 8849,
+   "lowestPoint": 70,
+   "meanElevation": 2565,
+   "coastline": 0,
+   "landBorders": 3159
   }
  },
  {
@@ -6000,6 +8515,8 @@
    "de"
   ],
   "unMember": true,
+  "highestPoint": "Mount Scenery",
+  "lowestPoint": "Zuidplaspolder",
   "stats": {
    "area": 41850,
    "population": 18092526,
@@ -6011,7 +8528,27 @@
    "forestShare": 10.969112,
    "tourists": 16063000,
    "bananas": 0,
-   "heightMen": 182.7
+   "heightMen": 182.7,
+   "urbanShare": 95.93859,
+   "internetShare": 97.0068,
+   "fertilityRate": 1.43,
+   "obesity": 16.934217,
+   "alcohol": 8.71,
+   "meatPerCapita": 71.57998,
+   "rice": 0,
+   "potatoes": 6366750,
+   "precipitation": 709.4066,
+   "agriculturalLand": 53.549152,
+   "protectedLand": 22.9,
+   "co2Total": 116263750,
+   "renewableElectricity": 51.20035,
+   "electricityPerCapita": 7356.0425,
+   "temperature": 10.47,
+   "highestPoint": 862,
+   "lowestPoint": -7,
+   "meanElevation": 30,
+   "coastline": 451,
+   "landBorders": 1053
   }
  },
  {
@@ -6044,6 +8581,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Aoraki/Mount Cook",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 270467,
    "population": 5172837,
@@ -6055,7 +8594,26 @@
    "forestShare": 39.1289,
    "tourists": 3175839,
    "wine": 360000,
-   "heightMen": 174.625
+   "heightMen": 174.625,
+   "urbanShare": 83.99785,
+   "internetShare": 93.5193,
+   "fertilityRate": 1.667,
+   "obesity": 34.715584,
+   "alcohol": 10.02,
+   "meatPerCapita": 79.54005,
+   "potatoes": 531437.75,
+   "precipitation": 1630.6798,
+   "agriculturalLand": 36.88048,
+   "protectedLand": 33.4,
+   "co2Total": 31039542,
+   "renewableElectricity": 88.53253,
+   "electricityPerCapita": 8252.256,
+   "temperature": 10.36,
+   "highestPoint": 3724,
+   "lowestPoint": 0,
+   "meanElevation": 388,
+   "coastline": 15134,
+   "landBorders": 0
   }
  },
  {
@@ -6090,6 +8648,8 @@
    "hn"
   ],
   "unMember": true,
+  "highestPoint": "Mogoton",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 130373,
    "population": 6823619,
@@ -6103,7 +8663,27 @@
    "coffee": 143336.66,
    "cocoa": 9317.11,
    "bananas": 90616.08,
-   "heightMen": 170.1
+   "heightMen": 170.1,
+   "urbanShare": 59.44359,
+   "internetShare": 61.3955,
+   "fertilityRate": 2.218,
+   "obesity": 33.994064,
+   "alcohol": 3.67,
+   "meatPerCapita": 36.25995,
+   "rice": 498969.1,
+   "potatoes": 61819.06,
+   "precipitation": 1915.2262,
+   "agriculturalLand": 42.305134,
+   "protectedLand": 21.2,
+   "co2Total": 6398901,
+   "renewableElectricity": 62.389378,
+   "electricityPerCapita": 653.5441,
+   "temperature": 25.38,
+   "highestPoint": 2085,
+   "lowestPoint": 0,
+   "meanElevation": 298,
+   "coastline": 910,
+   "landBorders": 1253
   }
  },
  {
@@ -6142,6 +8722,8 @@
    "ng"
   ],
   "unMember": true,
+  "highestPoint": "Idoukal-n-Taghes",
+  "lowestPoint": "Niger River",
   "stats": {
    "area": 1267000,
    "population": 26159863,
@@ -6152,7 +8734,27 @@
    "co2PerCapita": 0.11726506,
    "forestShare": 0.8329518,
    "tourists": 85000,
-   "heightMen": 170.651
+   "heightMen": 170.651,
+   "urbanShare": 18.37407,
+   "internetShare": 15.5576,
+   "fertilityRate": 6.061,
+   "obesity": 6.011197,
+   "alcohol": 0.13,
+   "meatPerCapita": 7.6600018,
+   "rice": 164768,
+   "potatoes": 328899.78,
+   "precipitation": 71.165794,
+   "agriculturalLand": 36.787323,
+   "protectedLand": 21,
+   "co2Total": 3631451,
+   "renewableElectricity": 3.1578946,
+   "electricityPerCapita": 35.14299,
+   "temperature": 27.48,
+   "highestPoint": 2022,
+   "lowestPoint": 200,
+   "meanElevation": 474,
+   "coastline": 0,
+   "landBorders": 5834
   }
  },
  {
@@ -6190,6 +8792,8 @@
    "ne"
   ],
   "unMember": true,
+  "highestPoint": "Chappal Waddi",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 923768,
    "population": 227882949,
@@ -6203,7 +8807,27 @@
    "coffee": 1808.66,
    "cocoa": 350000,
    "bananas": 6907142.5,
-   "heightMen": 169.503
+   "heightMen": 169.503,
+   "urbanShare": 63.775417,
+   "internetShare": 41.2114,
+   "fertilityRate": 4.482,
+   "obesity": 12.05652,
+   "alcohol": 3.78,
+   "meatPerCapita": 7.11,
+   "rice": 9129900,
+   "potatoes": 1228588.1,
+   "precipitation": 1016.62366,
+   "agriculturalLand": 76.197296,
+   "protectedLand": 13.9,
+   "co2Total": 142289390,
+   "renewableElectricity": 31.31921,
+   "electricityPerCapita": 174.88481,
+   "temperature": 27.06,
+   "highestPoint": 2419,
+   "lowestPoint": 0,
+   "meanElevation": 380,
+   "coastline": 853,
+   "landBorders": 4477
   }
  },
  {
@@ -6243,6 +8867,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Paektu-san",
+  "lowestPoint": "Sea of Japan",
   "stats": {
    "area": 120538,
    "population": 26418196,
@@ -6251,7 +8877,26 @@
    "medianAge": 36.048,
    "co2PerCapita": 2.3604918,
    "forestShare": 64.18014,
-   "heightMen": 165.6
+   "heightMen": 165.6,
+   "urbanShare": 64.18979,
+   "fertilityRate": 1.78,
+   "obesity": 12.056607,
+   "alcohol": 3.87,
+   "meatPerCapita": 13.809999,
+   "rice": 2250000,
+   "potatoes": 413318.62,
+   "precipitation": 1236.6047,
+   "agriculturalLand": 21.553858,
+   "protectedLand": 2.4,
+   "co2Total": 61965012,
+   "renewableElectricity": 63.357933,
+   "electricityPerCapita": 1022.6866,
+   "temperature": 7.17,
+   "highestPoint": 2744,
+   "lowestPoint": 0,
+   "meanElevation": 600,
+   "coastline": 2495,
+   "landBorders": 1607
   }
  },
  {
@@ -6292,6 +8937,8 @@
    "rs"
   ],
   "unMember": true,
+  "highestPoint": "Golem Korab",
+  "lowestPoint": "Vardar River",
   "stats": {
    "area": 25713,
    "population": 1831800,
@@ -6303,7 +8950,27 @@
    "forestShare": 40.685963,
    "tourists": 830179,
    "wine": 45374.72,
-   "heightMen": 168.8
+   "heightMen": 168.8,
+   "urbanShare": 62.890987,
+   "internetShare": 93.1,
+   "fertilityRate": 1.465,
+   "obesity": 31.203695,
+   "alcohol": 4.36,
+   "meatPerCapita": 51.48,
+   "rice": 18608,
+   "potatoes": 200983,
+   "precipitation": 796.4724,
+   "agriculturalLand": 49.60349,
+   "protectedLand": 29,
+   "co2Total": 6614086,
+   "renewableElectricity": 47.214077,
+   "electricityPerCapita": 3760.0784,
+   "temperature": 11.11,
+   "highestPoint": 2764,
+   "lowestPoint": 50,
+   "meanElevation": 741,
+   "coastline": 0,
+   "landBorders": 838
   }
  },
  {
@@ -6344,6 +9011,8 @@
    "ru"
   ],
   "unMember": true,
+  "highestPoint": "Galdhopiggen",
+  "lowestPoint": "Norwegian Sea",
   "stats": {
    "area": 323802,
    "population": 5519167,
@@ -6354,8 +9023,26 @@
    "co2PerCapita": 6.667616,
    "forestShare": 33.240837,
    "tourists": 4979400,
-   "wine": 0,
-   "heightMen": 179.7
+   "heightMen": 179.7,
+   "urbanShare": 83.57058,
+   "internetShare": 99,
+   "fertilityRate": 1.405,
+   "obesity": 20.702349,
+   "alcohol": 7.38,
+   "meatPerCapita": 70.40004,
+   "potatoes": 354900,
+   "precipitation": 1296.0999,
+   "agriculturalLand": 2.6958025,
+   "protectedLand": 17.8,
+   "co2Total": 36458000,
+   "renewableElectricity": 98.99882,
+   "electricityPerCapita": 28598.236,
+   "temperature": 0.86,
+   "highestPoint": 2469,
+   "lowestPoint": 0,
+   "meanElevation": 460,
+   "coastline": 25148,
+   "landBorders": 2566
   }
  },
  {
@@ -6393,6 +9080,8 @@
    "ye"
   ],
   "unMember": true,
+  "highestPoint": "Jabal Shams",
+  "lowestPoint": "Arabian Sea",
   "stats": {
    "area": 309500,
    "population": 5049267,
@@ -6404,7 +9093,26 @@
    "forestShare": 0.0051696287,
    "tourists": 2659001.5,
    "bananas": 19038,
-   "heightMen": 170.9
+   "heightMen": 170.9,
+   "urbanShare": 79.47814,
+   "internetShare": 95.25175,
+   "fertilityRate": 2.525,
+   "obesity": 29.405695,
+   "alcohol": 0.51,
+   "meatPerCapita": 37.590023,
+   "potatoes": 14086,
+   "precipitation": 27.074932,
+   "agriculturalLand": 4.7551856,
+   "protectedLand": 28.9,
+   "co2Total": 89273810,
+   "renewableElectricity": 4.5420136,
+   "electricityPerCapita": 9616.547,
+   "temperature": 27.88,
+   "highestPoint": 3004,
+   "lowestPoint": 0,
+   "meanElevation": 310,
+   "coastline": 2092,
+   "landBorders": 1561
   }
  },
  {
@@ -6443,6 +9151,8 @@
    "ir"
   ],
   "unMember": true,
+  "highestPoint": "K2",
+  "lowestPoint": "Arabian Sea",
   "stats": {
    "area": 881912,
    "population": 247504505,
@@ -6452,9 +9162,28 @@
    "medianAge": 20.287,
    "co2PerCapita": 0.71556884,
    "forestShare": 4.141319,
-   "tourists": 966000,
    "bananas": 311166,
-   "heightMen": 166.8
+   "heightMen": 166.8,
+   "urbanShare": 39.5256,
+   "internetShare": 57.253,
+   "fertilityRate": 3.605,
+   "obesity": 23.532778,
+   "alcohol": 0.084,
+   "meatPerCapita": 21.24,
+   "rice": 14585231,
+   "potatoes": 8434370,
+   "precipitation": 372.3982,
+   "agriculturalLand": 46.69339,
+   "protectedLand": 19.1,
+   "co2Total": 211777600,
+   "renewableElectricity": 42.747272,
+   "electricityPerCapita": 764.1656,
+   "temperature": 20.43,
+   "highestPoint": 8611,
+   "lowestPoint": 0,
+   "meanElevation": 900,
+   "coastline": 1046,
+   "landBorders": 7257
   }
  },
  {
@@ -6487,6 +9216,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Ngerchelchuus",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 459,
    "population": 17751,
@@ -6496,7 +9227,18 @@
    "medianAge": 37.843,
    "co2PerCapita": 12.760258,
    "forestShare": 91.021736,
-   "tourists": 18400
+   "tourists": 18400,
+   "urbanShare": 79.28359,
+   "internetShare": 83.9255,
+   "fertilityRate": 1.907,
+   "obesity": 42.07973,
+   "agriculturalLand": 9.347826,
+   "protectedLand": 31.4,
+   "co2Total": 243578,
+   "highestPoint": 242,
+   "lowestPoint": 0,
+   "coastline": 1519,
+   "landBorders": 0
   }
  },
  {
@@ -6547,7 +9289,18 @@
    "forestShare": 1.8423237,
    "tourists": 170000,
    "bananas": 3379,
-   "wine": 0
+   "urbanShare": 87.3819,
+   "internetShare": 86.63765,
+   "fertilityRate": 3.311,
+   "obesity": 33.228077,
+   "potatoes": 82000,
+   "precipitation": 256.59625,
+   "agriculturalLand": 64.92946,
+   "protectedLand": 10,
+   "co2Total": 4147832,
+   "renewableElectricity": 39.393936,
+   "electricityPerCapita": 180.14914,
+   "temperature": 20.29
   }
  },
  {
@@ -6584,6 +9337,8 @@
    "cr"
   ],
   "unMember": true,
+  "highestPoint": "Volcan Baru",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 75417,
    "population": 4458758,
@@ -6598,7 +9353,27 @@
    "cocoa": 291,
    "bananas": 387690.1,
    "wine": 82,
-   "heightMen": 170.3
+   "heightMen": 170.3,
+   "urbanShare": 66.1501,
+   "internetShare": 72.7715,
+   "fertilityRate": 2.119,
+   "obesity": 37.75628,
+   "alcohol": 4.66,
+   "meatPerCapita": 78.02003,
+   "rice": 371000,
+   "potatoes": 26916.41,
+   "precipitation": 3521.894,
+   "agriculturalLand": 29.522327,
+   "protectedLand": 31.4,
+   "co2Total": 12574878,
+   "renewableElectricity": 67.98213,
+   "electricityPerCapita": 2974.15,
+   "temperature": 24.9,
+   "highestPoint": 3475,
+   "lowestPoint": 0,
+   "meanElevation": 360,
+   "coastline": 2490,
+   "landBorders": 687
   }
  },
  {
@@ -6635,6 +9410,8 @@
    "id"
   ],
   "unMember": true,
+  "highestPoint": "Mount Wilhelm",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 462840,
    "population": 10389638,
@@ -6648,7 +9425,27 @@
    "coffee": 50400,
    "cocoa": 45000,
    "bananas": 1272779.2,
-   "heightMen": 160.9
+   "heightMen": 160.9,
+   "urbanShare": 15.779745,
+   "internetShare": 18.8116,
+   "fertilityRate": 3.099,
+   "obesity": 27.600113,
+   "alcohol": 1.13,
+   "meatPerCapita": 58.47001,
+   "rice": 882.53,
+   "potatoes": 1263.38,
+   "precipitation": 4152.2437,
+   "agriculturalLand": 3.102504,
+   "protectedLand": 3.7,
+   "co2Total": 8688833,
+   "renewableElectricity": 23.678646,
+   "electricityPerCapita": 447.2175,
+   "temperature": 23.48,
+   "highestPoint": 4509,
+   "lowestPoint": 0,
+   "meanElevation": 667,
+   "coastline": 5152,
+   "landBorders": 824
   }
  },
  {
@@ -6686,6 +9483,8 @@
    "br"
   ],
   "unMember": true,
+  "highestPoint": "Cerro Pero",
+  "lowestPoint": "junction of Rio Paraguay and Rio Parana",
   "stats": {
    "area": 406752,
    "population": 6844150,
@@ -6699,7 +9498,27 @@
    "coffee": 363.19,
    "bananas": 88870.53,
    "wine": 945.94,
-   "heightMen": 172.6
+   "heightMen": 172.6,
+   "urbanShare": 70.38976,
+   "internetShare": 81.57807,
+   "fertilityRate": 2.422,
+   "obesity": 34.20922,
+   "alcohol": 5.62,
+   "meatPerCapita": 26.94,
+   "rice": 1051752,
+   "potatoes": 1170,
+   "precipitation": 1210.966,
+   "agriculturalLand": 54.10694,
+   "protectedLand": 14.9,
+   "co2Total": 8497949,
+   "renewableElectricity": 100,
+   "electricityPerCapita": 6466.4893,
+   "temperature": 23.9,
+   "highestPoint": 842,
+   "lowestPoint": 46,
+   "meanElevation": 178,
+   "coastline": 0,
+   "landBorders": 4655
   }
  },
  {
@@ -6739,6 +9558,8 @@
    "ec"
   ],
   "unMember": true,
+  "highestPoint": "Nevado Huascaran",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 1285216,
    "population": 33845616,
@@ -6753,7 +9574,27 @@
    "cocoa": 157252.5,
    "bananas": 2343310.5,
    "wine": 81300,
-   "heightMen": 166.5
+   "heightMen": 166.5,
+   "urbanShare": 85.59635,
+   "internetShare": 81.95706,
+   "fertilityRate": 1.98,
+   "obesity": 29.10633,
+   "alcohol": 6.45,
+   "meatPerCapita": 55.440006,
+   "rice": 3640432,
+   "potatoes": 6579754,
+   "precipitation": 2364.4592,
+   "agriculturalLand": 19.051218,
+   "protectedLand": 22.1,
+   "co2Total": 68996110,
+   "renewableElectricity": 63.649902,
+   "electricityPerCapita": 1747.9993,
+   "temperature": 18.8,
+   "highestPoint": 6746,
+   "lowestPoint": 0,
+   "meanElevation": 1555,
+   "coastline": 2414,
+   "landBorders": 7062
   }
  },
  {
@@ -6788,6 +9629,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Apo",
+  "lowestPoint": "Philippine Sea",
   "stats": {
    "area": 342353,
    "population": 114891199,
@@ -6801,7 +9644,27 @@
    "coffee": 64000,
    "cocoa": 10843.53,
    "bananas": 5641130,
-   "heightMen": 166.4
+   "heightMen": 166.4,
+   "urbanShare": 55.773293,
+   "internetShare": 67.26301,
+   "fertilityRate": 1.916,
+   "obesity": 9.65545,
+   "alcohol": 5.66,
+   "meatPerCapita": 33.64,
+   "rice": 19087136,
+   "potatoes": 102790.84,
+   "precipitation": 3682.5498,
+   "agriculturalLand": 42.66895,
+   "protectedLand": 16,
+   "co2Total": 169215490,
+   "renewableElectricity": 23.31059,
+   "electricityPerCapita": 1054.2273,
+   "temperature": 25.91,
+   "highestPoint": 2954,
+   "lowestPoint": 0,
+   "meanElevation": 442,
+   "coastline": 36289,
+   "landBorders": 0
   }
  },
  {
@@ -6844,6 +9707,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Rysy",
+  "lowestPoint": "near Raczki Elblaskie",
   "stats": {
    "area": 312679,
    "population": 38762847,
@@ -6856,7 +9721,27 @@
    "tourists": 19723000,
    "bananas": 0,
    "wine": 500,
-   "heightMen": 177.4
+   "heightMen": 177.4,
+   "urbanShare": 60.085335,
+   "internetShare": 88.58496,
+   "fertilityRate": 1.299,
+   "obesity": 25.89975,
+   "alcohol": 11.66,
+   "meatPerCapita": 83.30998,
+   "rice": 0,
+   "potatoes": 5920170,
+   "precipitation": 684.42804,
+   "agriculturalLand": 47.605053,
+   "protectedLand": 39.6,
+   "co2Total": 283728220,
+   "renewableElectricity": 31.507563,
+   "electricityPerCapita": 4542.6284,
+   "temperature": 8.75,
+   "highestPoint": 2499,
+   "lowestPoint": -2,
+   "meanElevation": 173,
+   "coastline": 440,
+   "landBorders": 2865
   }
  },
  {
@@ -6893,6 +9778,8 @@
    "es"
   ],
   "unMember": true,
+  "highestPoint": "Ponta do Pico on Ilha do Pico in the Azores",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 92090,
    "population": 10430735,
@@ -6905,7 +9792,27 @@
    "tourists": 28970000,
    "bananas": 30230,
    "wine": 737257,
-   "heightMen": 172.13
+   "heightMen": 172.13,
+   "urbanShare": 61.49532,
+   "internetShare": 88.487045,
+   "fertilityRate": 1.508,
+   "obesity": 22.98233,
+   "alcohol": 8.88,
+   "meatPerCapita": 99.32005,
+   "rice": 172120,
+   "potatoes": 357550,
+   "precipitation": 1041.6095,
+   "agriculturalLand": 43.33752,
+   "protectedLand": 23,
+   "co2Total": 36905588,
+   "renewableElectricity": 80.950516,
+   "electricityPerCapita": 4910.76,
+   "temperature": 15.34,
+   "highestPoint": 2351,
+   "lowestPoint": 0,
+   "meanElevation": 372,
+   "coastline": 1793,
+   "landBorders": 1224
   }
  },
  {
@@ -6939,6 +9846,8 @@
    "sa"
   ],
   "unMember": true,
+  "highestPoint": "Tuwayyir al Hamir",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 11586,
    "population": 2979086,
@@ -6948,7 +9857,26 @@
    "medianAge": 33.189,
    "co2PerCapita": 41.27118,
    "forestShare": 0.12184508,
-   "tourists": 2559800
+   "tourists": 2559800,
+   "urbanShare": 99.359344,
+   "internetShare": 98.0854,
+   "fertilityRate": 1.729,
+   "obesity": 42.354057,
+   "alcohol": 1.05,
+   "meatPerCapita": 71.429855,
+   "potatoes": 964.76,
+   "precipitation": 59.43091,
+   "agriculturalLand": 6.440383,
+   "protectedLand": 15.6,
+   "co2Total": 98060584,
+   "renewableElectricity": 4.0583835,
+   "electricityPerCapita": 18030.156,
+   "temperature": 27.48,
+   "highestPoint": 103,
+   "lowestPoint": 0,
+   "meanElevation": 28,
+   "coastline": 563,
+   "landBorders": 87
   }
  },
  {
@@ -6989,6 +9917,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Moldoveanu",
+  "lowestPoint": "Black Sea",
   "stats": {
    "area": 238391,
    "population": 19118482,
@@ -7001,7 +9931,27 @@
    "tourists": 13353000,
    "bananas": 0,
    "wine": 370000,
-   "heightMen": 172.3
+   "heightMen": 172.3,
+   "urbanShare": 52.17289,
+   "internetShare": 91.29049,
+   "fertilityRate": 1.713,
+   "obesity": 37.675472,
+   "alcohol": 16.8,
+   "meatPerCapita": 72.44999,
+   "rice": 14400,
+   "potatoes": 1053300,
+   "precipitation": 690.5188,
+   "agriculturalLand": 55.263386,
+   "protectedLand": 24.6,
+   "co2Total": 63217092,
+   "renewableElectricity": 47.038746,
+   "electricityPerCapita": 2634.2434,
+   "temperature": 9.99,
+   "highestPoint": 2544,
+   "lowestPoint": 0,
+   "meanElevation": 414,
+   "coastline": 225,
+   "landBorders": 2844
   }
  },
  {
@@ -7051,6 +10001,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Gora El'brus",
+  "lowestPoint": "Caspian Sea",
   "stats": {
    "area": 17098242,
    "population": 145440502,
@@ -7060,9 +10012,28 @@
    "medianAge": 39.454,
    "co2PerCapita": 12.294705,
    "forestShare": 50.841824,
-   "tourists": 19940000,
    "wine": 481907.03,
-   "heightMen": 172.6
+   "heightMen": 172.6,
+   "urbanShare": 75.25066,
+   "internetShare": 94.36495,
+   "fertilityRate": 1.449,
+   "obesity": 21.247751,
+   "alcohol": 10.53,
+   "meatPerCapita": 84.77,
+   "rice": 1258900,
+   "potatoes": 18448002,
+   "precipitation": 597.12885,
+   "agriculturalLand": 13.171076,
+   "protectedLand": 11.5,
+   "co2Total": 1766670800,
+   "renewableElectricity": 17.352592,
+   "electricityPerCapita": 8283.414,
+   "temperature": -3.52,
+   "highestPoint": 5642,
+   "lowestPoint": -28,
+   "meanElevation": 600,
+   "coastline": 37653,
+   "landBorders": 22407
   }
  },
  {
@@ -7102,6 +10073,8 @@
    "ug"
   ],
   "unMember": true,
+  "highestPoint": "Volcan Karisimbi",
+  "lowestPoint": "Rusizi River",
   "stats": {
    "area": 26338,
    "population": 13954473,
@@ -7114,7 +10087,27 @@
    "tourists": 480000,
    "coffee": 17839.78,
    "bananas": 2437236,
-   "heightMen": 167.162
+   "heightMen": 167.162,
+   "urbanShare": 30.913383,
+   "internetShare": 31.7033,
+   "fertilityRate": 3.698,
+   "obesity": 5.2119927,
+   "alcohol": 2.87,
+   "meatPerCapita": 6.4299984,
+   "rice": 141932.4,
+   "potatoes": 827355.25,
+   "precipitation": 1415.6842,
+   "agriculturalLand": 76.33283,
+   "protectedLand": 9.1,
+   "co2Total": 2089525,
+   "renewableElectricity": 49.55752,
+   "electricityPerCapita": 79.26169,
+   "temperature": 19.4,
+   "highestPoint": 4519,
+   "lowestPoint": 950,
+   "meanElevation": 1598,
+   "coastline": 0,
+   "landBorders": 930
   }
  },
  {
@@ -7146,6 +10139,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Liamuiga",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 261,
    "population": 46783,
@@ -7155,7 +10150,23 @@
    "medianAge": 35.349,
    "co2PerCapita": 5.542429,
    "forestShare": 42.307693,
-   "tourists": 79800
+   "tourists": 79800,
+   "urbanShare": 31.898771,
+   "internetShare": 76.884,
+   "fertilityRate": 1.505,
+   "obesity": 47.88135,
+   "alcohol": 4.69,
+   "meatPerCapita": 88.836296,
+   "potatoes": 0,
+   "agriculturalLand": 23.076923,
+   "protectedLand": 16.9,
+   "co2Total": 269262,
+   "renewableElectricity": 8.695652,
+   "electricityPerCapita": 4907.5044,
+   "highestPoint": 1156,
+   "lowestPoint": 0,
+   "coastline": 135,
+   "landBorders": 0
   }
  },
  {
@@ -7184,6 +10195,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Gimie",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 616,
    "population": 179291,
@@ -7194,10 +10207,24 @@
    "co2PerCapita": 2.9869597,
    "forestShare": 53.836067,
    "tourists": 356000,
-   "coffee": 0,
    "cocoa": 16.6,
    "bananas": 2843.7,
-   "wine": 2
+   "wine": 2,
+   "urbanShare": 29.096571,
+   "internetShare": 68.205,
+   "fertilityRate": 1.379,
+   "obesity": 35.351376,
+   "alcohol": 9.28,
+   "meatPerCapita": 90.32446,
+   "agriculturalLand": 16.295082,
+   "protectedLand": 18.2,
+   "co2Total": 557757,
+   "renewableElectricity": 2.5,
+   "electricityPerCapita": 2225.3005,
+   "highestPoint": 948,
+   "lowestPoint": 0,
+   "coastline": 158,
+   "landBorders": 0
   }
  },
  {
@@ -7229,6 +10256,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "La Soufriere",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 389,
    "population": 101331,
@@ -7241,7 +10270,24 @@
    "tourists": 59000,
    "coffee": 189.99,
    "cocoa": 230.92,
-   "bananas": 59514.64
+   "bananas": 59514.64,
+   "urbanShare": 47.98105,
+   "internetShare": 76.1901,
+   "fertilityRate": 1.775,
+   "obesity": 35.02251,
+   "alcohol": 5.62,
+   "meatPerCapita": 118.45714,
+   "precipitation": 1016.552,
+   "agriculturalLand": 17.948717,
+   "protectedLand": 22.6,
+   "co2Total": 261569,
+   "renewableElectricity": 13.333332,
+   "electricityPerCapita": 1490.6093,
+   "temperature": 26.41,
+   "highestPoint": 1234,
+   "lowestPoint": 0,
+   "coastline": 84,
+   "landBorders": 0
   }
  },
  {
@@ -7274,6 +10320,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Silisili",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 2842,
    "population": 216673,
@@ -7286,7 +10334,23 @@
    "tourists": 49400,
    "coffee": 11.79,
    "cocoa": 482.72,
-   "bananas": 21853.44
+   "bananas": 21853.44,
+   "urbanShare": 17.506388,
+   "fertilityRate": 3.829,
+   "obesity": 63.1695,
+   "alcohol": 2.35,
+   "meatPerCapita": 109.043465,
+   "precipitation": 3284.1924,
+   "agriculturalLand": 17.564749,
+   "protectedLand": 7.9,
+   "co2Total": 287502,
+   "renewableElectricity": 43.75,
+   "electricityPerCapita": 733.8406,
+   "temperature": 25.27,
+   "highestPoint": 1857,
+   "lowestPoint": 0,
+   "coastline": 403,
+   "landBorders": 0
   }
  },
  {
@@ -7322,6 +10386,8 @@
    "it"
   ],
   "unMember": true,
+  "highestPoint": "Monte Titano",
+  "lowestPoint": "Torrente Ausa",
   "stats": {
    "area": 61,
    "population": 33761,
@@ -7330,7 +10396,15 @@
    "lifeExpectancy": 85.7062,
    "medianAge": 47.393,
    "forestShare": 16.666666,
-   "tourists": 94000
+   "tourists": 94000,
+   "urbanShare": 97.18703,
+   "internetShare": 97.3522,
+   "fertilityRate": 1.149,
+   "agriculturalLand": 38.333332,
+   "highestPoint": 739,
+   "lowestPoint": 55,
+   "coastline": 0,
+   "landBorders": 37
   }
  },
  {
@@ -7364,6 +10438,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Pico de Sao Tome",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 964,
    "population": 230882,
@@ -7376,7 +10452,24 @@
    "tourists": 15100,
    "coffee": 7.27,
    "cocoa": 4000,
-   "bananas": 5374.11
+   "bananas": 5374.11,
+   "urbanShare": 69.17219,
+   "internetShare": 59.1176,
+   "fertilityRate": 3.644,
+   "obesity": 16.32399,
+   "alcohol": 4.79,
+   "meatPerCapita": 25.18869,
+   "precipitation": 973.94275,
+   "agriculturalLand": 44.791668,
+   "protectedLand": 31.7,
+   "co2Total": 148949,
+   "renewableElectricity": 11.111111,
+   "electricityPerCapita": 389.80954,
+   "temperature": 25.63,
+   "highestPoint": 2024,
+   "lowestPoint": 0,
+   "coastline": 209,
+   "landBorders": 0
   }
  },
  {
@@ -7418,6 +10511,8 @@
    "ye"
   ],
   "unMember": true,
+  "highestPoint": "As Sarawat range,",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 2149690,
    "population": 33264289,
@@ -7430,7 +10525,27 @@
    "tourists": 29727444,
    "coffee": 760,
    "bananas": 34585.31,
-   "heightMen": 171.7
+   "heightMen": 171.7,
+   "urbanShare": 84.61231,
+   "internetShare": 100,
+   "fertilityRate": 2.28,
+   "obesity": 39.213272,
+   "alcohol": 0,
+   "meatPerCapita": 58.08,
+   "rice": 1006.16,
+   "potatoes": 625070.9,
+   "precipitation": 51.42819,
+   "agriculturalLand": 80.77324,
+   "protectedLand": 18.5,
+   "co2Total": 638247000,
+   "renewableElectricity": 2.1599505,
+   "electricityPerCapita": 13386.431,
+   "temperature": 25.99,
+   "highestPoint": 3000,
+   "lowestPoint": 0,
+   "meanElevation": 665,
+   "coastline": 2640,
+   "landBorders": 4272
   }
  },
  {
@@ -7468,6 +10583,8 @@
    "mr"
   ],
   "unMember": true,
+  "highestPoint": "unnamed elevation 2.8 km southeast of Nepen Diaka",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 196722,
    "population": 18077573,
@@ -7479,7 +10596,27 @@
    "forestShare": 44.92453,
    "tourists": 1365000,
    "bananas": 38625,
-   "heightMen": 174.254
+   "heightMen": 174.254,
+   "urbanShare": 55.76725,
+   "internetShare": 60.1178,
+   "fertilityRate": 3.818,
+   "obesity": 10.25071,
+   "alcohol": 0.38,
+   "meatPerCapita": 20.009996,
+   "rice": 1580000,
+   "potatoes": 146775,
+   "precipitation": 577.89484,
+   "agriculturalLand": 49.400093,
+   "protectedLand": 27.5,
+   "co2Total": 14351015,
+   "renewableElectricity": 19.7903,
+   "electricityPerCapita": 412.38812,
+   "temperature": 28.74,
+   "highestPoint": 648,
+   "lowestPoint": 0,
+   "meanElevation": 69,
+   "coastline": 531,
+   "landBorders": 2684
   }
  },
  {
@@ -7524,6 +10661,8 @@
    "ro"
   ],
   "unMember": true,
+  "highestPoint": "Midzor",
+  "lowestPoint": "Danube and Timok Rivers",
   "stats": {
    "area": 88361,
    "population": 6773204,
@@ -7535,7 +10674,26 @@
    "forestShare": 41.32715,
    "tourists": 2384735,
    "wine": 23370,
-   "heightMen": 174.3
+   "heightMen": 174.3,
+   "urbanShare": 62.63799,
+   "internetShare": 87.69071,
+   "fertilityRate": 1.5,
+   "obesity": 25.603771,
+   "alcohol": 7.89,
+   "meatPerCapita": 84.19995,
+   "potatoes": 608907.06,
+   "precipitation": 661.7346,
+   "agriculturalLand": 40.3853,
+   "protectedLand": 14,
+   "co2Total": 42398250,
+   "renewableElectricity": 27.799019,
+   "electricityPerCapita": 5474.6284,
+   "temperature": 11.17,
+   "highestPoint": 2169,
+   "lowestPoint": 35,
+   "meanElevation": 442,
+   "coastline": 0,
+   "landBorders": 2322
   }
  },
  {
@@ -7572,6 +10730,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Morne Seychellois",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 452,
    "population": 127961,
@@ -7582,7 +10742,24 @@
    "co2PerCapita": 5.002998,
    "forestShare": 57.652172,
    "tourists": 332000,
-   "bananas": 2016.39
+   "bananas": 2016.39,
+   "urbanShare": 45.482838,
+   "internetShare": 87.818,
+   "fertilityRate": 2.133,
+   "obesity": 34.854214,
+   "alcohol": 10.19,
+   "meatPerCapita": 70.69392,
+   "precipitation": 1243.4833,
+   "agriculturalLand": 3.3695652,
+   "protectedLand": 68.1,
+   "co2Total": 653701,
+   "renewableElectricity": 15.873016,
+   "electricityPerCapita": 4829.955,
+   "temperature": 26.44,
+   "highestPoint": 905,
+   "lowestPoint": 0,
+   "coastline": 491,
+   "landBorders": 0
   }
  },
  {
@@ -7616,6 +10793,8 @@
    "lr"
   ],
   "unMember": true,
+  "highestPoint": "Loma Mansa",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 71740,
    "population": 8460523,
@@ -7628,7 +10807,26 @@
    "tourists": 40000,
    "coffee": 2208.05,
    "cocoa": 93749.6,
-   "heightMen": 165.8
+   "heightMen": 165.8,
+   "urbanShare": 45.926777,
+   "internetShare": 25.105,
+   "fertilityRate": 3.791,
+   "obesity": 7.3197565,
+   "alcohol": 0.29,
+   "meatPerCapita": 10.819983,
+   "rice": 1390800,
+   "precipitation": 2951.4932,
+   "agriculturalLand": 54.710445,
+   "protectedLand": 12.6,
+   "co2Total": 1649386,
+   "renewableElectricity": 95.2381,
+   "electricityPerCapita": 24.299849,
+   "temperature": 25.72,
+   "highestPoint": 1948,
+   "lowestPoint": 0,
+   "meanElevation": 279,
+   "coastline": 402,
+   "landBorders": 1093
   }
  },
  {
@@ -7664,6 +10862,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Bukit Timah",
+  "lowestPoint": "Singapore Strait",
   "stats": {
    "area": 710,
    "population": 5789092,
@@ -7674,8 +10874,21 @@
    "co2PerCapita": 9.244836,
    "forestShare": 22.005571,
    "tourists": 13025000,
-   "bananas": 0,
-   "heightMen": 174.9
+   "heightMen": 174.9,
+   "urbanShare": 100,
+   "internetShare": 94.37757,
+   "fertilityRate": 0.943,
+   "obesity": 16.75829,
+   "alcohol": 1.81,
+   "agriculturalLand": 0.91922003,
+   "protectedLand": 4.6,
+   "co2Total": 54143756,
+   "renewableElectricity": 5.4862843,
+   "electricityPerCapita": 10245.712,
+   "highestPoint": 166,
+   "lowestPoint": 0,
+   "coastline": 193,
+   "landBorders": 0
   }
  },
  {
@@ -7713,6 +10926,8 @@
    "ua"
   ],
   "unMember": true,
+  "highestPoint": "Gerlachovsky Stit",
+  "lowestPoint": "Bodrok River",
   "stats": {
    "area": 49037,
    "population": 5518057,
@@ -7724,7 +10939,27 @@
    "forestShare": 40.359608,
    "bananas": 0,
    "wine": 5868.82,
-   "heightMen": 172.8
+   "heightMen": 172.8,
+   "urbanShare": 53.194035,
+   "internetShare": 89.82507,
+   "fertilityRate": 1.56,
+   "obesity": 30.289087,
+   "alcohol": 10.67,
+   "meatPerCapita": 70.00991,
+   "rice": 0,
+   "potatoes": 170630,
+   "precipitation": 770.3492,
+   "agriculturalLand": 37.95757,
+   "protectedLand": 37.5,
+   "co2Total": 28507062,
+   "renewableElectricity": 18.728521,
+   "electricityPerCapita": 5315.191,
+   "temperature": 8.66,
+   "highestPoint": 2655,
+   "lowestPoint": 94,
+   "meanElevation": 458,
+   "coastline": 0,
+   "landBorders": 1587
   }
  },
  {
@@ -7761,6 +10996,8 @@
    "hu"
   ],
   "unMember": true,
+  "highestPoint": "Triglav",
+  "lowestPoint": "Adriatic Sea",
   "stats": {
    "area": 20273,
    "population": 2118394,
@@ -7773,7 +11010,27 @@
    "tourists": 5054000,
    "bananas": 0,
    "wine": 12588.67,
-   "heightMen": 179.2
+   "heightMen": 179.2,
+   "urbanShare": 55.9907,
+   "internetShare": 90.76356,
+   "fertilityRate": 1.576,
+   "obesity": 22.79727,
+   "alcohol": 10.41,
+   "meatPerCapita": 60.390167,
+   "rice": 0,
+   "potatoes": 74640,
+   "precipitation": 1263.7701,
+   "agriculturalLand": 30.355856,
+   "protectedLand": 40.4,
+   "co2Total": 11922067,
+   "renewableElectricity": 39.622643,
+   "electricityPerCapita": 7009.688,
+   "temperature": 10.19,
+   "highestPoint": 2864,
+   "lowestPoint": 0,
+   "meanElevation": 492,
+   "coastline": 46.6,
+   "landBorders": 1211
   }
  },
  {
@@ -7805,6 +11062,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Mount Popomanaseu",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 28896,
    "population": 800014,
@@ -7816,7 +11075,25 @@
    "forestShare": 89.81529,
    "tourists": 700,
    "cocoa": 4200,
-   "bananas": 320.13
+   "bananas": 320.13,
+   "urbanShare": 31.309319,
+   "internetShare": 29.0407,
+   "fertilityRate": 3.557,
+   "obesity": 20.890738,
+   "alcohol": 1.45,
+   "meatPerCapita": 15.619922,
+   "rice": 2756.01,
+   "precipitation": 4108.915,
+   "agriculturalLand": 3.9013934,
+   "protectedLand": 2.4,
+   "co2Total": 594969,
+   "renewableElectricity": 9.090909,
+   "electricityPerCapita": 134.27635,
+   "temperature": 26.05,
+   "highestPoint": 2335,
+   "lowestPoint": 0,
+   "coastline": 5313,
+   "landBorders": 0
   }
  },
  {
@@ -7855,6 +11132,8 @@
    "ke"
   ],
   "unMember": true,
+  "highestPoint": "Mount Shimbiris",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 637657,
    "population": 18358622,
@@ -7865,7 +11144,26 @@
    "co2PerCapita": 0.06939735,
    "forestShare": 7.698776,
    "bananas": 23553.62,
-   "heightMen": 172.9
+   "heightMen": 172.9,
+   "urbanShare": 55.139908,
+   "internetShare": 27.9402,
+   "fertilityRate": 6.132,
+   "obesity": 13.024004,
+   "alcohol": 0,
+   "meatPerCapita": 11.120838,
+   "rice": 2000,
+   "precipitation": 152.42622,
+   "agriculturalLand": 70.34335,
+   "protectedLand": 0,
+   "co2Total": 1371270,
+   "renewableElectricity": 20.930233,
+   "electricityPerCapita": 22.62068,
+   "temperature": 26.54,
+   "highestPoint": 2460,
+   "lowestPoint": 0,
+   "meanElevation": 410,
+   "coastline": 3025,
+   "landBorders": 2385
   }
  },
  {
@@ -7918,6 +11216,8 @@
    "zw"
   ],
   "unMember": true,
+  "highestPoint": "Ntheledi",
+  "lowestPoint": "Atlantic/Indian Oceans",
   "stats": {
    "area": 1221037,
    "population": 63212386,
@@ -7930,7 +11230,27 @@
    "tourists": 8919000,
    "bananas": 430924.97,
    "wine": 922185,
-   "heightMen": 168.1
+   "heightMen": 168.1,
+   "urbanShare": 63.815403,
+   "internetShare": 78.3576,
+   "fertilityRate": 2.216,
+   "obesity": 31.303993,
+   "alcohol": 7.13,
+   "meatPerCapita": 58.269993,
+   "rice": 3082.36,
+   "potatoes": 2623499,
+   "precipitation": 652.16516,
+   "agriculturalLand": 79.41785,
+   "protectedLand": 9.6,
+   "co2Total": 460126270,
+   "renewableElectricity": 13.634866,
+   "electricityPerCapita": 3749.3442,
+   "temperature": 17.91,
+   "highestPoint": 3450,
+   "lowestPoint": 0,
+   "meanElevation": 1034,
+   "coastline": 2798,
+   "landBorders": 5244
   }
  },
  {
@@ -7965,6 +11285,8 @@
    "kp"
   ],
   "unMember": true,
+  "highestPoint": "Halla-san",
+  "lowestPoint": "Sea of Japan",
   "stats": {
    "area": 100210,
    "population": 51748744,
@@ -7975,8 +11297,27 @@
    "co2PerCapita": 11.285893,
    "forestShare": 64.33535,
    "tourists": 16370000,
-   "bananas": 27345,
-   "heightMen": 173.8
+   "heightMen": 173.8,
+   "urbanShare": 81.17403,
+   "internetShare": 97.89564,
+   "fertilityRate": 0.72,
+   "obesity": 7.4981055,
+   "alcohol": 7.79,
+   "meatPerCapita": 83.99999,
+   "rice": 4783114,
+   "potatoes": 568625.2,
+   "precipitation": 1270.3766,
+   "agriculturalLand": 16.065575,
+   "protectedLand": 17.7,
+   "co2Total": 580635100,
+   "renewableElectricity": 10.394455,
+   "electricityPerCapita": 12090.106,
+   "temperature": 12.41,
+   "highestPoint": 1950,
+   "lowestPoint": 0,
+   "meanElevation": 282,
+   "coastline": 2413,
+   "landBorders": 237
   }
  },
  {
@@ -8014,6 +11355,8 @@
    "ug"
   ],
   "unMember": true,
+  "highestPoint": "Kinyeti",
+  "lowestPoint": "White Nile",
   "stats": {
    "area": 619745,
    "population": 11483370,
@@ -8021,7 +11364,24 @@
    "lifeExpectancy": 57.6174,
    "medianAge": 17.97,
    "co2PerCapita": 0.14196548,
-   "forestShare": 11.330369
+   "forestShare": 11.330369,
+   "urbanShare": 21.68436,
+   "internetShare": 6.671,
+   "fertilityRate": 3.864,
+   "obesity": 8.1711855,
+   "meatPerCapita": 21.447718,
+   "rice": 38000,
+   "precipitation": 690.1243,
+   "agriculturalLand": 44.858185,
+   "protectedLand": 15.4,
+   "co2Total": 3028064,
+   "renewableElectricity": 1.7857143,
+   "electricityPerCapita": 46.887783,
+   "temperature": 27.74,
+   "highestPoint": 3187,
+   "lowestPoint": 381,
+   "coastline": 0,
+   "landBorders": 6018
   }
  },
  {
@@ -8059,6 +11419,8 @@
    "ma"
   ],
   "unMember": true,
+  "highestPoint": "Pico de Teide on Canary Islands",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 505992,
    "population": 47911583,
@@ -8069,10 +11431,29 @@
    "co2PerCapita": 4.599015,
    "forestShare": 38.28873,
    "tourists": 93759300,
-   "coffee": 5,
    "bananas": 421320,
    "wine": 2849589,
-   "heightMen": 175.6
+   "heightMen": 175.6,
+   "urbanShare": 80.51492,
+   "internetShare": 95.757454,
+   "fertilityRate": 1.213,
+   "obesity": 18.936174,
+   "alcohol": 9.16,
+   "meatPerCapita": 100.78999,
+   "rice": 605820,
+   "potatoes": 1971170,
+   "precipitation": 741.6885,
+   "agriculturalLand": 49.57533,
+   "protectedLand": 28.1,
+   "co2Total": 210493140,
+   "renewableElectricity": 55.858135,
+   "electricityPerCapita": 6011.4897,
+   "temperature": 14.18,
+   "highestPoint": 3718,
+   "lowestPoint": 0,
+   "meanElevation": 660,
+   "coastline": 4964,
+   "landBorders": 1952.7
   }
  },
  {
@@ -8107,6 +11488,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Pidurutalagala",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 65610,
    "population": 22971615,
@@ -8119,8 +11502,27 @@
    "tourists": 720000,
    "coffee": 5117,
    "cocoa": 1150,
-   "wine": 0,
-   "heightMen": 172.1
+   "heightMen": 172.1,
+   "urbanShare": 20.450136,
+   "internetShare": 54.59,
+   "fertilityRate": 1.974,
+   "obesity": 11.192971,
+   "alcohol": 2.91,
+   "meatPerCapita": 11.560002,
+   "rice": 4698453,
+   "potatoes": 42207,
+   "precipitation": 2057.1096,
+   "agriculturalLand": 48.608147,
+   "protectedLand": 30.8,
+   "co2Total": 19454524,
+   "renewableElectricity": 61.623188,
+   "electricityPerCapita": 742.59106,
+   "temperature": 26.58,
+   "highestPoint": 2524,
+   "lowestPoint": 0,
+   "meanElevation": 228,
+   "coastline": 1340,
+   "landBorders": 0
   }
  },
  {
@@ -8161,6 +11563,8 @@
    "ss"
   ],
   "unMember": true,
+  "highestPoint": "Jabal Marrah",
+  "lowestPoint": "Red Sea",
   "stats": {
    "area": 1886068,
    "population": 50042800,
@@ -8172,7 +11576,27 @@
    "forestShare": 11.766809,
    "tourists": 836000,
    "bananas": 952279.2,
-   "heightMen": 167.9
+   "heightMen": 167.9,
+   "urbanShare": 34.934944,
+   "internetShare": 18.6,
+   "fertilityRate": 4.323,
+   "obesity": 16.126509,
+   "alcohol": 0.01,
+   "meatPerCapita": 18.366837,
+   "rice": 27817.84,
+   "potatoes": 542795.4,
+   "precipitation": 129.8115,
+   "agriculturalLand": 60.313168,
+   "protectedLand": 2.8,
+   "co2Total": 12936708,
+   "renewableElectricity": 79.68856,
+   "electricityPerCapita": 292.77115,
+   "temperature": 27.19,
+   "highestPoint": 3042,
+   "lowestPoint": 0,
+   "meanElevation": 568,
+   "coastline": 853,
+   "landBorders": 6819
   }
  },
  {
@@ -8210,6 +11634,8 @@
    "gy"
   ],
   "unMember": true,
+  "highestPoint": "Juliana Top",
+  "lowestPoint": "unnamed location in the coastal plain",
   "stats": {
    "area": 163820,
    "population": 628892,
@@ -8222,7 +11648,26 @@
    "tourists": 278000,
    "coffee": 6.22,
    "cocoa": 4.59,
-   "bananas": 3586.26
+   "bananas": 3586.26,
+   "urbanShare": 65.78868,
+   "internetShare": 87.4,
+   "fertilityRate": 2.249,
+   "obesity": 30.766747,
+   "alcohol": 5.93,
+   "meatPerCapita": 48.479847,
+   "rice": 225923.12,
+   "precipitation": 2493.6553,
+   "agriculturalLand": 0.44503808,
+   "protectedLand": 14.8,
+   "co2Total": 2657696,
+   "renewableElectricity": 52.873566,
+   "electricityPerCapita": 2742.5847,
+   "temperature": 25.94,
+   "highestPoint": 1230,
+   "lowestPoint": -2,
+   "meanElevation": 246,
+   "coastline": 386,
+   "landBorders": 1907
   }
  },
  {
@@ -8258,6 +11703,8 @@
    "no"
   ],
   "unMember": true,
+  "highestPoint": "Kebnekaise South",
+  "lowestPoint": "reclaimed bay of Lake Hammarsjon, near Kristianstad",
   "stats": {
    "area": 450295,
    "population": 10551493,
@@ -8269,7 +11716,27 @@
    "forestShare": 68.58841,
    "tourists": 6629000,
    "bananas": 0,
-   "heightMen": 180.4
+   "heightMen": 180.4,
+   "urbanShare": 89.077866,
+   "internetShare": 95.7663,
+   "fertilityRate": 1.43,
+   "obesity": 18.67137,
+   "alcohol": 9.57,
+   "meatPerCapita": 68.34998,
+   "rice": 0,
+   "potatoes": 879800,
+   "precipitation": 809.91144,
+   "agriculturalLand": 7.321924,
+   "protectedLand": 15.8,
+   "co2Total": 39996630,
+   "renewableElectricity": 71.1909,
+   "electricityPerCapita": 16019.127,
+   "temperature": 3.79,
+   "highestPoint": 2100,
+   "lowestPoint": -2.4,
+   "meanElevation": 320,
+   "coastline": 3218,
+   "landBorders": 2211
   }
  },
  {
@@ -8314,6 +11781,8 @@
    "de"
   ],
   "unMember": true,
+  "highestPoint": "Dufourspitze on Monte Rosa",
+  "lowestPoint": "Lake Maggiore",
   "stats": {
    "area": 41284,
    "population": 8870564,
@@ -8325,7 +11794,26 @@
    "forestShare": 32.068638,
    "tourists": 9159500,
    "wine": 100954,
-   "heightMen": 171.3
+   "heightMen": 171.3,
+   "urbanShare": 85.72722,
+   "internetShare": 97.32104,
+   "fertilityRate": 1.433,
+   "obesity": 12.853226,
+   "alcohol": 10.07,
+   "meatPerCapita": 63.96997,
+   "potatoes": 370665,
+   "precipitation": 1537.1788,
+   "agriculturalLand": 37.793896,
+   "protectedLand": 12.5,
+   "co2Total": 31140624,
+   "renewableElectricity": 67.82529,
+   "electricityPerCapita": 7250.6973,
+   "temperature": 5.58,
+   "highestPoint": 4634,
+   "lowestPoint": 195,
+   "meanElevation": 1350,
+   "coastline": 0,
+   "landBorders": 1770
   }
  },
  {
@@ -8365,6 +11853,8 @@
    "tr"
   ],
   "unMember": true,
+  "highestPoint": "Mount Hermon",
+  "lowestPoint": "Yarmuk River",
   "stats": {
    "area": 185180,
    "population": 23594623,
@@ -8374,10 +11864,28 @@
    "medianAge": 22.249,
    "co2PerCapita": 1.2879974,
    "forestShare": 2.8743124,
-   "tourists": 5070000,
    "bananas": 2351,
    "wine": 50,
-   "heightMen": 171
+   "heightMen": 171,
+   "urbanShare": 72.083626,
+   "internetShare": 33.77,
+   "fertilityRate": 2.712,
+   "obesity": 29.933374,
+   "alcohol": 0.092,
+   "meatPerCapita": 16.229998,
+   "potatoes": 671811,
+   "precipitation": 145.47481,
+   "agriculturalLand": 74.09465,
+   "protectedLand": 0.7,
+   "co2Total": 28997550,
+   "renewableElectricity": 3.5369775,
+   "electricityPerCapita": 1008.3996,
+   "temperature": 18.97,
+   "highestPoint": 2814,
+   "lowestPoint": -66,
+   "meanElevation": 514,
+   "coastline": 193,
+   "landBorders": 2363
   }
  },
  {
@@ -8412,6 +11920,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": false,
+  "highestPoint": "Yu Shan",
+  "lowestPoint": "South China Sea",
   "stats": {
    "area": 36193,
    "population": 23317145,
@@ -8422,7 +11932,20 @@
    "forestShare": 67,
    "tourists": 7858000,
    "coffee": 951.29,
-   "bananas": 341390.22
+   "bananas": 341390.22,
+   "urbanShare": 78.92265,
+   "fertilityRate": 0.87,
+   "meatPerCapita": 91.50002,
+   "rice": 1643000,
+   "potatoes": 62249.36,
+   "co2Total": 250101740,
+   "renewableElectricity": 12.240368,
+   "electricityPerCapita": 12477.504,
+   "highestPoint": 3952,
+   "lowestPoint": 0,
+   "meanElevation": 1150,
+   "coastline": 1566.3,
+   "landBorders": 0
   }
  },
  {
@@ -8465,6 +11988,8 @@
    "uz"
   ],
   "unMember": true,
+  "highestPoint": "Qullai Somoniyon",
+  "lowestPoint": "Syr Darya",
   "stats": {
    "area": 143100,
    "population": 10389807,
@@ -8474,9 +11999,28 @@
    "medianAge": 21.925,
    "co2PerCapita": 1.0140533,
    "forestShare": 3.0585778,
-   "tourists": 3500,
    "wine": 167.3,
-   "heightMen": 167.6
+   "heightMen": 167.6,
+   "urbanShare": 26.164762,
+   "internetShare": 55.7934,
+   "fertilityRate": 3.072,
+   "obesity": 21.027424,
+   "alcohol": 0.74,
+   "meatPerCapita": 32.919975,
+   "rice": 163548.83,
+   "potatoes": 1263948,
+   "precipitation": 560.7799,
+   "agriculturalLand": 27.946537,
+   "protectedLand": 22.6,
+   "co2Total": 11780590,
+   "renewableElectricity": 94.36563,
+   "electricityPerCapita": 2287.0676,
+   "temperature": -0.09,
+   "highestPoint": 7495,
+   "lowestPoint": 300,
+   "meanElevation": 3186,
+   "coastline": 0,
+   "landBorders": 4130
   }
  },
  {
@@ -8519,6 +12063,8 @@
    "zm"
   ],
   "unMember": true,
+  "highestPoint": "Kilimanjaro",
+  "lowestPoint": "Indian Ocean",
   "stats": {
    "area": 945087,
    "population": 66617607,
@@ -8532,7 +12078,27 @@
    "coffee": 77417,
    "cocoa": 15000,
    "bananas": 3269969.5,
-   "heightMen": 166.861
+   "heightMen": 166.861,
+   "urbanShare": 36.883312,
+   "internetShare": 31.1621,
+   "fertilityRate": 4.606,
+   "obesity": 10.465865,
+   "alcohol": 10.95,
+   "meatPerCapita": 12.17,
+   "rice": 4052140.8,
+   "potatoes": 560929.1,
+   "precipitation": 934.0211,
+   "agriculturalLand": 44.61639,
+   "protectedLand": 39.9,
+   "co2Total": 19632090,
+   "renewableElectricity": 32.918552,
+   "electricityPerCapita": 128.93785,
+   "temperature": 22.8,
+   "highestPoint": 5895,
+   "lowestPoint": 0,
+   "meanElevation": 1018,
+   "coastline": 1424,
+   "landBorders": 4161
   }
  },
  {
@@ -8572,6 +12138,8 @@
    "my"
   ],
   "unMember": true,
+  "highestPoint": "Doi Inthanon",
+  "lowestPoint": "Gulf of Thailand",
   "stats": {
    "area": 513120,
    "population": 71702436,
@@ -8586,7 +12154,27 @@
    "cocoa": 122.6,
    "bananas": 1298997.8,
    "wine": 559.61,
-   "heightMen": 171.2
+   "heightMen": 171.2,
+   "urbanShare": 62.79934,
+   "internetShare": 90.86719,
+   "fertilityRate": 1.212,
+   "obesity": 15.513173,
+   "alcohol": 7.99,
+   "meatPerCapita": 24.479998,
+   "rice": 33551336,
+   "potatoes": 119501,
+   "precipitation": 1756.8016,
+   "agriculturalLand": 43.798077,
+   "protectedLand": 18.4,
+   "co2Total": 256466800,
+   "renewableElectricity": 16.574585,
+   "electricityPerCapita": 2628.321,
+   "temperature": 26.37,
+   "highestPoint": 2565,
+   "lowestPoint": 0,
+   "meanElevation": 287,
+   "coastline": 3219,
+   "landBorders": 5673
   }
  },
  {
@@ -8628,6 +12216,8 @@
    "id"
   ],
   "unMember": true,
+  "highestPoint": "Foho Tatamailau",
+  "lowestPoint": "Timor Sea, Savu Sea, and Banda Sea",
   "stats": {
    "area": 14874,
    "population": 1384292,
@@ -8640,7 +12230,26 @@
    "tourists": 5500,
    "coffee": 9522.52,
    "cocoa": 177.11,
-   "bananas": 559.59
+   "bananas": 559.59,
+   "urbanShare": 28.786432,
+   "internetShare": 35.042,
+   "fertilityRate": 2.707,
+   "obesity": 3.2898133,
+   "alcohol": 0.17,
+   "meatPerCapita": 31.809954,
+   "rice": 62000,
+   "potatoes": 1216.91,
+   "precipitation": 1983.9327,
+   "agriculturalLand": 22.958979,
+   "protectedLand": 16.1,
+   "co2Total": 660022,
+   "renewableElectricity": 0,
+   "electricityPerCapita": 364.11978,
+   "temperature": 24.46,
+   "highestPoint": 2963,
+   "lowestPoint": 0,
+   "coastline": 706,
+   "landBorders": 253
   }
  },
  {
@@ -8677,6 +12286,8 @@
    "gh"
   ],
   "unMember": true,
+  "highestPoint": "Mont Agou",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 56785,
    "population": 8223853,
@@ -8690,7 +12301,26 @@
    "coffee": 21769.41,
    "cocoa": 25000,
    "bananas": 25513.31,
-   "heightMen": 167.7
+   "heightMen": 167.7,
+   "urbanShare": 44.39499,
+   "internetShare": 39.4832,
+   "fertilityRate": 4.192401,
+   "obesity": 12.202958,
+   "alcohol": 1.44,
+   "meatPerCapita": 11.690622,
+   "rice": 180200,
+   "precipitation": 1013.4849,
+   "agriculturalLand": 70.2335,
+   "protectedLand": 27.9,
+   "co2Total": 3043486,
+   "renewableElectricity": 29.577465,
+   "electricityPerCapita": 84.45791,
+   "temperature": 26.92,
+   "highestPoint": 986,
+   "lowestPoint": 0,
+   "meanElevation": 236,
+   "coastline": 56,
+   "landBorders": 1880
   }
  },
  {
@@ -8720,6 +12350,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Kao Volcano on Kao Island",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 747,
    "population": 104613,
@@ -8731,8 +12363,22 @@
    "forestShare": 12.125,
    "tourists": 18400,
    "coffee": 15.18,
-   "cocoa": 0,
-   "bananas": 817.1
+   "bananas": 817.1,
+   "urbanShare": 21.156141,
+   "internetShare": 67.4417,
+   "fertilityRate": 3.129,
+   "obesity": 72.26157,
+   "alcohol": 0.36,
+   "meatPerCapita": 156.9305,
+   "agriculturalLand": 48.61111,
+   "protectedLand": 13.3,
+   "co2Total": 163716,
+   "renewableElectricity": 14.285714,
+   "electricityPerCapita": 671.8366,
+   "highestPoint": 1046,
+   "lowestPoint": 0,
+   "coastline": 419,
+   "landBorders": 0
   }
  },
  {
@@ -8764,6 +12410,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "El Cerro del Aripo",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 5130,
    "population": 1502938,
@@ -8777,8 +12425,26 @@
    "coffee": 757.86,
    "cocoa": 231,
    "bananas": 3245.59,
-   "wine": 0,
-   "heightMen": 174.5
+   "heightMen": 174.5,
+   "urbanShare": 53.96961,
+   "internetShare": 82.1599,
+   "fertilityRate": 1.532,
+   "obesity": 31.96173,
+   "alcohol": 6.03,
+   "meatPerCapita": 65.73965,
+   "rice": 784.4,
+   "precipitation": 1390.7468,
+   "agriculturalLand": 10.526316,
+   "protectedLand": 30.6,
+   "co2Total": 29431464,
+   "renewableElectricity": 0.10471204,
+   "electricityPerCapita": 6333.8237,
+   "temperature": 26.19,
+   "highestPoint": 940,
+   "lowestPoint": 0,
+   "meanElevation": 83,
+   "coastline": 362,
+   "landBorders": 0
   }
  },
  {
@@ -8813,6 +12479,8 @@
    "ly"
   ],
   "unMember": true,
+  "highestPoint": "Jebel ech Chambi",
+  "lowestPoint": "Shatt al Gharsah",
   "stats": {
    "area": 163610,
    "population": 12200434,
@@ -8824,7 +12492,26 @@
    "forestShare": 4.425142,
    "tourists": 6441000,
    "wine": 31900,
-   "heightMen": 170.2
+   "heightMen": 170.2,
+   "urbanShare": 70.702934,
+   "internetShare": 76.5,
+   "fertilityRate": 1.832,
+   "obesity": 27.671036,
+   "alcohol": 1.71,
+   "meatPerCapita": 30.929989,
+   "potatoes": 466090.3,
+   "precipitation": 198.3224,
+   "agriculturalLand": 62.43885,
+   "protectedLand": 7.9,
+   "co2Total": 32690700,
+   "renewableElectricity": 4.0340652,
+   "electricityPerCapita": 1806.686,
+   "temperature": 20.27,
+   "highestPoint": 1544,
+   "lowestPoint": -17,
+   "meanElevation": 246,
+   "coastline": 1148,
+   "landBorders": 1495
   }
  },
  {
@@ -8867,6 +12554,8 @@
    "sy"
   ],
   "unMember": true,
+  "highestPoint": "Mount Ararat",
+  "lowestPoint": "Mediterranean Sea",
   "stats": {
    "area": 783562,
    "population": 87270502,
@@ -8879,7 +12568,27 @@
    "tourists": 50453000,
    "bananas": 875000,
    "wine": 76927,
-   "heightMen": 169.7
+   "heightMen": 169.7,
+   "urbanShare": 89.49406,
+   "internetShare": 89.77024,
+   "fertilityRate": 1.625,
+   "obesity": 30.478456,
+   "alcohol": 1.69,
+   "meatPerCapita": 49.37,
+   "rice": 1019000,
+   "potatoes": 6900000,
+   "precipitation": 545.8108,
+   "agriculturalLand": 50.13838,
+   "protectedLand": 7,
+   "co2Total": 485937630,
+   "renewableElectricity": 43.257225,
+   "electricityPerCapita": 4035.562,
+   "temperature": 11.64,
+   "highestPoint": 5137,
+   "lowestPoint": 0,
+   "meanElevation": 1132,
+   "coastline": 7200,
+   "landBorders": 2816
   }
  },
  {
@@ -8916,6 +12625,8 @@
    "uz"
   ],
   "unMember": true,
+  "highestPoint": "Gora Ayribaba",
+  "lowestPoint": "Vpadina Akchanaya",
   "stats": {
    "area": 488100,
    "population": 7364437,
@@ -8925,9 +12636,28 @@
    "medianAge": 26.232,
    "co2PerCapita": 10.808675,
    "forestShare": 4.958185,
-   "tourists": 8200,
    "wine": 52567.57,
-   "heightMen": 167.5
+   "heightMen": 167.5,
+   "urbanShare": 47.105362,
+   "internetShare": 17.9903,
+   "fertilityRate": 2.69,
+   "obesity": 21.215977,
+   "alcohol": 2.62,
+   "meatPerCapita": 51.16002,
+   "rice": 85535.7,
+   "potatoes": 824319.5,
+   "precipitation": 113.741486,
+   "agriculturalLand": 84.221565,
+   "protectedLand": 4.3,
+   "co2Total": 85868940,
+   "renewableElectricity": 0.030293852,
+   "electricityPerCapita": 4404.5664,
+   "temperature": 16.62,
+   "highestPoint": 3139,
+   "lowestPoint": -110,
+   "meanElevation": 230,
+   "coastline": 0,
+   "landBorders": 4158
   }
  },
  {
@@ -8957,6 +12687,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "unnamed location",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 26,
    "population": 9837,
@@ -8967,7 +12699,21 @@
    "co2PerCapita": 1.1831627,
    "forestShare": 34.333332,
    "tourists": 244,
-   "bananas": 293.52
+   "bananas": 293.52,
+   "urbanShare": 65.448074,
+   "internetShare": 35.2,
+   "fertilityRate": 3.208,
+   "obesity": 64.66571,
+   "alcohol": 1.26,
+   "meatPerCapita": 85.07272,
+   "agriculturalLand": 60,
+   "protectedLand": 20.2,
+   "co2Total": 11979,
+   "highestPoint": 5,
+   "lowestPoint": 0,
+   "meanElevation": 2,
+   "coastline": 24,
+   "landBorders": 0
   }
  },
  {
@@ -9006,6 +12752,8 @@
    "tz"
   ],
   "unMember": true,
+  "highestPoint": "Margherita Peak on Mount Stanley",
+  "lowestPoint": "Albert Nile",
   "stats": {
    "area": 241550,
    "population": 48656606,
@@ -9018,8 +12766,26 @@
    "tourists": 513000,
    "coffee": 402000,
    "cocoa": 55000,
-   "bananas": 560000,
-   "heightMen": 169.274
+   "heightMen": 169.274,
+   "urbanShare": 31.939957,
+   "internetShare": 8.949831,
+   "fertilityRate": 4.283,
+   "obesity": 8.16523,
+   "alcohol": 11.3,
+   "meatPerCapita": 10.849999,
+   "rice": 300000,
+   "potatoes": 461361.34,
+   "precipitation": 1307.7365,
+   "agriculturalLand": 71.88809,
+   "protectedLand": 16.1,
+   "co2Total": 7032997,
+   "renewableElectricity": 97.07401,
+   "electricityPerCapita": 116.16494,
+   "temperature": 23.12,
+   "highestPoint": 5110,
+   "lowestPoint": 614,
+   "coastline": 0,
+   "landBorders": 2729
   }
  },
  {
@@ -9059,6 +12825,8 @@
    "sk"
   ],
   "unMember": true,
+  "highestPoint": "Hora Hoverla",
+  "lowestPoint": "Black Sea",
   "stats": {
    "area": 603500,
    "population": 37732833,
@@ -9070,7 +12838,27 @@
    "forestShare": 17.414566,
    "tourists": 2482000,
    "wine": 67300,
-   "heightMen": 173.1
+   "heightMen": 173.1,
+   "urbanShare": 69.59549,
+   "internetShare": 82.4749,
+   "fertilityRate": 0.977,
+   "obesity": 27.770618,
+   "alcohol": 9.24,
+   "meatPerCapita": 49.45001,
+   "rice": 15000,
+   "potatoes": 21128900,
+   "precipitation": 538.1,
+   "agriculturalLand": 71.29962,
+   "protectedLand": 17.1,
+   "co2Total": 138765460,
+   "renewableElectricity": 16.411083,
+   "electricityPerCapita": 2716.525,
+   "temperature": 9.18,
+   "highestPoint": 2061,
+   "lowestPoint": 0,
+   "meanElevation": 175,
+   "coastline": 2782,
+   "landBorders": 5581
   }
  },
  {
@@ -9106,6 +12894,8 @@
    "sa"
   ],
   "unMember": true,
+  "highestPoint": "Jabal Bil 'Ays",
+  "lowestPoint": "Persian Gulf",
   "stats": {
    "area": 83600,
    "population": 10642089,
@@ -9117,7 +12907,26 @@
    "forestShare": 4.570262,
    "tourists": 11479000,
    "bananas": 327,
-   "heightMen": 169.05
+   "heightMen": 169.05,
+   "urbanShare": 85.96176,
+   "internetShare": 100,
+   "fertilityRate": 1.2,
+   "obesity": 30.282091,
+   "alcohol": 2.08,
+   "meatPerCapita": 67.83994,
+   "potatoes": 1085.59,
+   "precipitation": 18.712425,
+   "agriculturalLand": 5.5154,
+   "protectedLand": 19.2,
+   "co2Total": 235308620,
+   "renewableElectricity": 8.811914,
+   "electricityPerCapita": 16074.892,
+   "temperature": 28.04,
+   "highestPoint": 1905,
+   "lowestPoint": 0,
+   "meanElevation": 149,
+   "coastline": 1318,
+   "landBorders": 1066
   }
  },
  {
@@ -9151,6 +12960,8 @@
    "ie"
   ],
   "unMember": true,
+  "highestPoint": "Ben Nevis",
+  "lowestPoint": "The Fens",
   "stats": {
    "area": 242900,
    "population": 68682965,
@@ -9162,7 +12973,26 @@
    "forestShare": 13.549374,
    "tourists": 38229570,
    "wine": 376.09,
-   "heightMen": 176.83
+   "heightMen": 176.83,
+   "urbanShare": 83.32361,
+   "internetShare": 95.4721,
+   "fertilityRate": 1.56,
+   "obesity": 29.240763,
+   "alcohol": 10.73,
+   "meatPerCapita": 84.439995,
+   "potatoes": 5515533,
+   "precipitation": 962.5301,
+   "agriculturalLand": 70.30732,
+   "protectedLand": 28.4,
+   "co2Total": 319884260,
+   "renewableElectricity": 51.97222,
+   "electricityPerCapita": 4202.795,
+   "temperature": 9.42,
+   "highestPoint": 1345,
+   "lowestPoint": -4,
+   "meanElevation": 162,
+   "coastline": 12429,
+   "landBorders": 499
   }
  },
  {
@@ -9197,6 +13027,8 @@
    "mx"
   ],
   "unMember": true,
+  "highestPoint": "Mount McKinley",
+  "lowestPoint": "Death Valley",
   "stats": {
    "area": 9372610,
    "population": 343477330,
@@ -9210,7 +13042,27 @@
    "coffee": 3817,
    "bananas": 3560.59,
    "wine": 2083124.6,
-   "heightMen": 175.2
+   "heightMen": 175.2,
+   "urbanShare": 80.19218,
+   "internetShare": 94.6938,
+   "fertilityRate": 1.624,
+   "obesity": 41.83032,
+   "alcohol": 9.9,
+   "meatPerCapita": 122.060005,
+   "rice": 10075780,
+   "potatoes": 19061860,
+   "precipitation": 810.4031,
+   "agriculturalLand": 46.08298,
+   "protectedLand": 12.9,
+   "co2Total": 5035561500,
+   "renewableElectricity": 25.638361,
+   "electricityPerCapita": 13014.986,
+   "temperature": 9.59,
+   "highestPoint": 6190,
+   "lowestPoint": -86,
+   "meanElevation": 760,
+   "coastline": 19924,
+   "landBorders": 12002
   }
  },
  {
@@ -9245,6 +13097,8 @@
    "br"
   ],
   "unMember": true,
+  "highestPoint": "Cerro Catedral",
+  "lowestPoint": "Atlantic Ocean",
   "stats": {
    "area": 181034,
    "population": 3388083,
@@ -9256,7 +13110,27 @@
    "forestShare": 11.564393,
    "tourists": 3059000,
    "wine": 50224,
-   "heightMen": 168.3
+   "heightMen": 168.3,
+   "urbanShare": 95.65372,
+   "internetShare": 91.99109,
+   "fertilityRate": 1.409,
+   "obesity": 36.310005,
+   "alcohol": 5.61,
+   "meatPerCapita": 69.29994,
+   "rice": 1305900,
+   "potatoes": 66551.41,
+   "precipitation": 1039.7882,
+   "agriculturalLand": 81.35413,
+   "protectedLand": 3.1,
+   "co2Total": 7680958,
+   "renewableElectricity": 97.82245,
+   "electricityPerCapita": 3527.6536,
+   "temperature": 17.51,
+   "highestPoint": 514,
+   "lowestPoint": 0,
+   "meanElevation": 109,
+   "coastline": 660,
+   "landBorders": 1591
   }
  },
  {
@@ -9299,6 +13173,8 @@
    "tm"
   ],
   "unMember": true,
+  "highestPoint": "Xazrat Sulton Tog'",
+  "lowestPoint": "Sariqamish Kuli",
   "stats": {
    "area": 447400,
    "population": 35652311,
@@ -9310,7 +13186,26 @@
    "forestShare": 8.837377,
    "tourists": 7957213,
    "wine": 12244.79,
-   "heightMen": 170.5
+   "heightMen": 170.5,
+   "urbanShare": 51.01735,
+   "internetShare": 89.5055,
+   "fertilityRate": 3.5,
+   "obesity": 30.577135,
+   "alcohol": 2.1,
+   "meatPerCapita": 47.359997,
+   "rice": 383563.94,
+   "potatoes": 3716861.8,
+   "precipitation": 170.57486,
+   "agriculturalLand": 58.055145,
+   "protectedLand": 14.1,
+   "co2Total": 126594824,
+   "renewableElectricity": 19.377163,
+   "electricityPerCapita": 2339.8645,
+   "temperature": 13.42,
+   "highestPoint": 4643,
+   "lowestPoint": -12,
+   "coastline": 0,
+   "landBorders": 6893
   }
  },
  {
@@ -9345,6 +13240,8 @@
   "landlocked": false,
   "borders": [],
   "unMember": true,
+  "highestPoint": "Tabwemasana",
+  "lowestPoint": "Pacific Ocean",
   "stats": {
    "area": 12189,
    "population": 320422,
@@ -9357,7 +13254,25 @@
    "tourists": 30000,
    "coffee": 13.43,
    "cocoa": 1500,
-   "bananas": 17870.85
+   "bananas": 17870.85,
+   "urbanShare": 22.32199,
+   "internetShare": 22.3514,
+   "fertilityRate": 3.596,
+   "obesity": 21.601685,
+   "alcohol": 2.04,
+   "meatPerCapita": 40.98847,
+   "potatoes": 3,
+   "precipitation": 2297.6326,
+   "agriculturalLand": 15.340443,
+   "protectedLand": 4.8,
+   "co2Total": 291495,
+   "renewableElectricity": 25,
+   "electricityPerCapita": 249.67075,
+   "temperature": 24.93,
+   "highestPoint": 1877,
+   "lowestPoint": 0,
+   "coastline": 2528,
+   "landBorders": 0
   }
  },
  {
@@ -9397,12 +13312,20 @@
    "it"
   ],
   "unMember": true,
+  "highestPoint": "Vatican Gardens",
+  "lowestPoint": "Saint Peter's Square",
   "stats": {
    "area": 0.44,
    "population": 501,
    "populationDensity": 1159.091,
    "lifeExpectancy": 82.9848,
-   "medianAge": 59.625
+   "medianAge": 59.625,
+   "urbanShare": 100,
+   "fertilityRate": 1,
+   "highestPoint": 78,
+   "lowestPoint": 19,
+   "coastline": 0,
+   "landBorders": 3.4
   }
  },
  {
@@ -9439,6 +13362,8 @@
    "gy"
   ],
   "unMember": true,
+  "highestPoint": "Pico Bolivar",
+  "lowestPoint": "Caribbean Sea",
   "stats": {
    "area": 916445,
    "population": 28300861,
@@ -9451,7 +13376,27 @@
    "coffee": 58268.29,
    "cocoa": 29383.27,
    "bananas": 533896.06,
-   "wine": 1971
+   "wine": 1971,
+   "urbanShare": 89.321915,
+   "internetShare": 76.6789,
+   "fertilityRate": 2.079,
+   "obesity": 22.970293,
+   "alcohol": 1.99,
+   "meatPerCapita": 37.979984,
+   "rice": 611475.25,
+   "potatoes": 520566.97,
+   "precipitation": 2174.3655,
+   "agriculturalLand": 24.375036,
+   "protectedLand": 56.8,
+   "co2Total": 101739800,
+   "renewableElectricity": 91.1394,
+   "electricityPerCapita": 2820.928,
+   "temperature": 25.46,
+   "highestPoint": 4978,
+   "lowestPoint": 0,
+   "meanElevation": 450,
+   "coastline": 2800,
+   "landBorders": 5267
   }
  },
  {
@@ -9488,6 +13433,8 @@
    "la"
   ],
   "unMember": true,
+  "highestPoint": "Fan Si Pan",
+  "lowestPoint": "South China Sea",
   "stats": {
    "area": 331212,
    "population": 100352189,
@@ -9502,7 +13449,27 @@
    "cocoa": 1500,
    "bananas": 2640250,
    "wine": 9991.93,
-   "heightMen": 165.9
+   "heightMen": 165.9,
+   "urbanShare": 38.829918,
+   "internetShare": 84.15,
+   "fertilityRate": 1.913,
+   "obesity": 2.4911952,
+   "alcohol": 8.04,
+   "meatPerCapita": 60.48,
+   "rice": 43450450,
+   "potatoes": 354657,
+   "precipitation": 2376.5818,
+   "agriculturalLand": 39.214737,
+   "protectedLand": 7.6,
+   "co2Total": 374686700,
+   "renewableElectricity": 45.417595,
+   "electricityPerCapita": 3051.1267,
+   "temperature": 23.89,
+   "highestPoint": 3144,
+   "lowestPoint": 0,
+   "meanElevation": 398,
+   "coastline": 3444,
+   "landBorders": 4616
   }
  },
  {
@@ -9541,6 +13508,8 @@
    "sa"
   ],
   "unMember": true,
+  "highestPoint": "Jabal an Nabi Shu'ayb",
+  "lowestPoint": "Arabian Sea",
   "stats": {
    "area": 527968,
    "population": 39390800,
@@ -9552,7 +13521,26 @@
    "tourists": 366700,
    "coffee": 26544.19,
    "bananas": 135447.6,
-   "heightMen": 164.4
+   "heightMen": 164.4,
+   "urbanShare": 37.033665,
+   "internetShare": 17.491,
+   "fertilityRate": 4.59,
+   "obesity": 11.570193,
+   "alcohol": 0.044,
+   "meatPerCapita": 13.72,
+   "potatoes": 312754.66,
+   "precipitation": 105.962585,
+   "agriculturalLand": 44.41919,
+   "protectedLand": 1.1,
+   "co2Total": 19043816,
+   "renewableElectricity": 11.238094,
+   "electricityPerCapita": 129.36397,
+   "temperature": 25.75,
+   "highestPoint": 3666,
+   "lowestPoint": 0,
+   "meanElevation": 999,
+   "coastline": 1906,
+   "landBorders": 1601
   }
  },
  {
@@ -9592,6 +13580,8 @@
    "zw"
   ],
   "unMember": true,
+  "highestPoint": "Mafinga Central",
+  "lowestPoint": "Zambezi river",
   "stats": {
    "area": 752612,
    "population": 20723967,
@@ -9604,7 +13594,27 @@
    "tourists": 554000,
    "coffee": 8795.73,
    "bananas": 683.84,
-   "heightMen": 168.194
+   "heightMen": 168.194,
+   "urbanShare": 45.917152,
+   "internetShare": 17.101,
+   "fertilityRate": 4.101,
+   "obesity": 10.053476,
+   "alcohol": 3.62,
+   "meatPerCapita": 17.630003,
+   "rice": 24565.61,
+   "potatoes": 34152.85,
+   "precipitation": 1119.9911,
+   "agriculturalLand": 32.06796,
+   "protectedLand": 41.3,
+   "co2Total": 11838343,
+   "renewableElectricity": 87.47465,
+   "electricityPerCapita": 925.1717,
+   "temperature": 22.03,
+   "highestPoint": 2330,
+   "lowestPoint": 329,
+   "meanElevation": 1138,
+   "coastline": 0,
+   "landBorders": 6043.15
   }
  },
  {
@@ -9654,6 +13664,8 @@
    "zm"
   ],
   "unMember": true,
+  "highestPoint": "Inyangani",
+  "lowestPoint": "junction of the Runde and Save Rivers",
   "stats": {
    "area": 390757,
    "population": 16340829,
@@ -9663,11 +13675,29 @@
    "medianAge": 17.808,
    "co2PerCapita": 0.82366556,
    "forestShare": 35.584877,
-   "tourists": 2068000,
    "coffee": 572,
    "bananas": 325400,
-   "wine": 1750,
-   "heightMen": 171.004
+   "heightMen": 171.004,
+   "urbanShare": 40.49513,
+   "internetShare": 41.6428,
+   "fertilityRate": 3.724,
+   "obesity": 13.135694,
+   "alcohol": 2.67,
+   "meatPerCapita": 57.57997,
+   "rice": 73.5,
+   "potatoes": 673484,
+   "precipitation": 939.528,
+   "agriculturalLand": 41.791706,
+   "protectedLand": 28.3,
+   "co2Total": 17348314,
+   "renewableElectricity": 57.11501,
+   "electricityPerCapita": 616.7954,
+   "temperature": 21.56,
+   "highestPoint": 2592,
+   "lowestPoint": 162,
+   "meanElevation": 961,
+   "coastline": 0,
+   "landBorders": 3229
   }
  }
 ]

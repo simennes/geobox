@@ -7,6 +7,10 @@ const OUT_FILE = new URL('../src/content/countries.json', import.meta.url);
 const MAP_IDS_FILE = new URL('../src/content/mapIds.json', import.meta.url);
 const WORLD_ATLAS_FILE = new URL('../node_modules/world-atlas/countries-50m.json', import.meta.url);
 const LATEST_ALLOWED_YEAR = 2025;
+/** Older values are too stale to compare; height data is by birth cohort, so it is exempt. */
+const EARLIEST_ALLOWED_YEAR = 2015;
+const UNDATED_STATS = new Set(['heightMen']);
+const CLIMATE_NORMAL = [1991, 2020] as const;
 const EXTRA_COUNTRIES = new Set(['XKX', 'PSE', 'TWN']);
 
 interface RawCountry {
@@ -43,17 +47,84 @@ function parseCsvLine(line: string): string[] {
 }
 
 async function readLatestOwidValues(key: string): Promise<Map<string, number>> {
+  const earliest = UNDATED_STATS.has(key) ? -Infinity : EARLIEST_ALLOWED_YEAR;
   const lines = (await readFile(new URL(`owid-${key}.csv`, RAW_DIR), 'utf8')).trim().split('\n').slice(1);
   const latest = new Map<string, { year: number; value: number }>();
   for (const line of lines) {
     const [, code, yearText, valueText] = parseCsvLine(line);
     const year = Number(yearText);
     const value = Number(valueText);
-    if (!code || code.startsWith('OWID') || valueText === '' || !Number.isFinite(value) || year > LATEST_ALLOWED_YEAR) continue;
+    if (!code || code.startsWith('OWID') || valueText === '' || !Number.isFinite(value) || year > LATEST_ALLOWED_YEAR || year < earliest) continue;
     const previous = latest.get(code);
     if (!previous || year > previous.year) latest.set(code, { year, value });
   }
   return new Map([...latest].map(([code, { value }]) => [code, value]));
+}
+
+/** Mean of all monthly values in the climate normal; countries missing any month are skipped. */
+async function readTemperatureNormals(): Promise<Map<string, number>> {
+  const lines = (await readFile(new URL('owid-temperatureMonthly.csv', RAW_DIR), 'utf8')).trim().split('\n').slice(1);
+  const sums = new Map<string, { total: number; months: number }>();
+  for (const line of lines) {
+    const [, code, month, valueText] = parseCsvLine(line);
+    const year = Number(month.slice(0, 4));
+    const value = Number(valueText);
+    if (!code || code.startsWith('OWID') || valueText === '' || !Number.isFinite(value) || year < CLIMATE_NORMAL[0] || year > CLIMATE_NORMAL[1]) continue;
+    const sum = sums.get(code) ?? { total: 0, months: 0 };
+    sum.total += value;
+    sum.months++;
+    sums.set(code, sum);
+  }
+  const months = (CLIMATE_NORMAL[1] - CLIMATE_NORMAL[0] + 1) * 12;
+  return new Map([...sums].filter(([, s]) => s.months === months).map(([code, s]) => [code, Math.round((s.total / months) * 100) / 100]));
+}
+
+interface FactbookText {
+  text?: string;
+}
+
+interface FactbookGeography {
+  Coastline?: FactbookText;
+  Elevation?: { 'highest point'?: FactbookText; 'lowest point'?: FactbookText; 'mean elevation'?: FactbookText };
+  'Land boundaries'?: { total?: FactbookText };
+}
+
+/** "25,148 km" -> 25148; null when the text has no leading figure. */
+function parseFactbookNumber(text: string | undefined, unit: 'km' | 'm'): number | null {
+  const match = text?.match(new RegExp(`^(-?[\\d,.]+) ${unit}\\b`));
+  return match ? Number(match[1].replace(/,/g, '')) : null;
+}
+
+function decodeEntities(text: string): string {
+  return text.replace(/&([a-z])(acute|grave|uml|circ|tilde|ring|cedil);/gi, '$1').replace(/&amp;/g, '&');
+}
+
+/** "Mount Everest (highest point on earth) 8,849 m" -> name and elevation. */
+function parseFactbookPoint(text: string | undefined): { name: string; elevation: number } | null {
+  const match = text?.match(/^(.*?)\s+(-?[\d,.]+) m\b/);
+  if (!match) return null;
+  const name = decodeEntities(match[1]).replace(/\s*\((?:[^)]*\)|.*$)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  return name ? { name, elevation: Number(match[2].replace(/,/g, '')) } : null;
+}
+
+async function readFactbook(): Promise<Map<string, { stats: Record<string, number>; highestPoint?: string; lowestPoint?: string }>> {
+  const raw: Record<string, { geography: FactbookGeography }> = JSON.parse(await readFile(new URL('factbook-geography.json', RAW_DIR), 'utf8'));
+  const result = new Map<string, { stats: Record<string, number>; highestPoint?: string; lowestPoint?: string }>();
+  for (const [iso, { geography }] of Object.entries(raw)) {
+    const stats: Record<string, number> = {};
+    const highest = parseFactbookPoint(geography.Elevation?.['highest point']?.text);
+    const lowest = parseFactbookPoint(geography.Elevation?.['lowest point']?.text);
+    const mean = parseFactbookNumber(geography.Elevation?.['mean elevation']?.text, 'm');
+    const coastline = parseFactbookNumber(geography.Coastline?.text, 'km');
+    const borders = parseFactbookNumber(geography['Land boundaries']?.total?.text, 'km');
+    if (highest) stats.highestPoint = highest.elevation;
+    if (lowest) stats.lowestPoint = lowest.elevation;
+    if (mean !== null) stats.meanElevation = mean;
+    if (coastline !== null) stats.coastline = coastline;
+    if (borders !== null) stats.landBorders = borders;
+    result.set(iso, { stats, highestPoint: highest?.name, lowestPoint: lowest?.name });
+  }
+  return result;
 }
 
 async function readWikidataNames(): Promise<Map<string, { nb?: string; nn?: string; capitalNb: Set<string> }>> {
@@ -110,6 +181,9 @@ const stats = Object.fromEntries(
   await Promise.all(Object.keys(OWID_STATS).map(async (key) => [key, await readLatestOwidValues(key)] as const)),
 );
 
+const temperatures = await readTemperatureNormals();
+const factbook = await readFactbook();
+
 const countries = included
   .map((c) => {
     const names = wikidata.get(c.cca2);
@@ -118,6 +192,10 @@ const countries = included
       const value = values.get(c.cca3);
       if (value !== undefined) countryStats[key] = value;
     }
+    const temperature = temperatures.get(c.cca3);
+    if (temperature !== undefined) countryStats.temperature = temperature;
+    const geography = factbook.get(c.cca2);
+    Object.assign(countryStats, geography?.stats);
     const nameNb = names?.nb && names.nb !== c.name.common ? names.nb : undefined;
     const nameNn = names?.nn && names.nn !== c.name.common && names.nn !== names?.nb ? names.nn : undefined;
     const capital = c.capital?.[0] ?? null;
@@ -146,6 +224,8 @@ const countries = included
       landlocked: c.landlocked,
       borders: listMutualBorders(c),
       unMember: c.unMember,
+      ...(geography?.highestPoint && { highestPoint: geography.highestPoint }),
+      ...(geography?.lowestPoint && { lowestPoint: geography.lowestPoint }),
       stats: countryStats,
     };
   })

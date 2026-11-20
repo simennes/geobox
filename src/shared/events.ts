@@ -44,9 +44,10 @@ export interface TopicCatalogMode {
 
 export interface ClientToServerEvents {
   'host:hello': (ack: Ack) => void;
-  'host:updateSettings': (settings: Partial<Settings>) => void;
+  'host:updateSettings': (settings: Partial<Settings>, ack?: Ack) => void;
   'host:startGame': (ack: Ack) => void;
   'host:pickTile': (tileId: string) => void;
+  'host:skipIntro': (ack: Ack) => void;
   'host:endRound': () => void;
   'host:next': () => void;
   'host:continue': () => void;
@@ -59,10 +60,12 @@ export interface ClientToServerEvents {
   'host:listTopics': (ack: Ack<{ modes: TopicCatalogMode[] }>) => void;
   'host:playTopic': (input: { modeId: string; topicId: string }) => void;
 
-  'player:join': (input: { name: string; avatar: string }, ack: Ack<{ playerId: string; secret: string }>) => void;
+  'player:join': (input: { name: string; avatar: string; color?: string; look?: { hat?: string; eyes?: string } }, ack: Ack<{ playerId: string; secret: string }>) => void;
   'player:rejoin': (input: { playerId: string; secret: string }, ack: Ack) => void;
   'player:pickTile': (tileId: string) => void;
   'player:act': (action: PlayerAction, ack: Ack) => void;
+  /** Spends the player's one 2x token on the running round. */
+  'player:useDouble': (ack: Ack) => void;
   'player:draft': (text: string) => void;
   'player:mapView': (view: MapViewport) => void;
 }

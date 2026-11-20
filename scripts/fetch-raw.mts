@@ -18,7 +18,25 @@ export const OWID_STATS = {
   bananas: 'banana-production',
   wine: 'wine-production',
   heightMen: 'average-height-of-men-for-selected-countries',
+  urbanShare: 'share-of-population-urban',
+  internetShare: 'share-of-individuals-using-the-internet',
+  fertilityRate: 'children-born-per-woman',
+  obesity: 'share-of-adults-defined-as-obese',
+  alcohol: 'total-alcohol-consumption-per-capita-litres-of-pure-alcohol',
+  meatPerCapita: 'meat-supply-per-person',
+  rice: 'rice-production',
+  potatoes: 'potato-production',
+  precipitation: 'average-precipitation-per-year',
+  agriculturalLand: 'share-of-land-area-used-for-agriculture',
+  protectedLand: 'terrestrial-protected-areas',
+  co2Total: 'annual-co2-emissions-per-country',
+  renewableElectricity: 'share-electricity-renewables',
+  electricityPerCapita: 'per-capita-electricity-generation',
 } as const;
+
+const FACTBOOK_TREE = 'https://api.github.com/repos/factbook/factbook.json/git/trees/master?recursive=1';
+const FACTBOOK_RAW = 'https://raw.githubusercontent.com/factbook/factbook.json/master/';
+const WIKIDATA_FIPS_QUERY = 'SELECT ?iso ?fips WHERE { ?c wdt:P297 ?iso ; wdt:P901 ?fips . }';
 
 const WIKIDATA_COUNTRY_QUERY = `
 SELECT ?iso ?nb ?nn ?capNb WHERE {
@@ -40,6 +58,44 @@ export async function fetchCapitalCoordinates(): Promise<void> {
   await save('wikidata-capitals.csv', await download(url, { headers: { Accept: 'text/csv' } }));
 }
 
+export async function fetchOwidStats(keys: (keyof typeof OWID_STATS)[]): Promise<void> {
+  for (const key of keys) {
+    await save(`owid-${key}.csv`, await download(`https://ourworldindata.org/grapher/${OWID_STATS[key]}.csv?csvType=full`));
+  }
+}
+
+/** Monthly ERA5 surface temperatures; build-content averages them over a climate normal. */
+export async function fetchTemperature(): Promise<void> {
+  await save('owid-temperatureMonthly.csv', await download('https://ourworldindata.org/grapher/average-monthly-surface-temperature.csv?csvType=full'));
+}
+
+/** Geography fields from the public-domain CIA World Factbook snapshot, keyed by ISO alpha-2 code. */
+export async function fetchFactbook(): Promise<void> {
+  const fipsUrl = `https://query.wikidata.org/sparql?query=${encodeURIComponent(WIKIDATA_FIPS_QUERY)}`;
+  const isoByFips = new Map<string, string>();
+  for (const line of (await download(fipsUrl, { headers: { Accept: 'text/csv' } })).trim().split('\n').slice(1)) {
+    const [iso, fips] = line.trim().split(',');
+    if (iso && fips) isoByFips.set(fips.toLowerCase(), iso);
+  }
+  // Wikidata lacks a FIPS code for the Netherlands. Palestine is split into West Bank and Gaza, so it is left out.
+  isoByFips.set('nl', 'NL');
+  const tree: { tree: { path: string }[] } = JSON.parse(await download(FACTBOOK_TREE));
+  const files = tree.tree.map((t) => t.path).filter((p) => /^[a-z-]+\/[a-z]{2}\.json$/.test(p) && !p.startsWith('meta/'));
+  const result: Record<string, { geography: unknown; fips: string }> = {};
+  for (const file of files) {
+    const fips = file.slice(-7, -5);
+    const iso = isoByFips.get(fips);
+    if (!iso) continue;
+    const data = JSON.parse(await download(FACTBOOK_RAW + file));
+    const geography = data.Geography ?? {};
+    result[iso] = {
+      fips,
+      geography: { Coastline: geography.Coastline, Elevation: geography.Elevation, 'Land boundaries': geography['Land boundaries'] },
+    };
+  }
+  await save('factbook-geography.json', JSON.stringify(result, null, 1));
+}
+
 async function download(url: string, init?: RequestInit): Promise<string> {
   const res = await fetch(url, { ...init, headers: { 'User-Agent': USER_AGENT, ...init?.headers } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
@@ -57,7 +113,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sparqlUrl = `https://query.wikidata.org/sparql?query=${encodeURIComponent(WIKIDATA_COUNTRY_QUERY)}`;
   await save('wikidata-countries.csv', await download(sparqlUrl, { headers: { Accept: 'text/csv' } }));
   await fetchCapitalCoordinates();
-  for (const [key, slug] of Object.entries(OWID_STATS)) {
-    await save(`owid-${key}.csv`, await download(`https://ourworldindata.org/grapher/${slug}.csv?csvType=full`));
-  }
+  await fetchOwidStats(Object.keys(OWID_STATS) as (keyof typeof OWID_STATS)[]);
+  await fetchTemperature();
+  await fetchFactbook();
 }

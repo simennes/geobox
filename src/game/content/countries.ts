@@ -15,7 +15,28 @@ export type StatKey =
   | 'coffee'
   | 'cocoa'
   | 'bananas'
-  | 'wine';
+  | 'wine'
+  | 'tourists'
+  | 'urbanShare'
+  | 'internetShare'
+  | 'fertilityRate'
+  | 'obesity'
+  | 'alcohol'
+  | 'meatPerCapita'
+  | 'rice'
+  | 'potatoes'
+  | 'precipitation'
+  | 'agriculturalLand'
+  | 'protectedLand'
+  | 'co2Total'
+  | 'renewableElectricity'
+  | 'electricityPerCapita'
+  | 'temperature'
+  | 'highestPoint'
+  | 'lowestPoint'
+  | 'meanElevation'
+  | 'coastline'
+  | 'landBorders';
 
 export interface Country {
   code: string;
@@ -36,6 +57,9 @@ export interface Country {
   landlocked: boolean;
   borders: string[];
   unMember: boolean;
+  /** Names of the highest and lowest natural points, from the CIA World Factbook. */
+  highestPoint?: string;
+  lowestPoint?: string;
   stats: Partial<Record<StatKey, number>>;
 }
 

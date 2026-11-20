@@ -1,23 +1,25 @@
+import { type Turns } from './turns';
 import { describe, expect, it } from 'vitest';
 import { chooseRandomAction, listActingPlayerIds } from './bots';
 import type { Mode } from './mode';
 import { MODES } from './modes';
-import { findExampleAnswer, gridMode } from './modes/grid';
+import { gridMode } from './modes/grid';
 import { LETTER_TOPICS, LIST_TOPICS } from './modes/listRace';
-import { measureDistanceKm, measurePinErrorKm } from './modes/map';
+import { mapPinMode, measureDistanceKm, measurePinErrorKm } from './modes/map';
 import { COUNTRIES, COUNTRY_BY_CODE } from './content/countries';
 import { TOP10_LISTS } from './content/top10';
 import { WHERE_WHEN_TOPICS } from './content/whereWhen';
 import { scorePinYear } from './modes/whereWhen';
-import { pointsForPointlessScore, scoreAnswersByViews } from './modes/pointless';
+import { pointlessMode } from './modes/pointless';
 import { POINTLESS_TOPICS } from './content/pointless';
+import { SURVEY_TOPICS } from './content/pointlessSurvey';
 import pointlessViews from '../content/pointless.json';
 import { cleanSongTitle, findLeadArtist, listArtists, SONG_NAME_TOPICS, SONG_TIMELINE_LISTS } from './content/songs';
 import { WIKIDATA_CLOSEST_TOPICS, WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LISTS } from './content/wikidata';
 import { matchAnswer } from '../shared/answers';
 import { createSeededRng, RuleError } from './util';
 import { nameItMode } from './modes/nameIt';
-import { translateGameText, type GameLanguage } from '../shared/i18n';
+import { translateGameText, translatePublicGame, type GameLanguage } from '../shared/i18n';
 import norwegian from '../shared/nb.json';
 
 const PLAYERS = ['p1', 'p2', 'p3'];
@@ -27,7 +29,7 @@ describe('Norwegian letter rules', () => {
     const checkedRules = new Set<string>();
     for (let seed = 1; seed <= 20; seed++) {
       const round = gridMode.start('letters', { playerIds: PLAYERS, rng: createSeededRng(seed), now: 0, turnSeconds: 30, language: 'nb' });
-      for (const condition of [...round.rows, ...round.columns]) {
+      for (const condition of [...round.grid.rows, ...round.grid.columns]) {
         if (!['firstLetter', 'nameShape'].includes(condition.group)) continue;
         checkedRules.add(condition.group === 'firstLetter' ? 'firstLetter' : condition.label);
         for (const country of COUNTRIES) {
@@ -36,7 +38,7 @@ describe('Norwegian letter rules', () => {
             : condition.label === 'Name ends in "-ia"' ? name.endsWith('ia')
             : condition.label === 'Name has 6 letters or fewer' ? name.replace(/[^\p{L}]/gu, '').length <= 6
             : name.trim().includes(' ');
-          expect(condition.test(country, round.language), `${condition.label}: ${name}`).toBe(expected);
+          expect(condition.test(country, round.grid.language), `${condition.label}: ${name}`).toBe(expected);
         }
       }
     }
@@ -126,6 +128,9 @@ function playRandomRound(mode: Mode, topicId: string, seed: number, language: Ga
       } catch (error) {
         if (!(error instanceof RuleError)) throw error;
       }
+    } else if (mode.deadline(round) === null && mode.advance && !(round as { turns?: Turns }).turns?.paused) {
+      // Simultaneous reveals wait for the host.
+      mode.advance(round, now);
     } else {
       now = (mode.deadline(round) ?? now) + 1;
       mode.timeout(round, now);
@@ -137,6 +142,25 @@ function playRandomRound(mode: Mode, topicId: string, seed: number, language: Ga
 }
 
 describe('Norwegian mode support', () => {
+  it('localizes every map-pin question, including custom historical questions', () => {
+    for (const topic of mapPinMode.topics) {
+      const round = mapPinMode.start(topic.id, { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+      for (const place of round.topic.places()) {
+        round.questions = [place];
+        const view = mapPinMode.view(round);
+        if (view.kind !== 'mapPin') throw new Error('Expected map pin view');
+        const localized = translatePublicGame(view, 'nb');
+        if (place.question) {
+          expect(Object.hasOwn(norwegian, place.question), place.question).toBe(true);
+          expect(localized.question, place.question).not.toBe(place.question);
+        } else {
+          expect([`Hvor er ${localized.prompt}?`, `Hvor ligger ${localized.prompt}?`], place.label).toContain(localized.question);
+        }
+        expect(translatePublicGame(view, 'en')).toBe(view);
+      }
+    }
+  });
+
   for (const mode of MODES) {
     it(`plays every ${mode.id} topic in Norwegian`, () => {
       expect(Object.hasOwn(norwegian, mode.name), mode.name).toBe(true);
@@ -170,9 +194,8 @@ describe('every mode and topic', () => {
       for (let seed = 1; seed <= 200; seed++) {
         expect(() => grid.start(topic.id, { playerIds: PLAYERS, rng: createSeededRng(seed), now: 0, turnSeconds: 30 }), `${topic.id}/${seed}`).not.toThrow();
         const view = grid.view(grid.start(topic.id, { playerIds: sixPlayers, rng: createSeededRng(seed), now: 0, turnSeconds: 30 }));
-        if (view.kind !== 'grid') throw new Error('expected a grid view');
+        if (view.kind !== 'partyGrid') throw new Error('expected a grid view');
         expect(view.columns.length, `${topic.id}/${seed}`).toBe(4);
-        expect(view.turnsEach).toBe(2);
       }
     }
   });
@@ -189,24 +212,6 @@ describe('every mode and topic', () => {
     if (!('turn' in after)) throw new Error('expected a turn view');
     expect(after.turn.eliminated).not.toContain(active);
     expect(after.turn.activePlayerId).toBe(active);
-  });
-
-  it('grid ends once every player has had the same number of turns', () => {
-    const grid = MODES.find((m) => m.id === 'grid')!;
-    const players = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
-    const round = grid.start('general', { playerIds: players, rng: createSeededRng(3), now: 0, turnSeconds: 30 });
-    const view = grid.view(round);
-    if (view.kind !== 'grid') throw new Error('expected a grid view');
-    let now = 0;
-    for (let turn = 0; turn < players.length * view.turnsEach; turn++) {
-      expect(grid.isFinished(round)).toBe(false);
-      const current = grid.view(round);
-      if (current.kind !== 'grid') throw new Error('expected a grid view');
-      const cell = current.cells.findIndex((c) => !c);
-      const answer = findExampleAnswer(round as Parameters<typeof findExampleAnswer>[0], cell)!.name;
-      grid.act(round, current.turn.activePlayerId!, { type: 'answer', text: answer, cell }, (now += 1000));
-    }
-    expect(grid.isFinished(round)).toBe(true);
   });
 
   it('finish ends every mode immediately', () => {
@@ -245,20 +250,6 @@ describe('top 10', () => {
     }
   });
 
-  it('scores lower ranks higher and knocks out after two misses', () => {
-    const top10 = MODES.find((m) => m.id === 'top10')!;
-    const round = top10.start('mountains', { playerIds: ['p1', 'p2'], rng: createSeededRng(1), now: 0, turnSeconds: 30 });
-    top10.act(round, 'p1', { type: 'answer', text: 'Annapurna' }, 1);
-    top10.act(round, 'p2', { type: 'answer', text: 'Everest' }, 2);
-    top10.act(round, 'p1', { type: 'answer', text: 'Mont Blanc' }, 3);
-    top10.act(round, 'p2', { type: 'answer', text: 'Everest' }, 4);
-    top10.act(round, 'p1', { type: 'answer', text: 'Denali' }, 5);
-    expect(top10.metrics(round)).toEqual({ p1: 4, p2: 1 });
-    const view = top10.view(round);
-    if (view.kind !== 'top10') throw new Error('expected a top 10 view');
-    expect(view.turn.eliminated).toEqual(['p1']);
-    expect(view.lives).toEqual({ p1: 0, p2: 1 });
-  });
 });
 
 describe('matching', () => {
@@ -303,13 +294,73 @@ describe('where and when', () => {
 });
 
 describe('pointless', () => {
-  it('scores answers from 0 (least viewed) to 100 (most viewed)', () => {
-    const question = { id: 'q', prompt: 'p', answers: ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, names: [id], titles: [id] })) };
-    const scored = scoreAnswersByViews(question, { a: 10, b: 500, c: 50, d: 9000 });
-    expect(scored.answers.map((a) => [a.id, a.score])).toEqual([['e', 0], ['a', 25], ['c', 50], ['b', 75], ['d', 100]]);
-    expect(pointsForPointlessScore(0)).toBe(5);
-    expect(pointsForPointlessScore(25)).toBe(4);
-    expect(pointsForPointlessScore(100)).toBe(1);
+  it('scores published participant frequencies, including real zeroes, and keeps answers private until reveal', () => {
+    const round = pointlessMode.start('survey-nature', { playerIds: ['p1', 'p2', 'p3', 'p4'], rng: createSeededRng(1), now: 0, turnSeconds: 30, language: 'nb' });
+    const animal = round.questions.find((question) => question.id === 'animal')!;
+    round.questions[0] = animal;
+    pointlessMode.act(round, 'p1', { type: 'answer', text: 'oter' }, 1);
+    pointlessMode.act(round, 'p2', { type: 'answer', text: 'katt' }, 1);
+    pointlessMode.act(round, 'p3', { type: 'answer', text: 'bjørn' }, 1);
+    const pending = pointlessMode.view(round);
+    expect(pending.kind === 'pointless' && pending.reveal).toBeNull();
+    expect(JSON.stringify(pending)).not.toContain('oter');
+    expect(() => pointlessMode.act(round, 'p1', { type: 'answer', text: 'hund' }, 2)).toThrow('already answered');
+    pointlessMode.act(round, 'p4', { type: 'answer', text: 'not-an-animal-xyz' }, 2);
+    const revealed = pointlessMode.view(round);
+    if (revealed.kind !== 'pointless' || !revealed.reveal) throw new Error('Expected survey reveal');
+    expect(revealed.sampleSize).toBe(20);
+    expect(revealed.reveal.answers.p1).toMatchObject({ label: 'Oter', score: 0, points: 101 });
+    expect(revealed.reveal.answers.p2).toMatchObject({ label: 'Katt', score: 100, points: 1 });
+    expect(revealed.reveal.answers.p3).toMatchObject({ label: 'Bjørn', score: 15, points: 86 });
+    expect(revealed.reveal.answers.p4).toMatchObject({ text: 'not-an-animal-xyz', label: null, score: null, points: 0 });
+    expect(pointlessMode.metrics(round)).toEqual({ p1: 101, p2: 1, p3: 86, p4: 0 });
+    expect(pointlessMode.highlights!(round)).toEqual([expect.objectContaining({ playerId: 'p1', title: 'Pointless!' })]);
+  });
+
+  it('retains the study counts when spelling variants and complete valid lists are adapted', () => {
+    const questions = SURVEY_TOPICS.flatMap((topic) => topic.questions);
+    const elements = questions.find((question) => question.id === 'chemical element')!;
+    const primes = questions.find((question) => question.id === 'prime number')!;
+    expect(elements.answers.find((answer) => answer.id === 'Oxygen')?.named).toBe(15);
+    expect(elements.answers.find((answer) => answer.id === 'Germanium')?.named).toBe(0);
+    expect(elements.answers.find((answer) => answer.id === 'Livermorium')?.named).toBe(1);
+    expect(matchAnswer('Ununhexium', elements.answers)).toBe('Livermorium');
+    expect(primes.answers.find((answer) => answer.id === '23')?.named).toBe(13);
+    expect(primes.answers.find((answer) => answer.id === '43')?.named).toBe(6);
+  });
+
+  it('does not turn a non-prime numeric answer into a different prime through fuzzy matching', () => {
+    const round = pointlessMode.start('survey-science', { playerIds: ['p1', 'p2', 'p3', 'p4'], rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+    round.questions[0] = round.questions.find((question) => question.id === 'prime number')!;
+    pointlessMode.act(round, 'p1', { type: 'answer', text: '1' }, 1);
+    pointlessMode.act(round, 'p2', { type: 'answer', text: '11' }, 1);
+    pointlessMode.act(round, 'p3', { type: 'answer', text: '111' }, 1);
+    pointlessMode.act(round, 'p4', { type: 'answer', text: '97' }, 1);
+    const view = pointlessMode.view(round);
+    if (view.kind !== 'pointless' || !view.reveal) throw new Error('Expected prime number reveal');
+    expect(view.reveal.answers.p1).toMatchObject({ label: null, points: 0 });
+    expect(view.reveal.answers.p2).toMatchObject({ label: '11', score: 80, points: 21 });
+    expect(view.reveal.answers.p3).toMatchObject({ label: null, points: 0 });
+    expect(view.reveal.answers.p4).toMatchObject({ label: '97', score: 0, points: 101 });
+  });
+
+  it('lets bots pick a listed answer without exposing the answer list in the view', () => {
+    const round = pointlessMode.start('survey-food', { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+    const view = pointlessMode.view(round);
+    if (view.kind !== 'pointless') throw new Error('Expected survey question');
+    const action = chooseRandomAction(view, createSeededRng(2));
+    if (!action || action.type !== 'answer') throw new Error('Expected a bot answer');
+    expect(matchAnswer(action.text, round.questions[0].answers)).not.toBeNull();
+    expect(JSON.stringify(view)).not.toContain(action.text);
+  });
+
+  it('accepts each displayed Norwegian answer without assigning it to another entry', () => {
+    for (const question of SURVEY_TOPICS.flatMap((topic) => topic.questions)) {
+      for (const answer of question.answers) {
+        expect(matchAnswer(translateGameText(answer.labelNb, 'nb'), question.answers), `${question.id}/${answer.id}`).toBe(answer.id);
+        for (const alias of answer.names) expect(matchAnswer(alias, question.answers), `${question.id}/${alias}`).toBe(answer.id);
+      }
+    }
   });
 
   it('has unique ids and page views for nearly every answer', () => {

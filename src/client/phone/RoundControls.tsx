@@ -11,6 +11,10 @@ import type {
   MapPinView,
   MapView,
   NameItView,
+  PartyGridView,
+  PartyHigherLowerView,
+  PartyRankingView,
+  PartyStatusView,
   PickView,
   Player,
   PublicState,
@@ -42,6 +46,9 @@ export function RoundControls(props: ControlProps) {
     case 'ranking':
       body = <TurnGate turn={view.turn} {...props}><RankingControls view={view} /></TurnGate>;
       break;
+    case 'partyRanking':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><RankingControls view={view} /></PartyGate>;
+      break;
     case 'typed':
       body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} minimumLetters={round.modeId === 'letterChallenge' ? 3 : 2} /></TurnGate>;
       break;
@@ -51,11 +58,20 @@ export function RoundControls(props: ControlProps) {
     case 'pick':
       body = <TurnGate turn={view.turn} {...props}><PickControls view={view} /></TurnGate>;
       break;
+    case 'partyPick':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><PickControls view={view} /></PartyGate>;
+      break;
     case 'higherLower':
       body = <TurnGate turn={view.turn} {...props}><HigherLowerControls view={view} /></TurnGate>;
       break;
+    case 'partyHigherLower':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><HigherLowerControls view={view} /></PartyGate>;
+      break;
     case 'grid':
       body = <TurnGate turn={view.turn} {...props}><GridControls view={view} /></TurnGate>;
+      break;
+    case 'partyGrid':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><GridControls view={view} /></PartyGate>;
       break;
     case 'quiz':
       body = <QuizControls view={view} {...props} />;
@@ -65,6 +81,9 @@ export function RoundControls(props: ControlProps) {
       break;
     case 'map':
       body = <TurnGate turn={view.turn} {...props}><MapControls view={view} players={props.state.players} /></TurnGate>;
+      break;
+    case 'partyMap':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><MapControls view={view} players={props.state.players} /></PartyGate>;
       break;
     case 'mapPin':
       body = <MapPinControls view={view} {...props} />;
@@ -80,6 +99,9 @@ export function RoundControls(props: ControlProps) {
       break;
     case 'blur':
       body = <BlurControls view={view} {...props} />;
+      break;
+    case 'partyTop10':
+      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><Top10Controls view={view} {...props} /></PartyGate>;
       break;
     case 'top10':
       body = <TurnGate turn={view.turn} hideCorrectCount {...props}><Top10Controls view={view} {...props} /></TurnGate>;
@@ -99,7 +121,69 @@ export function RoundControls(props: ControlProps) {
       <div className="text-center text-xs font-bold uppercase tracking-widest text-white/50">
         {round.modeName} · {round.topicTitle}
       </div>
+      <DoubleButton {...props} />
       {body}
+    </div>
+  );
+}
+
+/** One 2x token per game, usable in the first seconds of any round. */
+function DoubleButton({ state, me, clockOffset }: ControlProps) {
+  const round = state.round!;
+  const remaining = useRemainingMs(round.doubleOpenUntil, clockOffset);
+  const [error, setError] = useState<string | null>(null);
+  if (round.doubledPlayerIds.includes(me.id)) {
+    return <div className="self-center rounded-full bg-amber px-4 py-1 text-sm font-extrabold text-ink">{translateUiText('2× points this round')}</div>;
+  }
+  if (state.doubleUsedBy.includes(me.id) || remaining <= 0) return null;
+  const use = () => socket.emit('player:useDouble', (res) => setError(res.ok ? null : res.error));
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <motion.button whileTap={{ scale: 0.94 }} onClick={use} className="flex items-center gap-2 rounded-full border-2 border-amber px-5 py-2 font-extrabold text-amber">
+        {translateUiText('Use 2×')}
+        <span className="tabular-nums text-sm text-amber/70">{Math.ceil(remaining / 1000)}s</span>
+      </motion.button>
+      <ErrorText error={error} />
+    </div>
+  );
+}
+
+function PartyGate({ view, me, state, clockOffset, children }: ControlProps & { view: PartyStatusView; children: ReactNode }) {
+  const result = view.reveal?.answers[me.id];
+  const joined = view.order.includes(me.id);
+  const out = view.eliminated.includes(me.id);
+  useEffect(() => {
+    if (result) vibrate(result.correct ? 40 : [60, 60, 60]);
+  }, [view.index, !!view.reveal, me.id]);
+
+  let content: ReactNode;
+  if (result) {
+    content = (
+      <div className="flex flex-col gap-2 text-center">
+        <p className={`text-2xl font-extrabold ${result.correct ? 'text-teal' : 'text-coral'}`}>
+          {result.correct ? translateUiText('Correct!') : result.answered ? translateUiText('Wrong') : translateUiText('No answer')}
+        </p>
+        {result.text && <p className="break-words text-white/70">{result.text}</p>}
+        {view.reveal?.answer && <p className="break-words text-xl font-bold text-amber">{view.reveal.answer.label}: {view.reveal.answer.display}</p>}
+        {!result.correct && <p className="text-white/60">{translateUiText("You're out")}</p>}
+      </div>
+    );
+  } else if (!joined) {
+    content = <p className="py-8 text-center text-white/60">{translateUiText("You joined after this round started")}</p>;
+  } else if (out) {
+    content = <p className="py-8 text-center text-2xl font-extrabold text-coral">{translateUiText("You're out")}</p>;
+  } else if (view.reveal || view.answered.includes(me.id)) {
+    content = <p className="py-8 text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>;
+  } else {
+    content = children;
+  }
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-bold text-white/50">{translateUiText("Party Mode")}</span>
+        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
+      </div>
+      {content}
     </div>
   );
 }
@@ -188,7 +272,7 @@ export function ErrorText({ error }: { error: string | null }) {
   return error ? <p className="text-center text-sm text-coral">{translateUiText(error)}</p> : null;
 }
 
-function RankingControls({ view }: { view: RankingView }) {
+function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
   const { busy, error, submit } = useSubmit();
   const place = (slot: number) => submit({ type: 'place', slot });
   const gap = (slot: number) => (
@@ -297,7 +381,7 @@ function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimu
   );
 }
 
-function PickControls({ view }: { view: PickView }) {
+function PickControls({ view }: { view: Omit<PickView, 'kind' | 'turn'> }) {
   const { busy, error, submit } = useSubmit();
   return (
     <div className="flex flex-col gap-3">
@@ -321,7 +405,7 @@ function PickControls({ view }: { view: PickView }) {
   );
 }
 
-function HigherLowerControls({ view }: { view: HigherLowerView }) {
+function HigherLowerControls({ view }: { view: HigherLowerView | PartyHigherLowerView }) {
   const { busy, error, submit } = useSubmit();
   return (
     <div className="flex flex-col gap-3">
@@ -348,7 +432,7 @@ function HigherLowerControls({ view }: { view: HigherLowerView }) {
   );
 }
 
-function GridControls({ view }: { view: GridView }) {
+function GridControls({ view }: { view: GridView | PartyGridView }) {
   const { busy, error, submit } = useSubmit();
   const [cell, setCell] = useState<number | null>(null);
   const size = view.columns.length;
@@ -371,6 +455,7 @@ function GridControls({ view }: { view: GridView }) {
           key={chosen}
           suggestions={view.suggestions}
           busy={busy}
+          streamDraft={view.kind === 'grid'}
           placeholder={translateUiText(`${view.rows[Math.floor(chosen / size)]} + ${view.columns[chosen % size]}`)}
           onSubmit={(text) => submit({ type: 'answer', text, cell: chosen })}
         />
@@ -532,10 +617,10 @@ function applyKeypadKey(text: string, key: (typeof KEYPAD_KEYS)[number] | 'sign'
   return /^-?0$/.test(text) ? text.slice(0, -1) + key : text + key;
 }
 
-/** Groups the whole part in threes with spaces, e.g. "-1234567.5" as "-1 234 567.5". */
+/** Groups the whole part in threes with spaces, e.g. "-1234567.5" as "-1 234 567.5"; four digits such as years stay ungrouped. */
 function formatKeypadText(text: string): string {
   const [whole, fraction] = text.split('.');
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const grouped = whole.replace(/\D/g, '').length <= 4 ? whole : whole.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   return fraction === undefined ? grouped : `${grouped}.${fraction}`;
 }
 
@@ -595,7 +680,7 @@ function useMapViewportSender(selected: string | null): (transform: MapTransform
   }, []);
 }
 
-function MapControls({ view, players }: { view: MapView; players: Player[] }) {
+function MapControls({ view, players }: { view: Omit<MapView, 'kind' | 'turn'>; players: Player[] }) {
   const { busy, error, submit } = useSubmit();
   const [selected, setSelected] = useState<string | null>(null);
   const { fills } = describeMapMarks(view.marks, players);

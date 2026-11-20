@@ -1,7 +1,7 @@
 import { translateUiText } from '../i18n';
 import { Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { MatchingView, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
+import type { MatchingView, PartyTop10View, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
 import { RoadMap } from '../components/RoadMap';
 import { formatYear } from '../components/TriviaStages';
 import { Button, Flag } from '../components/ui';
@@ -44,7 +44,7 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
       {reveal ? (
         <p className="text-center text-lg font-bold text-amber">
           {formatYear(reveal.year)}
-          {mine ? translateUiText(`: +${mine.points} (${mine.km === 0 ? 'spot on' : `${mine.km} km`}, ${formatYear(mine.year)})`) : translateUiText('')}
+          {mine ? translateUiText(`: +${mine.points} (${mine.km === 0 ? translateUiText('Spot on') : `${mine.km} km`}, ${formatYear(mine.year)})`) : translateUiText('')}
         </p>
       ) : answered ? (
         <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
@@ -82,9 +82,16 @@ export function PointlessControls({ view, me, state, clockOffset }: ControlProps
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       <div className="text-center text-xl font-extrabold">{view.prompt}</div>
+      <p className="text-center text-sm text-white/60">
+        {translateUiText(`${view.sampleSize} UK participants had 60 seconds to name answers`)}. {translateUiText('The lower the percentage, the better')}. {translateUiText('Only answers in the game’s list can score.')}
+      </p>
       {view.reveal ? (
         <p className="text-center text-lg font-bold text-amber">
-          {mine ? (mine.label ? translateUiText(`${mine.label}: ${mine.score === 0 ? 'Pointless!' : mine.score} (+${mine.points})`) : translateUiText(`"${mine.text}" is not a valid answer`)) : translateUiText('No answer')}
+          {mine
+            ? mine.label
+              ? <>{mine.label}: {mine.score === 0 ? `${translateUiText('Pointless!')} 0%` : `${mine.score}%`} (+{mine.points})</>
+              : <>&quot;{mine.text}&quot; {translateUiText('is not in the answer list')}</>
+            : translateUiText('No answer')}
         </p>
       ) : answered ? (
         <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
@@ -166,17 +173,17 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
   );
 }
 
-export function Top10Controls({ view, me }: ControlProps & { view: Top10View }) {
+export function Top10Controls({ view, me }: ControlProps & { view: Top10View | PartyTop10View }) {
   const { busy, error, submit } = useSubmit();
-  const lives = view.lives[me.id] ?? 0;
+  const lives = view.kind === 'top10' ? view.lives[me.id] ?? 0 : 0;
   return (
     <div className="flex flex-col gap-3">
       <p className="text-center text-white/70">{view.question}</p>
-      <div className="flex items-center justify-center gap-1">
+      {view.kind === 'top10' && <div className="flex items-center justify-center gap-1">
         {Array.from({ length: view.maxLives }, (_, i) => (
           <Heart key={i} size={20} className={i < lives ? 'fill-coral text-coral' : 'text-white/20'} />
         ))}
-      </div>
+      </div>}
       <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
       <ErrorText error={error} />
       <div className="grid grid-cols-2 gap-1.5">
@@ -185,7 +192,7 @@ export function Top10Controls({ view, me }: ControlProps & { view: Top10View }) 
             <span className="w-5 font-extrabold tabular-nums text-white/40">{slot.rank}</span>
             {slot.flagCode && <Flag code={slot.flagCode} className="h-3.5" />}
             <span className="truncate font-semibold">{slot.label ?? translateUiText('')}</span>
-            {!slot.label && <span className="ml-auto text-xs font-bold text-amber">+{slot.points}</span>}
+            {!slot.label && 'points' in slot && <span className="ml-auto text-xs font-bold text-amber">+{slot.points}</span>}
           </div>
         ))}
       </div>

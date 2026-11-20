@@ -1,4 +1,7 @@
+import type { PlayerLook } from './avatars';
+
 export const PLAYER_COLORS = ['#2dd4bf', '#fbbf24', '#fb7185', '#a78bfa', '#38bdf8', '#4ade80', '#f97316', '#e879f9', '#facc15', '#94a3b8', '#f472b6', '#22d3ee'];
+export const MIN_PARTY_PLAYERS = 6;
 
 export const CATEGORIES = [
   { id: 'geography', label: 'Geography' },
@@ -40,13 +43,16 @@ export type ModeId =
 
 export type MapRegionId = 'world' | 'europe' | 'africa' | 'asia' | 'americas' | 'usa' | 'norway';
 
-export type Phase = 'lobby' | 'board' | 'round' | 'results' | 'gameOver';
+export type Phase = 'lobby' | 'board' | 'intro' | 'round' | 'results' | 'gameOver';
 
 export interface Player {
   id: string;
   name: string;
   avatar: string;
+  /** Hat and eyewear drawn over the animal; missing means none. */
+  look?: PlayerLook;
   bot?: boolean;
+  /** Unique per player (from PALETTE in avatars.ts); also tints the animal. */
   color: string;
   score: number;
   connected: boolean;
@@ -61,6 +67,11 @@ export interface Settings {
   boardSize: number;
   categories: CategoryId[];
   debug: boolean;
+  partyMode: boolean;
+  /** Show a tutorial before each round until the host starts it. */
+  showTutorials: boolean;
+  /** Modes the host switched off; their topics never appear on the board. */
+  disabledModes: ModeId[];
 }
 
 export interface Tile {
@@ -71,8 +82,6 @@ export interface Tile {
   topicTitle: string;
   category?: CategoryId;
   used: boolean;
-  /** Points from this tile's round are doubled. */
-  double?: boolean;
 }
 
 export interface RoundResultEntry {
@@ -81,6 +90,8 @@ export interface RoundResultEntry {
   metric: number;
   place: number;
   points: number;
+  /** The player used their 2x token this round, so points are doubled. */
+  doubled?: boolean;
 }
 
 export interface RoundResult {
@@ -90,7 +101,6 @@ export interface RoundResult {
   entries: RoundResultEntry[];
   /** Answers nobody found, shown after list-style rounds. */
   missed: string[];
-  double: boolean;
 }
 
 /** A game-end award such as "Sharpest guess". */
@@ -139,6 +149,8 @@ export interface LineItemView {
   label: string;
   display: string;
   flagCode?: string;
+  /** Just placed in its correct spot during a reveal. */
+  revealed?: boolean;
 }
 
 export interface RankingView {
@@ -172,6 +184,8 @@ export interface PickOptionView {
   flagCode?: string;
   state: 'open' | 'correct' | 'wrong' | 'missed';
   pickedBy?: string;
+  /** Everyone who picked this option in a simultaneous round. */
+  pickers?: string[];
 }
 
 export interface PickView {
@@ -198,6 +212,52 @@ export interface GridView {
   cells: ({ label: string; playerId: string; flagCode?: string; revealed?: boolean } | null)[];
   suggestions: string[];
   turnsEach: number;
+}
+
+export interface PartyAnswerResult {
+  correct: boolean;
+  answered: boolean;
+  text?: string;
+  cell?: number;
+}
+
+export interface PartyStatusView {
+  index: number;
+  order: string[];
+  eliminated: string[];
+  deadline: number | null;
+  answered: string[];
+  scores: Record<string, number>;
+  reveal: { answers: Record<string, PartyAnswerResult>; answer?: LineItemView } | null;
+  /** The current reveal ends the round; all remaining answers are shown. */
+  closing: boolean;
+}
+
+export interface PartyRankingView extends PartyStatusView, Omit<RankingView, 'kind' | 'turn'> {
+  kind: 'partyRanking';
+}
+
+export interface PartyHigherLowerView extends PartyStatusView, Omit<HigherLowerView, 'kind' | 'turn'> {
+  kind: 'partyHigherLower';
+}
+
+export interface PartyGridView extends PartyStatusView, Omit<GridView, 'kind' | 'turn' | 'turnsEach'> {
+  kind: 'partyGrid';
+}
+
+export interface PartyPickView extends PartyStatusView, Omit<PickView, 'kind' | 'turn'> {
+  kind: 'partyPick';
+}
+
+export interface PartyMapView extends PartyStatusView, Omit<MapView, 'kind' | 'turn'> {
+  kind: 'partyMap';
+}
+
+export interface PartyTop10View extends PartyStatusView {
+  kind: 'partyTop10';
+  question: string;
+  slots: { rank: number; label: string | null; display: string | null; flagCode?: string; found: boolean }[];
+  suggestions: string[] | null;
 }
 
 export interface QuizQuestionView {
@@ -386,6 +446,7 @@ export interface PointlessAnswerView {
 export interface PointlessView {
   kind: 'pointless';
   prompt: string;
+  sampleSize: number;
   index: number;
   total: number;
   deadline: number | null;
@@ -411,7 +472,16 @@ export interface NameItView {
   reveal: { answer: string; answers: Record<string, { text: string; correct: boolean }> } | null;
 }
 
-export type RoundView = RankingView | TypedAnswerView | NameItView | PickView | HigherLowerView | GridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | MatchingView | WhereWhenView | PointlessView;
+export type RoundView = RankingView | PartyRankingView | PartyPickView | PartyMapView | TypedAnswerView | NameItView | PickView | HigherLowerView | PartyHigherLowerView | GridView | PartyGridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | PartyTop10View | MatchingView | WhereWhenView | PointlessView;
+
+export interface PublicRoundIntro {
+  number: number;
+  modeId: ModeId;
+  modeName: string;
+  description: string;
+  topicTitle: string;
+  error: string | null;
+}
 
 export interface PublicRound {
   number: number;
@@ -419,7 +489,10 @@ export interface PublicRound {
   modeName: string;
   description: string;
   topicTitle: string;
-  double: boolean;
+  /** Players who used their 2x token on this round. */
+  doubledPlayerIds: string[];
+  /** Server time until which players may still use their 2x token. */
+  doubleOpenUntil: number;
   /** Seconds per turn or question in this round; some modes get extra time. */
   turnSeconds: number;
   view: RoundView;
@@ -433,9 +506,14 @@ export interface PublicState {
   settings: Settings;
   board: Tile[];
   pickerId: string | null;
+  intro: PublicRoundIntro | null;
   round: PublicRound | null;
   lastResult: RoundResult | null;
   winnerIds: string[];
+  /** Players who have spent their one 2x token this game. */
+  doubleUsedBy: string[];
+  /** Every mode, so the host can switch modes off in the lobby. */
+  modes: { id: ModeId; modeName: string }[];
   /** Filled in when the game is over. */
   awards: Award[];
   serverNow: number;

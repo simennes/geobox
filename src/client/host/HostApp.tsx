@@ -3,11 +3,13 @@ import confetti from 'canvas-confetti';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { TopicCatalogMode } from '../../shared/events';
-import { CATEGORIES, type Player, type PublicState, type Settings } from '../../shared/types';
+import { CATEGORIES, MIN_PARTY_PLAYERS, type Player, type PublicState, type Settings } from '../../shared/types';
 import { canAdvanceRound, GAME_LENGTHS, socket, useGameState } from '../game';
 import { useGameSounds, useMuted } from '../sound';
 import { RoundStage } from '../components/RoundStage';
+import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
 import { ScoreTrack } from '../components/ScoreTrack';
+import { ModeToggles } from '../components/ModeToggles';
 import { TileCard } from '../components/TileCard';
 import { Backdrop, Button, CATEGORY_ICONS, Centered, Logo, MODE_ACCENTS, MODE_ICONS, PlayerAvatar, PlayerName } from '../components/ui';
 
@@ -47,6 +49,7 @@ export function HostApp() {
   else if (!state) content = <Centered><Logo /></Centered>;
   else if (state.phase === 'lobby') content = <Lobby state={state} />;
   else if (state.phase === 'board') content = <BoardScreen state={state} />;
+  else if (state.phase === 'intro') content = <IntroScreen state={state} />;
   else if (state.phase === 'round') content = <RoundScreen state={state} clockOffset={clockOffset} />;
   else if (state.phase === 'results') content = <ResultsScreen state={state} />;
   else content = <GameOverScreen state={state} />;
@@ -92,6 +95,12 @@ function loadSavedSettings(): Partial<Settings> | null {
   } catch {
     return null;
   }
+}
+
+function saveSettings(patch: Partial<Settings>): void {
+  const saved = { ...loadSavedSettings(), ...patch };
+  delete saved.partyMode;
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(saved));
 }
 
 function useJoinInfo() {
@@ -144,7 +153,7 @@ function Lobby({ state }: { state: PublicState }) {
           {state.settings.debug && (
             <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>
           )}
-          {startError && <span className="text-coral">{startError}</span>}
+          {startError && <span className="text-coral">{translateUiText(startError)}</span>}
         </div>
       </div>
       <div className="flex flex-col gap-6">
@@ -160,16 +169,20 @@ function Lobby({ state }: { state: PublicState }) {
             <div className="aspect-square w-full animate-pulse rounded-2xl bg-white/10" />
           )}
         </div>
-        <SettingsPanel settings={state.settings} allowDebug={info !== null && !info.joinCode} />
+        <SettingsPanel settings={state.settings} modes={state.modes} playerCount={state.players.length} allowDebug={info !== null && !info.joinCode} />
       </div>
     </div>
   );
 }
 
-function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebug: boolean }) {
+function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings: Settings; modes: PublicState['modes']; playerCount: number; allowDebug: boolean }) {
+  const [settingsError, setSettingsError] = useState<string | null>(null);
   const update = (patch: Partial<Settings>) => {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...loadSavedSettings(), ...patch }));
-    socket.emit('host:updateSettings', patch);
+    socket.emit('host:updateSettings', patch, (response) => {
+      setSettingsError(response.ok ? null : response.error);
+      if (!response.ok) return;
+      saveSettings(patch);
+    });
   };
   const [pointsText, setPointsText] = useState(settings.pointsByPlace.join(', '));
   useEffect(() => setPointsText(settings.pointsByPlace.join(', ')), [settings.pointsByPlace.join(',')]);
@@ -202,6 +215,15 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
       <Stepper label="Points to win" value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
       <Stepper label="Seconds per turn" value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
       <label className="flex items-center justify-between gap-3">
+        <span className="font-bold text-white/80">{translateUiText('Show round tutorials')}</span>
+        <input type="checkbox" checked={settings.showTutorials} onChange={(e) => update({ showTutorials: e.target.checked })} className="h-5 w-5 accent-teal" />
+      </label>
+      <label className="flex items-center justify-between gap-3">
+        <span className="font-bold text-white/80">{translateUiText("Party Mode")}</span>
+        <input type="checkbox" checked={settings.partyMode} disabled={playerCount < MIN_PARTY_PLAYERS} onChange={(e) => update({ partyMode: e.target.checked })} className="h-5 w-5 accent-teal" />
+      </label>
+      <p className="text-sm text-white/50">{playerCount < MIN_PARTY_PLAYERS ? translateUiText('Available with 6 or more players.') : translateUiText('Play selected rounds together; shorter turn-based topics are left out.')}</p>
+      <label className="flex items-center justify-between gap-3">
         <span className="text-white/80">{translateUiText("Points by place")}</span>
         <input
           value={pointsText}
@@ -231,11 +253,13 @@ function SettingsPanel({ settings, allowDebug }: { settings: Settings; allowDebu
           })}
         </div>
       </div>
+      <ModeToggles settings={settings} modes={modes} onChange={(disabledModes) => update({ disabledModes })} />
       {allowDebug && <label className="flex items-center justify-between gap-3">
         <span className="text-white/80">{translateUiText("Debug mode")}</span>
         <input type="checkbox" checked={settings.debug} onChange={(e) => update({ debug: e.target.checked })} className="h-5 w-5 accent-teal" />
       </label>}
       {settings.debug && <p className="text-sm text-white/50">{translateUiText("Play solo, add bots that answer at random, and pick any topic between rounds.")}</p>}
+      {settingsError && <p className="text-sm text-coral">{translateUiText(settingsError)}</p>}
     </div>
   );
 }
@@ -254,24 +278,10 @@ function Stepper({ label, value, step, onChange }: { label: string; value: numbe
 }
 
 function ScoreBoardPanel({ state, highlight }: { state: PublicState; highlight?: string | null }) {
-  const sorted = [...state.players].sort((a, b) => b.score - a.score);
   return (
-    <div className="panel flex min-h-0 flex-col gap-4 rounded-3xl p-5">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("First to ")}{state.settings.targetScore}</h2>
-      <ScoreTrack players={state.players} targetScore={state.settings.targetScore} maxColumns={6} />
-      <div className="flex flex-wrap gap-2">
-        {sorted.map((p) => (
-          <div
-            key={p.id}
-            className="flex items-center gap-2 rounded-full bg-white/5 py-1 pl-1 pr-3"
-            style={{ opacity: p.connected ? 1 : 0.4, boxShadow: highlight === p.id ? `0 0 0 2px ${p.color}` : undefined }}
-          >
-            <PlayerAvatar player={p} size={22} />
-            <span className="max-w-28 truncate text-sm font-bold">{p.name}</span>
-            <span className="text-sm font-extrabold tabular-nums">{p.score}</span>
-          </div>
-        ))}
-      </div>
+    <div className="panel flex min-h-0 flex-col gap-3 overflow-hidden rounded-3xl p-5">
+      <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("First to ")}{state.settings.targetScore}</h2>
+      <ScoreTrack players={state.players} targetScore={state.settings.targetScore} highlightId={highlight} />
     </div>
   );
 }
@@ -279,7 +289,7 @@ function ScoreBoardPanel({ state, highlight }: { state: PublicState; highlight?:
 function BoardScreen({ state }: { state: PublicState }) {
   const picker = state.players.find((p) => p.id === state.pickerId);
   return (
-    <div className="mx-auto grid h-full max-w-7xl grid-cols-[1fr_26rem] gap-8">
+    <div className="mx-auto grid h-full max-w-7xl grid-cols-[1fr_30rem] gap-8">
       <div className="flex flex-col gap-6">
         <div className="flex items-end justify-between">
           <div>
@@ -342,6 +352,16 @@ function TopicPicker() {
   );
 }
 
+function IntroScreen({ state }: { state: PublicState }) {
+  const intro = state.intro!;
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col">
+      <RoundIntroControls intro={intro} onTutorialsDisabled={() => saveSettings({ showTutorials: false })} />
+      <RoundIntro intro={intro} />
+    </div>
+  );
+}
+
 function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: number }) {
   const round = state.round!;
   const accent = MODE_ACCENTS[round.modeId];
@@ -360,8 +380,16 @@ function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: 
           <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest" style={{ color: accent }}>
             <ModeIcon size={18} strokeWidth={2.5} />
             {round.modeName} · {round.topicTitle}
-            {round.double && <span className="rounded-md bg-amber px-2 text-ink">{translateUiText("Double points")}</span>}
           </div>
+          {round.doubledPlayerIds.length > 0 && (
+            <div className="mt-1 flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-amber px-2 text-sm font-extrabold text-ink">2×</span>
+              {round.doubledPlayerIds.map((id) => {
+                const player = state.players.find((p) => p.id === id);
+                return player ? <motion.span key={id} initial={{ scale: 0 }} animate={{ scale: 1 }}><PlayerAvatar player={player} size={28} /></motion.span> : null;
+              })}
+            </div>
+          )}
           <p className="text-white/60">{round.description}</p>
         </div>
         <div className="flex gap-2">
@@ -395,13 +423,12 @@ function ResultsScreen({ state }: { state: PublicState }) {
         <div>
           <div className="text-sm font-bold uppercase tracking-widest text-teal">
             {result.modeName} · {result.topicTitle}
-            {result.double && <span className="ml-2 rounded-md bg-amber px-2 text-ink">{translateUiText("Double points")}</span>}
           </div>
           <h2 className="text-5xl font-extrabold">{translateUiText("Round results")}</h2>
         </div>
         <div className="panel flex min-h-0 flex-1 items-center justify-center rounded-3xl p-6">
           <div className="w-full max-w-4xl">
-            <ScoreTrack players={state.players} targetScore={state.settings.targetScore} previousScores={previousScores} delay={result.entries.length * 0.12 + 0.3} />
+            <ScoreTrack players={state.players} targetScore={state.settings.targetScore} previousScores={previousScores} delay={result.entries.length * 0.12 + 0.3} large />
           </div>
         </div>
         <div>
@@ -423,7 +450,9 @@ function ResultsScreen({ state }: { state: PublicState }) {
                 </div>
               </div>
               <span className="text-right">
-                <span className="block text-2xl font-extrabold text-teal">+{entry.points}</span>
+                <span className="block text-2xl font-extrabold text-teal">
+                  {entry.doubled && <span className="mr-1 rounded-md bg-amber px-1.5 text-base text-ink">2×</span>}+{entry.points}
+                </span>
                 <span className="block text-sm text-white/50 tabular-nums">{player?.score}{translateUiText(" total")}</span>
               </span>
             </motion.div>
@@ -441,15 +470,18 @@ function ResultsScreen({ state }: { state: PublicState }) {
 }
 
 const PODIUM = [
-  { place: 2, height: '11rem', delay: 0.9 },
-  { place: 1, height: '16rem', delay: 1.7 },
-  { place: 3, height: '7rem', delay: 0.2 },
+  { place: 2, height: 11, delay: 0.9 },
+  { place: 1, height: 16, delay: 1.7 },
+  { place: 3, height: 7, delay: 0.2 },
 ];
 
 function GameOverScreen({ state }: { state: PublicState }) {
   const winners = state.players.filter((p) => state.winnerIds.includes(p.id));
   const placeOf = (p: Player) => 1 + state.players.filter((o) => o.score > p.score).length;
-  const others = state.players.filter((p) => placeOf(p) > 3).sort((a, b) => b.score - a.score);
+  const ranked = [...state.players].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  const crowded = ranked.length > 6;
+  const podiumScale = crowded ? 0.62 : 1;
+  const standingsRows = crowded ? Math.ceil(ranked.length / 2) : ranked.length;
   useEffect(() => {
     const colors = winners.map((w) => w.color);
     let end = 0;
@@ -466,8 +498,8 @@ function GameOverScreen({ state }: { state: PublicState }) {
   }, []);
 
   return (
-    <Centered>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="mb-8 text-xl font-bold uppercase tracking-widest text-amber">
+    <div className="flex min-h-full flex-col items-center justify-center gap-5 text-center">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="text-xl font-bold uppercase tracking-widest text-amber">
         {winners.length > 1 ? translateUiText('Shared victory') : translateUiText('Winner')}
       </motion.div>
       <div className="flex items-end gap-4">
@@ -475,54 +507,78 @@ function GameOverScreen({ state }: { state: PublicState }) {
           const players = state.players.filter((p) => placeOf(p) === place);
           if (players.length === 0) return null;
           return (
-            <div key={place} className="flex w-64 flex-col items-center gap-3">
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: delay + 0.4 }} className="flex flex-col items-center">
+            <div key={place} className="flex w-64 flex-col items-center gap-2">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: delay + 0.4 }} className="flex max-w-full flex-col items-center">
+                <div className="flex -space-x-3">
+                  {players.map((p) => (
+                    <div key={p.id} className="rounded-full p-1" style={{ background: p.color, boxShadow: place === 1 ? '0 0 28px 6px rgba(246,211,74,0.5)' : undefined }}>
+                      <PlayerAvatar player={p} size={place === 1 ? 84 * Math.max(0.8, podiumScale) : 60 * Math.max(0.8, podiumScale)} />
+                    </div>
+                  ))}
+                </div>
                 {players.map((p) => (
-                  <div key={p.id} className={`truncate text-center font-extrabold ${place === 1 ? 'text-5xl' : 'text-3xl'}`} style={{ color: p.color }}>
+                  <div key={p.id} className={`max-w-full truncate text-center font-extrabold ${place === 1 ? 'text-4xl' : 'text-2xl'}`} style={{ color: p.color }}>
                     {p.name}
                   </div>
                 ))}
-                <div className="text-xl font-bold text-white/60 tabular-nums">{players[0].score}{translateUiText(" points")}</div>
+                <div className="text-lg font-bold text-white/60 tabular-nums">{players[0].score}{translateUiText(" points")}</div>
               </motion.div>
               <motion.div
                 initial={{ height: 0 }}
-                animate={{ height }}
+                animate={{ height: `${height * podiumScale}rem` }}
                 transition={{ delay, type: 'spring', bounce: 0.3, duration: 0.8 }}
-                className="panel flex w-full items-start justify-center overflow-hidden rounded-t-2xl pt-4"
+                className="panel flex w-full items-start justify-center overflow-hidden rounded-t-2xl pt-3"
                 style={{ background: place === 1 ? 'rgba(251,191,36,0.25)' : undefined }}
               >
-                <span className={`text-6xl font-extrabold ${place === 1 ? 'text-amber' : 'text-white/50'}`}>{place}</span>
+                <span className={`font-extrabold ${crowded ? 'text-5xl' : 'text-6xl'} ${place === 1 ? 'text-amber' : 'text-white/50'}`}>{place}</span>
               </motion.div>
             </div>
           );
         })}
       </div>
-      {others.length > 0 && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.4 }} className="mt-6 flex flex-col gap-2">
-          {others.map((p) => (
-            <div key={p.id} className="panel flex min-w-80 items-center justify-between gap-6 rounded-xl px-5 py-2">
-              <span className="w-10 font-bold text-white/50">{placeOf(p)}.</span>
-              <PlayerName player={p} className="flex-1" />
-              <span className="font-extrabold tabular-nums">{p.score}</span>
-            </div>
-          ))}
+      <div className="flex w-full max-w-6xl items-start justify-center gap-6">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.4 }} className="panel flex flex-col gap-2 rounded-3xl p-4 text-left">
+          <div className="px-1 text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText('Final standings')}</div>
+          <ol className={`grid grid-flow-col gap-x-4 gap-y-1.5 ${crowded ? 'grid-cols-2' : 'grid-cols-1'}`} style={{ gridTemplateRows: `repeat(${standingsRows}, auto)` }}>
+            {ranked.map((p, i) => {
+              const place = placeOf(p);
+              const shared = ranked.some((o) => o.id !== p.id && placeOf(o) === place);
+              return (
+                <motion.li
+                  key={p.id}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 2.5 + i * 0.06 }}
+                  className="flex w-80 items-center gap-3 rounded-2xl px-3 py-1.5"
+                  style={{ background: place === 1 ? 'rgba(251,191,36,0.16)' : 'rgba(255,255,255,0.05)' }}
+                >
+                  <span className={`w-10 shrink-0 text-xl font-extrabold tabular-nums ${place === 1 ? 'text-amber' : place <= 3 ? 'text-white/80' : 'text-white/45'}`}>
+                    {shared ? '=' : ''}{place}.
+                  </span>
+                  <PlayerAvatar player={p} size={34} />
+                  <span className="min-w-0 flex-1 truncate text-xl font-extrabold" style={{ color: p.color }}>{p.name}</span>
+                  <span className="text-xl font-extrabold tabular-nums">{p.score}</span>
+                </motion.li>
+              );
+            })}
+          </ol>
         </motion.div>
-      )}
-      {state.awards.length > 0 && (
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3 }} className="mt-8 grid max-w-5xl grid-cols-2 gap-3">
-          {state.awards.map((award) => (
-            <div key={award.title} className="panel flex flex-col gap-1 rounded-2xl px-5 py-3">
-              <div className="text-xs font-bold uppercase tracking-widest text-amber">{award.title}</div>
-              <PlayerName player={state.players.find((p) => p.id === award.playerId)} className="text-xl" />
-              <div className="text-sm text-white/60">{award.detail}</div>
-            </div>
-          ))}
-        </motion.div>
-      )}
-      <div className="mt-6 flex gap-3">
+        {state.awards.length > 0 && (
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3 }} className={`grid gap-2 text-left ${state.awards.length > 3 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            {state.awards.map((award) => (
+              <div key={award.title} className="panel flex w-72 flex-col gap-0.5 rounded-2xl px-4 py-2.5">
+                <div className="text-xs font-bold uppercase tracking-widest text-amber">{award.title}</div>
+                <PlayerName player={state.players.find((p) => p.id === award.playerId)} className="text-lg" />
+                <div className="text-sm text-white/60">{award.detail}</div>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </div>
+      <div className="flex gap-3">
         <Button onClick={() => socket.emit('host:playAgain')}>{translateUiText("Play again")}</Button>
         <Button variant="ghost" onClick={() => socket.emit('host:backToLobby')}>{translateUiText("Back to lobby")}</Button>
       </div>
-    </Centered>
+    </div>
   );
 }

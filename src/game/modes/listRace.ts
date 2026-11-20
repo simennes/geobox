@@ -25,7 +25,7 @@ export interface ListTopic {
   category?: CategoryId;
   /** Map that fills in with answers; answer ids must be map ids (country codes or US state names). */
   mapRegion?: MapRegionId;
-  build(rng: Rng, language?: GameLanguage): {
+  build(rng: Rng, language?: GameLanguage, minimumAnswers?: number): {
     question: string;
     answers: AnswerEntry[];
     /** Wider set used for matching typos and telling "not on the list" apart from gibberish. */
@@ -33,6 +33,8 @@ export interface ListTopic {
     suggestions: string[] | null;
     flagCodes?: boolean;
   };
+  /** Randomized topics must check whether at least one variant meets the minimum. */
+  partyEligible?(language: GameLanguage, minimumAnswers: number): boolean;
 }
 
 const CAPITAL_ENTRIES = COUNTRIES_WITH_CAPITAL.map(toCapitalEntry);
@@ -130,21 +132,22 @@ function startsWith(name: string, letter: string, language: GameLanguage = 'en')
   return initialLetter(name, language) === letter;
 }
 
-function pickLetter(names: string[], rng: Rng, language: GameLanguage = 'en'): string {
+function qualifyingLetters(names: string[], language: GameLanguage, minimumAnswers: number): string[] {
   const counts = new Map<string, number>();
   for (const name of names) counts.set(initialLetter(name, language), (counts.get(initialLetter(name, language)) ?? 0) + 1);
-  return pickRandom(
-    [...counts].filter(([, count]) => count >= MIN_ANSWERS_PER_LETTER).map(([letter]) => letter),
-    rng,
-  );
+  return [...counts].filter(([, count]) => count >= Math.max(MIN_ANSWERS_PER_LETTER, minimumAnswers)).map(([letter]) => letter);
 }
+
+const US_STATE_LETTER_GROUPS = [['m', 'n'], ['a', 'c', 'd', 'f', 'g', 'h'], ['i', 'k', 'l', 'o'], ['n', 'o', 'p', 'r', 's']];
+const statesStartingWith = (letters: string[]) => US_STATE_ENTRIES.filter((entry) => letters.some((letter) => startsWith(entry.id, letter)));
 
 export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'countryLetter',
     title: 'Countries by letter',
-    build(rng, language = 'en') {
-      const letter = pickLetter(COUNTRY_ENTRIES.map((entry) => displayAnswerName(entry, language)), rng, language);
+    partyEligible: (language, minimumAnswers) => qualifyingLetters(COUNTRY_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers).length > 0,
+    build(rng, language = 'en', minimumAnswers = 0) {
+      const letter = pickRandom(qualifyingLetters(COUNTRY_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers), rng);
       return {
         question: `Name countries starting with ${letter.toUpperCase()}`,
         answers: COUNTRY_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
@@ -157,8 +160,9 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'capitalLetter',
     title: 'Capitals by letter',
-    build(rng, language = 'en') {
-      const letter = pickLetter(CAPITAL_ENTRIES.map((entry) => displayAnswerName(entry, language)), rng, language);
+    partyEligible: (language, minimumAnswers) => qualifyingLetters(CAPITAL_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers).length > 0,
+    build(rng, language = 'en', minimumAnswers = 0) {
+      const letter = pickRandom(qualifyingLetters(CAPITAL_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers), rng);
       return {
         question: `Name capitals starting with ${letter.toUpperCase()}`,
         answers: CAPITAL_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
@@ -268,18 +272,25 @@ export const LETTER_TOPICS: ListTopic[] = [
   {
     id: 'usStateLetter',
     title: 'US states by letter',
-    build(rng) {
-      const letters = pickRandom([['m', 'n'], ['a', 'c', 'd', 'f', 'g', 'h'], ['i', 'k', 'l', 'o'], ['n', 'o', 'p', 'r', 's']], rng);
+    partyEligible: (_language, minimumAnswers) => US_STATE_LETTER_GROUPS.some((letters) => statesStartingWith(letters).length >= minimumAnswers),
+    build(rng, _language, minimumAnswers = 0) {
+      const letters = pickRandom(US_STATE_LETTER_GROUPS.filter((group) => statesStartingWith(group).length >= minimumAnswers), rng);
       const shown = letters.map((l) => l.toUpperCase());
       return {
         question: `Name US states starting with ${shown.slice(0, -1).join(', ')} or ${shown.at(-1)}`,
-        answers: US_STATE_ENTRIES.filter((e) => letters.some((l) => startsWith(e.id, l))),
+        answers: statesStartingWith(letters),
         universe: US_STATE_ENTRIES,
         suggestions: null,
       };
     },
   },
 ];
+
+function partyEligibleListTopic(topic: ListTopic, language: GameLanguage, minimumAnswers: number): boolean {
+  return topic.partyEligible
+    ? topic.partyEligible(language, minimumAnswers)
+    : topic.build(() => 0, language).answers.length >= minimumAnswers;
+}
 
 interface ListRound {
   question: string;
@@ -314,10 +325,17 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
     description,
     metricLabel: 'correct answers',
     topics: topics.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+    partyEligible(topicId, minimumAnswers, language) {
+      const topic = topicById.get(topicId);
+      return !!topic && partyEligibleListTopic(topic, language, minimumAnswers);
+    },
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const built = topic.build(ctx.rng, ctx.language);
+      const minimumAnswers = ctx.minimumAnswers ?? 0;
+      if (minimumAnswers > 0 && !partyEligibleListTopic(topic, ctx.language ?? 'en', minimumAnswers)) throw new RuleError('Not enough answers for Party Mode');
+      const built = topic.build(ctx.rng, ctx.language, minimumAnswers);
+      if (built.answers.length < minimumAnswers) throw new RuleError('Not enough answers for Party Mode');
       return { ...built, mapRegion: topic.mapRegion, flagCodes: built.flagCodes ?? false, turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), found: [] };
     },
     act(round, playerId, action, now) {

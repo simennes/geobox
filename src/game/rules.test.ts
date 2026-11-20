@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { act, addPlayer, advanceRound, backToLobby, continueGame, createGame, endRound, findPicker, handleDeadline, listAwards, pickTile, playAgain, rankPlayers, removePlayer, setHostPlayer, startGame, toPublicState, type GameState } from './rules';
+import { act, addPlayer, addPlayerToRound, advanceRound, backToLobby, continueGame, createGame, endRound, findPicker, findRoundDeadline, handleDeadline, listAwards, pickTile, playAgain, playTopic, rankPlayers, removePlayer, setHostPlayer, skipIntro, startGame, toPublicState, type GameState } from './rules';
 import { CLOSEST_TOPICS } from './content/quizzes';
 import { MODE_BY_ID } from './modes';
 import { createSeededRng } from './util';
 import { CAPITAL_NAMES, COUNTRIES, COUNTRY_NAMES } from './content/countries';
 import { CLUE_TOPICS } from './content/clues';
 import { letterChallengeMode } from './modes/listRace';
-import { updateSettings } from './rules';
+import { mapPinMode } from './modes/map';
+import { updateSettings, useDouble } from './rules';
+import type { ModeId } from '../shared/types';
 
 function createStartedGame(playerCount = 3): GameState {
   const state = createGame();
@@ -48,13 +50,14 @@ describe('lobby', () => {
     expect(() => startGame(state, Math.random)).toThrow('At least 2');
   });
 
-  it('gives each player a distinct avatar and color', () => {
+  it('allows shared animals but gives each player a distinct color', () => {
     const state = createGame();
-    const first = addPlayer(state, { id: 'a', name: 'A', avatar: 'fox' });
-    const second = addPlayer(state, { id: 'b', name: 'B', avatar: 'fox' });
-    expect(first.avatar).toBe('fox');
-    expect(second.avatar).not.toBe(first.avatar);
+    const first = addPlayer(state, { id: 'a', name: 'A', avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle' } });
+    const second = addPlayer(state, { id: 'b', name: 'B', avatar: 'fox', color: '#5b8cff', look: { hat: 'sombrero', eyes: 42 } });
+    expect(first).toMatchObject({ avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle' } });
+    expect(second.avatar).toBe('fox');
     expect(second.color).not.toBe(first.color);
+    expect(second.look).toEqual({ hat: 'none', eyes: 'none' });
   });
 });
 
@@ -85,7 +88,7 @@ describe('board', () => {
     const other = state.players.find((p) => p.id !== picker.id)!;
     expect(() => pickTile(state, other.id, state.board[0].id, Math.random, 0)).toThrow('not your pick');
     pickTile(state, null, state.board[0].id, Math.random, 0);
-    expect(state.phase).toBe('round');
+    expect(state.phase).toBe('intro');
     expect(state.board[0].used).toBe(true);
   });
 
@@ -95,11 +98,108 @@ describe('board', () => {
     const picker = findPicker(state)!;
     const tile = state.board.find((t) => t.modeId !== 'closestGuess' && t.modeId !== 'mapPin')!;
     pickTile(state, picker.id, tile.id, Math.random, 0);
+    skipIntro(state, 0);
     const view = toPublicState(state, 0).round!.view;
     if ('turn' in view) {
       expect(view.turn.order[0]).toBe(picker.id);
       expect(view.turn.order).not.toContain('p4');
     }
+  });
+});
+
+describe('round introduction', () => {
+  it('waits indefinitely for the host without consuming the round timer or 2x window', () => {
+    const state = createStartedGame();
+    Object.assign(state.board[0], { modeId: 'higherLower', topicId: MODE_BY_ID.get('higherLower')!.topics[0].id });
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 1_000);
+    const intro = toPublicState(state, 1_000);
+    expect(intro.phase).toBe('intro');
+    expect(intro.intro).toMatchObject({ number: 1, modeId: 'higherLower' });
+    expect(intro.round).toBeNull();
+    expect(findRoundDeadline(state)).toBeNull();
+    expect(() => act(state, 'p1', { type: 'higher', higher: true }, 2_000)).toThrow('No round is running');
+    expect(() => useDouble(state, 'p1', 2_000)).toThrow('No round is running');
+    for (const now of [13_000, 61_000, 3_601_000]) {
+      expect(handleDeadline(state, now)).toBe(false);
+      expect(toPublicState(state, now).phase).toBe('intro');
+      expect(findRoundDeadline(state)).toBeNull();
+    }
+
+    const startedAt = 3_602_000;
+    skipIntro(state, startedAt);
+    const started = toPublicState(state, startedAt);
+    expect(started.phase).toBe('round');
+    expect(started.intro).toBeNull();
+    expect(started.round?.doubleOpenUntil).toBe(startedAt + 10_000);
+    expect(findRoundDeadline(state)).toBe(startedAt + started.round!.turnSeconds * 1_000);
+  });
+
+  it.each(['tile', 'debug'])('starts a %s selection immediately when tutorials are disabled', (selection) => {
+    const state = createStartedGame();
+    updateSettings(state, { showTutorials: false, debug: true });
+    const topicId = MODE_BY_ID.get('higherLower')!.topics[0].id;
+    Object.assign(state.board[0], { modeId: 'higherLower', topicId });
+    if (selection === 'tile') pickTile(state, null, state.board[0].id, createSeededRng(1), 1_000);
+    else playTopic(state, 'higherLower', topicId, createSeededRng(1), 1_000);
+    const started = toPublicState(state, 1_000);
+    expect(started.phase).toBe('round');
+    expect(started.intro).toBeNull();
+    expect(started.round?.doubleOpenUntil).toBe(11_000);
+    expect(findRoundDeadline(state)).toBe(1_000 + started.round!.turnSeconds * 1_000);
+    expect(state.roundCount).toBe(1);
+    expect(state.usedTopicKeys).toContain(`higherLower/${topicId}`);
+
+    endRound(state);
+    continueGame(state, createSeededRng(2));
+    pickTile(state, null, state.board.find((tile) => !tile.used)!.id, createSeededRng(3), 2_000);
+    expect(state.phase).toBe('round');
+    expect(state.intro).toBeNull();
+
+    backToLobby(state);
+    updateSettings(state, { showTutorials: true });
+    startGame(state, createSeededRng(4));
+    pickTile(state, null, state.board[0].id, createSeededRng(5), 3_000);
+    expect(state.phase).toBe('intro');
+  });
+
+  it.each([
+    ['listRace', 'usStates'],
+    ['grid', 'general'],
+    ['nameIt', 'flags'],
+  ] as [ModeId, string][])('starts the %s clock and 2x window when the host skips', (modeId, topicId) => {
+    const state = createStartedGame();
+    Object.assign(state.board[0], { modeId, topicId });
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 1_000);
+    skipIntro(state, 3_000);
+    const round = toPublicState(state, 3_000).round!;
+    expect(findRoundDeadline(state)).toBe(3_000 + round.turnSeconds * 1_000);
+    expect(round.doubleOpenUntil).toBe(13_000);
+    useDouble(state, 'p1', 13_000);
+    expect(toPublicState(state, 13_000).round?.doubledPlayerIds).toEqual(['p1']);
+    expect(() => skipIntro(state, 3_001)).toThrow('No round introduction');
+  });
+
+  it('includes a player who reconnects during the intro and cancels the intro when returning to the lobby', () => {
+    const state = createStartedGame();
+    state.players[2].connected = false;
+    Object.assign(state.board[0], { modeId: 'higherLower', topicId: MODE_BY_ID.get('higherLower')!.topics[0].id });
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    state.players[2].connected = true;
+    addPlayerToRound(state, 'p3');
+    addPlayerToRound(state, 'p3');
+    skipIntro(state, 1_000);
+    const view = toPublicState(state, 1_000).round!.view;
+    if (view.kind !== 'partyHigherLower') throw new Error('Expected higher/lower round');
+    expect(view.order).toHaveLength(3);
+    expect(view.order).toContain('p3');
+
+    endRound(state);
+    continueGame(state, createSeededRng(2));
+    pickTile(state, null, state.board.find((tile) => !tile.used)!.id, createSeededRng(3), 2_000);
+    backToLobby(state);
+    expect(state.intro).toBeNull();
+    expect(findRoundDeadline(state)).toBeNull();
+    expect(handleDeadline(state, 62_000)).toBe(false);
   });
 });
 
@@ -130,6 +230,7 @@ describe('public answer suggestions', () => {
     const state = createStartedGame();
     state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'countryLetter' };
     pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    skipIntro(state, 0);
     return state;
   }
 
@@ -174,6 +275,39 @@ describe('public answer suggestions', () => {
 });
 
 describe('round flow', () => {
+  it('publishes Norwegian map-pin questions and reveal labels', () => {
+    const state = createStartedGame(2);
+    updateSettings(state, { language: 'nb' });
+    state.board[0] = { ...state.board[0], modeId: 'mapPin', topicId: 'landmarks' };
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    skipIntro(state, 0);
+    const data = mapPinMode.start('landmarks', { playerIds: state.players.map((p) => p.id), rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+    data.questions = [data.topic.places().find((place) => place.label === 'Stonehenge')!];
+    state.round!.data = data;
+    const view = toPublicState(state, 0).round!.view;
+    if (view.kind !== 'mapPin') throw new Error('Expected map pin round');
+    expect(view.question).toBe('Hvor ligger Stonehenge?');
+    act(state, 'p1', { type: 'pin', lat: 51.179, lng: -1.826 }, 1);
+    act(state, 'p2', { type: 'pin', lat: 51.179, lng: -1.826 }, 2);
+    const revealed = toPublicState(state, 2).round!.view;
+    if (revealed.kind !== 'mapPin' || !revealed.reveal) throw new Error('Expected map pin reveal');
+    expect(revealed.reveal.label).toBe('Stonehenge');
+  });
+
+  it('publishes Norwegian feedback for an invalid list answer', () => {
+    const state = createStartedGame(2);
+    updateSettings(state, { language: 'nb' });
+    state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'fourLetters' };
+    pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    skipIntro(state, 0);
+    const view = toPublicState(state, 0).round!.view;
+    if (view.kind !== 'typed') throw new Error('Expected list round');
+    act(state, view.turn.activePlayerId!, { type: 'answer', text: 'Next' }, 1);
+    const revealed = toPublicState(state, 1).round!.view;
+    if (revealed.kind !== 'typed') throw new Error('Expected list round');
+    expect(revealed.turn.lastEvent?.text).toBe('"Next" er ikke på listen');
+  });
+
   it('applies the selected language when starting and scoring a letter round', () => {
     const state = createGame();
     updateSettings(state, { language: 'nb' });
@@ -182,6 +316,7 @@ describe('round flow', () => {
     startGame(state, createSeededRng(42));
     state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'fourLetters' };
     pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+    skipIntro(state, 0);
     const view = toPublicState(state, 0).round!.view;
     if (view.kind !== 'typed') throw new Error('Expected a typed round');
     expect(view.question).not.toContain('four letters');
@@ -196,6 +331,7 @@ describe('round flow', () => {
     const state = createStartedGame();
     const firstPicker = findPicker(state)!.id;
     pickTile(state, null, state.board[0].id, Math.random, 0);
+    skipIntro(state, 0);
     endRound(state);
     expect(state.phase).toBe('results');
     expect(state.lastResult!.entries).toHaveLength(3);
@@ -210,6 +346,7 @@ describe('round flow', () => {
     const tile = state.board.find((t) => ['nameIt', 'ranking', 'timeline', 'higherLower', 'grid', 'neighbourChain', 'listRace', 'letterChallenge', 'pickUntilWrong'].includes(t.modeId));
     if (!tile) return;
     pickTile(state, null, tile.id, Math.random, 0);
+    skipIntro(state, 0);
     const before = toPublicState(state, 0).round!.view;
     if (!('turn' in before)) return;
     const active = before.turn.activePlayerId!;
@@ -224,6 +361,7 @@ describe('round flow', () => {
     const tile = state.board.find((t) => t.modeId === 'nameIt' || t.modeId === 'ranking' || t.modeId === 'timeline');
     if (!tile) return;
     pickTile(state, null, tile.id, Math.random, 0);
+    skipIntro(state, 0);
     const view = toPublicState(state, 0).round!.view;
     if (!('turn' in view)) return;
     const notActive = state.players.find((p) => p.id !== view.turn.activePlayerId)!;
@@ -235,6 +373,7 @@ describe('round flow', () => {
     state.settings.targetScore = 1;
     state.players[0].score = 1;
     pickTile(state, null, state.board[0].id, Math.random, 0);
+    skipIntro(state, 0);
     endRound(state);
     expect(state.winnerIds).toEqual([state.players[0].id]);
     continueGame(state, Math.random);
@@ -250,6 +389,7 @@ describe('round flow', () => {
     for (let i = 0; i < 9; i++) {
       const tile = state.board.find((t) => !t.used)!;
       pickTile(state, null, tile.id, Math.random, 0);
+      skipIntro(state, 0);
       endRound(state);
       continueGame(state, Math.random);
     }
@@ -273,6 +413,7 @@ describe('host', () => {
     const state = createStartedGame();
     Object.assign(state.board[0], { modeId: 'nameIt', topicId: MODE_BY_ID.get('nameIt')!.topics[0].id });
     pickTile(state, null, state.board[0].id, Math.random, 0);
+    skipIntro(state, 0);
     for (const player of state.players) act(state, player.id, { type: 'answer', text: 'zzzz not an answer' }, 0);
     const paused = toPublicState(state, 0).round!.view;
     if (paused.kind !== 'nameIt') throw new Error('Expected shared identification');
@@ -292,8 +433,10 @@ describe('host', () => {
 
 function playClosestRound(state: GameState, double: boolean): void {
   const topic = CLOSEST_TOPICS[0];
-  Object.assign(state.board[0], { modeId: 'closestGuess', topicId: topic.id, double });
+  Object.assign(state.board[0], { modeId: 'closestGuess', topicId: topic.id });
   pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
+  skipIntro(state, 0);
+  if (double) useDouble(state, 'p1', 0);
   const view = toPublicState(state, 0).round!.view as { prompt: string };
   const answer = topic.questions.find((q) => q.prompt === view.prompt)!.answer;
   act(state, 'p1', { type: 'guess', value: answer }, 0);
@@ -302,23 +445,36 @@ function playClosestRound(state: GameState, double: boolean): void {
   endRound(state);
 }
 
-describe('double tile, awards and replay', () => {
-  it('marks exactly one tile per board as double', () => {
-    for (let seed = 1; seed <= 20; seed++) {
-      const state = createGame();
-      for (let i = 1; i <= 2; i++) addPlayer(state, { id: `p${i}`, name: `P${i}`, avatar: '' });
-      startGame(state, createSeededRng(seed));
-      expect(state.board.filter((t) => t.double)).toHaveLength(1);
-    }
-  });
-
-  it('doubles the points of a double tile', () => {
+describe('2x token, mode toggles, awards and replay', () => {
+  it('doubles only the points of the player who used their token, once per game, early in the round', () => {
     const normal = createStartedGame();
     playClosestRound(normal, false);
     const doubled = createStartedGame();
     playClosestRound(doubled, true);
-    expect(doubled.lastResult!.double).toBe(true);
-    expect(doubled.lastResult!.entries.map((e) => e.points)).toEqual(normal.lastResult!.entries.map((e) => e.points * 2));
+    const points = (state: GameState) => Object.fromEntries(state.lastResult!.entries.map((e) => [e.playerId, e.points]));
+    expect(points(doubled)).toEqual({ ...points(normal), p1: points(normal).p1 * 2 });
+    expect(doubled.lastResult!.entries.find((e) => e.playerId === 'p1')?.doubled).toBe(true);
+    expect(doubled.lastResult!.entries.find((e) => e.playerId === 'p2')?.doubled).toBeFalsy();
+
+    continueGame(doubled, createSeededRng(2));
+    const tile = doubled.board.find((t) => !t.used)!;
+    pickTile(doubled, null, tile.id, createSeededRng(3), 100);
+    skipIntro(doubled, 100);
+    expect(() => useDouble(doubled, 'p1', 100)).toThrow('already used');
+    expect(() => useDouble(doubled, 'p2', 100 + 10_001)).toThrow('Too late');
+    useDouble(doubled, 'p2', 100 + 10_000);
+    expect(toPublicState(doubled, 100).doubleUsedBy).toEqual(['p1', 'p2']);
+  });
+
+  it('lets the lobby turn modes off but keeps at least one on', () => {
+    const state = createGame();
+    for (let i = 1; i <= 2; i++) addPlayer(state, { id: `p${i}`, name: `P${i}`, avatar: '' });
+    const all = [...MODE_BY_ID.keys()];
+    expect(() => updateSettings(state, { disabledModes: all })).toThrow();
+    updateSettings(state, { disabledModes: all.filter((id) => id !== 'closestGuess' && id !== 'mapPin') });
+    startGame(state, createSeededRng(1));
+    expect(new Set(state.board.map((t) => t.modeId))).toEqual(new Set(['closestGuess', 'mapPin']));
+    expect(() => updateSettings(state, { disabledModes: [] })).toThrow('lobby');
   });
 
   it('hands out awards at game over and replays with the same players', () => {

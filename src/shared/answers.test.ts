@@ -102,6 +102,32 @@ describe('Norwegian typed answers', () => {
     ['In the G20', 'Medlem av G20'],
     ['English is official', 'Engelsk er offisielt språk'],
     ['Starts with G', 'Begynner med G'],
+    ['Spot on', 'Midt i blinken'],
+    ['Pointless!', 'Sjeldent svar!'],
+    ['Most round wins', 'Flest rundeseire'],
+    ['At least 2 players are needed', 'Det trengs minst 2 spillere'],
+    ['1 round won', '1 runde vunnet'],
+    ['3 rounds won', '3 runder vunnet'],
+    ['Kari gets the point', 'Kari får poenget'],
+    ['"Next" is not on the list', '"Next" er ikke på listen'],
+    ['Germany does not border Norway', 'Tyskland grenser ikke til Norge'],
+    ['"Next" does not border Norway', '"Next" grenser ikke til Norge'],
+    ['Could have been Germany, Norway', 'Kunne vært Tyskland, Norge'],
+    ['Germany is a mine', 'Tyskland er en mine'],
+    ['Spot on: Germany', 'Midt i blinken: Tyskland'],
+    ['10 km from Norway', '10 km fra Norge'],
+    ['Guessed 2 for "Next" (answer: 3)', 'Gjettet 2 på «Next» (svar: 3)'],
+    ['753 BC', '753 f.Kr.'],
+    ['80.5 years', '80.5 år'],
+    ['3 neighbours', '3 naboland'],
+    ['150 km/h (approx.)', '150 km/t (ca.)'],
+    ['Bids 3', 'Byr 3'],
+    ['Where is Stonehenge?', 'Hvor ligger Stonehenge?'],
+    ['Where is Statue of Liberty?', 'Hvor ligger Frihetsgudinnen?'],
+    ['Where is Rome, Italy?', 'Hvor ligger Roma, Italia?'],
+    ['Where is Lake Superior?', 'Hvor ligger Øvresjøen?'],
+    ['Where is Anchorage?', 'Hvor ligger Anchorage?'],
+    ['Where did the Titanic sink?', 'Hvor sank Titanic?'],
   ])('uses reviewed game terminology for %s', (source, expected) => {
     expect(translateGameText(source, 'nb')).toBe(expected);
     expect(translateGameText(source, 'en')).toBe(source);
@@ -127,6 +153,21 @@ describe('Norwegian typed answers', () => {
     expect(translated.entries).toEqual(original.entries);
   });
 
+  it('localizes compound map labels in prompts and reveals', () => {
+    const original = { kind: 'mapPin', prompt: 'Rome, Italy', question: 'Where is Rome, Italy?', reveal: { label: 'Rome, Italy' } };
+    const localized = translatePublicGame(original, 'nb');
+    expect(localized.prompt).toBe('Roma, Italia');
+    expect(localized.question).toBe('Hvor ligger Roma, Italia?');
+    expect(localized.reveal.label).toBe('Roma, Italia');
+  });
+
+  it('translates formatted round values without translating arbitrary text as a number', () => {
+    const original = { line: [{ label: 'Germany', display: '80.5 years' }, { label: 'Rome', display: '753 BC' }], answer: 'in 80 years' };
+    const translated = translatePublicGame(original, 'nb');
+    expect(translated.line.map((item) => item.display)).toEqual(['80.5 år', '753 f.Kr.']);
+    expect(translated.answer).toBe('in 80 years');
+  });
+
   it('keeps song names and artist credits unchanged while translating music questions', () => {
     const original = { kind: 'nameIt', question: 'What is this song called?', prompt: { text: '', audioId: '123' }, reveal: { answer: 'Hello – Adele', answers: { player: { text: 'Hello', correct: true } } } };
     const localized = translatePublicGame(original, 'nb');
@@ -150,6 +191,20 @@ describe('Norwegian typed answers', () => {
     const translated = translatePublicGame(original, 'nb');
     expect(translated.reveal.answers.player.text).toBe('Next');
     expect(translated.reveal.answers.player.label).toBe('Tyskland');
+  });
+
+  it('translates clue arrays and preserves player answers in clue and picture reveals', () => {
+    const original = {
+      kind: 'blur',
+      question: 'Which country is this?',
+      clues: ['Its capital is Oslo', 'The Eiffel Tower is here'],
+      reveal: { answer: 'Germany', results: { player: { text: 'Next', correct: false, step: 0, points: 0 } } },
+    };
+    const translated = translatePublicGame(original, 'nb');
+    expect(translated.clues).toEqual(['Hovedstaden er Oslo', 'Eiffeltårnet er her']);
+    expect(translated.reveal.answer).toBe('Tyskland');
+    expect(translated.reveal.results.player.text).toBe('Next');
+    expect(translatePublicGame(original, 'en')).toBe(original);
   });
   it.each([
     ['animals', 'sjiraff', 'Giraffe'],

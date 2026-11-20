@@ -33,11 +33,78 @@ rules. Player names, submitted answers and music titles keep their original text
 
 Translations are bundled locally; gameplay makes no translation-service calls.
 Run `npm run build:translations -- --check` to verify catalog coverage without
-network requests or file changes. `npm run build:translations` saves reviewed
+network requests or file changes. This checks collected strings, not the quality
+of translations or every dynamically assembled message. Map-pin questions use a
+shared template; review new place names separately. `npm run build:translations` saves reviewed
 overrides locally and reports missing strings for review. It does not call an
 external service by default. `npm run build:translations -- --machine-translate`
 explicitly opts into Google's endpoint for draft translations; review those
 before publishing. Both languages offer the same registered modes and topics.
+
+## Round introductions
+
+After a tile is picked, the TV and phones show instructions and an illustrative
+preview of the mode's layout. There is no countdown: the host starts the round
+from the TV or host phone when everyone is ready. Turn off **Show round tutorials**
+in the lobby to start rounds immediately, or select **Turn off tutorials** during
+a tutorial to skip it and all later tutorials. The TV saves this setting locally.
+The round timer and each player's 2x token window start when the round begins,
+not while the introduction is displayed.
+
+## Party Mode
+
+With at least six joined players, enable Party Mode in the host's lobby settings.
+Grid, Ranking, Timeline, Higher or Lower and Top 10 then use simultaneous turns:
+correct players continue and missed or wrong answers eliminate them. Grid answers
+are revealed together; the most common correct answer fills each square, with
+random ties. A country may fill multiple squares in Party Mode. In Top 10 every
+correctly named entry is filled in at the reveal, entries already on the board
+are rejected, and the round ends when the board is full or everyone is out.
+
+The existing simultaneous modes stay unchanged. Turn-based list and map topics
+remain available only when they have at least twice as many answers as joined
+players; other turn-based modes are left out. Party Mode is off by default and
+is not saved as a browser preference. Answer pools for language-dependent
+topics, such as starting-letter challenges, can differ between English and
+Norwegian, so the eligible topics can differ too. Restricting categories can
+also leave fewer tiles than the configured board size.
+
+## Pointless
+
+Pointless is available in both normal and Party Mode. Everyone answers the same
+four questions simultaneously. The percentage shown is how many of 20 study
+participants named that answer; a lower percentage earns more points. A listed
+answer named by nobody scores 0% and earns 101 round points; an answer named by
+everyone scores 100% and earns one. Unlisted or missed answers earn zero. Round
+points determine placement; the usual placement points are then awarded.
+
+The answer lists are curated, not exhaustive: an unlisted answer is not
+necessarily incorrect. English and Norwegian names are accepted. The data come
+from UK participants naming as many category members as they could in 60 seconds,
+not from a Norwegian or 100-person Pointless survey. The small UK sample can
+differ considerably from what Norwegian players would say.
+
+Frequencies are adapted from Briony Banks and Louise Connell, [Category
+production norms for 117 concrete and abstract categories](https://doi.org/10.3758/s13428-021-01787-z)
+(2022), [data](https://osf.io/v4mkp/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The game selects and translates 28 categories, removes unsuitable responses,
+combines some spelling variants (by participant in the original 16 categories,
+by summing counts in the geography, wildlife and measurement topics), and adds verified valid answers
+not named in the study as zeroes. The prime-number question restricts answers to
+numbers under 100; the original study did not impose that limit. The older
+Wikipedia page-view data are not used to score this mode.
+
+## Country data
+
+Country statistics come from [Our World in Data](https://ourworldindata.org/)
+(CC BY 4.0), including ERA5 temperature series (Copernicus Climate Change
+Service), and highest points, lowest points, mean elevation, coastline and land
+borders from the [CIA World Factbook](https://www.cia.gov/the-world-factbook/)
+(public domain, via [factbook.json](https://github.com/factbook/factbook.json)).
+Run `npx tsx scripts/fetch-raw.mts` and then `npm run build:content`
+to refresh them. Statistics older than 2015 are dropped, and average temperature
+uses the 1991–2020 normal. Top 10 lists throw on load if 10th and 11th
+place would display the same value.
 
 ## Access and sessions
 
