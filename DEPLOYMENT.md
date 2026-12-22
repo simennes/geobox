@@ -51,7 +51,14 @@ round uses, players return to the lobby instead. Prefer deploying between games.
 
 ### Custom domain (geobox.cc)
 
-`geobox.cc` is registered at Cloudflare, and `wrangler.jsonc` connects it:
+`geobox.cc` is registered at Porkbun, so Cloudflare must manage its DNS:
+
+1. In Cloudflare, **Add a domain**, enter `geobox.cc` and choose the Free plan.
+2. Delete the imported parking records (`A`, `AAAA` and `CNAME`), otherwise the
+   deploy cannot create its own record.
+3. At Porkbun, replace the nameservers with the two Cloudflare shows. Wait until
+   Cloudflare marks the domain **Active**.
+4. Deploy. `wrangler.jsonc` connects the domain:
 
 ```jsonc
 "routes": [{ "pattern": "geobox.cc", "custom_domain": true }],
