@@ -3,6 +3,8 @@
   "name": "geobox",
   "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "geobox.cc", "custom_domain": true }],
+  "workers_dev": true,
   // Files are served straight from Cloudflare's cache; only these paths run the Worker.
   "assets": {
     "directory": "dist/client",

@@ -51,19 +51,16 @@ round uses, players return to the lobby instead. Prefer deploying between games.
 
 ### Custom domain (geobox.cc)
 
-1. In the Cloudflare dashboard, open **Domain Registration > Register Domains**
-   and buy `geobox.cc` (about USD 8 per year, checked December 2026).
-2. Wait until the domain is active. No nameserver changes are needed.
-3. Add this to `wrangler.jsonc` and push:
+`geobox.cc` is registered at Cloudflare, and `wrangler.jsonc` connects it:
 
-   ```jsonc
-   "routes": [{ "pattern": "geobox.cc", "custom_domain": true }],
-   "workers_dev": true,
-   ```
+```jsonc
+"routes": [{ "pattern": "geobox.cc", "custom_domain": true }],
+"workers_dev": true,
+```
 
-   Cloudflare creates the DNS record and certificate. `workers_dev` keeps the
-   staging address working. No code changes are needed: the QR code and origin
-   checks use whatever address the host opened.
+Deploying creates the DNS record and certificate. `workers_dev` keeps the
+workers.dev address working. No code changes are needed: the QR code and origin
+checks use whatever address the host opened.
 
 ### Free plan limits and expected use
 
