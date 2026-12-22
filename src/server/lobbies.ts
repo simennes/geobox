@@ -1,8 +1,7 @@
-/** Lobbies for the Node server: local network play and the Render fallback. Held in memory. */
+/** Lobbies for the Node server used for local network play. Held in memory. */
 import type { IncomingMessage, Server as HttpServer } from 'node:http';
 import type { Duplex } from 'node:stream';
-import type { Express, Request } from 'express';
-import { rateLimit } from 'express-rate-limit';
+import type { Express } from 'express';
 import { WebSocket, WebSocketServer, type RawData } from 'ws';
 import type { ServerToClientEvents } from '../shared/events';
 import {
@@ -27,10 +26,8 @@ export { LOBBY_CODE_PATTERN };
 const AUTH_TIMEOUT_MS = 10_000;
 
 export interface LobbyOptions {
-  /** HTTPS origin of the public deployment, or null when running on the local network. */
-  publicOrigin: string | null;
-  /** Builds the join URL base for local play, where phones need the laptop's network address. */
-  localJoinOrigin?: () => { origin: string; lanFound: boolean };
+  /** Builds the join URL base, since phones need the laptop's network address. */
+  localJoinOrigin: () => { origin: string; lanFound: boolean };
   maxLobbies?: number;
   /** Lobbies without any connected screen or phone for this long are removed. */
   idleMs?: number;
@@ -62,17 +59,8 @@ class NodeConnection implements RoomConnection {
   }
 }
 
-export function readPublicOrigin(environment: NodeJS.ProcessEnv): string | null {
-  const publicUrl = environment.GEOBOX_PUBLIC_URL ?? environment.RENDER_EXTERNAL_URL;
-  if (!publicUrl && environment.NODE_ENV !== 'production') return null;
-  if (!publicUrl) throw new Error('Set GEOBOX_PUBLIC_URL for production');
-  const parsed = new URL(publicUrl);
-  const local = ['127.0.0.1', 'localhost'].includes(parsed.hostname);
-  if ((!local && parsed.protocol !== 'https:') || !['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.pathname !== '/' || parsed.search || parsed.hash) {
-    throw new Error('GEOBOX_PUBLIC_URL must be an HTTPS origin (HTTP is allowed only on loopback for testing)');
-  }
-  return parsed.origin;
-}
+/** Rejects requests from other sites; the page and API share whatever address the laptop was opened on. */
+const isSameOrigin = (origin: string | undefined, host: string | undefined) => !!host && origin === `http://${host}`;
 
 export class LobbyManager {
   private readonly lobbies = new Map<string, Lobby>();
@@ -110,7 +98,7 @@ export class LobbyManager {
           connections: () => [...lobby.connections].filter((c) => c.ready),
           changed: () => this.schedule(lobby),
         },
-        { hosted: this.options.publicOrigin !== null },
+        { hosted: false },
       ),
     };
     this.lobbies.set(code, lobby);
@@ -166,28 +154,14 @@ export class LobbyManager {
   }
 
   joinInfo(code: string): { code: string; joinUrl: string; lanFound: boolean; hosted: boolean } {
-    const { origin, lanFound } = this.options.publicOrigin
-      ? { origin: this.options.publicOrigin, lanFound: true }
-      : this.options.localJoinOrigin?.() ?? { origin: 'http://127.0.0.1', lanFound: false };
-    return { code, joinUrl: `${origin}/join/${code}`, lanFound, hosted: this.options.publicOrigin !== null };
-  }
-
-  /** Rejects requests from other sites; locally the page and API share whatever address the laptop was opened on. */
-  private isSameOrigin(origin: string | undefined, host: string | undefined, protocol?: string): boolean {
-    if (this.options.publicOrigin) return origin === this.options.publicOrigin;
-    if (!origin || !host) return false;
-    if (protocol) return origin === `${protocol}://${host}`;
-    return origin === `http://${host}` || origin === `https://${host}`;
+    const { origin, lanFound } = this.options.localJoinOrigin();
+    return { code, joinUrl: `${origin}/join/${code}`, lanFound, hosted: false };
   }
 
   install(app: Express, server: HttpServer): void {
-    const { publicOrigin } = this.options;
-    if (publicOrigin) app.set('trust proxy', 1);
-    const limitLobbyCreation = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false });
-
-    app.post('/api/lobbies', limitLobbyCreation, async (request: Request, response) => {
+    app.post('/api/lobbies', async (request, response) => {
       response.set('Cache-Control', 'no-store');
-      if (!this.isSameOrigin(request.get('origin'), request.get('host'), request.protocol)) {
+      if (!isSameOrigin(request.get('origin'), request.get('host'))) {
         response.status(403).json({ error: 'Invalid origin' });
         return;
       }
@@ -219,12 +193,9 @@ export class LobbyManager {
 
   private upgrade(request: IncomingMessage, socket: Duplex, head: Buffer): void {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-    if (!pathname.startsWith(WS_PATH)) {
-      // In development Vite handles its own hot-reload socket on the same port.
-      if (this.options.publicOrigin) socket.destroy();
-      return;
-    }
-    if (!this.isSameOrigin(request.headers.origin, request.headers.host)) {
+    // Vite handles its own hot-reload socket on the same port.
+    if (!pathname.startsWith(WS_PATH)) return;
+    if (!isSameOrigin(request.headers.origin, request.headers.host)) {
       socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
       return;
     }

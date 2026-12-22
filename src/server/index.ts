@@ -3,14 +3,13 @@ import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
+import { createServer as createViteServer } from 'vite';
 import { findPreview } from '../room/web';
-import { LobbyManager, readPublicOrigin } from './lobbies';
+import { LobbyManager } from './lobbies';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url));
-const production = process.env.NODE_ENV === 'production';
-const launchedByApp = !production && process.env.GEOBOX_LAUNCHER === '1';
-const publicOrigin = readPublicOrigin(process.env);
+const launchedByApp = process.env.GEOBOX_LAUNCHER === '1';
 
 function findLanAddress(): string | null {
   const candidates = Object.entries(networkInterfaces()).flatMap(([name, infos]) =>
@@ -23,7 +22,6 @@ function findLanAddress(): string | null {
 const app = express();
 const httpServer = createServer(app);
 new LobbyManager({
-  publicOrigin,
   localJoinOrigin: () => {
     const lanAddress = findLanAddress();
     return { origin: `http://${lanAddress ?? '127.0.0.1'}:${PORT}`, lanFound: lanAddress !== null };
@@ -60,22 +58,16 @@ app.use('/images', express.static(`${projectRoot}data/images`, { maxAge: '7d' })
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
-if (production) {
-  app.use(express.static(`${projectRoot}dist/client`));
-  app.get(['/', '/host', '/host/:code', '/join', '/join/:code'], (_req, res) => res.sendFile(`${projectRoot}dist/client/index.html`));
-} else {
-  const { createServer: createViteServer } = await import('vite');
-  const vite = await createViteServer({
-    configFile: `${projectRoot}vite.config.ts`,
-    server: { middlewareMode: true, hmr: { server: httpServer } },
-    appType: 'spa',
-  });
-  app.use(vite.middlewares);
-}
+const vite = await createViteServer({
+  configFile: `${projectRoot}vite.config.ts`,
+  server: { middlewareMode: true, hmr: { server: httpServer } },
+  appType: 'spa',
+});
+app.use(vite.middlewares);
 
 httpServer.listen(PORT, '0.0.0.0', () => {
   const lanAddress = findLanAddress();
   console.log(`\n  Geobox is running`);
-  console.log(`  Open ${publicOrigin ?? `http://127.0.0.1:${PORT}`} and click Host a lobby`);
-  console.log(`  Phones join: ${publicOrigin ?? `http://${lanAddress ?? '<no network found>'}:${PORT}`}/join\n`);
+  console.log(`  Open http://127.0.0.1:${PORT} and click Host a lobby`);
+  console.log(`  Phones join: http://${lanAddress ?? '<no network found>'}:${PORT}/join\n`);
 });

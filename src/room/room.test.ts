@@ -33,6 +33,29 @@ function startRound() {
   return { host, open, screen, players, saved: JSON.parse(JSON.stringify(room.save())) };
 }
 
+describe('a hosted room', () => {
+  it('keeps debug off and only gives a phone host controls when the screen delegates them', () => {
+    const open: RoomConnection[] = [];
+    const room = new GameRoom({ connections: () => open, changed: () => {} }, { hosted: true });
+    const screen = connect(room, open, true);
+    const phone = connect(room, open);
+    room.receive(phone.connection, 'player:join', [{ name: 'Ada', avatar: '' }], () => {});
+    const startError = () => {
+      const ack = vi.fn();
+      room.receive(phone.connection, 'host:startGame', [], ack);
+      return ack.mock.calls[0][0].error;
+    };
+    room.receive(screen.connection, 'host:updateSettings', [{ debug: true }]);
+    expect(screen.state().settings.debug).toBe(false);
+    expect(screen.state().hostPlayerId).toBeNull();
+    expect(startError()).toBe('Not the host');
+    room.receive(screen.connection, 'host:setHostPlayer', [phone.connection.playerId]);
+    expect(startError()).not.toBe('Not the host');
+    room.receive(screen.connection, 'host:removePlayer', [phone.connection.playerId]);
+    expect(screen.state().hostPlayerId).toBeNull();
+  });
+});
+
 describe('restoring a saved room', () => {
   it('continues the round and marks players without a live connection as away', () => {
     const { host, open, screen, players, saved } = startRound();

@@ -9,10 +9,9 @@ import { translateGameText } from '../shared/i18n';
 import { SURVEY_TOPICS } from '../game/content/pointlessSurvey';
 import { createSeededRng } from '../game/util';
 import { RuleError } from '../game/rules';
-import { LobbyManager, LOBBY_CODE_PATTERN, readPublicOrigin } from './lobbies';
+import { LobbyManager, LOBBY_CODE_PATTERN } from './lobbies';
 
 type GameClient = GameSocket;
-const publicOrigin = 'https://geobox.example';
 let httpServer: HttpServer;
 let lobbies: LobbyManager;
 let serverUrl: string;
@@ -23,7 +22,7 @@ beforeEach(async () => {
   clients = [];
   const app = express();
   httpServer = createServer(app);
-  lobbies = new LobbyManager({ publicOrigin, maxLobbies: 3 });
+  lobbies = new LobbyManager({ localJoinOrigin: () => ({ origin: 'http://192.168.1.20:3000', lanFound: true }), maxLobbies: 3 });
   lobbies.install(app, httpServer);
   await new Promise<void>((resolve) => httpServer.listen(0, '127.0.0.1', resolve));
   const address = httpServer.address();
@@ -39,7 +38,7 @@ afterEach(async () => {
   await new Promise<void>((resolve) => httpServer.close(() => resolve()));
 });
 
-async function requestLobby(origin = publicOrigin) {
+async function requestLobby(origin = serverUrl) {
   return fetch(`${serverUrl}/api/lobbies`, { method: 'POST', headers: { Origin: origin } });
 }
 
@@ -49,7 +48,7 @@ async function createLobby(): Promise<{ code: string; hostToken: string }> {
   return response.json();
 }
 
-function createGameClient(auth: { lobby?: string; hostToken?: string } = { lobby: lobby.code }, origin = publicOrigin): GameClient {
+function createGameClient(auth: { lobby?: string; hostToken?: string } = { lobby: lobby.code }, origin = serverUrl): GameClient {
   const client = new GameSocket({ createWebSocket: (url) => new WebSocket(url, { headers: { Origin: origin } }), reconnect: false });
   client.configure(`${serverUrl.replace('http', 'ws')}/ws/${auth.lobby ?? ''}`, auth.hostToken);
   clients.push(client);
@@ -81,13 +80,6 @@ function expectConnectionError(client: GameClient): Promise<string> {
 }
 
 describe('lobbies', () => {
-  it('requires a safe public origin in production and preserves local mode', () => {
-    expect(readPublicOrigin({})).toBeNull();
-    expect(() => readPublicOrigin({ NODE_ENV: 'production' })).toThrow('GEOBOX_PUBLIC_URL');
-    expect(() => readPublicOrigin({ GEOBOX_PUBLIC_URL: 'http://example.com' })).toThrow('HTTPS');
-    expect(readPublicOrigin({ NODE_ENV: 'production', RENDER_EXTERNAL_URL: publicOrigin })).toBe(publicOrigin);
-  });
-
   it('creates lobbies without a password but only from the game site', async () => {
     expect(lobby.code).toMatch(LOBBY_CODE_PATTERN);
     expect(lobby.hostToken.length).toBeGreaterThanOrEqual(40);
@@ -104,7 +96,7 @@ describe('lobbies', () => {
     expect((await fetch(url, { headers: { 'X-Host-Token': 'wrong' } })).status).toBe(403);
     expect((await fetch(`${serverUrl}/api/lobbies/ZZZZZZ/join-info`, { headers: { 'X-Host-Token': lobby.hostToken } })).status).toBe(404);
     const info = await (await fetch(url, { headers: { 'X-Host-Token': lobby.hostToken } })).json();
-    expect(info).toMatchObject({ code: lobby.code, joinUrl: `${publicOrigin}/join/${lobby.code}`, hosted: true });
+    expect(info).toMatchObject({ code: lobby.code, joinUrl: `http://192.168.1.20:3000/join/${lobby.code}`, hosted: false });
     expect(info.qrSvg).toContain('<svg');
   });
 
@@ -126,7 +118,6 @@ describe('lobbies', () => {
     const otherHost = (await connectPlayer('host', other)).client;
     expect((await otherPlayer.emitWithAck('player:join', { name: 'Other', avatar: 'fox' })).ok).toBe(true);
     expect((await firstHost.emitWithAck('host:hello')).ok).toBe(true);
-    expect(await otherPlayer.emitWithAck('host:startGame')).toEqual({ ok: false, error: 'Not the host' });
     const hostOfOther = createGameClient({ lobby: other.code, hostToken: lobby.hostToken });
     const statePromise = receiveState(hostOfOther);
     hostOfOther.connect();
@@ -149,39 +140,18 @@ describe('lobbies', () => {
     expect(await expectConnectionError(createGameClient())).toBe('Lobby not found');
   });
 
-  it('does not grant host privileges to players', async () => {
+  it('does not grant host screen privileges to players', async () => {
     const { client } = await connectPlayer('player');
     expect((await client.emitWithAck('host:hello')).ok).toBe(false);
-    const statePromise = receiveState(client);
-    expect((await client.emitWithAck('player:join', { name: 'First', avatar: 'fox' })).ok).toBe(true);
-    expect((await statePromise).hostPlayerId).toBeNull();
     expect((await client.emitWithAck('host:startGame')).ok).toBe(false);
+    expect((await client.emitWithAck('player:join', { name: 'First', avatar: 'fox' })).ok).toBe(true);
     expect((await client.emitWithAck('player:join', { name: 'Duplicate', avatar: 'cat' })).ok).toBe(false);
+    const second = (await connectPlayer('player')).client;
+    expect((await second.emitWithAck('player:join', { name: 'Second', avatar: 'cat' })).ok).toBe(true);
+    expect(await second.emitWithAck('host:startGame')).toEqual({ ok: false, error: 'Not the host' });
   });
 
-  it('authorizes the host, disables hosted debug, and requires explicit phone-host delegation', async () => {
-    const host = (await connectPlayer('host')).client;
-    const guest = (await connectPlayer('player')).client;
-    expect((await host.emitWithAck('host:hello')).ok).toBe(true);
-    const joined = await guest.emitWithAck('player:join', { name: 'Guest', avatar: 'fox' });
-    if (!joined.ok) throw new Error(joined.error);
-    let statePromise = receiveState(host);
-    host.emit('host:updateSettings', { debug: true });
-    expect((await statePromise).settings.debug).toBe(false);
-    statePromise = receiveState(host);
-    host.emit('host:setHostPlayer', joined.playerId);
-    expect((await statePromise).hostPlayerId).toBe(joined.playerId);
-    const startResponse = await guest.emitWithAck('host:startGame');
-    expect(startResponse.ok).toBe(false);
-    if (!startResponse.ok) expect(startResponse.error).not.toBe('Not the host');
-    statePromise = receiveState(host);
-    host.emit('host:removePlayer', joined.playerId);
-    expect((await statePromise).hostPlayerId).toBeNull();
-    expect((await guest.emitWithAck('host:startGame')).ok).toBe(false);
-  });
-
-
-  it('runs a hosted round with two players and verifies reconnect secrets', async () => {
+  it('runs a round with two players and verifies reconnect secrets', async () => {
     const host = (await connectPlayer('host')).client;
     const first = (await connectPlayer('player')).client;
     const second = (await connectPlayer('player')).client;
@@ -338,7 +308,7 @@ describe('lobbies', () => {
     for (const entry of results.lastResult!.entries) expect(entry.metric).toBe(view.scores[entry.playerId]);
   });
 
-  it('reveals survey answers together for eleven hosted Party Mode players', async () => {
+  it('reveals survey answers together for eleven Party Mode players', async () => {
     const host = (await connectPlayer('host')).client;
     expect((await host.emitWithAck('host:hello')).ok).toBe(true);
     const players: { client: GameClient; id: string }[] = [];

@@ -1,13 +1,12 @@
 # Deploy Geobox
 
-Geobox runs on **Cloudflare Workers** (primary) and can still run as a Node server
-on **Render** (fallback) or on a laptop for local network play. All three share
-the same game code; only the server adapter differs.
+Geobox is hosted on **Cloudflare Workers** and can also run on a laptop for local
+network play. Both share the same game code; only the server adapter differs.
 
 | Where | Server code | Game state |
 | --- | --- | --- |
 | Cloudflare | `src/worker/` (one Durable Object per lobby) | Saved after every change; survives restarts and deploys |
-| Render / laptop | `src/server/` (Express + `ws`) | In memory; lost on restart |
+| Laptop | `src/server/` (Express + `ws` + Vite) | In memory; lost on restart |
 
 `/` is the home page, `/host/<CODE>` the lobby's TV screen and `/join/<CODE>` the
 phone screen.
@@ -34,7 +33,7 @@ works against a deployed URL; each run creates two lobbies.
    repository. Use these settings:
    - Project name: `geobox` (must match `name` in `wrangler.jsonc`)
    - Production branch: `cloudflare` (change to `main` after merging)
-   - Build command: `npm run typecheck && npm test -- src/server src/room && npm run build:cloudflare`
+   - Build command: `npm run typecheck && npm test -- src/server src/room && npm run build`
    - Deploy command: `npx wrangler deploy`
    - Turn off builds for non-production branches.
 3. The first deploy creates the Durable Object classes and serves the game at
@@ -50,16 +49,17 @@ Deploying disconnects everyone for a moment. Screens and phones reconnect on the
 own and the game continues. If the new version removed content that the running
 round uses, players return to the lobby instead. Prefer deploying between games.
 
-### Custom domain (geobox.gg)
+### Custom domain (geobox.earth)
 
-1. Register `geobox.gg` at a registrar that sells `.gg` domains (for example
-   Porkbun, roughly USD 50 per year).
+1. Register `geobox.earth`, for example at https://porkbun.com (about USD 6 the
+   first year and USD 16 per year after that, checked December 2026). Cloudflare
+   Registrar does not sell `.earth`.
 2. In Cloudflare, **Add a domain**, choose the Free plan, and set the two
    nameservers Cloudflare shows at the registrar. Wait until the zone is active.
 3. Add this to `wrangler.jsonc` and push:
 
    ```jsonc
-   "routes": [{ "pattern": "geobox.gg", "custom_domain": true }],
+   "routes": [{ "pattern": "geobox.earth", "custom_domain": true }],
    "workers_dev": true,
    ```
 
@@ -87,31 +87,11 @@ stores less than 30 KB and is deleted two hours after the last screen or phone
 leaves. If a limit is exceeded, requests fail until the next day. The Workers Paid
 plan (USD 5/month) raises the limits; nothing is charged on the Free plan.
 
-## Render (fallback)
+## Local network play
 
-`render.yaml` still builds and runs the Node server. Deploys are manual.
-
-### First deployment
-
-1. Publish this project to a private GitHub repository. Include `src/content`,
-   `data/images`, the lockfile and `render.yaml`. Do not publish secrets, `.env`,
-   `node_modules`, `dist` or `data/raw`. Check source attribution and image
-   redistribution rights before publishing content.
-2. Sign in to https://dashboard.render.com and connect that repository through
-   **New > Blueprint**. Review the configuration before creating the service:
-   one Node web service, Free compute, Frankfurt, no database or disk.
-3. Render's `RENDER_EXTERNAL_URL` supplies the public HTTPS origin automatically.
-   For a custom domain, set `GEOBOX_PUBLIC_URL` to that exact HTTPS origin, without
-   paths or query parameters. Host and phones must use the same origin. No
-   passwords or other secrets are needed.
-4. Wait for the initial deploy. Open `https://<service>.onrender.com` on the
-   laptop and click **Host a lobby**. Phones scan the QR code on the lobby screen
-   and join directly. The lobby code is also shown, for typing at `/join`.
-5. Join two players, check avatars and maps, start a round and test reconnecting
-   a phone. Repeat joining over mobile data to verify access outside your Wi-Fi.
-
-Local development remains `npm run dev`; open `http://127.0.0.1:3000`, host a
-lobby, and phones join through the LAN QR code.
+Run `npm run dev`, open `http://127.0.0.1:3000` and click **Host a lobby**.
+Phones on the same Wi-Fi scan the QR code. Locally the first player to join also
+gets host controls on their phone, and debug topic previews are available.
 
 ## Game language
 
@@ -203,59 +183,29 @@ server keeps only a hash of it. Anyone with the code or QR link can join as a
 player, and the host can remove players in the lobby. The host can also delegate
 controls to a phone.
 
-Lobby creation must come from the site's own origin and is limited to 20 per
-network per 15 minutes, with at most 100 lobbies open. WebSocket connections are
-also origin-checked, messages are limited to 16 KB and 120 per second, and each
-lobby accepts at most 100 connections. A lobby is removed after two hours with no
-connected screens or phones. Debug topic previews are local-only.
+Lobby creation must come from the site's own origin, with at most 100 lobbies
+open; on Cloudflare it is also limited to 20 per network per 15 minutes.
+WebSocket connections are also origin-checked, messages are limited to 16 KB and
+120 per second, and each lobby accepts at most 100 connections. A lobby is
+removed after two hours with no connected screens or phones. Debug topic previews
+are local-only.
 
 A phone that loses its network without closing the connection is shown as away
 after about 90 seconds (on Cloudflare, up to three minutes if nothing else is
 happening).
 
-## Optional uptime monitoring (Render only)
-
-Cloudflare has no cold starts and needs no monitoring. For Render, create an HTTP
-monitor in https://uptimerobot.com pointing to
-`https://<service>.onrender.com/health`, using the free five-minute interval.
-Use HTTP monitoring, not ICMP ping or a process pinging itself.
-
-Render sleeps after 15 minutes without inbound traffic, so 20-minute checks
-are too far apart. Five-minute checks should avoid idle sleep under the
-documented behavior, but are not an uptime guarantee or a verified provider
-endorsement of artificial keep-alive traffic. Alternatively, open the host
-page a couple of minutes before playing and let it sleep between game nights.
-
-One always-running service uses 720-744 hours in a 30-31 day month. Render's
-750 free instance-hours are shared across the workspace. Monitor bandwidth and
-build quotas too; pings do not protect against quota suspension.
-
-## Restarts and updates (Render)
-
-Games, scores, timers and player reconnect secrets are held in memory. Sleep,
-redeployment or maintenance restarts lose the game, and players must join a new
-one. Phones show a notice when their previous identity is no longer valid.
-
-Automatic deploys are disabled. Deploy manually between games. Keep one service
-instance: multiple instances would have separate games without shared storage.
-Free compute is for hobby/testing use, not guaranteed production availability.
-
 ## Verification
 
-Run `npm run typecheck`, `npm test` and `npm run build:cloudflare` before
-deploying. Four gameplay tests already fail on `main`: three refer to
-unregistered modes (`hotCold`, `matching`) and one checks board mode
-distribution. `render.yaml` runs the typecheck and hosted-access tests and builds
-with Node 24.22.1.
+Run `npm run typecheck`, `npm test` and `npm run build` before deploying. Four
+gameplay tests already fail on `main`: three refer to unregistered modes
+(`hotCold`, `matching`) and one checks board mode distribution. Node 24.22.1
+(`.node-version`) is the tested version.
 
 Useful checks: `/health` returns JSON; `/host` and `/join` load; unauthorized
 `/api/lobbies/<CODE>/join-info` requests and cross-origin WebSockets are
-rejected; `/api/shutdown` is disabled in production; flags, world/USA maps,
-images and music previews load. `npm run smoke -- <url>` covers most of these.
+rejected; flags, world/USA maps, images and music previews load.
+`npm run smoke -- <url>` covers most of these.
 
 References: https://developers.cloudflare.com/durable-objects/platform/pricing/,
 https://developers.cloudflare.com/workers/static-assets/,
-https://developers.cloudflare.com/workers/ci-cd/builds/,
-https://render.com/docs/free, https://render.com/docs/websocket,
-https://render.com/docs/blueprint-spec, https://render.com/docs/node-version,
-https://uptimerobot.com/pricing/.
+https://developers.cloudflare.com/workers/ci-cd/builds/.
