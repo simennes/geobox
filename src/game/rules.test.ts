@@ -110,14 +110,14 @@ describe('board', () => {
 describe('round introduction', () => {
   it('waits indefinitely for the host without consuming the round timer or 2x window', () => {
     const state = createStartedGame();
-    Object.assign(state.board[0], { modeId: 'higherLower', topicId: MODE_BY_ID.get('higherLower')!.topics[0].id });
+    Object.assign(state.board[0], { modeId: 'ranking', topicId: MODE_BY_ID.get('ranking')!.topics[0].id });
     pickTile(state, null, state.board[0].id, createSeededRng(1), 1_000);
     const intro = toPublicState(state, 1_000);
     expect(intro.phase).toBe('intro');
-    expect(intro.intro).toMatchObject({ number: 1, modeId: 'higherLower' });
+    expect(intro.intro).toMatchObject({ number: 1, modeId: 'ranking' });
     expect(intro.round).toBeNull();
     expect(findRoundDeadline(state)).toBeNull();
-    expect(() => act(state, 'p1', { type: 'higher', higher: true }, 2_000)).toThrow('No round is running');
+    expect(() => act(state, 'p1', { type: 'place', slot: 0 }, 2_000)).toThrow('No round is running');
     expect(() => useDouble(state, 'p1', 2_000)).toThrow('No round is running');
     for (const now of [13_000, 61_000, 3_601_000]) {
       expect(handleDeadline(state, now)).toBe(false);
@@ -137,17 +137,17 @@ describe('round introduction', () => {
   it.each(['tile', 'debug'])('starts a %s selection immediately when tutorials are disabled', (selection) => {
     const state = createStartedGame();
     updateSettings(state, { showTutorials: false, debug: true });
-    const topicId = MODE_BY_ID.get('higherLower')!.topics[0].id;
-    Object.assign(state.board[0], { modeId: 'higherLower', topicId });
+    const topicId = MODE_BY_ID.get('ranking')!.topics[0].id;
+    Object.assign(state.board[0], { modeId: 'ranking', topicId });
     if (selection === 'tile') pickTile(state, null, state.board[0].id, createSeededRng(1), 1_000);
-    else playTopic(state, 'higherLower', topicId, createSeededRng(1), 1_000);
+    else playTopic(state, 'ranking', topicId, createSeededRng(1), 1_000);
     const started = toPublicState(state, 1_000);
     expect(started.phase).toBe('round');
     expect(started.intro).toBeNull();
     expect(started.round?.doubleOpenUntil).toBe(11_000);
     expect(findRoundDeadline(state)).toBe(1_000 + started.round!.turnSeconds * 1_000);
     expect(state.roundCount).toBe(1);
-    expect(state.usedTopicKeys).toContain(`higherLower/${topicId}`);
+    expect(state.usedTopicKeys).toContain(`ranking/${topicId}`);
 
     endRound(state);
     continueGame(state, createSeededRng(2));
@@ -182,14 +182,14 @@ describe('round introduction', () => {
   it('includes a player who reconnects during the intro and cancels the intro when returning to the lobby', () => {
     const state = createStartedGame();
     state.players[2].connected = false;
-    Object.assign(state.board[0], { modeId: 'higherLower', topicId: MODE_BY_ID.get('higherLower')!.topics[0].id });
+    Object.assign(state.board[0], { modeId: 'ranking', topicId: MODE_BY_ID.get('ranking')!.topics[0].id });
     pickTile(state, null, state.board[0].id, createSeededRng(1), 0);
     state.players[2].connected = true;
     addPlayerToRound(state, 'p3');
     addPlayerToRound(state, 'p3');
     skipIntro(state, 1_000);
     const view = toPublicState(state, 1_000).round!.view;
-    if (view.kind !== 'partyHigherLower') throw new Error('Expected higher/lower round');
+    if (view.kind !== 'partyRanking') throw new Error('Expected ranking round');
     expect(view.order).toHaveLength(3);
     expect(view.order).toContain('p3');
 
@@ -343,7 +343,7 @@ describe('round flow', () => {
 
   it('eliminates the active player on timeout', () => {
     const state = createStartedGame();
-    const tile = state.board.find((t) => ['nameIt', 'ranking', 'timeline', 'higherLower', 'grid', 'neighbourChain', 'listRace', 'letterChallenge', 'pickUntilWrong'].includes(t.modeId));
+    const tile = state.board.find((t) => ['nameIt', 'ranking', 'timeline', 'grid', 'listRace', 'letterChallenge', 'pickUntilWrong'].includes(t.modeId));
     if (!tile) return;
     pickTile(state, null, tile.id, Math.random, 0);
     skipIntro(state, 0);

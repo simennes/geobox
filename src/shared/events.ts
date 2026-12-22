@@ -4,17 +4,17 @@ export type AckResponse<T extends object = object> = ({ ok: true } & T) | { ok: 
 export type Ack<T extends object = object> = (response: AckResponse<T>) => void;
 
 export type PlayerAction =
-  | { type: 'place'; slot: number }
+  /** A draft placement is only counted if the time runs out before the player locks in. */
+  | { type: 'place'; slot: number; draft?: boolean }
   | { type: 'answer'; text: string; cell?: number }
   | { type: 'pick'; index: number }
-  | { type: 'higher'; higher: boolean }
   | { type: 'choose'; index: number }
   /** pairs[i] is the right-hand index paired with left item i. */
   | { type: 'match'; pairs: number[] }
   /** Negative years are BC. */
   | { type: 'pinYear'; lat: number; lng: number; year: number }
   | { type: 'guess'; value: number }
-  | { type: 'pin'; lat: number; lng: number }
+  | { type: 'pin'; lat: number; lng: number; draft?: boolean }
   | { type: 'tapRegion'; id: string }
   | { type: 'bid'; amount: number }
   | { type: 'pass' }

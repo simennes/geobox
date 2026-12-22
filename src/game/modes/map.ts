@@ -23,7 +23,7 @@ import { COUNTRY_SET_BY_ID } from '../content/sets';
 import type { Mode } from '../mode';
 import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 import { RuleError, sample, shuffle, type Rng } from '../util';
-import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
+import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, lockSimultaneousDrafts, recordSimultaneousAnswer, recordSimultaneousDraft, type SimultaneousRound } from './simultaneous';
 
 const MAP_TURN_FACTOR = 1.5;
 const US_STATE_NAMES = US_STATES.map((s) => s.name);
@@ -367,9 +367,13 @@ export const mapPinMode: Mode<PinRound> = {
   },
   act(round, playerId, action, now) {
     if (action.type !== 'pin') throw new RuleError('Drop a pin');
-    recordSimultaneousAnswer(round, playerId, [action.lat, action.lng], now, scorePinQuestion);
+    if (action.draft) recordSimultaneousDraft(round, playerId, [action.lat, action.lng], now);
+    else recordSimultaneousAnswer(round, playerId, [action.lat, action.lng], now, scorePinQuestion);
   },
-  timeout: (round, now) => advanceSimultaneousRound(round, now, scorePinQuestion),
+  timeout(round, now) {
+    lockSimultaneousDrafts(round);
+    advanceSimultaneousRound(round, now, scorePinQuestion);
+  },
   advance: advanceAfterReveal,
   deadline: (round) => round.deadline,
   isFinished: (round) => round.stage === 'done',

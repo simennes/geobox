@@ -113,7 +113,8 @@ describe('Norwegian game screens', () => {
     }
   });
 
-  it('shows Norwegian survey instructions, results and unlisted answers for 11 players', () => {
+  // Skipped while Pointless is switched off (see game/modes/index.ts).
+  it.skip('shows Norwegian survey instructions, results and unlisted answers for 11 players', () => {
     vi.stubGlobal('document', { documentElement: { lang: 'en' } });
     try {
       setUiLanguage('nb');

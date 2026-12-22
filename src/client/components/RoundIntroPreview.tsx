@@ -1,5 +1,5 @@
 import { geoGraticule10, geoPath } from 'd3-geo';
-import { ArrowDown, ArrowRight, ArrowUp, Check, MapPin } from 'lucide-react';
+import { ArrowDown, Check, MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ModeId } from '../../shared/types';
 import { translateUiText } from '../i18n';
@@ -118,24 +118,6 @@ export function RoundIntroPreview({ modeId }: { modeId: ModeId }) {
         </>
       );
       break;
-    case 'higherLower':
-      preview = (
-        <>
-          <div className="grid grid-cols-2 gap-3 text-center">
-            {[['Item A', '10'], ['Item B', '?']].map(([label, value]) => (
-              <div key={label} className="panel rounded-2xl p-5">
-                <p className="text-sm font-bold text-white/60">{translateUiText(label)}</p>
-                <p className="mt-3 text-4xl font-extrabold" style={{ color: accent }}>{value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 font-bold">
-            <div className="flex items-center justify-center gap-2 rounded-xl bg-teal/20 p-3 text-teal"><ArrowUp size={20} />{translateUiText('Higher')}</div>
-            <div className="flex items-center justify-center gap-2 rounded-xl bg-coral/20 p-3 text-coral"><ArrowDown size={20} />{translateUiText('Lower')}</div>
-          </div>
-        </>
-      );
-      break;
     case 'pointless':
       preview = (
         <div className="space-y-4">
@@ -183,16 +165,12 @@ export function RoundIntroPreview({ modeId }: { modeId: ModeId }) {
       break;
     case 'listRace':
     case 'letterChallenge':
-    case 'neighbourChain':
       preview = (
         <>
           {modeId === 'letterChallenge' && <p className="mb-4 text-center text-4xl font-extrabold" style={{ color: accent }}>N</p>}
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {['Norway', modeId === 'letterChallenge' ? 'Nepal' : 'Sweden'].map((country, index) => (
-              <div key={country} className="contents">
-                {index > 0 && modeId === 'neighbourChain' && <ArrowRight size={20} className="text-white/50" />}
-                <span className="rounded-full bg-teal/15 px-4 py-2 font-bold text-teal">{translateUiText(country)}</span>
-              </div>
+            {['Norway', modeId === 'letterChallenge' ? 'Nepal' : 'Sweden'].map((country) => (
+              <span key={country} className="rounded-full bg-teal/15 px-4 py-2 font-bold text-teal">{translateUiText(country)}</span>
             ))}
           </div>
           <AnswerField />

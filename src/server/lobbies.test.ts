@@ -263,44 +263,44 @@ describe('lobbies', () => {
       if (!joined.ok) throw new Error(joined.error);
       players.push({ client, id: joined.playerId });
     }
-    const disabledModes = MODES.map((mode) => mode.id).filter((id) => id !== 'higherLower');
+    const disabledModes = MODES.map((mode) => mode.id).filter((id) => id !== 'ranking');
     expect((await host.emitWithAck('host:updateSettings', { language: 'nb', partyMode: true, disabledModes })).ok).toBe(true);
     vi.spyOn(Math, 'random').mockImplementation(createSeededRng(1));
     const boardPromise = receiveState(host, (state) => state.phase === 'board');
     expect((await host.emitWithAck('host:startGame')).ok).toBe(true);
     const board = await boardPromise;
-    const tile = board.board.find((entry) => entry.modeId === 'higherLower');
-    if (!tile) throw new Error('Expected a higher/lower tile');
+    const tile = board.board.find((entry) => entry.modeId === 'ranking');
+    if (!tile) throw new Error('Expected a ranking tile');
     const introPromise = receiveState(host, (state) => state.phase === 'intro');
-    const roundPromise = receiveState(host, (state) => state.round?.view.kind === 'partyHigherLower');
+    const roundPromise = receiveState(host, (state) => state.round?.view.kind === 'partyRanking');
     host.emit('host:pickTile', tile.id);
     await introPromise;
     expect(await host.emitWithAck('host:skipIntro')).toEqual({ ok: true });
     const round = await roundPromise;
-    if (round.round?.view.kind !== 'partyHigherLower') throw new Error('Expected party comparison');
+    if (round.round?.view.kind !== 'partyRanking') throw new Error('Expected party line');
     expect(round.round.view.order).toHaveLength(11);
 
-    const pendingPromise = receiveState(host, (state) => state.round?.view.kind === 'partyHigherLower' && state.round.view.answered.length === 1);
-    expect((await players[0].client.emitWithAck('player:act', { type: 'higher', higher: true })).ok).toBe(true);
+    const pendingPromise = receiveState(host, (state) => state.round?.view.kind === 'partyRanking' && state.round.view.answered.length === 1);
+    expect((await players[0].client.emitWithAck('player:act', { type: 'place', slot: 0 })).ok).toBe(true);
     const pending = await pendingPromise;
-    if (pending.round?.view.kind !== 'partyHigherLower') throw new Error('Expected party comparison');
+    if (pending.round?.view.kind !== 'partyRanking') throw new Error('Expected party line');
     expect(pending.round.view.reveal).toBeNull();
-    expect(pending.round.view.next?.display).toBeUndefined();
-    const revealPromise = receiveState(host, (state) => state.round?.view.kind === 'partyHigherLower' && state.round.view.reveal !== null);
-    const responses = await Promise.all(players.slice(1).map(({ client }, index) => client.emitWithAck('player:act', { type: 'higher', higher: index < 5 })));
+    expect(pending.round.view.line).toHaveLength(1);
+    const revealPromise = receiveState(host, (state) => state.round?.view.kind === 'partyRanking' && state.round.view.reveal !== null);
+    const responses = await Promise.all(players.slice(1).map(({ client }, index) => client.emitWithAck('player:act', { type: 'place', slot: index < 5 ? 0 : 1 })));
     expect(responses.every((response) => response.ok)).toBe(true);
     const revealed = await revealPromise;
     const view = revealed.round?.view;
-    if (view?.kind !== 'partyHigherLower' || !view.reveal) throw new Error('Expected party comparison reveal');
+    if (view?.kind !== 'partyRanking' || !view.reveal) throw new Error('Expected party line reveal');
     expect(Object.keys(view.reveal.answers)).toHaveLength(11);
     for (const { id } of players) expect(view.scores[id]).toBe(view.reveal.answers[id].correct ? 1 : 0);
 
-    const nextPromise = receiveState(host, (state) => state.round?.view.kind === 'partyHigherLower' && state.round.view.index === 1);
+    const nextPromise = receiveState(host, (state) => state.round?.view.kind === 'partyRanking' && state.round.view.index === 1);
     host.emit('host:next');
     await nextPromise;
     const eliminated = players.find(({ id }) => !view.reveal!.answers[id].correct);
     if (!eliminated) throw new Error('Expected an eliminated player');
-    expect(await eliminated.client.emitWithAck('player:act', { type: 'higher', higher: true })).toEqual({ ok: false, error: "You're out" });
+    expect(await eliminated.client.emitWithAck('player:act', { type: 'place', slot: 0 })).toEqual({ ok: false, error: "You're out" });
     const resultsPromise = receiveState(host, (state) => state.phase === 'results');
     host.emit('host:endRound');
     const results = await resultsPromise;
@@ -308,7 +308,8 @@ describe('lobbies', () => {
     for (const entry of results.lastResult!.entries) expect(entry.metric).toBe(view.scores[entry.playerId]);
   });
 
-  it('reveals survey answers together for eleven Party Mode players', async () => {
+  // Skipped while Pointless is switched off (see game/modes/index.ts).
+  it.skip('reveals survey answers together for eleven Party Mode players', async () => {
     const host = (await connectPlayer('host')).client;
     expect((await host.emitWithAck('host:hello')).ok).toBe(true);
     const players: { client: GameClient; id: string }[] = [];

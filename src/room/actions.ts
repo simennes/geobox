@@ -9,15 +9,13 @@ export function sanitizeAction(input: unknown): PlayerAction | null {
   const isInteger = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);
   switch (a.type) {
     case 'place':
-      return isInteger(a.slot) ? { type: 'place', slot: a.slot } : null;
+      return isInteger(a.slot) ? { type: 'place', slot: a.slot, ...(a.draft === true && { draft: true }) } : null;
     case 'answer':
       if (typeof a.text !== 'string') return null;
       if (a.cell !== undefined && !isInteger(a.cell)) return null;
       return { type: 'answer', text: a.text.slice(0, MAX_TEXT_LENGTH), cell: a.cell as number | undefined };
     case 'pick':
       return isInteger(a.index) ? { type: 'pick', index: a.index } : null;
-    case 'higher':
-      return typeof a.higher === 'boolean' ? { type: 'higher', higher: a.higher } : null;
     case 'choose':
       return isInteger(a.index) ? { type: 'choose', index: a.index } : null;
     case 'match':
@@ -26,7 +24,7 @@ export function sanitizeAction(input: unknown): PlayerAction | null {
       return typeof a.value === 'number' && Number.isFinite(a.value) ? { type: 'guess', value: a.value } : null;
     case 'pin': {
       const isCoordinate = (v: unknown, limit: number): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= limit;
-      return isCoordinate(a.lat, 90) && isCoordinate(a.lng, 180) ? { type: 'pin', lat: a.lat, lng: a.lng } : null;
+      return isCoordinate(a.lat, 90) && isCoordinate(a.lng, 180) ? { type: 'pin', lat: a.lat, lng: a.lng, ...(a.draft === true && { draft: true }) } : null;
     }
     case 'pinYear': {
       const isCoordinate = (v: unknown, limit: number): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= limit;

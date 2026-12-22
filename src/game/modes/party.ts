@@ -8,6 +8,8 @@ export interface PartyRound<A> {
   order: string[];
   eliminated: string[];
   answers: Record<string, A>;
+  /** Placements not yet locked in; they count if the time runs out. */
+  drafts?: Record<string, A>;
   scores: Record<string, number>;
   deadline: number | null;
   answerMs: number;
@@ -37,14 +39,27 @@ export function addPartyPlayer<A>(round: PartyRound<A>, playerId: string): void 
   round.scores[playerId] = 0;
 }
 
-export function recordPartyAnswer<A>(round: PartyRound<A>, playerId: string, answer: A, now: number, reveal: () => void): void {
+function assertCanAnswer<A>(round: PartyRound<A>, playerId: string, now: number): void {
   if (round.stage !== 'answer') throw new RuleError('Wait for the next question');
   if (!round.order.includes(playerId)) throw new RuleError('You joined after this round started');
   if (round.eliminated.includes(playerId)) throw new RuleError("You're out");
   if (playerId in round.answers) throw new RuleError('You already answered');
   if (round.deadline !== null && now >= round.deadline) throw new RuleError("Time's up");
+}
+
+export function recordPartyAnswer<A>(round: PartyRound<A>, playerId: string, answer: A, now: number, reveal: () => void): void {
+  assertCanAnswer(round, playerId, now);
   round.answers[playerId] = answer;
   if (round.order.every((id) => round.eliminated.includes(id) || id in round.answers)) reveal();
+}
+
+export function recordPartyDraft<A>(round: PartyRound<A>, playerId: string, answer: A, now: number): void {
+  assertCanAnswer(round, playerId, now);
+  (round.drafts ??= {})[playerId] = answer;
+}
+
+export function lockPartyDrafts<A>(round: PartyRound<A>): void {
+  if (round.stage === 'answer') round.answers = { ...round.drafts, ...round.answers };
 }
 
 export function revealPartyAnswers<A>(
@@ -88,6 +103,7 @@ export function advancePartyRound<A>(round: PartyRound<A>, now: number): void {
   round.index++;
   round.stage = 'answer';
   round.answers = {};
+  round.drafts = {};
   round.reveal = null;
   round.deadline = now + round.answerMs;
 }

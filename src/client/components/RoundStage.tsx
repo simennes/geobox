@@ -4,7 +4,6 @@ import type { ReactNode } from 'react';
 import type {
   ClosestView,
   GridView,
-  HigherLowerView,
   MapPinView,
   MapView,
   NameItView,
@@ -12,7 +11,6 @@ import type {
   PartyTop10View,
   PartyPickView,
   PartyMapView,
-  PartyHigherLowerView,
   PartyRankingView,
   PartyStatusView,
   PickView,
@@ -48,7 +46,6 @@ export function RoundStage({ round, ...props }: StageProps & { round: PublicRoun
     case 'ranking':
       return <RankingStage view={view} {...props} />;
     case 'partyRanking':
-    case 'partyHigherLower':
     case 'partyGrid':
     case 'partyTop10':
     case 'partyPick':
@@ -60,8 +57,6 @@ export function RoundStage({ round, ...props }: StageProps & { round: PublicRoun
       return <NameItStage view={view} {...props} />;
     case 'pick':
       return <PickStage view={view} {...props} />;
-    case 'higherLower':
-      return <HigherLowerStage view={view} {...props} />;
     case 'grid':
       return <GridStage view={view} {...props} />;
     case 'quiz':
@@ -436,31 +431,6 @@ function PartyMapBoard({ view, players }: { view: PartyMapView; players: Player[
   );
 }
 
-function HigherLowerStage({ view, ...props }: StageProps & { view: HigherLowerView }) {
-  return (
-    <TurnLayout turn={view.turn} question={view.question} {...props}>
-      <HigherLowerItems view={view} />
-    </TurnLayout>
-  );
-}
-
-function HigherLowerItems({ view }: { view: HigherLowerView | PartyHigherLowerView }) {
-  return (
-    <>
-      <div className="flex items-center gap-8">
-        <ItemCard big {...view.current} />
-        <span className="text-4xl font-extrabold text-white/40">{translateUiText("vs")}</span>
-        {view.next && <ItemCard big label={view.next.label} flagCode={view.next.flagCode} display={view.next.display ?? '?'} />}
-      </div>
-      <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto">
-        {view.history.slice(-8).map((item, i) => (
-          <ItemCard key={`${item.label}-${i}`} {...item} />
-        ))}
-      </div>
-    </>
-  );
-}
-
 function GridStage({ view, ...props }: StageProps & { view: GridView }) {
   return (
     <TurnLayout turn={view.turn} question={`Fill the grid · ${view.turnsEach} ${view.turnsEach === 1 ? 'turn' : 'turns'} each`} {...props}>
@@ -485,7 +455,7 @@ function GridBoard({ view, players }: { view: GridView | PartyGridView; players:
   );
 }
 
-type PartyView = PartyGridView | PartyRankingView | PartyHigherLowerView | PartyTop10View | PartyPickView | PartyMapView;
+type PartyView = PartyGridView | PartyRankingView | PartyTop10View | PartyPickView | PartyMapView;
 
 function PartyStage({ view, ...props }: StageProps & { view: PartyView }) {
   const question = view.kind === 'partyGrid' ? 'Fill the grid together' : view.question;
@@ -493,7 +463,6 @@ function PartyStage({ view, ...props }: StageProps & { view: PartyView }) {
     <StageLayout question={question} top={<PartyStrip view={view} {...props} />}>
       {view.kind === 'partyGrid' && <GridBoard view={view} players={props.players} />}
       {view.kind === 'partyRanking' && <RankingItems view={view} />}
-      {view.kind === 'partyHigherLower' && <HigherLowerItems view={view} />}
       {view.kind === 'partyTop10' && <Top10Board slots={view.slots} players={props.players} />}
       {view.kind === 'partyPick' && <PickOptions options={view.options} players={props.players} />}
       {view.kind === 'partyMap' && <PartyMapBoard view={view} players={props.players} />}

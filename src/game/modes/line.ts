@@ -6,7 +6,7 @@ import { WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LISTS } from '../content/wiki
 import { STAT_LISTS } from '../content/statLists';
 import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
-import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
+import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, lockPartyDrafts, recordPartyAnswer, recordPartyDraft, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 
 const MAX_DECK_SIZE = 40;
 
@@ -95,9 +95,13 @@ function createLineMode(id: ModeId, name: string, description: string, lists: Va
     act(round, playerId, action, now) {
       if (action.type !== 'place') throw new RuleError('Choose a spot on the line');
       if (!Number.isInteger(action.slot) || action.slot < 0 || action.slot > round.line.length) throw new RuleError('Invalid spot');
-      recordPartyAnswer(round.party, playerId, action.slot, now, () => revealLineAnswers(round));
+      if (action.draft) recordPartyDraft(round.party, playerId, action.slot, now);
+      else recordPartyAnswer(round.party, playerId, action.slot, now, () => revealLineAnswers(round));
     },
-    timeout: (round) => revealLineAnswers(round),
+    timeout(round) {
+      lockPartyDrafts(round.party);
+      revealLineAnswers(round);
+    },
     deadline: (round) => round.party.deadline,
     advance(round, now) {
       advancePartyRound(round.party, now);

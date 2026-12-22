@@ -2,11 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { listActingPlayerIds } from './bots';
 import { MODE_BY_ID } from './modes';
 import { gridMode } from './modes/grid';
-import { higherLowerMode } from './modes/higherLower';
 import { top10Mode } from './modes/top10';
 import { rankingMode, timelineMode } from './modes/line';
 import { letterChallengeMode, listRaceMode } from './modes/listRace';
-import { findOnMapMode, minefieldMode } from './modes/map';
+import { findOnMapMode, mapPinMode, minefieldMode } from './modes/map';
 import { pickUntilWrongMode } from './modes/pickUntilWrong';
 import { act, addPlayer, useDouble, advanceRound, createGame, handleDeadline, listTopicCatalog, pickTile, playTopic, rankPlayers, removePlayer, skipIntro, startGame, toPublicState, updateSettings } from './rules';
 import { createSeededRng } from './util';
@@ -24,6 +23,12 @@ function partyGame(count = 11) {
   for (const id of players(count)) addPlayer(state, { id, name: id, avatar: '' });
   updateSettings(state, { partyMode: true });
   return state;
+}
+
+/** The right spot for the first item on a fresh ranking line. */
+function correctSlot(state: ReturnType<typeof createGame>): number {
+  const data = state.round!.data as { line: { value: number }[]; current: { value: number } };
+  return data.line[0].value <= data.current.value ? 1 : 0;
 }
 
 function partyGrid(count = 11) {
@@ -81,7 +86,8 @@ describe('Party Mode eligibility', () => {
     }
   });
 
-  it('runs a full 11-player Norwegian Pointless round with timeouts and host advancement', () => {
+  // Skipped while Pointless is switched off (see modes/index.ts).
+  it.skip('runs a full 11-player Norwegian Pointless round with timeouts and host advancement', () => {
     const state = partyGame();
     updateSettings(state, { language: 'nb', debug: true });
     startGame(state, createSeededRng(1));
@@ -249,45 +255,59 @@ describe('simultaneous party lines and comparisons', () => {
     expect(() => mode.act(round, 'p10', { type: 'place', slot: 0 }, 31_001)).toThrow("You're out");
   });
 
-  it('reveals higher/lower together, advances the shared comparison, and finishes when everyone misses', () => {
-    const round = higherLowerMode.start(higherLowerMode.topics[0].id, context());
-    const next = round.next!;
-    expect(next.value).not.toBe(round.current.value);
-    const higher = next.value > round.current.value;
-    for (const id of players(9)) higherLowerMode.act(round, id, { type: 'higher', higher }, 1);
-    higherLowerMode.act(round, 'p10', { type: 'higher', higher: !higher }, 1);
-    const pending = higherLowerMode.view(round);
-    if (pending.kind !== 'partyHigherLower') throw new Error('Expected party comparison');
-    expect(pending.next?.display).toBeUndefined();
-    higherLowerMode.timeout(round, 30_000);
-    const revealed = higherLowerMode.view(round);
-    if (revealed.kind !== 'partyHigherLower' || !revealed.reveal) throw new Error('Expected comparison reveal');
-    expect(revealed.next?.display).toBe(round.list.format(next.value));
-    expect(revealed.reveal.answers.p10.correct).toBe(false);
-    expect(revealed.reveal.answers.p11.answered).toBe(false);
-    higherLowerMode.advance!(round, 31_000);
-    expect(round.current).toBe(next);
-    expect(round.party.eliminated).toEqual(['p10', 'p11']);
-    higherLowerMode.timeout(round, 61_000);
-    higherLowerMode.advance!(round, 61_001);
-    expect(higherLowerMode.isFinished(round)).toBe(true);
-    expect(higherLowerMode.metrics(round).p1).toBe(1);
+  it('counts an unconfirmed placement only when the time runs out, without revealing it', () => {
+    const round = rankingMode.start(rankingMode.topics[0].id, context(4));
+    const correct = round.line[0].value <= round.current!.value ? 1 : 0;
+    rankingMode.act(round, 'p1', { type: 'place', slot: 1 - correct, draft: true }, 1);
+    rankingMode.act(round, 'p1', { type: 'place', slot: correct, draft: true }, 2);
+    rankingMode.act(round, 'p2', { type: 'place', slot: correct, draft: true }, 3);
+    rankingMode.act(round, 'p2', { type: 'place', slot: 1 - correct }, 4);
+    rankingMode.act(round, 'p4', { type: 'place', slot: correct }, 5);
+    const pending = rankingMode.view(round);
+    if (pending.kind !== 'partyRanking') throw new Error('Expected party line');
+    expect(pending.answered).toEqual(['p2', 'p4']);
+    expect(pending.reveal).toBeNull();
+    rankingMode.timeout(round, 30_000);
+    expect(round.party.reveal?.answers).toEqual({
+      p1: { correct: true, answered: true },
+      p2: { correct: false, answered: true },
+      p3: { correct: false, answered: false },
+      p4: { correct: true, answered: true },
+    });
+    rankingMode.advance!(round, 31_000);
+    rankingMode.timeout(round, 61_000);
+    expect(round.party.reveal?.answers.p1.answered).toBe(false);
+  });
+
+  it('keeps an unconfirmed map pin when the time runs out', () => {
+    const round = mapPinMode.start(mapPinMode.topics[0].id, context(2));
+    mapPinMode.act(round, 'p1', { type: 'pin', lat: 10, lng: 20, draft: true }, 1);
+    expect(mapPinMode.view(round)).toMatchObject({ answered: [], reveal: null });
+    mapPinMode.timeout(round, 30_000);
+    const revealed = mapPinMode.view(round);
+    if (revealed.kind !== 'mapPin' || !revealed.reveal) throw new Error('Expected pin reveal');
+    expect(Object.keys(revealed.reveal.pins)).toEqual(['p1']);
+    expect(revealed.reveal.pins.p1.latlng).toEqual([10, 20]);
+    mapPinMode.advance!(round, 31_000);
+    mapPinMode.timeout(round, 61_000);
+    expect(mapPinMode.view(round)).toMatchObject({ reveal: { pins: {} } });
   });
 
   it('scores an eleven-player round through the public host flow', () => {
     const state = partyGame(11);
     startGame(state, createSeededRng(1));
-    Object.assign(state.board[0], { modeId: 'higherLower', topicId: higherLowerMode.topics[0].id });
+    Object.assign(state.board[0], { modeId: 'ranking', topicId: rankingMode.topics[0].id });
     pickTile(state, null, state.board[0].id, createSeededRng(2), 0);
     skipIntro(state, 0);
-    for (const [index, id] of players(11).entries()) act(state, id, { type: 'higher', higher: index < 10 }, 1);
+    const correct = correctSlot(state);
+    for (const [index, id] of players(11).entries()) act(state, id, { type: 'place', slot: index < 10 ? correct : 1 - correct }, 1);
     const revealed = toPublicState(state, 1).round!.view;
-    if (revealed.kind !== 'partyHigherLower' || !revealed.reveal) throw new Error('Expected party comparison reveal');
+    if (revealed.kind !== 'partyRanking' || !revealed.reveal) throw new Error('Expected party line reveal');
     const expected = rankPlayers(revealed.scores, state.settings.pointsByPlace);
     expect(revealed.answered).toHaveLength(11);
     advanceRound(state, 100);
     const next = toPublicState(state, 100).round!.view;
-    if (next.kind !== 'partyHigherLower') throw new Error('Expected next party comparison');
+    if (next.kind !== 'partyRanking') throw new Error('Expected next item');
     expect(handleDeadline(state, next.deadline!)).toBe(true);
     advanceRound(state, next.deadline! + 1);
     expect(state.phase).toBe('results');
@@ -357,16 +377,17 @@ describe('2x token in Party Mode', () => {
   it('doubles only the round points of a player who used it', () => {
     const state = partyGame(6);
     startGame(state, createSeededRng(1));
-    Object.assign(state.board[0], { modeId: 'higherLower', topicId: higherLowerMode.topics[0].id });
+    Object.assign(state.board[0], { modeId: 'ranking', topicId: rankingMode.topics[0].id });
     pickTile(state, null, state.board[0].id, createSeededRng(2), 0);
     skipIntro(state, 0);
     useDouble(state, 'p1', 5_000);
     expect(toPublicState(state, 5_000).round?.doubledPlayerIds).toEqual(['p1']);
-    for (const id of players(6)) act(state, id, { type: 'higher', higher: true }, 6_000);
+    const slot = correctSlot(state);
+    for (const id of players(6)) act(state, id, { type: 'place', slot }, 6_000);
     advanceRound(state, 7_000);
     while (state.phase === 'round') {
       const view = toPublicState(state, 7_000).round!.view;
-      if (view.kind === 'partyHigherLower' && !view.reveal) handleDeadline(state, view.deadline!);
+      if (view.kind === 'partyRanking' && !view.reveal) handleDeadline(state, view.deadline!);
       else advanceRound(state, 7_000);
     }
     const p1 = state.lastResult!.entries.find((e) => e.playerId === 'p1')!;

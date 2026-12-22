@@ -25,7 +25,7 @@ function startRound() {
     room.receive(player.connection, 'player:join', [{ name, avatar: '' }], () => {});
     return player;
   });
-  const disabledModes = MODES.map((mode) => mode.id).filter((id) => id !== 'higherLower');
+  const disabledModes = MODES.map((mode) => mode.id).filter((id) => id !== 'ranking');
   room.receive(screen.connection, 'host:updateSettings', [{ disabledModes, showTutorials: false }]);
   room.receive(screen.connection, 'host:startGame', [], () => {});
   room.receive(screen.connection, 'host:pickTile', [screen.state().board[0].id]);
@@ -68,7 +68,7 @@ describe('restoring a saved room', () => {
 
   it('returns players to the lobby if a new version no longer has the saved content', () => {
     const { host, screen, players, saved } = startRound();
-    const broken = JSON.parse(JSON.stringify(saved).replaceAll('"$ref":"higherLower', '"$ref":"removed'));
+    const broken = JSON.parse(JSON.stringify(saved).replaceAll('"$ref":"ranking', '"$ref":"removed'));
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const room = new GameRoom(host, { hosted: true }, broken);
     room.receive(players[0].connection, 'player:rejoin', [{ playerId: players[0].connection.playerId, secret: saved.secrets[0][1] }], () => {});

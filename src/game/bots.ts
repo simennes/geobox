@@ -27,9 +27,6 @@ export function chooseRandomAction(view: RoundView, rng: Rng): PlayerAction | nu
       const open = view.options.map((o, i) => (o.state === 'open' ? i : -1)).filter((i) => i >= 0);
       return open.length ? { type: 'pick', index: pick(open) } : null;
     }
-    case 'higherLower':
-    case 'partyHigherLower':
-      return { type: 'higher', higher: rng() < 0.5 };
     case 'grid':
     case 'partyGrid': {
       const empty = view.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
@@ -80,7 +77,7 @@ export function listActingPlayerIds(view: RoundView, playerIds: string[]): strin
 }
 
 function listAllActingPlayerIds(view: RoundView, playerIds: string[]): string[] {
-  if (view.kind === 'partyGrid' || view.kind === 'partyRanking' || view.kind === 'partyHigherLower' || view.kind === 'partyTop10' || view.kind === 'partyPick' || view.kind === 'partyMap') {
+  if (view.kind === 'partyGrid' || view.kind === 'partyRanking' || view.kind === 'partyTop10' || view.kind === 'partyPick' || view.kind === 'partyMap') {
     return view.reveal ? [] : view.order.filter((id) => !view.eliminated.includes(id) && !view.answered.includes(id));
   }
   if (view.kind === 'buzzer') {

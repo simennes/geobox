@@ -21,11 +21,9 @@ export type ModeId =
   | 'timeline'
   | 'nameIt'
   | 'pickUntilWrong'
-  | 'higherLower'
   | 'closestGuess'
   | 'listRace'
   | 'letterChallenge'
-  | 'neighbourChain'
   | 'grid'
   | 'mapPin'
   | 'findOnMap'
@@ -195,15 +193,6 @@ export interface PickView {
   options: PickOptionView[];
 }
 
-export interface HigherLowerView {
-  kind: 'higherLower';
-  turn: TurnView;
-  question: string;
-  current: LineItemView;
-  next: { label: string; flagCode?: string; display?: string } | null;
-  history: LineItemView[];
-}
-
 export interface GridView {
   kind: 'grid';
   turn: TurnView;
@@ -235,10 +224,6 @@ export interface PartyStatusView {
 
 export interface PartyRankingView extends PartyStatusView, Omit<RankingView, 'kind' | 'turn'> {
   kind: 'partyRanking';
-}
-
-export interface PartyHigherLowerView extends PartyStatusView, Omit<HigherLowerView, 'kind' | 'turn'> {
-  kind: 'partyHigherLower';
 }
 
 export interface PartyGridView extends PartyStatusView, Omit<GridView, 'kind' | 'turn' | 'turnsEach'> {
@@ -472,7 +457,7 @@ export interface NameItView {
   reveal: { answer: string; answers: Record<string, { text: string; correct: boolean }> } | null;
 }
 
-export type RoundView = RankingView | PartyRankingView | PartyPickView | PartyMapView | TypedAnswerView | NameItView | PickView | HigherLowerView | PartyHigherLowerView | GridView | PartyGridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | PartyTop10View | MatchingView | WhereWhenView | PointlessView;
+export type RoundView = RankingView | PartyRankingView | PartyPickView | PartyMapView | TypedAnswerView | NameItView | PickView | GridView | PartyGridView | QuizView | ClosestView | MapView | MapPinView | HotColdView | BidView | BuzzerView | BlurView | Top10View | PartyTop10View | MatchingView | WhereWhenView | PointlessView;
 
 export interface PublicRoundIntro {
   number: number;

@@ -12,6 +12,8 @@ export interface SimultaneousRound<Q, A> {
   answerMs: number;
   playerIds: string[];
   answers: Record<string, A>;
+  /** Placements not yet locked in; they count if the time runs out. */
+  drafts?: Record<string, A>;
   scores: Record<string, number>;
   highlights: Highlight[];
 }
@@ -36,6 +38,12 @@ export function addScoredPlayer(round: { playerIds: string[]; scores: Record<str
   round.scores[playerId] = 0;
 }
 
+function assertCanAnswer<Q, A>(round: SimultaneousRound<Q, A>, playerId: string): void {
+  if (round.stage !== 'answer') throw new RuleError('Wait for the next question');
+  if (!round.playerIds.includes(playerId)) throw new RuleError('You joined after this round started');
+  if (playerId in round.answers) throw new RuleError('You already answered');
+}
+
 export function recordSimultaneousAnswer<Q, A>(
   round: SimultaneousRound<Q, A>,
   playerId: string,
@@ -43,11 +51,19 @@ export function recordSimultaneousAnswer<Q, A>(
   now: number,
   scoreQuestion: (round: SimultaneousRound<Q, A>) => void,
 ): void {
-  if (round.stage !== 'answer') throw new RuleError('Wait for the next question');
-  if (!round.playerIds.includes(playerId)) throw new RuleError('You joined after this round started');
-  if (playerId in round.answers) throw new RuleError('You already answered');
+  assertCanAnswer(round, playerId);
   round.answers[playerId] = answer;
   if (round.playerIds.every((id) => id in round.answers)) revealQuestion(round, now, scoreQuestion);
+}
+
+export function recordSimultaneousDraft<Q, A>(round: SimultaneousRound<Q, A>, playerId: string, answer: A, now: number): void {
+  assertCanAnswer(round, playerId);
+  if (round.deadline !== null && now >= round.deadline) throw new RuleError("Time's up");
+  (round.drafts ??= {})[playerId] = answer;
+}
+
+export function lockSimultaneousDrafts<Q, A>(round: SimultaneousRound<Q, A>): void {
+  if (round.stage === 'answer') round.answers = { ...round.drafts, ...round.answers };
 }
 
 function revealQuestion<Q, A>(round: SimultaneousRound<Q, A>, now: number, scoreQuestion: (round: SimultaneousRound<Q, A>) => void): void {
@@ -71,6 +87,7 @@ export function advanceSimultaneousRound<Q, A>(round: SimultaneousRound<Q, A>, n
   }
   round.index++;
   round.answers = {};
+  round.drafts = {};
   round.stage = 'answer';
   round.deadline = now + round.answerMs;
 }

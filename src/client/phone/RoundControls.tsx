@@ -1,18 +1,16 @@
 import { translateUiText } from '../i18n';
-import { Delete } from 'lucide-react';
-import { motion } from 'motion/react';
+import { Delete, GripVertical } from 'lucide-react';
+import { motion, Reorder } from 'motion/react';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { MapViewport } from '../../shared/events';
 import { suggestAnswers } from '../../shared/answers';
 import type {
   ClosestView,
   GridView,
-  HigherLowerView,
   MapPinView,
   MapView,
   NameItView,
   PartyGridView,
-  PartyHigherLowerView,
   PartyRankingView,
   PartyStatusView,
   PickView,
@@ -60,12 +58,6 @@ export function RoundControls(props: ControlProps) {
       break;
     case 'partyPick':
       body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><PickControls view={view} /></PartyGate>;
-      break;
-    case 'higherLower':
-      body = <TurnGate turn={view.turn} {...props}><HigherLowerControls view={view} /></TurnGate>;
-      break;
-    case 'partyHigherLower':
-      body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><HigherLowerControls view={view} /></PartyGate>;
       break;
     case 'grid':
       body = <TurnGate turn={view.turn} {...props}><GridControls view={view} /></TurnGate>;
@@ -272,37 +264,58 @@ export function ErrorText({ error }: { error: string | null }) {
   return error ? <p className="text-center text-sm text-coral">{translateUiText(error)}</p> : null;
 }
 
+/** Stands in for the item being placed in the draggable list; no list item has an empty label. */
+const PLACING = '';
+
 function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
   const { busy, error, submit } = useSubmit();
-  const place = (slot: number) => submit({ type: 'place', slot });
-  const gap = (slot: number) => (
-    <motion.button whileTap={{ scale: 0.95 }} disabled={busy} onClick={() => place(slot)} className="rounded-xl border-2 border-dashed border-teal/50 py-2 text-sm font-bold text-teal">{translateUiText("Place here")}</motion.button>
-  );
+  // Slots count from the low end of the line, so the new item starts at the top.
+  const [slot, setSlot] = useState(view.line.length);
+  // An untouched card is no answer unless the player locks it in.
+  const [moved, setMoved] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+  // Keeps the sticky button from covering the card on short screens.
+  useEffect(() => {
+    card.current?.scrollIntoView({ block: 'center' });
+  }, []);
+  useEffect(() => {
+    if (moved) void sendAction({ type: 'place', slot, draft: true });
+  }, [slot, moved]);
+  // Highest at the top.
+  const items = [...view.line].reverse();
+  const order = items.map((item) => item.label);
+  order.splice(view.line.length - slot, 0, PLACING);
   return (
     <div className="flex flex-col gap-2">
-      {view.current && (
-        <div className="panel flex items-center justify-center gap-3 rounded-2xl p-4 text-xl font-extrabold">
-          {view.current.flagCode && <Flag code={view.current.flagCode} className="h-8" />}
-          {view.current.label}
-        </div>
-      )}
       <p className="text-center text-sm text-white/60">{view.question}</p>
+      <p className="text-center text-sm font-bold text-teal">{translateUiText("Drag the card to where it belongs")}</p>
       <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.highLabel}</div>
-      {gap(view.line.length)}
-      {view.line
-        .map((item, i) => (
-          <div key={item.label} className="flex flex-col gap-2">
-            <div className="flex items-center gap-3 rounded-xl bg-white/5 px-4 py-2">
+      <Reorder.Group as="div" axis="y" values={order} onReorder={(next: string[]) => setSlot(view.line.length - next.indexOf(PLACING))} className="flex flex-col gap-2">
+        {order.map((label) => {
+          if (label === PLACING) {
+            return (
+              <Reorder.Item as="div" ref={card} key={label} value={label} drag={busy ? false : 'y'} onDragStart={() => setMoved(true)} whileDrag={{ scale: 1.04 }} className="relative flex cursor-grab touch-none select-none items-center gap-3 rounded-2xl border-2 border-teal bg-ink px-4 py-4 text-xl font-extrabold shadow-lg [-webkit-touch-callout:none]">
+                <GripVertical className="shrink-0 text-teal" aria-hidden="true" />
+                {view.current?.flagCode && <Flag code={view.current.flagCode} className="h-8" />}
+                <span className="flex-1">{view.current?.label}</span>
+              </Reorder.Item>
+            );
+          }
+          const item = items.find((other) => other.label === label)!;
+          return (
+            <Reorder.Item as="div" key={label} value={label} drag={false} className="relative flex select-none items-center gap-3 rounded-xl bg-white/5 px-4 py-2">
               {item.flagCode && <Flag code={item.flagCode} className="h-5" />}
               <span className="flex-1 font-bold">{item.label}</span>
               <span className="font-bold tabular-nums text-amber">{item.display}</span>
-            </div>
-            {gap(i)}
-          </div>
-        ))
-        .reverse()}
+            </Reorder.Item>
+          );
+        })}
+      </Reorder.Group>
       <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.lowLabel}</div>
       <ErrorText error={error} />
+      <div className="sticky bottom-2 flex flex-col">
+        <Button disabled={busy} onClick={() => submit({ type: 'place', slot })}>{translateUiText("Lock in")}</Button>
+      </div>
     </div>
   );
 }
@@ -399,33 +412,6 @@ function PickControls({ view }: { view: Omit<PickView, 'kind' | 'turn'> }) {
             <span className="leading-tight">{o.label}</span>
           </motion.button>
         ))}
-      </div>
-      <ErrorText error={error} />
-    </div>
-  );
-}
-
-function HigherLowerControls({ view }: { view: HigherLowerView | PartyHigherLowerView }) {
-  const { busy, error, submit } = useSubmit();
-  return (
-    <div className="flex flex-col gap-3">
-      <p className="text-center text-white/70">{view.question}</p>
-      <div className="panel flex items-center justify-between gap-3 rounded-2xl p-4">
-        <span className="flex items-center gap-2 font-bold">
-          {view.current.flagCode && <Flag code={view.current.flagCode} className="h-5" />}
-          {view.current.label}
-        </span>
-        <span className="font-extrabold text-amber">{view.current.display}</span>
-      </div>
-      {view.next && (
-        <div className="flex items-center justify-center gap-2 text-2xl font-extrabold">
-          {view.next.flagCode && <Flag code={view.next.flagCode} className="h-8" />}
-          {view.next.label}
-        </div>
-      )}
-      <div className="grid grid-cols-2 gap-3">
-        <Button disabled={busy} onClick={() => submit({ type: 'higher', higher: true })} className="py-6 text-2xl">{translateUiText("Higher")}</Button>
-        <Button disabled={busy} color="#fbbf24" onClick={() => submit({ type: 'higher', higher: false })} className="py-6 text-2xl">{translateUiText("Lower")}</Button>
       </div>
       <ErrorText error={error} />
     </div>
@@ -727,7 +713,11 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
         target={reveal?.target ?? null}
         targetRadiusKm={reveal?.radiusKm}
         interactive
-        onTapPoint={(latlng) => !answered && !reveal && setPin(latlng)}
+        onTapPoint={(latlng) => {
+          if (answered || reveal) return;
+          setPin(latlng);
+          void sendAction({ type: 'pin', lat: latlng[0], lng: latlng[1], draft: true });
+        }}
         className="h-[55vh] w-full rounded-2xl bg-white/5"
       />
       {reveal ? (

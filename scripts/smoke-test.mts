@@ -191,7 +191,7 @@ async function main(): Promise<void> {
   await host.until((s) => s.players.find((p) => p.id === first.id)?.connected === true);
 
   // Leave the lobby idle mid-round so Cloudflare can hibernate it, then continue.
-  await host.socket.emitWithAck('host:updateSettings', { partyMode: true, disabledModes: MODES.map((m) => m.id).filter((id) => id !== 'higherLower'), turnSeconds: 120, showTutorials: false });
+  await host.socket.emitWithAck('host:updateSettings', { partyMode: true, disabledModes: MODES.map((m) => m.id).filter((id) => id !== 'ranking'), turnSeconds: 120, showTutorials: false });
   await host.socket.emitWithAck('host:startGame');
   const board = await host.until((s) => s.phase === 'board');
   host.socket.emit('host:pickTile', board.board[0].id);
@@ -199,10 +199,10 @@ async function main(): Promise<void> {
   console.log(`     idle for ${IDLE_MS / 1000}s…`);
   await sleep(IDLE_MS);
   const view = before.round!.view;
-  if (view.kind !== 'partyHigherLower') throw new Error('Expected a higher/lower round');
-  const acted = await players[0].socket.emitWithAck('player:act', { type: 'higher', higher: true });
-  const after = await host.until((s) => s.round?.view.kind === 'partyHigherLower' && s.round.view.answered.length === 1);
-  check(acted.ok && after.round?.view.kind === 'partyHigherLower' && after.round.view.current.label === view.current.label && after.players.length === 8, 'game intact after an idle pause');
+  if (view.kind !== 'partyRanking') throw new Error('Expected a ranking round');
+  const acted = await players[0].socket.emitWithAck('player:act', { type: 'place', slot: 0 });
+  const after = await host.until((s) => s.round?.view.kind === 'partyRanking' && s.round.view.answered.length === 1);
+  check(acted.ok && after.round?.view.kind === 'partyRanking' && after.round.view.current?.label === view.current?.label && after.players.length === 8, 'game intact after an idle pause');
   host.socket.emit('host:backToLobby');
   await host.until((s) => s.phase === 'lobby');
 
@@ -211,9 +211,12 @@ async function main(): Promise<void> {
   await host.socket.emitWithAck('host:startGame');
   const timed = await host.until((s) => s.phase === 'board');
   host.socket.emit('host:pickTile', timed.board[0].id);
-  await host.until((s) => s.phase === 'round');
-  const revealed = await host.until((s) => s.phase !== 'round' || (s.round?.view.kind === 'partyHigherLower' && s.round.view.reveal !== null), 15_000).then(() => true, () => false);
-  check(revealed, 'round timer fires on the server');
+  const playing = await host.until((s) => s.phase === 'round');
+  const draft = await players[0].socket.emitWithAck('player:act', { type: 'place', slot: 0, draft: true });
+  check(draft.ok && playing.round!.view.kind === 'partyRanking', 'an unconfirmed placement is accepted');
+  const revealed = await host.until((s) => s.phase !== 'round' || (s.round?.view.kind === 'partyRanking' && s.round.view.reveal !== null), 15_000);
+  const results = revealed.round?.view.kind === 'partyRanking' ? revealed.round.view.reveal?.answers : undefined;
+  check(results?.[players[0].id]?.answered === true && results[players[1].id]?.answered === false, 'round timer fires on the server and locks in the unconfirmed placement');
 }
 
 try {

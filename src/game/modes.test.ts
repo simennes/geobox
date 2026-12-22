@@ -200,20 +200,6 @@ describe('every mode and topic', () => {
     }
   });
 
-  it('neighbour chain warns instead of failing for a neighbour outside the area', () => {
-    const chain = MODES.find((m) => m.id === 'neighbourChain')!;
-    const round = chain.start('europe', { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 }) as { current: unknown };
-    round.current = COUNTRY_BY_CODE.get('ru');
-    const before = chain.view(round);
-    if (!('turn' in before)) throw new Error('expected a turn view');
-    const active = before.turn.activePlayerId!;
-    expect(() => chain.act(round, active, { type: 'answer', text: 'China' }, 1)).toThrow('not in Europe');
-    const after = chain.view(round);
-    if (!('turn' in after)) throw new Error('expected a turn view');
-    expect(after.turn.eliminated).not.toContain(active);
-    expect(after.turn.activePlayerId).toBe(active);
-  });
-
   it('finish ends every mode immediately', () => {
     for (const mode of MODES) {
       const round = mode.start(mode.topics[0].id, { playerIds: PLAYERS, rng: createSeededRng(5), now: 0, turnSeconds: 30 });

@@ -124,7 +124,7 @@ not while the introduction is displayed.
 ## Party Mode
 
 With at least six joined players, enable Party Mode in the host's lobby settings.
-Grid, Ranking, Timeline, Higher or Lower and Top 10 then use simultaneous turns:
+Grid, Ranking, Timeline and Top 10 then use simultaneous turns:
 correct players continue and missed or wrong answers eliminate them. Grid answers
 are revealed together; the most common correct answer fills each square, with
 random ties. A country may fill multiple squares in Party Mode. In Top 10 every
@@ -139,9 +139,18 @@ topics, such as starting-letter challenges, can differ between English and
 Norwegian, so the eligible topics can differ too. Restricting categories can
 also leave fewer tiles than the configured board size.
 
+## Placing items and pins
+
+Ranking and Timeline players drag the new item into place and press Lock in. In
+those rounds and in Map pin, an item or pin that is not locked in counts where it
+is when the time runs out. The new item starts at the top of the line; if it was
+never dragged, it counts as no answer. So does a map with no pin.
+
 ## Pointless
 
-Pointless is available in both normal and Party Mode. Everyone answers the same
+Pointless is currently switched off while it is being improved (re-enable it in
+`src/game/modes/index.ts`). When on, it is available in both normal and Party
+Mode. Everyone answers the same
 four questions simultaneously. The percentage shown is how many of 20 study
 participants named that answer; a lower percentage earns more points. A listed
 answer named by nobody scores 0% and earns 101 round points; an answer named by
