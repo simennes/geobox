@@ -240,6 +240,7 @@ export const nameItMode: Mode<NameItRound> = {
   description: 'Everyone answers five shared questions. Each correct answer earns one point.',
   metricLabel: 'correct answers',
   topics: NAME_TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+  persistent: Object.fromEntries(TOPIC_BY_ID),
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');

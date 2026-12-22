@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
-import { io, type Socket } from 'socket.io-client';
-import type { ClientToServerEvents, MapViewport, PlayerAction, ServerToClientEvents } from '../shared/events';
+import type { MapViewport, PlayerAction } from '../shared/events';
+import { WS_PATH } from '../shared/protocol';
 import type { PublicState, RoundView } from '../shared/types';
 import { setUiLanguage } from './i18n';
+import { GameSocket } from './socket';
 
-export const socket: Socket<ServerToClientEvents, ClientToServerEvents> = io({ transports: ['websocket'], autoConnect: false });
+export const socket = new GameSocket();
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && socket.wake());
+  window.addEventListener('online', () => socket.wake());
+}
 
 const HOST_TOKEN_PREFIX = 'geobox.hostToken:';
 
@@ -33,7 +39,8 @@ export function getLobbyCode(): string {
 
 export function connectToLobby(code: string, hostToken?: string | null): void {
   currentLobby = code;
-  socket.auth = hostToken ? { lobby: code, hostToken } : { lobby: code };
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  socket.configure(`${protocol}//${window.location.host}${WS_PATH}${encodeURIComponent(code)}`, hostToken);
   socket.connect();
 }
 

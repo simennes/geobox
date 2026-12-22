@@ -1,17 +1,30 @@
-import { createHash, randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
+/** Lobbies for the Node server: local network play and the Render fallback. Held in memory. */
+import type { IncomingMessage, Server as HttpServer } from 'node:http';
+import type { Duplex } from 'node:stream';
 import type { Express, Request } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import QRCode from 'qrcode';
-import type { Server } from 'socket.io';
-import type { ClientToServerEvents, ServerToClientEvents, SocketData } from '../shared/events';
-import { GameServer } from './game';
+import { WebSocket, WebSocketServer, type RawData } from 'ws';
+import type { ServerToClientEvents } from '../shared/events';
+import {
+  createRateLimiter,
+  LOBBY_IDLE_MS,
+  MAX_CONNECTIONS_PER_LOBBY,
+  MAX_MESSAGE_BYTES,
+  parseClientMessage,
+  PING,
+  PONG,
+  STALE_AFTER_MS,
+  WS_PATH,
+  type ServerMessage,
+} from '../shared/protocol';
+import { GameRoom, type RoomConnection } from '../room/room';
+import { generateLobbyCode, hashToken, isHostToken, LOBBY_CODE_PATTERN, randomHex } from '../room/tokens';
+import { renderJoinQr } from '../room/web';
 
-type GameIO = Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
+export { LOBBY_CODE_PATTERN };
 
-/** Without ambiguous characters such as 0/O and 1/I/L, so codes are easy to read off a TV. */
-const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const CODE_LENGTH = 6;
-export const LOBBY_CODE_PATTERN = new RegExp(`^[${CODE_ALPHABET}]{${CODE_LENGTH}}$`);
+/** Connections that have not sent `auth` by then are closed. */
+const AUTH_TIMEOUT_MS = 10_000;
 
 export interface LobbyOptions {
   /** HTTPS origin of the public deployment, or null when running on the local network. */
@@ -25,10 +38,28 @@ export interface LobbyOptions {
 
 interface Lobby {
   code: string;
-  hostTokenHash: Buffer;
-  game: GameServer;
-  sockets: number;
+  hostTokenHash: string;
+  room: GameRoom;
+  connections: Set<NodeConnection>;
+  timer: NodeJS.Timeout | undefined;
   lastActive: number;
+}
+
+class NodeConnection implements RoomConnection {
+  isHost = false;
+  playerId: string | null = null;
+  ready = false;
+  lastSeen = Date.now();
+
+  constructor(readonly ws: WebSocket) {}
+
+  write(message: ServerMessage): void {
+    if (this.ws.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(message));
+  }
+
+  send<E extends keyof ServerToClientEvents>(event: E, payload: Parameters<ServerToClientEvents[E]>[0]): void {
+    this.write({ e: event, a: payload });
+  }
 }
 
 export function readPublicOrigin(environment: NodeJS.ProcessEnv): string | null {
@@ -43,22 +74,17 @@ export function readPublicOrigin(environment: NodeJS.ProcessEnv): string | null 
   return parsed.origin;
 }
 
-const hashToken = (token: string) => createHash('sha256').update(token).digest();
-
-function generateCode(): string {
-  return Array.from({ length: CODE_LENGTH }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join('');
-}
-
 export class LobbyManager {
   private readonly lobbies = new Map<string, Lobby>();
   private readonly maxLobbies: number;
   private readonly idleMs: number;
   private readonly sweepTimer: NodeJS.Timeout;
+  private readonly webSockets = new WebSocketServer({ noServer: true, maxPayload: MAX_MESSAGE_BYTES });
 
-  constructor(private readonly io: GameIO, private readonly options: LobbyOptions) {
+  constructor(private readonly options: LobbyOptions) {
     this.maxLobbies = options.maxLobbies ?? 100;
-    this.idleMs = options.idleMs ?? 2 * 60 * 60 * 1000;
-    this.sweepTimer = setInterval(() => this.sweep(), 10 * 60 * 1000);
+    this.idleMs = options.idleMs ?? LOBBY_IDLE_MS;
+    this.sweepTimer = setInterval(() => this.sweep(), 30_000);
     this.sweepTimer.unref();
   }
 
@@ -66,40 +92,77 @@ export class LobbyManager {
     return this.lobbies.size;
   }
 
-  create(): { code: string; hostToken: string } | null {
+  async create(): Promise<{ code: string; hostToken: string } | null> {
     if (this.lobbies.size >= this.maxLobbies) this.sweep();
+    const hostToken = randomHex(32);
+    const hostTokenHash = await hashToken(hostToken);
     if (this.lobbies.size >= this.maxLobbies) return null;
-    let code = generateCode();
-    while (this.lobbies.has(code)) code = generateCode();
-    const hostToken = randomBytes(32).toString('base64url');
-    const game = new GameServer(this.io, code, { hosted: this.options.publicOrigin !== null });
-    this.lobbies.set(code, { code, hostTokenHash: hashToken(hostToken), game, sockets: 0, lastActive: Date.now() });
+    let code = generateLobbyCode();
+    while (this.lobbies.has(code)) code = generateLobbyCode();
+    const lobby: Lobby = {
+      code,
+      hostTokenHash,
+      connections: new Set(),
+      timer: undefined,
+      lastActive: Date.now(),
+      room: new GameRoom(
+        {
+          connections: () => [...lobby.connections].filter((c) => c.ready),
+          changed: () => this.schedule(lobby),
+        },
+        { hosted: this.options.publicOrigin !== null },
+      ),
+    };
+    this.lobbies.set(code, lobby);
     return { code, hostToken };
   }
 
-  isHost(code: string, token: unknown): boolean {
+  async isHost(code: string, token: unknown): Promise<boolean> {
     const lobby = this.lobbies.get(code);
-    if (!lobby || typeof token !== 'string' || token.length === 0 || token.length > 128) return false;
-    return timingSafeEqual(hashToken(token), lobby.hostTokenHash);
+    return !!lobby && isHostToken(token, lobby.hostTokenHash);
   }
 
   has(code: string): boolean {
     return this.lobbies.has(code);
   }
 
+  private schedule(lobby: Lobby): void {
+    clearTimeout(lobby.timer);
+    const wakeAt = lobby.room.nextWakeAt();
+    if (wakeAt === null) return;
+    lobby.timer = setTimeout(() => {
+      try {
+        lobby.room.wake();
+      } catch (error) {
+        console.error(error);
+      }
+      // A timer may fire a moment early, so always reschedule.
+      this.schedule(lobby);
+    }, Math.max(0, wakeAt - Date.now()));
+  }
+
+  /** Drops silent connections and removes lobbies nobody has used for a while. */
   sweep(now = Date.now()): void {
     for (const lobby of this.lobbies.values()) {
-      if (lobby.sockets === 0 && now - lobby.lastActive >= this.idleMs) {
-        lobby.game.dispose();
-        this.lobbies.delete(lobby.code);
+      for (const connection of lobby.connections) {
+        if (now - connection.lastSeen > STALE_AFTER_MS) connection.ws.terminate();
       }
+      if (lobby.connections.size === 0 && now - lobby.lastActive >= this.idleMs) this.remove(lobby);
     }
+  }
+
+  private remove(lobby: Lobby): void {
+    clearTimeout(lobby.timer);
+    this.lobbies.delete(lobby.code);
   }
 
   close(): void {
     clearInterval(this.sweepTimer);
-    for (const lobby of this.lobbies.values()) lobby.game.dispose();
-    this.lobbies.clear();
+    for (const lobby of this.lobbies.values()) {
+      for (const connection of lobby.connections) connection.ws.terminate();
+      this.remove(lobby);
+    }
+    this.webSockets.close();
   }
 
   joinInfo(code: string): { code: string; joinUrl: string; lanFound: boolean; hosted: boolean } {
@@ -109,23 +172,26 @@ export class LobbyManager {
     return { code, joinUrl: `${origin}/join/${code}`, lanFound, hosted: this.options.publicOrigin !== null };
   }
 
-  install(app: Express): void {
+  /** Rejects requests from other sites; locally the page and API share whatever address the laptop was opened on. */
+  private isSameOrigin(origin: string | undefined, host: string | undefined, protocol?: string): boolean {
+    if (this.options.publicOrigin) return origin === this.options.publicOrigin;
+    if (!origin || !host) return false;
+    if (protocol) return origin === `${protocol}://${host}`;
+    return origin === `http://${host}` || origin === `https://${host}`;
+  }
+
+  install(app: Express, server: HttpServer): void {
     const { publicOrigin } = this.options;
     if (publicOrigin) app.set('trust proxy', 1);
-    // Rejects requests from other sites; locally the page and API share whatever address the laptop was opened on.
-    const sameOrigin = (request: Request) => {
-      const origin = request.get('origin');
-      return publicOrigin ? origin === publicOrigin : !!origin && origin === `${request.protocol}://${request.get('host')}`;
-    };
     const limitLobbyCreation = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false });
 
-    app.post('/api/lobbies', limitLobbyCreation, (request, response) => {
+    app.post('/api/lobbies', limitLobbyCreation, async (request: Request, response) => {
       response.set('Cache-Control', 'no-store');
-      if (!sameOrigin(request)) {
+      if (!this.isSameOrigin(request.get('origin'), request.get('host'), request.protocol)) {
         response.status(403).json({ error: 'Invalid origin' });
         return;
       }
-      const lobby = this.create();
+      const lobby = await this.create();
       if (!lobby) {
         response.status(503).json({ error: 'Too many lobbies are open. Try again later.' });
         return;
@@ -140,59 +206,74 @@ export class LobbyManager {
         response.status(404).json({ error: 'Lobby not found' });
         return;
       }
-      if (!this.isHost(code, request.get('x-host-token'))) {
+      if (!(await this.isHost(code, request.get('x-host-token')))) {
         response.status(403).json({ error: 'Not the host' });
         return;
       }
       const info = this.joinInfo(code);
-      const qrSvg = await QRCode.toString(info.joinUrl, { type: 'svg', margin: 1, color: { dark: '#0b1424', light: '#ffffff' } });
-      response.json({ ...info, qrSvg });
+      response.json({ ...info, qrSvg: await renderJoinQr(info.joinUrl) });
     });
 
-    this.io.use((socket, next) => {
-      if (publicOrigin && socket.handshake.headers.origin !== publicOrigin) {
-        next(new Error('Invalid origin'));
+    server.on('upgrade', (request, socket, head) => this.upgrade(request, socket, head));
+  }
+
+  private upgrade(request: IncomingMessage, socket: Duplex, head: Buffer): void {
+    const { pathname } = new URL(request.url ?? '/', 'http://localhost');
+    if (!pathname.startsWith(WS_PATH)) {
+      // In development Vite handles its own hot-reload socket on the same port.
+      if (this.options.publicOrigin) socket.destroy();
+      return;
+    }
+    if (!this.isSameOrigin(request.headers.origin, request.headers.host)) {
+      socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
+      return;
+    }
+    this.webSockets.handleUpgrade(request, socket, head, (ws) => this.accept(ws, pathname.slice(WS_PATH.length).toUpperCase()));
+  }
+
+  private accept(ws: WebSocket, code: string): void {
+    const connection = new NodeConnection(ws);
+    ws.on('error', () => ws.terminate());
+    const lobby = this.lobbies.get(code);
+    if (!lobby || lobby.connections.size >= MAX_CONNECTIONS_PER_LOBBY) {
+      connection.write({ error: lobby ? 'The game is full' : 'Lobby not found' });
+      ws.close(1008);
+      return;
+    }
+    lobby.connections.add(connection);
+    lobby.lastActive = Date.now();
+    const allow = createRateLimiter();
+    const authTimer = setTimeout(() => ws.terminate(), AUTH_TIMEOUT_MS);
+    let authenticating = false;
+
+    ws.on('message', async (raw: RawData) => {
+      connection.lastSeen = lobby.lastActive = Date.now();
+      if (!allow()) return ws.terminate();
+      const text = raw.toString();
+      if (text === PING) return ws.send(PONG);
+      const message = parseClientMessage(text);
+      if (!message) return ws.close(1008);
+      if ('auth' in message) {
+        if (authenticating) return;
+        authenticating = true;
+        connection.isHost = await isHostToken(message.auth.hostToken, lobby.hostTokenHash);
+        clearTimeout(authTimer);
+        if (ws.readyState !== WebSocket.OPEN) return;
+        connection.ready = true;
+        connection.write({ ready: true });
+        lobby.room.join(connection);
         return;
       }
-      const auth = socket.handshake.auth as { lobby?: unknown; hostToken?: unknown } | undefined;
-      const code = typeof auth?.lobby === 'string' ? auth.lobby.toUpperCase() : '';
-      const lobby = this.lobbies.get(code);
-      if (!lobby) {
-        next(new Error('Lobby not found'));
-        return;
-      }
-      socket.data.lobby = code;
-      socket.data.isHost = auth?.hostToken !== undefined && this.isHost(code, auth.hostToken);
-      let windowStarted = Date.now();
-      let eventCount = 0;
-      socket.use((_event, nextEvent) => {
-        if (Date.now() - windowStarted >= 1000) {
-          windowStarted = Date.now();
-          eventCount = 0;
-        }
-        if (++eventCount > 120) socket.disconnect(true);
-        else nextEvent();
-      });
-      next();
+      if (!connection.ready) return ws.close(1008);
+      const { id } = message;
+      lobby.room.receive(connection, message.e, message.a, id === undefined ? undefined : (a) => connection.write({ ack: id, a }));
     });
 
-    this.io.on('connection', (socket) => {
-      const lobby = this.lobbies.get(socket.data.lobby ?? '');
-      if (!lobby) {
-        socket.disconnect(true);
-        return;
-      }
-      lobby.sockets++;
+    ws.on('close', () => {
+      clearTimeout(authTimer);
+      lobby.connections.delete(connection);
       lobby.lastActive = Date.now();
-      socket.join(lobby.code);
-      socket.onAny(() => {
-        lobby.lastActive = Date.now();
-      });
-      socket.once('disconnect', () => {
-        lobby.sockets--;
-        lobby.lastActive = Date.now();
-      });
-      lobby.game.attachSocket(socket);
+      if (connection.ready && this.lobbies.has(code)) lobby.room.leave(connection);
     });
   }
 }

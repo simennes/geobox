@@ -82,6 +82,7 @@ function createLineMode(id: ModeId, name: string, description: string, lists: Va
     description,
     metricLabel: 'correct placements',
     topics: lists.map((l) => ({ id: l.id, title: l.title, theme: l.theme, category: l.category })),
+    persistent: Object.fromEntries(listById),
     start(topicId, ctx) {
       const list = listById.get(topicId);
       if (!list) throw new RuleError('Unknown topic');

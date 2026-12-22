@@ -34,6 +34,7 @@ export const higherLowerMode: Mode<HigherLowerRound> = {
   description: 'Everyone guesses higher or lower at once. A wrong guess knocks you out.',
   metricLabel: 'correct guesses',
   topics: LISTS.map((l) => ({ id: l.id, title: l.title, theme: l.theme, category: l.category })),
+  persistent: Object.fromEntries(LIST_BY_ID),
   start(topicId, ctx) {
     const list = LIST_BY_ID.get(topicId);
     if (!list) throw new RuleError('Unknown topic');

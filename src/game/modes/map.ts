@@ -131,6 +131,7 @@ export const findOnMapMode: Mode<FindRound> = {
   metricLabel: 'places found',
   turnSecondsFactor: MAP_TURN_FACTOR,
   topics: FIND_TOPICS.map((t) => ({ id: t.id, title: t.title })),
+  persistent: Object.fromEntries(FIND_TOPICS.map((t) => [t.id, t])),
   start(topicId, ctx) {
     const topic = FIND_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
@@ -241,6 +242,7 @@ export const minefieldMode: Mode<MinefieldRound> = {
   metricLabel: 'safe taps',
   turnSecondsFactor: MAP_TURN_FACTOR,
   topics: MINEFIELD_TOPICS.map((t) => ({ id: t.id, title: t.title, theme: t.theme, category: t.category })),
+  persistent: Object.fromEntries(MINEFIELD_TOPICS.map((t) => [t.id, t])),
   start(topicId, ctx) {
     const topic = MINEFIELD_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
@@ -357,6 +359,7 @@ export const mapPinMode: Mode<PinRound> = {
   metricLabel: 'points',
   turnSecondsFactor: MAP_TURN_FACTOR,
   topics: PIN_TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+  persistent: Object.fromEntries(PIN_TOPICS.map((t) => [t.id, t])),
   start(topicId, ctx) {
     const topic = PIN_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');

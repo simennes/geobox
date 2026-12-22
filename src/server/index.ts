@@ -3,8 +3,7 @@ import { createServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { Server } from 'socket.io';
-import type { ClientToServerEvents, ServerToClientEvents, SocketData } from '../shared/events';
+import { findPreview } from '../room/web';
 import { LobbyManager, readPublicOrigin } from './lobbies';
 
 const PORT = Number(process.env.PORT ?? 3000);
@@ -23,18 +22,13 @@ function findLanAddress(): string | null {
 
 const app = express();
 const httpServer = createServer(app);
-// destroyUpgrade: false keeps Socket.IO from killing Vite's HMR websocket on the same port.
-const io = new Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>(httpServer, {
-  destroyUpgrade: false,
-  maxHttpBufferSize: 16 * 1024,
-});
-new LobbyManager(io, {
+new LobbyManager({
   publicOrigin,
   localJoinOrigin: () => {
     const lanAddress = findLanAddress();
     return { origin: `http://${lanAddress ?? '127.0.0.1'}:${PORT}`, lanFound: lanAddress !== null };
   },
-}).install(app);
+}).install(app, httpServer);
 
 app.get('/api/launcher-status', (_req, res) => {
   res.json({ launchedByApp });
@@ -53,31 +47,10 @@ app.post('/api/shutdown', (req, res) => {
   res.sendStatus(200);
 });
 
-// Deezer preview URLs expire, so look them up on demand and cache briefly.
-const PREVIEW_CACHE_MS = 30 * 60 * 1000;
-const previewCache = new Map<string, { url: string; expires: number }>();
 app.get('/api/preview/:id', async (req, res) => {
-  const id = req.params.id;
-  if (!/^\d{1,15}$/.test(id)) {
-    res.status(400).end();
-    return;
-  }
-  const cached = previewCache.get(id);
-  if (cached && cached.expires > Date.now()) {
-    res.redirect(302, cached.url);
-    return;
-  }
-  try {
-    const track = (await (await fetch(`https://api.deezer.com/track/${id}`, { signal: AbortSignal.timeout(8000) })).json()) as { preview?: string };
-    if (!track.preview?.startsWith('https://')) {
-      res.status(404).end();
-      return;
-    }
-    previewCache.set(id, { url: track.preview, expires: Date.now() + PREVIEW_CACHE_MS });
-    res.redirect(302, track.preview);
-  } catch {
-    res.status(502).end();
-  }
+  const preview = await findPreview(req.params.id);
+  if (preview.status === 302) res.redirect(302, preview.url);
+  else res.status(preview.status).end();
 });
 
 app.use('/flags', express.static(`${projectRoot}node_modules/flag-icons/flags/4x3`, { maxAge: '7d', immutable: true }));

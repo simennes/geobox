@@ -35,6 +35,8 @@ export interface Mode<R = any> {
   /** Multiplies the turn timer for modes that take longer to answer. Defaults to 1. */
   turnSecondsFactor?: number;
   topics: ModeTopic[];
+  /** Static objects with functions that round data may hold, keyed by a stable id so saved games can be restored. */
+  persistent?: Record<string, object>;
   /** Whether a turn-based topic can offer the required number of answers. */
   partyEligible?(topicId: string, minimumAnswers: number, language: GameLanguage): boolean;
   start(topicId: string, ctx: StartContext): R;

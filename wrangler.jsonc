@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "geobox",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Files are served straight from Cloudflare's cache; only these paths run the Worker.
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*", "/health"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOBBY", "class_name": "LobbyRoom" },
+      { "name": "REGISTRY", "class_name": "LobbyRegistry" }
+    ]
+  },
+  // SQLite-backed classes are required on the Workers Free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LobbyRoom", "LobbyRegistry"] }],
+  "observability": { "enabled": true }
+}

@@ -34,6 +34,7 @@ export const top10Mode: Mode<PartyTop10Round> = {
   id: 'top10',
   name: 'Top 10',
   topics: TOP10_LISTS.map((l) => ({ id: l.id, title: l.title, theme: l.theme, category: l.category })),
+  persistent: Object.fromEntries(LIST_BY_ID),
   description: 'Everyone names an entry at once. Every correct answer is filled in; wrong answers are out.',
   metricLabel: 'correct answers',
   start(topicId, ctx) {

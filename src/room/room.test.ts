@@ -1,0 +1,56 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { PublicState } from '../shared/types';
+import { MODES } from '../game/modes';
+import { GameRoom, type RoomConnection } from './room';
+
+function connect(room: GameRoom, open: RoomConnection[], isHost = false) {
+  const states: PublicState[] = [];
+  const connection: RoomConnection = {
+    isHost,
+    playerId: null,
+    send: (event, payload) => event === 'state' && states.push(payload as PublicState),
+  };
+  open.push(connection);
+  room.join(connection);
+  return { connection, state: () => states.at(-1)! };
+}
+
+function startRound() {
+  const open: RoomConnection[] = [];
+  const host = { connections: () => open, changed: () => {} };
+  const room = new GameRoom(host, { hosted: true });
+  const screen = connect(room, open, true);
+  const players = ['Ada', 'Bo'].map((name) => {
+    const player = connect(room, open);
+    room.receive(player.connection, 'player:join', [{ name, avatar: '' }], () => {});
+    return player;
+  });
+  const disabledModes = MODES.map((mode) => mode.id).filter((id) => id !== 'higherLower');
+  room.receive(screen.connection, 'host:updateSettings', [{ disabledModes, showTutorials: false }]);
+  room.receive(screen.connection, 'host:startGame', [], () => {});
+  room.receive(screen.connection, 'host:pickTile', [screen.state().board[0].id]);
+  expect(screen.state().phase).toBe('round');
+  return { host, open, screen, players, saved: JSON.parse(JSON.stringify(room.save())) };
+}
+
+describe('restoring a saved room', () => {
+  it('continues the round and marks players without a live connection as away', () => {
+    const { host, open, screen, players, saved } = startRound();
+    open.splice(open.indexOf(players[1].connection), 1);
+    const room = new GameRoom(host, { hosted: true }, saved);
+    room.receive(screen.connection, 'host:endRound', []);
+    expect(screen.state().phase).toBe('results');
+    expect(screen.state().players.map((player) => player.connected)).toEqual([true, false]);
+  });
+
+  it('returns players to the lobby if a new version no longer has the saved content', () => {
+    const { host, screen, players, saved } = startRound();
+    const broken = JSON.parse(JSON.stringify(saved).replaceAll('"$ref":"higherLower', '"$ref":"removed'));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const room = new GameRoom(host, { hosted: true }, broken);
+    room.receive(players[0].connection, 'player:rejoin', [{ playerId: players[0].connection.playerId, secret: saved.secrets[0][1] }], () => {});
+    expect(screen.state().phase).toBe('lobby');
+    expect(screen.state().players.map((player) => [player.name, player.score])).toEqual([['Ada', 0], ['Bo', 0]]);
+    vi.restoreAllMocks();
+  });
+});

@@ -1,10 +1,9 @@
 import { createServer, type Server as HttpServer } from 'node:http';
 import { MODES } from '../game/modes';
 import express from 'express';
-import { Server } from 'socket.io';
-import { io as createClient, type Socket } from 'socket.io-client';
+import WebSocket from 'ws';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ClientToServerEvents, ServerToClientEvents, SocketData } from '../shared/events';
+import { GameSocket } from '../client/socket';
 import type { PublicState } from '../shared/types';
 import { translateGameText } from '../shared/i18n';
 import { SURVEY_TOPICS } from '../game/content/pointlessSurvey';
@@ -12,10 +11,9 @@ import { createSeededRng } from '../game/util';
 import { RuleError } from '../game/rules';
 import { LobbyManager, LOBBY_CODE_PATTERN, readPublicOrigin } from './lobbies';
 
-type GameClient = Socket<ServerToClientEvents, ClientToServerEvents>;
+type GameClient = GameSocket;
 const publicOrigin = 'https://geobox.example';
 let httpServer: HttpServer;
-let gameIo: Server;
 let lobbies: LobbyManager;
 let serverUrl: string;
 let clients: GameClient[];
@@ -25,10 +23,8 @@ beforeEach(async () => {
   clients = [];
   const app = express();
   httpServer = createServer(app);
-  const typedIo = new Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>(httpServer);
-  gameIo = typedIo;
-  lobbies = new LobbyManager(typedIo, { publicOrigin, maxLobbies: 3 });
-  lobbies.install(app);
+  lobbies = new LobbyManager({ publicOrigin, maxLobbies: 3 });
+  lobbies.install(app, httpServer);
   await new Promise<void>((resolve) => httpServer.listen(0, '127.0.0.1', resolve));
   const address = httpServer.address();
   if (!address || typeof address === 'string') throw new Error('Missing test address');
@@ -40,7 +36,7 @@ afterEach(async () => {
   vi.restoreAllMocks();
   for (const client of clients) client.disconnect();
   lobbies.close();
-  await new Promise<void>((resolve) => gameIo.close(() => resolve()));
+  await new Promise<void>((resolve) => httpServer.close(() => resolve()));
 });
 
 async function requestLobby(origin = publicOrigin) {
@@ -53,11 +49,9 @@ async function createLobby(): Promise<{ code: string; hostToken: string }> {
   return response.json();
 }
 
-function createGameClient(auth: Record<string, string> = { lobby: lobby.code }, origin = publicOrigin): GameClient {
-  const client: GameClient = createClient(serverUrl, {
-    transports: ['websocket'], autoConnect: false, reconnection: false, timeout: 1500,
-    extraHeaders: { Origin: origin }, auth,
-  });
+function createGameClient(auth: { lobby?: string; hostToken?: string } = { lobby: lobby.code }, origin = publicOrigin): GameClient {
+  const client = new GameSocket({ createWebSocket: (url) => new WebSocket(url, { headers: { Origin: origin } }), reconnect: false });
+  client.configure(`${serverUrl.replace('http', 'ws')}/ws/${auth.lobby ?? ''}`, auth.hostToken);
   clients.push(client);
   return client;
 }
@@ -118,7 +112,7 @@ describe('lobbies', () => {
     for (const client of [createGameClient({ lobby: 'ZZZZZZ' }), createGameClient({}), createGameClient({ lobby: lobby.code }, 'https://stranger.example')]) {
       const receivePublicState = vi.fn();
       client.on('state', receivePublicState);
-      expect(await expectConnectionError(client)).toMatch(/Lobby not found|Invalid origin/);
+      expect(await expectConnectionError(client)).toMatch(/Lobby not found|Connection failed/);
       expect(receivePublicState).not.toHaveBeenCalled();
     }
   });

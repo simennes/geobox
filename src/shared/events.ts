@@ -69,9 +69,3 @@ export interface ClientToServerEvents {
   'player:draft': (text: string) => void;
   'player:mapView': (view: MapViewport) => void;
 }
-
-export interface SocketData {
-  isHost?: boolean;
-  lobby?: string;
-  playerId?: string;
-}

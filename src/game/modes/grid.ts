@@ -241,6 +241,12 @@ export const gridMode: Mode<PartyGridRound> = {
   id: 'grid',
   name: 'Grid',
   topics: GRID_TOPICS.map((t) => ({ id: t.id, title: t.title, theme: `grid-${t.id}` })),
+  persistent: Object.fromEntries([
+    ...CONDITIONS.map((c) => [`condition:${c.label}`, c]),
+    // Subregion rows are built inline in their topic rather than listed in CONDITIONS.
+    ...GRID_TOPICS.flatMap((t) => t.theme.map((c) => [`condition:${c.group}:${c.label}`, c] as const).filter(([, c]) => !CONDITIONS.includes(c))),
+    ...GRID_TOPICS.filter((t) => t.scope).map((t) => [`scope:${t.id}`, t.scope!]),
+  ]),
   turnSecondsFactor: 2,
   description: 'Everyone picks a square at once. Correct players stay in; the most common answer fills each square.',
   metricLabel: 'correct answers',
