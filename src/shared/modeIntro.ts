@@ -8,7 +8,7 @@ export const MODE_INTRO_TIPS: Partial<Record<ModeId, string>> = {
   closestGuess: 'Earn a point for each player whose guess is further away.',
   listRace: 'Each answer can only be used once.',
   letterChallenge: 'The letter rule follows the game language.',
-  grid: 'Your country must match both the row and the column.',
+  grid: 'Match both the row and the column. Each country can only be used once.',
   mapPin: 'Tap the map to place your pin; a closer pin earns more points.',
   findOnMap: 'Everyone searches for the same place.',
   minefield: 'Countries already revealed cannot be selected again.',

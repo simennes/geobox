@@ -176,6 +176,7 @@ function PartyGate({ view, me, state, clockOffset, children }: ControlProps & { 
         <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
       </div>
       {content}
+      {view.reveal && 'stuck' in view && view.stuck === true && <p className="text-center font-bold text-amber">{translateUiText("No more squares can be filled")}</p>}
     </div>
   );
 }
@@ -422,7 +423,9 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
   const { busy, error, submit } = useSubmit();
   const [cell, setCell] = useState<number | null>(null);
   const size = view.columns.length;
-  const chosen = cell !== null && !view.cells[cell] ? cell : null;
+  const blocked = view.kind === 'partyGrid' ? view.blocked : [];
+  const chosen = cell !== null && !view.cells[cell] && !blocked.includes(cell) ? cell : null;
+  const unused = view.suggestions.filter((name) => !view.cells.some((c) => c?.label === name));
   return (
     <div className="flex flex-col gap-3">
       <div className="grid gap-1 text-[11px] [overflow-wrap:anywhere]" style={{ gridTemplateColumns: `4.5rem repeat(${size}, minmax(0, 1fr))` }}>
@@ -431,7 +434,7 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
           <div key={c} className="flex items-end justify-center text-center font-bold leading-tight text-amber">{c}</div>
         ))}
         {view.rows.map((row, r) => (
-          <GridPhoneRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} chosen={chosen} onChoose={setCell} />
+          <GridPhoneRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} blocked={blocked} chosen={chosen} onChoose={setCell} />
         ))}
       </div>
       {chosen === null ? (
@@ -439,7 +442,7 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
       ) : (
         <AnswerInput
           key={chosen}
-          suggestions={view.suggestions}
+          suggestions={unused}
           busy={busy}
           streamDraft={view.kind === 'grid'}
           placeholder={translateUiText(`${view.rows[Math.floor(chosen / size)]} + ${view.columns[chosen % size]}`)}
@@ -451,7 +454,7 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
   );
 }
 
-function GridPhoneRow({ row, cells, startIndex, chosen, onChoose }: { row: string; cells: GridView['cells']; startIndex: number; chosen: number | null; onChoose: (cell: number) => void }) {
+function GridPhoneRow({ row, cells, startIndex, blocked, chosen, onChoose }: { row: string; cells: GridView['cells']; startIndex: number; blocked: number[]; chosen: number | null; onChoose: (cell: number) => void }) {
   return (
     <>
       <div className="flex items-center justify-end pr-1 text-right font-bold leading-tight text-teal">{row}</div>
@@ -460,7 +463,7 @@ function GridPhoneRow({ row, cells, startIndex, chosen, onChoose }: { row: strin
         return (
           <button
             key={index}
-            disabled={!!c}
+            disabled={!!c || blocked.includes(index)}
             onClick={() => onChoose(index)}
             className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-xl p-1 ${c ? 'bg-white/5' : 'panel'} ${chosen === index ? 'ring-2 ring-teal' : ''}`}
           >
@@ -470,7 +473,7 @@ function GridPhoneRow({ row, cells, startIndex, chosen, onChoose }: { row: strin
                 <span className="leading-tight">{c.label}</span>
               </>
             ) : (
-              <span className="text-lg font-extrabold text-white/20">{index + 1}</span>
+              <span className={`text-lg font-extrabold ${blocked.includes(index) ? 'text-coral/60' : 'text-white/20'}`}>{blocked.includes(index) ? '✕' : index + 1}</span>
             )}
           </button>
         );

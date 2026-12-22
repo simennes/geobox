@@ -228,6 +228,10 @@ export interface PartyRankingView extends PartyStatusView, Omit<RankingView, 'ki
 
 export interface PartyGridView extends PartyStatusView, Omit<GridView, 'kind' | 'turn' | 'turnsEach'> {
   kind: 'partyGrid';
+  /** Empty cells that no unused country fits. */
+  blocked: number[];
+  /** No empty cell can be filled, so the round is over. */
+  stuck: boolean;
 }
 
 export interface PartyPickView extends PartyStatusView, Omit<PickView, 'kind' | 'turn'> {

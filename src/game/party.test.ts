@@ -146,7 +146,7 @@ describe('Party Mode eligibility', () => {
 });
 
 describe('simultaneous party grid', () => {
-  it('scores all correct players, fills majority answers, permits repeated countries, and eliminates misses', () => {
+  it('scores all correct players, fills majority answers, lets one question share a country, and eliminates misses', () => {
     const round = partyGrid();
     const submissions = [
       ['p1', 'Norway', 0], ['p2', 'Norge', 0], ['p3', 'France', 0],
@@ -177,12 +177,34 @@ describe('simultaneous party grid', () => {
     expect(listActingPlayerIds(revealed, players(11))).toEqual([]);
 
     gridMode.advance!(round, 31_000);
-    expect(() => gridMode.act(round, 'p9', { type: 'answer', text: 'Norway', cell: 4 }, 31_001)).toThrow("You're out");
+    expect(() => gridMode.act(round, 'p9', { type: 'answer', text: 'Sweden', cell: 4 }, 31_001)).toThrow("You're out");
+    expect(() => gridMode.act(round, 'p1', { type: 'answer', text: 'Norge', cell: 4 }, 31_001)).toThrow('Norway is already on the grid');
     for (const id of players(11).filter((player) => !['p9', 'p11'].includes(player))) {
-      gridMode.act(round, id, { type: 'answer', text: 'Norway', cell: 4 }, 31_001);
+      gridMode.act(round, id, { type: 'answer', text: 'Sweden', cell: 4 }, 31_001);
     }
-    expect(round.grid.cells[4]?.code).toBe('no');
+    expect(round.grid.cells[4]?.code).toBe('se');
     expect(gridMode.metrics(round).p1).toBe(2);
+  });
+
+  it('ends the round once no empty square can be filled', () => {
+    const round = partyGrid(6);
+    const only = (...names: string[]) => (country: { name: string }) => names.includes(country.name);
+    round.grid.size = 2;
+    round.grid.cells = Array(4).fill(null);
+    round.grid.rows = [{ ...round.grid.rows[0], test: () => true }, { ...round.grid.rows[1], test: only('Norway') }];
+    round.grid.columns = round.grid.columns.slice(0, 2).map((column) => ({ ...column, test: () => true }));
+    const answer = (text: string, cell: number, now: number) => {
+      for (const id of players(6)) gridMode.act(round, id, { type: 'answer', text, cell }, now);
+    };
+
+    answer('Norway', 0, 1);
+    expect(gridMode.view(round)).toMatchObject({ blocked: [2, 3], stuck: false });
+    gridMode.advance!(round, 2);
+    expect(() => gridMode.act(round, 'p1', { type: 'answer', text: 'Sweden', cell: 2 }, 3)).toThrow('No country fits');
+    answer('Sweden', 1, 3);
+    expect(gridMode.view(round)).toMatchObject({ blocked: [2, 3], stuck: true, closing: true });
+    gridMode.advance!(round, 4);
+    expect(gridMode.isFinished(round)).toBe(true);
   });
 
   it.each([[0, 'no'], [0.999, 'fr']])('draws randomly between tied answers (%s)', (random, expected) => {

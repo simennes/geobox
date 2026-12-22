@@ -139,6 +139,23 @@ function pickConditionsFromDistinctGroups(conditions: Condition[], count: number
   return picked;
 }
 
+/** Gives as many squares as possible a country of their own, preferring each square's earlier options. */
+function assignDistinctCountries(options: string[][]): (string | undefined)[] {
+  const taken = new Map<string, number>();
+  const place = (cell: number, tried: Set<string>): boolean => options[cell].some((code) => {
+    if (tried.has(code)) return false;
+    tried.add(code);
+    const holder = taken.get(code);
+    if (holder !== undefined && !place(holder, tried)) return false;
+    taken.set(code, cell);
+    return true;
+  });
+  options.forEach((_, cell) => place(cell, new Set()));
+  const assigned: (string | undefined)[] = Array(options.length).fill(undefined);
+  for (const [code, cell] of taken) assigned[cell] = code;
+  return assigned;
+}
+
 export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: GameLanguage = 'en'): { rows: Condition[]; columns: Condition[] } | null {
   const countries = topic.scope ? COUNTRIES.filter(topic.scope.test) : COUNTRIES;
   const themeLabels = new Set(topic.theme.map((c) => c.label));
@@ -168,24 +185,42 @@ export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: Ga
     const rowGroups = new Set(rows.map((r) => r.group));
     const fitting = pool.filter((c) => !rowGroups.has(c.group) && rows.every((r) => countAnswers(r, c) >= MIN_ANSWERS_PER_CELL));
     const columns = pickConditionsFromDistinctGroups(shuffle(fitting, rng), size, new Set());
-    if (columns.length === size) return { rows, columns };
+    if (columns.length !== size) continue;
+    const options = rows.flatMap((row) => columns.map((column) => [...listMatches(row)].filter((code) => listMatches(column).has(code))));
+    if (assignDistinctCountries(options).every(Boolean)) return { rows, columns };
   }
   return null;
 }
 
-/** An unused country that fits an empty cell, preferring populous (better known) ones. */
-export function findExampleAnswer(round: GridRound, cell: number): Country | undefined {
+const isUsed = (round: GridRound, code: string) => round.cells.some((c) => c?.code === code);
+
+/** Unused countries that fit an empty cell, the most populous (better known) first. */
+function listOpenAnswers(round: GridRound, cell: number): Country[] {
   const row = round.rows[Math.floor(cell / round.size)];
   const column = round.columns[cell % round.size];
   return COUNTRIES.filter(
-    (c) => (!round.scope || round.scope.test(c)) && row.test(c, round.language) && column.test(c, round.language) && !round.cells.some((x) => x?.code === c.code),
-  ).sort((a, b) => population(b) - population(a))[0];
+    (c) => (!round.scope || round.scope.test(c)) && row.test(c, round.language) && column.test(c, round.language) && !isUsed(round, c.code),
+  ).sort((a, b) => population(b) - population(a));
+}
+
+/** Empty cells whose every possible country is already on the grid. */
+function listBlockedCells(round: GridRound): number[] {
+  return round.cells.flatMap((c, i) => (!c && !listOpenAnswers(round, i).length ? [i] : []));
+}
+
+/** Some squares are empty and none of them can be filled. */
+function isStuck(round: GridRound): boolean {
+  const empty = round.cells.filter((c) => !c).length;
+  return empty > 0 && listBlockedCells(round).length === empty;
 }
 
 function viewGridCells(round: GridRound, revealing: boolean) {
+  const examples = revealing
+    ? assignDistinctCountries(round.cells.map((c, i) => (c ? [] : listOpenAnswers(round, i).map((country) => country.code))))
+    : [];
   return round.cells.map((c, i) => {
     if (c) return { label: COUNTRY_BY_CODE.get(c.code)!.name, playerId: c.playerId, flagCode: c.code };
-    const example = revealing ? findExampleAnswer(round, i) : undefined;
+    const example = examples[i] ? COUNTRY_BY_CODE.get(examples[i]) : undefined;
     return example ? { label: example.name, playerId: '', flagCode: example.code, revealed: true } : null;
   });
 }
@@ -234,7 +269,7 @@ function revealGridAnswers(round: PartyGridRound): void {
     const code = tied.length === 1 ? tied[0] : pickRandom(tied, round.rng);
     round.grid.cells[cell] = { code, playerId: '' };
   }
-  settlePartyReveal(round.party, round.grid.cells.every(Boolean));
+  settlePartyReveal(round.party, round.grid.cells.every(Boolean) || isStuck(round.grid));
 }
 
 export const gridMode: Mode<PartyGridRound> = {
@@ -258,12 +293,15 @@ export const gridMode: Mode<PartyGridRound> = {
     const cell = action.cell;
     if (cell === undefined || !Number.isInteger(cell) || cell < 0 || cell >= round.grid.cells.length) throw new RuleError('Choose a square');
     if (round.grid.cells[cell]) throw new RuleError('That square is taken');
+    if (!listOpenAnswers(round.grid, cell).length) throw new RuleError('No country fits that square any more');
     const text = action.text.slice(0, 100);
     const code = matchAnswer(text, COUNTRY_ENTRIES);
     const country = code ? COUNTRY_BY_CODE.get(code) : undefined;
     if (country && round.grid.scope && !round.grid.scope.test(country)) {
       throw new RuleError(`${country.name} is not in ${round.grid.scope.name}. Try another country`);
     }
+    // Answers to the same question are not on the grid yet, so they may share a country.
+    if (country && isUsed(round.grid, country.code)) throw new RuleError(`${country.name} is already on the grid`);
     recordPartyAnswer(round.party, playerId, { text, cell, code }, now, () => revealGridAnswers(round));
   },
   timeout: (round) => revealGridAnswers(round),
@@ -282,6 +320,8 @@ export const gridMode: Mode<PartyGridRound> = {
       rows: round.grid.rows.map((r) => r.label),
       columns: round.grid.columns.map((c) => c.label),
       cells: viewGridCells(round.grid, round.party.closing || round.party.stage === 'done'),
+      blocked: listBlockedCells(round.grid),
+      stuck: isStuck(round.grid),
       suggestions: COUNTRY_NAMES,
     };
   },

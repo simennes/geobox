@@ -127,7 +127,9 @@ With at least six joined players, enable Party Mode in the host's lobby settings
 Grid, Ranking, Timeline and Top 10 then use simultaneous turns:
 correct players continue and missed or wrong answers eliminate them. Grid answers
 are revealed together; the most common correct answer fills each square, with
-random ties. A country may fill multiple squares in Party Mode. In Top 10 every
+random ties. A country already on the grid cannot be used again, though answers
+to the same question may share one. Every grid starts out completable without
+repeats, and the round ends if no empty square can be filled. In Top 10 every
 correctly named entry is filled in at the reveal, entries already on the board
 are rejected, and the round ends when the board is full or everyone is out.
 

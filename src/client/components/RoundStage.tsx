@@ -449,7 +449,7 @@ function GridBoard({ view, players }: { view: GridView | PartyGridView; players:
         <div key={c} className="flex items-end justify-center p-2 text-center font-bold text-amber [overflow-wrap:anywhere]">{c}</div>
       ))}
       {view.rows.map((row, r) => (
-        <GridRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} players={players} />
+        <GridRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} blocked={view.kind === 'partyGrid' ? view.blocked : []} players={players} />
       ))}
     </div>
   );
@@ -501,6 +501,7 @@ function PartyReveal({ view, players }: { view: PartyStatusView; players: Player
   return (
     <div className="flex w-full max-w-4xl flex-col items-center gap-3">
       {view.closing && <div className="rounded-full bg-amber px-4 py-1 text-sm font-extrabold uppercase tracking-widest text-ink">{translateUiText('Round over')}</div>}
+      {'stuck' in view && view.stuck === true && <div className="text-center text-2xl font-extrabold text-amber">{translateUiText('No more squares can be filled')}</div>}
       {reveal.answer && <div className="text-center text-3xl font-extrabold text-amber">{reveal.answer.label}: {reveal.answer.display}</div>}
       <div className="grid w-full grid-cols-2 gap-2">
         {Object.entries(reveal.answers).map(([id, result]) => {
@@ -521,7 +522,7 @@ function PartyReveal({ view, players }: { view: PartyStatusView; players: Player
   );
 }
 
-function GridRow({ row, cells, startIndex, players }: { row: string; cells: GridView['cells']; startIndex: number; players: Player[] }) {
+function GridRow({ row, cells, startIndex, blocked, players }: { row: string; cells: GridView['cells']; startIndex: number; blocked: number[]; players: Player[] }) {
   return (
     <>
       <div className="flex items-center justify-end p-2 text-right font-bold text-teal">{row}</div>
@@ -539,7 +540,7 @@ function GridRow({ row, cells, startIndex, players }: { row: string; cells: Grid
                 <span className={`text-center font-bold leading-tight [overflow-wrap:anywhere] ${cell.revealed ? 'text-amber' : ''}`}>{cell.label}</span>
               </motion.div>
             ) : (
-              <span className="text-3xl font-extrabold text-white/15">{startIndex + i + 1}</span>
+              <span className={`text-3xl font-extrabold ${blocked.includes(startIndex + i) ? 'text-coral/60' : 'text-white/15'}`}>{blocked.includes(startIndex + i) ? '✕' : startIndex + i + 1}</span>
             )}
           </div>
         );

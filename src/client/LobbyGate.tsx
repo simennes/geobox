@@ -2,6 +2,7 @@ import { translateUiText } from './i18n';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { connectToLobby, createLobby, loadHostToken, normalizeLobbyCode, socket } from './game';
 import { Backdrop, Button, Centered, Logo } from './components/ui';
+import { PatchNotes } from './components/PatchNotes';
 
 function HostLobbyButton({ label = 'Host a lobby', variant }: { label?: string; variant?: 'ghost' }) {
   const [busy, setBusy] = useState(false);
@@ -41,7 +42,7 @@ export function HomeScreen() {
     <Logo className="text-center text-7xl" />
     <HostLobbyButton />
     <JoinCodeForm />
-  </div></Centered></Backdrop>;
+  </div></Centered><PatchNotes /></Backdrop>;
 }
 
 export function JoinCodeScreen() {
@@ -49,7 +50,7 @@ export function JoinCodeScreen() {
     <Logo className="text-center text-5xl" />
     <p className="text-center text-white/60">{translateUiText('Scan the QR code on the TV, or type the lobby code.')}</p>
     <JoinCodeForm autoFocus />
-  </div></Centered></Backdrop>;
+  </div></Centered><PatchNotes /></Backdrop>;
 }
 
 /** Connects to one lobby and shows a way out if it no longer exists (for example after a server restart). */

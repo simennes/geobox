@@ -9,6 +9,7 @@ import { TileCard } from '../components/TileCard';
 import { RoundIntro } from '../components/RoundIntro';
 import { Backdrop, Button, Centered, Logo, PlayerAvatar, PlayerName } from '../components/ui';
 import { RoundControls } from './RoundControls';
+import { PatchNotes } from '../components/PatchNotes';
 import { HostControls } from './HostControls';
 
 const identityKey = (lobbyCode: string) => `geobox.player:${lobbyCode}`;
@@ -192,6 +193,7 @@ function JoinScreen({ state, onJoined, sessionEnded }: { state: PublicState; onJ
   return (
     <form onSubmit={submit} className="flex min-h-dvh flex-col justify-center gap-4 px-5 py-5">
       <Logo className="text-center text-4xl" />
+      <PatchNotes />
       {sessionEnded && <p role="status" className="text-center text-white/60">{translateUiText('Your previous session ended. Join the new game.')}</p>}
       <div className="flex items-center gap-4">
         <motion.div key={`${animal.id}-${look.hat}-${look.eyes}`} initial={{ scale: 0.8, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.6 }} className="relative shrink-0">

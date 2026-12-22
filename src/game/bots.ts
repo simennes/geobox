@@ -29,8 +29,10 @@ export function chooseRandomAction(view: RoundView, rng: Rng): PlayerAction | nu
     }
     case 'grid':
     case 'partyGrid': {
-      const empty = view.cells.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
-      return empty.length ? { type: 'answer', text: pick(view.suggestions), cell: pick(empty) } : null;
+      const blocked = view.kind === 'partyGrid' ? view.blocked : [];
+      const empty = view.cells.map((c, i) => (c || blocked.includes(i) ? -1 : i)).filter((i) => i >= 0);
+      const unused = view.suggestions.filter((name) => !view.cells.some((c) => c?.label === name));
+      return empty.length ? { type: 'answer', text: pick(unused), cell: pick(empty) } : null;
     }
     case 'quiz':
       return view.reveal ? null : { type: 'choose', index: Math.floor(rng() * view.current.options.length) };

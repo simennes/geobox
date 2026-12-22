@@ -196,6 +196,12 @@ describe('every mode and topic', () => {
         const view = grid.view(grid.start(topic.id, { playerIds: sixPlayers, rng: createSeededRng(seed), now: 0, turnSeconds: 30 }));
         if (view.kind !== 'partyGrid') throw new Error('expected a grid view');
         expect(view.columns.length, `${topic.id}/${seed}`).toBe(4);
+        // Eliminating everyone at once reveals one example per square, which proves the grid is completable.
+        const round = grid.start(topic.id, { playerIds: sixPlayers, rng: createSeededRng(seed), now: 0, turnSeconds: 30 });
+        grid.timeout!(round, 30_000);
+        const revealed = grid.view(round);
+        if (revealed.kind !== 'partyGrid') throw new Error('expected a grid view');
+        expect(new Set(revealed.cells.map((cell) => cell?.flagCode).filter(Boolean)).size, `${topic.id}/${seed}`).toBe(16);
       }
     }
   });
