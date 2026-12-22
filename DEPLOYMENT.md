@@ -49,17 +49,15 @@ Deploying disconnects everyone for a moment. Screens and phones reconnect on the
 own and the game continues. If the new version removed content that the running
 round uses, players return to the lobby instead. Prefer deploying between games.
 
-### Custom domain (geobox.earth)
+### Custom domain (geobox.cc)
 
-1. Register `geobox.earth`, for example at https://porkbun.com (about USD 6 the
-   first year and USD 16 per year after that, checked December 2026). Cloudflare
-   Registrar does not sell `.earth`.
-2. In Cloudflare, **Add a domain**, choose the Free plan, and set the two
-   nameservers Cloudflare shows at the registrar. Wait until the zone is active.
+1. In the Cloudflare dashboard, open **Domain Registration > Register Domains**
+   and buy `geobox.cc` (about USD 8 per year, checked December 2026).
+2. Wait until the domain is active. No nameserver changes are needed.
 3. Add this to `wrangler.jsonc` and push:
 
    ```jsonc
-   "routes": [{ "pattern": "geobox.earth", "custom_domain": true }],
+   "routes": [{ "pattern": "geobox.cc", "custom_domain": true }],
    "workers_dev": true,
    ```
 
