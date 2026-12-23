@@ -3,13 +3,15 @@ import { describe, expect, it } from 'vitest';
 import { chooseRandomAction, listActingPlayerIds } from './bots';
 import type { Mode } from './mode';
 import { MODES } from './modes';
+import { clueLadderMode } from './modes/blurReveal';
 import { gridMode } from './modes/grid';
 import { LETTER_TOPICS, LIST_TOPICS } from './modes/listRace';
 import { mapPinMode, measureDistanceKm, measurePinErrorKm } from './modes/map';
 import { COUNTRIES, COUNTRY_BY_CODE } from './content/countries';
+import { CLUE_TOPICS } from './content/clues';
 import { TOP10_LISTS } from './content/top10';
 import { WHERE_WHEN_TOPICS } from './content/whereWhen';
-import { scorePinYear } from './modes/whereWhen';
+import { scorePinYear, whereWhenMode } from './modes/whereWhen';
 import { pointlessMode } from './modes/pointless';
 import { POINTLESS_TOPICS } from './content/pointless';
 import { SURVEY_TOPICS } from './content/pointlessSurvey';
@@ -234,6 +236,39 @@ describe('every mode and topic', () => {
   });
 });
 
+describe('clue ladder', () => {
+  const start = (topicId: string) => clueLadderMode.start(topicId, { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+
+  it('gives a point for every clue left and nothing for a wrong answer', () => {
+    const round = start('people');
+    const { clues, answerLabel } = round.pictures[0];
+    clueLadderMode.act(round, 'p1', { type: 'answer', text: answerLabel }, 1);
+    for (const id of ['p2', 'p3']) clueLadderMode.act(round, id, { type: 'pass' }, 2);
+    clueLadderMode.act(round, 'p2', { type: 'answer', text: answerLabel }, 3);
+    clueLadderMode.act(round, 'p3', { type: 'answer', text: 'nobody' }, 4);
+    expect(clueLadderMode.metrics(round)).toEqual({ p1: clues!.length, p2: clues!.length - 1, p3: 0 });
+  });
+
+  it('only sends the clues that have been reached', () => {
+    const round = start('countries');
+    const view = clueLadderMode.view(round);
+    if (view.kind !== 'blur') throw new Error('Expected a clue round');
+    expect(view.clues).toHaveLength(1);
+    expect(JSON.stringify(view.clues)).not.toContain(round.pictures[0].answerId + '.mp3');
+  });
+
+  it.each(['en', 'nb'] as const)('never names the country in its own text clues (%s)', (language) => {
+    const topics = CLUE_TOPICS.filter((topic) => topic.id === 'countries' || topic.id === 'countries-hard');
+    const leaks = topics.flatMap((topic) =>
+      Array.from({ length: 20 }, (_, seed) => topic.buildPictures!(createSeededRng(seed + 1))).flat().flatMap((picture) => {
+        const name = translateGameText(picture.answerLabel, language).toLowerCase();
+        return picture.clues!.map((clue) => translateGameText(clue.text, language)).filter((text) => text.toLowerCase().includes(name));
+      }),
+    );
+    expect(leaks).toEqual([]);
+  });
+});
+
 describe('top 10', () => {
   it('every list has 10 distinct entries', () => {
     for (const list of TOP10_LISTS) {
@@ -278,6 +313,17 @@ describe('where and when', () => {
     expect(scorePinYear(wall, { latlng: [40.4, -3.7], year: 1960 }, 'world')).toBe(0);
     const rome = { label: 'Rome founded', latlng: [41.893, 12.483] as [number, number], radiusKm: 10, year: -753 };
     expect(scorePinYear(rome, { latlng: [41.9, 12.5], year: -700 }, 'world')).toBe(4);
+  });
+
+  it('keeps an unlocked pin when time runs out, with or without a year', () => {
+    const round = whereWhenMode.start(WHERE_WHEN_TOPICS[0].id, { playerIds: ['p1', 'p2', 'p3'], rng: createSeededRng(1), now: 0, turnSeconds: 30, language: 'en' });
+    const event = round.questions[0];
+    const [lat, lng] = event.latlng;
+    whereWhenMode.act(round, 'p1', { type: 'pinYear', lat, lng, year: null, draft: true }, 1);
+    whereWhenMode.act(round, 'p2', { type: 'pinYear', lat, lng, year: event.year, draft: true }, 1);
+    expect(() => whereWhenMode.act(round, 'p3', { type: 'pinYear', lat, lng, year: null }, 1)).toThrow(RuleError);
+    whereWhenMode.timeout(round, 30_000);
+    expect(round.scores).toEqual({ p1: 3, p2: 6, p3: 0 });
   });
 
   it('every topic has enough events', () => {

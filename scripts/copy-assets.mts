@@ -10,6 +10,7 @@ const out = `${root}dist/client`;
 
 await cp(`${root}node_modules/flag-icons/flags/4x3`, `${out}/flags`, { recursive: true });
 await cp(`${root}data/images`, `${out}/images`, { recursive: true });
+await cp(`${root}data/audio`, `${out}/audio`, { recursive: true });
 for (const [source, target] of [['world-atlas', 'maps/world'], ['us-atlas', 'maps/usa']]) {
   for (const file of await readdir(`${root}node_modules/${source}`)) {
     if (file.endsWith('.json') && file !== 'package.json') await cp(`${root}node_modules/${source}/${file}`, `${out}/${target}/${file}`);
@@ -29,6 +30,8 @@ await writeFile(
   Cache-Control: public, max-age=604800, immutable
 /images/*
   Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800
 `,
 );
-console.log('Copied flags, maps and images into dist/client');
+console.log('Copied flags, maps, images and audio into dist/client');

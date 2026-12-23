@@ -27,6 +27,8 @@ interface StatListDefinition {
 
 const formatTonnes = (value: number) =>
   value >= 1e9 ? `${(value / 1e9).toFixed(1)} billion t` : value >= 1e6 ? `${(value / 1e6).toFixed(1)} million t` : `${spaced(value)} t`;
+const formatCount = (value: number) => (value >= 1e6 ? `${(value / 1e6).toFixed(1)} million` : spaced(value));
+const terawattHours = (value: number) => `${spaced(value)} TWh`;
 const percent = (value: number) => `${value.toFixed(0)} %`;
 const metres = (value: number) => `${spaced(value)} m`;
 const kilometres = (value: number) => `${spaced(value)} km`;
@@ -74,6 +76,42 @@ const STAT_LIST_DEFINITIONS: StatListDefinition[] = [
   { stat: 'meanElevation', title: 'Average elevation', question: 'Sort the countries by average height above sea level', lowLabel: 'Flattest', highLabel: 'Highest', format: metres, minGap: relativeGap(0.15) },
   { stat: 'coastline', title: 'Coastline', question: 'Sort the countries by length of coastline', lowLabel: 'Shortest', highLabel: 'Longest', format: kilometres, minGap: relativeGap(0.15), minValue: 1 },
   { stat: 'landBorders', title: 'Land borders', question: 'Sort the countries by total length of land borders', lowLabel: 'Shortest', highLabel: 'Longest', format: kilometres, minGap: relativeGap(0.15), minValue: 1 },
+  { stat: 'beer', title: 'Beer drinking', question: 'Sort the countries by beer drunk per adult each year (in litres of pure alcohol)', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} l`, minGap: absoluteGap(0.5), category: 'food' },
+  { stat: 'apples', title: 'Apple production', question: 'Sort the countries by apple production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 10_000, ...food },
+  { stat: 'avocados', title: 'Avocado production', question: 'Sort the countries by avocado production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 5_000, ...food },
+  { stat: 'oranges', title: 'Orange production', question: 'Sort the countries by orange production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 50_000, ...food },
+  { stat: 'tomatoes', title: 'Tomato production', question: 'Sort the countries by tomato production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 10_000, category: 'food' },
+  { stat: 'wheat', title: 'Wheat production', question: 'Sort the countries by wheat production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 100_000, category: 'food' },
+  { stat: 'maize', title: 'Maize production', question: 'Sort the countries by maize production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 100_000, category: 'food' },
+  { stat: 'palmOil', title: 'Palm oil production', question: 'Sort the countries by palm oil production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 5_000, ...food },
+  { stat: 'cattle', title: 'Number of cattle', question: 'Sort the countries by number of cattle', lowLabel: 'Fewest', highLabel: 'Most', format: formatCount, minGap: relativeGap(0.15), minValue: 10_000, category: 'food' },
+  { stat: 'pigs', title: 'Number of pigs', question: 'Sort the countries by number of pigs', lowLabel: 'Fewest', highLabel: 'Most', format: formatCount, minGap: relativeGap(0.15), minValue: 10_000, category: 'food' },
+  { stat: 'milk', title: 'Milk production', question: 'Sort the countries by milk production', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 50_000, category: 'food' },
+  { stat: 'milkPerCapita', title: 'Milk consumption', question: 'Sort the countries by milk and dairy per person each year', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${spaced(v)} kg`, minGap: relativeGap(0.12), category: 'food' },
+  { stat: 'eggsPerCapita', title: 'Egg consumption', question: 'Sort the countries by eggs eaten per person each year', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} kg`, minGap: relativeGap(0.12), category: 'food' },
+  { stat: 'fishPerCapita', title: 'Fish consumption', question: 'Sort the countries by fish and seafood eaten per person each year', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} kg`, minGap: relativeGap(0.12), category: 'food' },
+  { stat: 'fishCatch', title: 'Fish production', question: 'Sort the countries by fish and seafood caught and farmed', lowLabel: 'Least', highLabel: 'Most', format: formatTonnes, minGap: relativeGap(0.15), minValue: 10_000, category: 'food' },
+  { stat: 'cerealYield', title: 'Grain harvest', question: 'Sort the countries by tonnes of grain harvested per hectare', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} t`, minGap: relativeGap(0.15), category: 'nature' },
+  { stat: 'oil', title: 'Oil production', question: 'Sort the countries by oil production, measured as energy', lowLabel: 'Least', highLabel: 'Most', format: terawattHours, minGap: relativeGap(0.15), minValue: 10, allCountries: true },
+  { stat: 'gas', title: 'Gas production', question: 'Sort the countries by natural gas production, measured as energy', lowLabel: 'Least', highLabel: 'Most', format: terawattHours, minGap: relativeGap(0.15), minValue: 10, allCountries: true },
+  { stat: 'coal', title: 'Coal production', question: 'Sort the countries by coal production, measured as energy', lowLabel: 'Least', highLabel: 'Most', format: terawattHours, minGap: relativeGap(0.15), minValue: 5, allCountries: true },
+  { stat: 'energyPerCapita', title: 'Energy use', question: 'Sort the countries by energy used per person', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${spaced(v)} kWh`, minGap: relativeGap(0.15), category: 'science' },
+  { stat: 'nuclearElectricity', title: 'Nuclear power', question: 'Sort the countries by share of electricity from nuclear power', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} %`, minGap: absoluteGap(1.5), minValue: 0.1, category: 'science' },
+  { stat: 'windElectricity', title: 'Wind power', question: 'Sort the countries by share of electricity from wind power', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} %`, minGap: absoluteGap(1.5), minValue: 0.1, category: 'science' },
+  { stat: 'electricCars', title: 'Electric cars', question: 'Sort the countries by share of new cars that are electric or plug-in hybrid', lowLabel: 'Least', highLabel: 'Most', format: percent, minGap: absoluteGap(3), category: 'science' },
+  { stat: 'happiness', title: 'Happiness', question: 'Sort the countries by how happy people say they are, from 0 to 10', lowLabel: 'Least happy', highLabel: 'Happiest', format: (v) => v.toFixed(1), minGap: absoluteGap(0.25) },
+  { stat: 'humanDevelopment', title: 'Human development', question: 'Sort the countries by the UN Human Development Index', lowLabel: 'Lowest', highLabel: 'Highest', format: (v) => v.toFixed(3), minGap: absoluteGap(0.025) },
+  { stat: 'corruption', title: 'Least corrupt', question: 'Sort the countries by the Corruption Perceptions Index (100 is cleanest)', lowLabel: 'Most corrupt', highLabel: 'Least corrupt', format: spaced, minGap: absoluteGap(4) },
+  { stat: 'schooling', title: 'Years of schooling', question: 'Sort the countries by how many years adults have gone to school on average', lowLabel: 'Fewest', highLabel: 'Most', format: (v) => `${v.toFixed(1)} years`, minGap: absoluteGap(0.8), category: 'science' },
+  { stat: 'workingHours', title: 'Working hours', question: 'Sort the countries by hours worked per worker each year', lowLabel: 'Fewest', highLabel: 'Most', format: (v) => `${spaced(v)} hours`, minGap: absoluteGap(60) },
+  { stat: 'smokers', title: 'Smokers', question: 'Sort the countries by share of adults who smoke or use tobacco', lowLabel: 'Fewest', highLabel: 'Most', format: percent, minGap: absoluteGap(3) },
+  { stat: 'homicides', title: 'Murder rate', question: 'Sort the countries by murders per 100 000 people each year', lowLabel: 'Fewest', highLabel: 'Most', format: (v) => v.toFixed(1), minGap: relativeGap(0.25) },
+  { stat: 'soldiers', title: 'Size of the army', question: 'Sort the countries by number of people in the armed forces', lowLabel: 'Fewest', highLabel: 'Most', format: formatCount, minGap: relativeGap(0.15), minValue: 1_000 },
+  { stat: 'militarySpending', title: 'Military spending', question: 'Sort the countries by share of GDP spent on the military', lowLabel: 'Least', highLabel: 'Most', format: (v) => `${v.toFixed(1)} %`, minGap: absoluteGap(0.3) },
+  { stat: 'womenInParliament', title: 'Women in parliament', question: 'Sort the countries by share of women in parliament', lowLabel: 'Fewest', highLabel: 'Most', format: percent, minGap: absoluteGap(4) },
+  { stat: 'mobilePhones', title: 'Mobile subscriptions', question: 'Sort the countries by mobile subscriptions per 100 people', lowLabel: 'Fewest', highLabel: 'Most', format: spaced, minGap: absoluteGap(12), category: 'science' },
+  { stat: 'airPassengers', title: 'Airline passengers', question: "Sort the countries by passengers flown by the country's own airlines each year", lowLabel: 'Fewest', highLabel: 'Most', format: formatCount, minGap: relativeGap(0.15), minValue: 100_000 },
+  { stat: 'bigMac', title: 'Price of a Big Mac', question: 'Sort the countries by the price of a Big Mac in US dollars (2026)', lowLabel: 'Cheapest', highLabel: 'Most expensive', format: (v) => `$${v.toFixed(2)}`, minGap: absoluteGap(0.3), category: 'food', allCountries: true },
 ];
 
 export const STAT_LISTS: ValueList[] = [

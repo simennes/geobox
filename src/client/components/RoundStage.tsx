@@ -28,7 +28,7 @@ import { useDraft, useLiveMapViewport, useRemainingMs } from '../game';
 import { BidStage, BlurStage, BuzzerStage, HotColdStage } from './ExtraModeStages';
 import { CountryShape, describeMapMarks, MapCanvas } from './MapCanvas';
 import { RoadMap } from './RoadMap';
-import { SongAudio } from './SongAudio';
+import { PromptAudio, SongAudio } from './SongAudio';
 import { MatchingStage, PointlessStage, Top10Board, Top10Stage, WhereWhenStage } from './TriviaStages';
 import { Flag, PlayerAvatar, PlayerName, TimerRing } from './ui';
 
@@ -288,8 +288,8 @@ function TypedStage({ view, ...props }: StageProps & { view: TypedAnswerView }) 
   return (
     <TurnLayout turn={view.turn} question={view.question} {...props}>
       {view.prompt && (
-        <motion.div key={view.prompt.text + view.prompt.flagCode + view.prompt.shapeCode + view.prompt.image?.url + view.prompt.audioId} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-3">
-          {view.prompt.audioId && <SongAudio audioId={view.prompt.audioId} playKey={view.prompt.audioId} />}
+        <motion.div key={view.prompt.text + view.prompt.flagCode + view.prompt.shapeCode + view.prompt.image?.url + view.prompt.audioId + view.prompt.audioUrl} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-3">
+          <PromptAudio prompt={view.prompt} />
           {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-48" />}
           {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={300} />}
           {view.prompt.image && (
@@ -343,7 +343,7 @@ function TypedStage({ view, ...props }: StageProps & { view: TypedAnswerView }) 
 export function IdentificationPrompt({ prompt, compact = false, silent = false, playKey }: { prompt: Prompt; compact?: boolean; silent?: boolean; playKey?: string }) {
   return (
     <div className="flex max-w-full flex-col items-center gap-3">
-      {prompt.audioId && !silent && <SongAudio audioId={prompt.audioId} playKey={playKey ?? prompt.audioId} />}
+      {!silent && <PromptAudio prompt={prompt} playKey={playKey} />}
       {prompt.flagCode && <Flag code={prompt.flagCode} className={compact ? 'h-20 max-w-full' : 'h-48 max-w-full'} />}
       {prompt.shapeCode && <CountryShape code={prompt.shapeCode} size={compact ? 160 : 300} />}
       {prompt.image && (

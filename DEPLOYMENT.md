@@ -187,6 +187,14 @@ to refresh them. Statistics older than 2015 are dropped, and average temperature
 uses the 1991–2020 normal. Top 10 lists throw on load if 10th and 11th
 place would display the same value.
 
+Big Mac prices come from [The Economist](https://github.com/TheEconomist/big-mac-data)
+(CC BY 4.0). Norwegian names, cabins, moose and cars come from
+[Statistics Norway](https://www.ssb.no/) (CC BY 4.0) and are refreshed with
+`npx tsx scripts/fetch-ssb.mts`. Photos and national anthems come from Wikimedia
+Commons; `data/images/credits.json` and `data/audio/credits.json` list the author
+and licence of each file. `npx tsx scripts/fetch-anthems.mts` adds missing anthem
+clips and needs ffmpeg.
+
 ## Lobbies and access
 
 Anyone who opens the site can host a lobby; there are no passwords. Each lobby

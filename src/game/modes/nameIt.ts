@@ -11,11 +11,13 @@ import {
   isWellKnownCountry,
   toCapitalEntry,
 } from '../content/countries';
-import { findImage } from '../content/images';
+import { CAR_BRANDS } from '../content/carBrands';
+import { findAnthem, findImage } from '../content/images';
 import { LANDMARKS } from '../content/landmarks';
 import { PEOPLE, type Person, type PersonCategory } from '../content/people';
 import { addNorwegianAnswerAliases } from '../content/norwegian';
 import { MUNICIPALITY_COUNTIES, NORWEGIAN_COUNTIES, US_STATES } from '../content/places';
+import { DISHES, DOG_BREEDS, listSitePhotos, type Site, type SiteKind } from '../content/sites';
 import { SONG_NAME_TOPICS } from '../content/songs';
 import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
@@ -65,6 +67,32 @@ const LANDMARK_CITY_ENTRIES: AnswerEntry[] = addNorwegianAnswerAliases([
 const LANDMARK_CITY_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
   const image = l.city ? findImage('landmarks', l.id) : null;
   return image ? [{ prompt: { text: '', image }, answerId: toCityId(l.city), answerLabel: `${l.city} (${l.label})` }] : [];
+});
+
+const toSitePrompt = (site: Site, image: Prompt['image']): NamePrompt => ({ prompt: { text: '', image }, answerId: site.countryCode, answerLabel: `${COUNTRY_NAME_BY_CODE.get(site.countryCode)} (${site.label})` });
+
+function createSiteTopic(kind: SiteKind, title: string, category?: CategoryId): NameTopic {
+  const prompts = listSitePhotos(kind).map((site) => toSitePrompt(site, site.image));
+  return { id: `site-${kind}`, title, category, question: 'Which country is this in?', universe: COUNTRY_ENTRIES, suggestions: COUNTRY_NAMES, buildPrompts: (rng) => shuffle(prompts, rng) };
+}
+
+const DISH_PROMPTS: NamePrompt[] = DISHES.flatMap((dish) => {
+  const image = findImage('dishes', dish.id);
+  return image ? [toSitePrompt(dish, image)] : [];
+});
+
+const DOG_ENTRIES: AnswerEntry[] = addNorwegianAnswerAliases(DOG_BREEDS.map(({ id, names }) => ({ id, names })));
+const DOG_PROMPTS: NamePrompt[] = DOG_BREEDS.flatMap((breed) => {
+  const image = findImage('dogs', breed.id);
+  return image ? [{ prompt: { text: '', image }, answerId: breed.id, answerLabel: breed.names[0] }] : [];
+});
+
+/** Countries that share a melody, so either answer counts. */
+const SHARED_ANTHEMS = [['gr', 'cy'], ['ee', 'fi']];
+const ANTHEM_PROMPTS: NamePrompt[] = COUNTRIES.filter(isWellKnownCountry).flatMap((c) => {
+  const anthem = findAnthem(c.code);
+  if (!anthem) return [];
+  return [{ prompt: { text: '', audioUrl: anthem.url }, answerId: c.code, acceptedIds: SHARED_ANTHEMS.find((codes) => codes.includes(c.code)), answerLabel: c.name }];
 });
 
 const COUNTY_ENTRIES = NORWEGIAN_COUNTIES.map((names) => ({ id: names[0], names }));
@@ -217,6 +245,45 @@ export const NAME_TOPICS: NameTopic[] = [
         answerId: c.code,
         answerLabel: c.name,
       })),
+  },
+  createSiteTopic('heritage', 'World Heritage', 'history'),
+  createSiteTopic('castles', 'Castles', 'history'),
+  createSiteTopic('parks', 'National parks'),
+  {
+    id: 'dishes',
+    title: 'National dishes',
+    category: 'food',
+    question: 'Which country does this dish come from?',
+    universe: COUNTRY_ENTRIES,
+    suggestions: COUNTRY_NAMES,
+    buildPrompts: (rng) => shuffle(DISH_PROMPTS, rng),
+  },
+  {
+    id: 'dogBreeds',
+    title: 'Dog breeds',
+    category: 'nature',
+    question: 'Which dog breed is this?',
+    universe: DOG_ENTRIES,
+    suggestions: null,
+    buildPrompts: (rng) => shuffle(DOG_PROMPTS, rng),
+  },
+  {
+    id: 'carBrands',
+    title: 'Car brands',
+    category: 'culture',
+    question: 'Which country does this car brand come from?',
+    universe: COUNTRY_ENTRIES,
+    suggestions: COUNTRY_NAMES,
+    buildPrompts: (rng) => shuffle(CAR_BRANDS, rng).map((c) => ({ prompt: { text: c.brand }, answerId: c.countryCode, answerLabel: COUNTRY_NAME_BY_CODE.get(c.countryCode)! })),
+  },
+  {
+    id: 'anthems',
+    title: 'Whose anthem?',
+    category: 'culture',
+    question: 'Which country has this national anthem?',
+    universe: COUNTRY_ENTRIES,
+    suggestions: COUNTRY_NAMES,
+    buildPrompts: (rng) => shuffle(ANTHEM_PROMPTS, rng),
   },
   ...SONG_NAME_TOPICS,
   ...PEOPLE_TOPICS,

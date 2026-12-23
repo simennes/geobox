@@ -1,10 +1,10 @@
 import { translateUiText } from '../i18n';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import type { BidView, BlurView, BuzzerView, HotColdGuess, HotColdView, Player } from '../../shared/types';
+import type { BidView, BlurView, BuzzerView, ClueView, HotColdGuess, HotColdView, Player } from '../../shared/types';
 import { CountryShape, MapCanvas } from './MapCanvas';
 import { DraftText, findPlayer, SimultaneousHeader, StageLayout, TurnBanner, TurnStrip, type StageProps } from './RoundStage';
-import { SongAudio } from './SongAudio';
+import { PromptAudio, SongAudio, SoundPlayer } from './SongAudio';
 import { Flag, PlayerAvatar, PlayerName } from './ui';
 
 const HEAT_STEPS: { maxKm: number; color: string; label: string }[] = [
@@ -135,7 +135,7 @@ function PromptDisplay({ view }: { view: BuzzerView }) {
   const { prompt } = view;
   return (
     <motion.div key={view.index} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col items-center gap-3">
-      {prompt.audioId && <SongAudio audioId={prompt.audioId} playKey={String(view.index)} />}
+      <PromptAudio prompt={prompt} playKey={String(view.index)} />
       {prompt.flagCode && <Flag code={prompt.flagCode} className="h-44" />}
       {prompt.shapeCode && <CountryShape code={prompt.shapeCode} size={300} />}
       {prompt.image && (
@@ -207,14 +207,14 @@ function PixelatedFlag({ code, columns }: { code: string; columns: number | null
 }
 
 /** Keyed by url so a new image never animates down from the previous image's sharp reveal. */
-function BlurredImage({ url, blur }: { url: string; blur: number }) {
+function BlurredImage({ url, blur, className = 'max-h-[50vh] max-w-[60vw]' }: { url: string; blur: number; className?: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <img
       src={url}
       alt=""
       onLoad={() => setLoaded(true)}
-      className={`max-h-[50vh] max-w-[60vw] object-contain transition-[filter] duration-700 ${loaded ? '' : 'opacity-0'}`}
+      className={`${className} object-contain transition-[filter] duration-700 ${loaded ? '' : 'opacity-0'}`}
       style={{ filter: `blur(${blur}px)`, transform: blur ? 'scale(1.08)' : undefined }}
     />
   );
@@ -247,7 +247,7 @@ export function BlurStage({ view, ...props }: StageProps & { view: BlurView }) {
         {view.image && <BlurredImage key={view.image.url} url={view.image.url} blur={blur} />}
         {view.flagCode && <PixelatedFlag key={view.flagCode} code={view.flagCode} columns={flagColumns} />}
       </div>
-      {view.clues && <ClueList key={view.index} clues={view.clues} revealing={!!view.reveal} />}
+      {view.clues && <ClueLadder key={view.index} clues={view.clues} revealing={!!view.reveal} playKey={String(view.index)} />}
       {view.reveal && view.image && <div className="text-xs text-white/40">{view.image.credit}</div>}
       {view.reveal ? (
         <BlurResults view={view} players={props.players} />
@@ -259,24 +259,47 @@ export function BlurStage({ view, ...props }: StageProps & { view: BlurView }) {
   );
 }
 
-function ClueList({ clues, revealing }: { clues: string[]; revealing: boolean }) {
+/** Clue texts as a list, with the latest picture, flag and map shape next to it. */
+function ClueLadder({ clues, revealing, playKey }: { clues: ClueView[]; revealing: boolean; playKey: string }) {
+  const anthem = clues.find((clue) => clue.audioUrl);
+  const picture = clues.findLast((clue) => clue.image);
+  const flag = clues.findLast((clue) => clue.flagCode);
+  const shape = clues.findLast((clue) => clue.shapeCode);
+  const hasMedia = anthem || picture || flag || shape;
   return (
-    <ol className="flex w-full max-w-3xl flex-col gap-2">
-      {clues.map((clue, i) => {
-        const newest = !revealing && i === clues.length - 1;
-        return (
-          <motion.li
-            key={i}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`flex items-baseline gap-4 rounded-xl px-5 py-3 text-2xl ${newest ? 'bg-amber/15 font-bold text-white' : 'bg-white/5 text-white/70'}`}
-          >
-            <span className="font-extrabold text-amber">{i + 1}</span>
-            <span>{clue}</span>
-          </motion.li>
-        );
-      })}
-    </ol>
+    <div className="flex w-full max-w-6xl items-center justify-center gap-8">
+      <ol className="flex w-full max-w-3xl flex-col gap-2">
+        {clues.map((clue, i) => {
+          const newest = !revealing && i === clues.length - 1;
+          return (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`flex items-baseline gap-4 rounded-xl px-5 py-2 text-2xl ${newest ? 'bg-amber/15 font-bold text-white' : 'bg-white/5 text-white/70'}`}
+            >
+              <span className="font-extrabold text-amber">{i + 1}</span>
+              <span>{clue.text}</span>
+            </motion.li>
+          );
+        })}
+      </ol>
+      {hasMedia && (
+        <div className="flex w-96 shrink-0 flex-col items-center gap-4">
+          {anthem && <SoundPlayer src={anthem.audioUrl!} playKey={playKey} />}
+          {picture?.image && (
+            <figure className="flex flex-col items-center gap-1">
+              <div className="overflow-hidden rounded-2xl">
+                <BlurredImage key={picture.image.url} url={picture.image.url} blur={revealing ? 0 : (picture.blur ?? 0)} className="max-h-[38vh] max-w-full" />
+              </div>
+              <figcaption className="text-xs text-white/40">{picture.image.credit}</figcaption>
+            </figure>
+          )}
+          {shape?.shapeCode && <CountryShape code={shape.shapeCode} size={flag ? 180 : 260} />}
+          {flag?.flagCode && <Flag code={flag.flagCode} className="h-32" />}
+        </div>
+      )}
+    </div>
   );
 }
 

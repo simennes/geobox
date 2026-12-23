@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { MatchingView, PartyTop10View, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
 import { RoadMap } from '../components/RoadMap';
 import { formatYear } from '../components/TriviaStages';
+import { sendAction } from '../game';
 import { Button, Flag } from '../components/ui';
 import { AnswerInput, ErrorText, SimultaneousTimer, useSubmit, type ControlProps } from './RoundControls';
 
@@ -24,6 +25,10 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
   const digits = yearText.replace(/\D/g, '');
   const year = digits ? Number(digits) * (bc ? -1 : 1) : null;
   const validYear = year !== null && year >= -5000 && year <= 2100;
+  const draftYear = validYear ? year : null;
+  useEffect(() => {
+    if (pin && !answered && !reveal) void sendAction({ type: 'pinYear', lat: pin[0], lng: pin[1], year: draftYear, draft: true });
+  }, [pin, draftYear]);
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
@@ -39,12 +44,12 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
         targetRadiusKm={reveal?.radiusKm}
         interactive
         onTapPoint={(latlng) => !answered && !reveal && setPin(latlng)}
-        className="h-[45vh] w-full rounded-2xl bg-white/5"
+        className="h-[34vh] w-full rounded-2xl bg-white/5"
       />
       {reveal ? (
         <p className="text-center text-lg font-bold text-amber">
           {formatYear(reveal.year)}
-          {mine ? translateUiText(`: +${mine.points} (${mine.km === 0 ? translateUiText('Spot on') : `${mine.km} km`}, ${formatYear(mine.year)})`) : translateUiText('')}
+          {mine ? translateUiText(`: +${mine.points} (${mine.km === 0 ? translateUiText('Spot on') : `${mine.km} km`}, ${mine.year === null ? '–' : formatYear(mine.year)})`) : translateUiText('')}
         </p>
       ) : answered ? (
         <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>

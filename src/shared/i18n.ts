@@ -15,6 +15,25 @@ const localizedTemplateValues: Record<string, number[]> = {
   'Where is {{value0}}?': [0],
   'That was {{value0}}': [0],
   'Could have been {{value0}}': [0],
+  'One of its neighbours is {{value0}}': [0],
+  'Its capital starts with {{value0}}': [],
+  'This country is in {{value0}} and looks like this on the map': [0],
+  'This country is in {{value0}}': [0],
+  '{{value0}} found here: {{value1}}': [0, 1],
+  '{{value0}}: what does a Big Mac cost, in Norwegian kroner?': [0],
+  '{{value0}}: how many years do people live on average?': [0],
+  '{{value0}}: half the people are younger than what age?': [0],
+  '{{value0}}: how many hours does a worker work in a year?': [0],
+  '{{value0}}: what percentage of the members of parliament are women?': [0],
+  '{{value0}}: how tall is the average man, in centimetres?': [0],
+  '{{value0}}: how many kilos of meat are there per person in a year?': [0],
+  '{{value0}}: how many kilos of fish and seafood are there per person in a year?': [0],
+  '{{value0}}: how many kilos of milk are there per person in a year?': [0],
+  '{{value0}}: what percentage of new cars are electric?': [0],
+  '{{value0}}: what percentage of the electricity is nuclear?': [0],
+  '{{value0}}: what percentage of the electricity is renewable?': [0],
+  '{{value0}}: what percentage of the land is forest?': [0],
+  '{{value0}}: how many metres above sea level is the highest point?': [0],
 };
 const numericTemplates = new Set([
   '{{value0}} BC', '{{value0}} years', '{{value0}} neighbour', '{{value0}} neighbours',
@@ -56,6 +75,11 @@ export function translateGameText(text: string, language: GameLanguage): string 
   const translate = translations.getFixedT(language);
   let translated = translate(key, { defaultValue: key });
   if (!(key in norwegian)) {
+    // Photo answers name both the country and the place, e.g. "France (Eiffel Tower)".
+    const placeInCountry = key.match(/^([^()]+) \(([^()]+)\)$/);
+    if (placeInCountry && placeInCountry[1] in norwegian) {
+      return text.replace(trimmed, `${translate(placeInCountry[1])} (${translateGameText(placeInCountry[2], language)})`);
+    }
     for (const template of templateTranslations) {
       const match = key.match(template.pattern);
       if (!match) continue;

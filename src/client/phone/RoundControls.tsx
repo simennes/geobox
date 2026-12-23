@@ -384,7 +384,7 @@ function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimu
         <div className="flex flex-col items-center gap-2">
           {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-28" />}
           {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={180} />}
-          {view.prompt.audioId && <div className="font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
+          {(view.prompt.audioId || view.prompt.audioUrl) && <div className="font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
           {view.prompt.image && <img src={view.prompt.image.url} alt="" className="max-h-48 rounded-xl object-contain" />}
           {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
         </div>

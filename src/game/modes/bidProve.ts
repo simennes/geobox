@@ -106,7 +106,9 @@ export const bidProveMode: Mode<BidRound> = {
   name: 'Bid and prove',
   description: 'Bid how many you can name within the time limit. The highest bidder must deliver, or everyone else scores.',
   metricLabel: 'points',
-  topics: TOPICS.map((t) => ({ id: t.id, title: t.title })),
+  topics: TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+  // Only the highest bidder gets to answer, so it leaves too many players waiting in Party Mode.
+  partyEligible: () => false,
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');

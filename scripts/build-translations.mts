@@ -11,6 +11,12 @@ import { cleanSongTitle, listArtists } from '../src/game/content/songs';
 import { NORWEGIAN_NAMES } from '../src/game/content/norwegian';
 import { MEASURE_LISTS, TIMELINE_LISTS } from '../src/game/content/lists';
 import { MODE_INTRO_TIPS } from '../src/shared/modeIntro';
+import { listStatClues, PRODUCT_NAMES } from '../src/game/content/mysteries';
+import { ANIMAL_FACTS, FAMOUS_COUNTRY_FACTS, OTHER_COUNTRY_FACTS, PEOPLE_FACTS } from '../src/game/content/mysteryFacts';
+import { WHERE_WHEN_TOPICS } from '../src/game/content/whereWhen';
+import { CLUE_TRANSLATIONS } from './clueTranslations.mts';
+import { NEW_TOPIC_TRANSLATIONS } from './newTopicTranslations.mts';
+import { ANIMAL_FACTS_NB, COUNTRY_FACTS_NB, PEOPLE_FACTS_NB } from './mysteryTranslations.mts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const catalogPath = path.join(root, 'src/shared/nb.json');
@@ -28,8 +34,76 @@ const displayArrays = new Set(['clues', 'rows', 'columns']);
 const textAttributes = new Set(['placeholder', 'title', 'aria-label', 'alt', 'question', 'label', 'caption']);
 const renderedIdentifiers = new Set(['label', 'title', 'question', 'error', 'notice', 'sessionNotice', 'caption']);
 
+/** Generated clues and questions differ only in a number or a name, so one translated template covers them all. */
+const GENERATED_TEMPLATES: Record<string, string> = {
+  'About {{value0}}% of new cars here are electric': 'Rundt {{value0}} % av nye biler her er elbiler',
+  'About {{value0}}% of its electricity is nuclear': 'Rundt {{value0}} % av strømmen her er kjernekraft',
+  'Forest covers about {{value0}}% of it': 'Skog dekker rundt {{value0}} % av landet',
+  'People here live to about {{value0}} on average': 'Folk her blir i snitt rundt {{value0}} år',
+  'Half the people here are younger than {{value0}}': 'Halvparten av folket her er yngre enn {{value0}} år',
+  'Half the people here are older than {{value0}}': 'Halvparten av folket her er eldre enn {{value0}} år',
+  'Its lowest point is {{value0}} metres below sea level': 'Det laveste punktet ligger {{value0}} meter under havet',
+  'It has {{value0}} official languages': 'Landet har {{value0}} offisielle språk',
+  'It is about {{value0}} times the size of Norway': 'Landet er omtrent {{value0}} ganger så stort som Norge',
+  'Norway is about {{value0}} times its size': 'Norge er omtrent {{value0}} ganger så stort som landet',
+  'Its highest point is {{value0}} metres above sea level': 'Det høyeste punktet ligger {{value0}} meter over havet',
+  'About {{value0}} million people live here': 'Det bor rundt {{value0}} millioner mennesker her',
+  'It borders {{value0}} countries, and it lies in the Northern Hemisphere': 'Landet grenser til {{value0}} land og ligger på den nordlige halvkule',
+  'It borders {{value0}} countries, and it lies in the Southern Hemisphere': 'Landet grenser til {{value0}} land og ligger på den sørlige halvkule',
+  'It borders {{value0}} countries, and the Equator runs through it': 'Landet grenser til {{value0}} land, og ekvator går gjennom det',
+  'One of its neighbours is {{value0}}': 'Et av nabolandene er {{value0}}',
+  'Its capital starts with {{value0}}': 'Navnet på hovedstaden begynner på {{value0}}',
+  'This country is in {{value0}} and looks like this on the map': 'Landet ligger i {{value0}} og ser slik ut på kartet',
+  'This country is in {{value0}}': 'Landet ligger i {{value0}}',
+  'Born in {{value0}}': 'Født i {{value0}}',
+  'Lived from {{value0}} to {{value1}} BC': 'Levde fra {{value0}} til {{value1}} f.Kr.',
+  'Lived from {{value0}} to {{value1}}': 'Levde fra {{value0}} til {{value1}}',
+  'Initials: {{value0}}': 'Initialer: {{value0}}',
+  'It can weigh {{value0}}, reach {{value1}} km/h and live for about {{value2}} years': 'Den kan veie {{value0}}, nå {{value1}} km/t og leve i rundt {{value2}} år',
+  'It can weigh {{value0}} and live for about {{value1}} years': 'Den kan veie {{value0}} og leve i rundt {{value1}} år',
+  '{{value0}} found here: {{value1}}': '{{value0}} som finnes her: {{value1}}',
+  '{{value0}}: what does a Big Mac cost, in Norwegian kroner?': '{{value0}}: Hva koster en Big Mac, i norske kroner?',
+  '{{value0}}: how many years do people live on average?': '{{value0}}: Hvor mange år lever folk i snitt?',
+  '{{value0}}: half the people are younger than what age?': '{{value0}}: Halvparten av folket er yngre enn hvilken alder?',
+  '{{value0}}: how many hours does a worker work in a year?': '{{value0}}: Hvor mange timer jobber en arbeidstaker i året?',
+  '{{value0}}: what percentage of the members of parliament are women?': '{{value0}}: Hvor mange prosent av de folkevalgte i parlamentet er kvinner?',
+  '{{value0}}: how tall is the average man, in centimetres?': '{{value0}}: Hvor høy er en gjennomsnittlig mann, i centimeter?',
+  '{{value0}}: how many kilos of meat are there per person in a year?': '{{value0}}: Hvor mange kilo kjøtt går det per person i året?',
+  '{{value0}}: how many kilos of fish and seafood are there per person in a year?': '{{value0}}: Hvor mange kilo fisk og sjømat går det per person i året?',
+  '{{value0}}: how many kilos of milk are there per person in a year?': '{{value0}}: Hvor mange kilo melk går det per person i året?',
+  '{{value0}}: what percentage of new cars are electric?': '{{value0}}: Hvor mange prosent av nye biler er elbiler?',
+  '{{value0}}: what percentage of the electricity is nuclear?': '{{value0}}: Hvor mange prosent av strømmen er kjernekraft?',
+  '{{value0}}: what percentage of the electricity is renewable?': '{{value0}}: Hvor mange prosent av strømmen er fornybar?',
+  '{{value0}}: what percentage of the land is forest?': '{{value0}}: Hvor mange prosent av landet er skog?',
+  '{{value0}}: how many metres above sea level is the highest point?': '{{value0}}: Hvor mange meter over havet er det høyeste punktet?',
+  '{{value0}}: how many cabins are there in the municipality?': '{{value0}}: Hvor mange hytter er det i kommunen?',
+  '{{value0}}: how many moose were shot in the 2025 hunt?': '{{value0}}: Hvor mange elger ble skutt under jakta i 2025?',
+  'How many {{value0}} cars are registered in Norway?': 'Hvor mange biler av merket {{value0}} er registrert i Norge?',
+  'How many people in Norway have the surname {{value0}}?': 'Hvor mange i Norge har etternavnet {{value0}}?',
+  'How many women in Norway have the first name {{value0}}?': 'Hvor mange kvinner i Norge har fornavnet {{value0}}?',
+  'How many men in Norway have the first name {{value0}}?': 'Hvor mange menn i Norge har fornavnet {{value0}}?',
+  'How many girls born in Norway in 2025 were named {{value0}}?': 'Hvor mange jenter født i Norge i 2025 fikk navnet {{value0}}?',
+  'How many boys born in Norway in 2025 were named {{value0}}?': 'Hvor mange gutter født i Norge i 2025 fikk navnet {{value0}}?',
+};
+const generatedPatterns = Object.keys(GENERATED_TEMPLATES).map((template) => new RegExp(`^${template.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\{value\d+\}\}/g, '.+')}$`));
+
+const isGenerated = (text: string) => generatedPatterns.some((pattern) => pattern.test(text));
+
+/** Pairs each English fact with the Norwegian one in the same place; `skip` is the number of columns before the facts. */
+function pairFacts(english: string, norwegian: string, skip: number, norwegianSkip: number): [string, string][] {
+  const split = (lines: string) => lines.trim().split('\n').map((line) => line.split('|').map((part) => part.trim()));
+  const [englishLines, norwegianLines] = [split(english), split(norwegian)];
+  if (englishLines.length !== norwegianLines.length) throw new Error(`Fact line counts differ: ${englishLines.length}/${norwegianLines.length}`);
+  return englishLines.flatMap((line, i) => {
+    const [facts, translated] = [line.slice(skip), norwegianLines[i].slice(norwegianSkip)];
+    if (facts.length !== translated.length || (norwegianSkip && line[0] !== norwegianLines[i][0])) throw new Error(`Facts do not match: ${line[0]}`);
+    return facts.map((fact, j): [string, string] => [fact, translated[j]]);
+  });
+}
+
 function addSource(text: string, includeProperNames = false): void {
   const normalized = text.trim().replace(/\s+/g, ' ');
+  if (isGenerated(normalized)) return;
   if (/[A-Za-z]/.test(normalized.replace(/\{\{value\d+\}\}/g, '')) && !normalized.startsWith('http') && (includeProperNames || !properNames.has(normalized))) sources.add(normalized);
 }
 
@@ -37,7 +111,10 @@ function collectDisplayText(value: unknown, key = ''): void {
   if (typeof value === 'string') {
     if (contentDisplayKeys.has(key) || displayArrays.has(key)) addSource(value);
   } else if (Array.isArray(value)) {
-    if (key !== 'names') for (const item of value) collectDisplayText(item, key);
+    if (key !== 'names') for (const item of value) {
+      if (key === 'clues' && typeof item?.text === 'string') addSource(item.text);
+      else collectDisplayText(item, key);
+    }
   } else if (value && typeof value === 'object') {
     for (const [field, item] of Object.entries(value)) collectDisplayText(item, field);
   }
@@ -150,6 +227,13 @@ for (const list of [...MEASURE_LISTS, ...TIMELINE_LISTS]) {
   if (!TITLE_LISTS.has(list.id)) for (const item of list.items) addSource(item.label);
 }
 for (const tip of Object.values(MODE_INTRO_TIPS)) addSource(tip);
+for (const topic of WHERE_WHEN_TOPICS) for (const event of topic.events) addSource(event.label);
+for (const country of COUNTRIES) for (const clue of listStatClues(country)) addSource(clue);
+const mysteryFacts = [
+  ...pairFacts(FAMOUS_COUNTRY_FACTS + OTHER_COUNTRY_FACTS.trimStart(), COUNTRY_FACTS_NB, 1, 1),
+  ...pairFacts(PEOPLE_FACTS, PEOPLE_FACTS_NB, 3, 0),
+  ...pairFacts(ANIMAL_FACTS, ANIMAL_FACTS_NB, 6, 0),
+];
 for (const mode of MODES) {
   addSource(mode.name, true);
   addSource(mode.description, true);
@@ -211,6 +295,11 @@ Object.assign(catalog, {
   'When time runs out, your map pin or dragged card counts where you left it.': 'Når tiden går ut, teller kartnålen eller kortet du har dratt der du slapp det.',
   'Grid: each country can only be used once.': 'Rutenett: hvert land kan bare brukes én gang.',
   'Higher or lower and Neighbour chain are gone. Pointless is taking a break.': 'Høyere eller lavere og Nabokjeden er fjernet. Pointless tar en pause.',
+  'New game: Clue ladder. Guess the country, person or animal from clues that get easier and easier.': 'Nytt spill: Ledetråder. Gjett landet, personen eller dyret ut fra hint som blir lettere og lettere.',
+  'New game: Where and when. Place the event on the map and guess the year.': 'Nytt spill: Hvor og når. Plasser hendelsen på kartet og gjett årstallet.',
+  'New game: Bid and prove. Bid on how many you can name, then prove it.': 'Nytt spill: Bud og bevis. By på hvor mange du kan nevne, og bevis det.',
+  'New topics: castles, World Heritage, volcanoes, national parks, dishes, dog breeds, car brands and national anthems.': 'Nye temaer: slott, verdensarv, vulkaner, nasjonalparker, matretter, hunderaser, bilmerker og nasjonalsanger.',
+  'Lots of new statistics, including Norwegian names, cabins, moose and cars.': 'Mye ny statistikk, blant annet om norske navn, hytter, elger og biler.',
   'Tap the map to place your pin; a closer pin earns more points.': 'Trykk på kartet for å plassere nålen. Jo nærmere, desto flere poeng.',
   'Everyone searches for the same place.': 'Alle leter etter det samme stedet.',
   'Countries already revealed cannot be selected again.': 'Land som allerede er vist, kan ikke velges på nytt.',
@@ -238,7 +327,7 @@ Object.assign(catalog, {
   'Closest guess': 'Nærmest vinner', 'Map pin': 'Kartnål', 'Find on map': 'Finn på kartet',
   Minefield: 'Minefelt',
   'Locked in. Waiting for the others.': 'Svaret er låst. Venter på de andre.',
-  'Correct!': 'Riktig!', Correct: 'Riktig', Wrong: 'Feil', 'No answer': 'Ikke svart',
+  'Correct!': 'Riktig!', Correct: 'Riktig', Wrong: 'Feil', 'No answer': 'Svarte ikke',
   "Time's up": 'Tiden er ute',
   '"{{value0}}" is wrong': '"{{value0}}" er feil',
   'What is this song called?': 'Hva heter denne sangen?',
@@ -342,7 +431,7 @@ Object.assign(catalog, {
   'The lower the percentage, the better': 'Jo lavere prosent, desto bedre',
   '{{value0}} UK participants had 60 seconds to name answers': '{{value0}} deltakere i Storbritannia hadde 60 sekunder på å nevne svar',
   'Only answers in the game’s list can score.': 'Bare svar som finnes i spillets svarliste, gir poeng.',
-  'is not in the answer list': 'finnes ikke i svarlisten', 'Not listed': 'Ikke i listen', Missed: 'Ikke svart',
+  'is not in the answer list': 'finnes ikke i svarlisten', 'Not listed': 'Ikke i listen', Missed: 'Svarte ikke',
   'Fill the grid · {{value0}} {{value1}} each': 'Fyll rutenettet · {{value0}} turer hver',
   'Fill the grid · {{value0}} turns each': 'Fyll rutenettet · {{value0}} turer hver',
   'Fill the grid · 1 turn each': 'Fyll rutenettet · 1 tur hver',
@@ -1006,6 +1095,16 @@ Object.assign(catalog, {
   "Yuri Gagarin orbits Earth": "Jurij Gagarin går i bane rundt jorda",
   "Holmenkollen's first ski jumping competition": "Det første hopprennet i Holmenkollen",
 });
+
+Object.assign(catalog, CLUE_TRANSLATIONS, NEW_TOPIC_TRANSLATIONS, Object.fromEntries(mysteryFacts), GENERATED_TEMPLATES);
+const NORWEGIAN_PRODUCTS: Record<string, string> = {
+  coffee: 'kaffe', cocoa: 'kakao', bananas: 'bananer', wine: 'vin', rice: 'ris', potatoes: 'poteter', apples: 'epler', avocados: 'avokado',
+  oranges: 'appelsiner', tomatoes: 'tomater', wheat: 'hvete', maize: 'mais', 'palm oil': 'palmeolje', milk: 'melk', oil: 'olje', 'natural gas': 'naturgass', coal: 'kull',
+};
+for (const product of Object.values(PRODUCT_NAMES)) {
+  catalog[`It is the world's largest producer of ${product}`] = `Landet er verdens største produsent av ${NORWEGIAN_PRODUCTS[product]}`;
+  catalog[`It is one of the world's three largest producers of ${product}`] = `Landet er en av verdens tre største produsenter av ${NORWEGIAN_PRODUCTS[product]}`;
+}
 
 const checking = process.argv.includes('--check');
 const missing = [...sources].filter((source) => checking ? !savedCatalogKeys.has(source) : !(source in catalog)).sort();

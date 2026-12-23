@@ -1,0 +1,6020 @@
+{
+ "surnames": [
+  [
+   "Hansen",
+   47879
+  ],
+  [
+   "Johansen",
+   45604
+  ],
+  [
+   "Olsen",
+   44682
+  ],
+  [
+   "Larsen",
+   34833
+  ],
+  [
+   "Andersen",
+   34382
+  ],
+  [
+   "Pedersen",
+   32685
+  ],
+  [
+   "Nilsen",
+   31657
+  ],
+  [
+   "Kristiansen",
+   21809
+  ],
+  [
+   "Jensen",
+   21253
+  ],
+  [
+   "Karlsen",
+   19636
+  ],
+  [
+   "Johnsen",
+   19219
+  ],
+  [
+   "Pettersen",
+   18511
+  ],
+  [
+   "Eriksen",
+   18162
+  ],
+  [
+   "Berg",
+   17344
+  ],
+  [
+   "Haugen",
+   13746
+  ],
+  [
+   "Hagen",
+   13418
+  ],
+  [
+   "Johannessen",
+   12270
+  ],
+  [
+   "Andreassen",
+   11382
+  ],
+  [
+   "Jacobsen",
+   11354
+  ],
+  [
+   "Dahl",
+   11177
+  ],
+  [
+   "Lund",
+   10850
+  ],
+  [
+   "Jørgensen",
+   10745
+  ],
+  [
+   "Henriksen",
+   10656
+  ],
+  [
+   "Halvorsen",
+   10578
+  ],
+  [
+   "Jakobsen",
+   10196
+  ],
+  [
+   "Sørensen",
+   10085
+  ],
+  [
+   "Moen",
+   9910
+  ],
+  [
+   "Strand",
+   9653
+  ],
+  [
+   "Gundersen",
+   9630
+  ],
+  [
+   "Iversen",
+   9588
+  ],
+  [
+   "Solberg",
+   9548
+  ],
+  [
+   "Svendsen",
+   9223
+  ],
+  [
+   "Eide",
+   8457
+  ],
+  [
+   "Knutsen",
+   8088
+  ],
+  [
+   "Martinsen",
+   8087
+  ],
+  [
+   "Paulsen",
+   7899
+  ],
+  [
+   "Ali",
+   7791
+  ],
+  [
+   "Nguyen",
+   7581
+  ],
+  [
+   "Bakken",
+   7481
+  ],
+  [
+   "Kristoffersen",
+   7427
+  ],
+  [
+   "Lie",
+   7267
+  ],
+  [
+   "Mathisen",
+   7142
+  ],
+  [
+   "Amundsen",
+   7007
+  ],
+  [
+   "Rasmussen",
+   6878
+  ],
+  [
+   "Berge",
+   6863
+  ],
+  [
+   "Solheim",
+   6863
+  ],
+  [
+   "Lunde",
+   6793
+  ],
+  [
+   "Nygård",
+   6659
+  ],
+  [
+   "Bakke",
+   6653
+  ],
+  [
+   "Moe",
+   6633
+  ],
+  [
+   "Kristensen",
+   6564
+  ],
+  [
+   "Fredriksen",
+   6466
+  ],
+  [
+   "Holm",
+   6422
+  ],
+  [
+   "Lien",
+   6356
+  ],
+  [
+   "Ahmed",
+   6314
+  ],
+  [
+   "Hauge",
+   6210
+  ],
+  [
+   "Christensen",
+   6105
+  ],
+  [
+   "Andresen",
+   5924
+  ],
+  [
+   "Nielsen",
+   5899
+  ],
+  [
+   "Knudsen",
+   5799
+  ],
+  [
+   "Evensen",
+   5759
+  ],
+  [
+   "Haugland",
+   5721
+  ],
+  [
+   "Myhre",
+   5691
+  ],
+  [
+   "Sæther",
+   5676
+  ],
+  [
+   "Aas",
+   5624
+  ],
+  [
+   "Thomassen",
+   5535
+  ],
+  [
+   "Simonsen",
+   5459
+  ],
+  [
+   "Hanssen",
+   5434
+  ],
+  [
+   "Sivertsen",
+   5415
+  ],
+  [
+   "Danielsen",
+   5357
+  ],
+  [
+   "Berntsen",
+   5242
+  ],
+  [
+   "Sandvik",
+   5236
+  ],
+  [
+   "Rønning",
+   5088
+  ],
+  [
+   "Næss",
+   4958
+  ],
+  [
+   "Vik",
+   4955
+  ],
+  [
+   "Arnesen",
+   4928
+  ],
+  [
+   "Antonsen",
+   4883
+  ],
+  [
+   "Haug",
+   4859
+  ],
+  [
+   "Ellingsen",
+   4751
+  ],
+  [
+   "Birkeland",
+   4717
+  ],
+  [
+   "Edvardsen",
+   4663
+  ],
+  [
+   "Isaksen",
+   4654
+  ],
+  [
+   "Thorsen",
+   4646
+  ],
+  [
+   "Ruud",
+   4462
+  ],
+  [
+   "Aasen",
+   4388
+  ],
+  [
+   "Myklebust",
+   4343
+  ],
+  [
+   "Gulbrandsen",
+   4320
+  ],
+  [
+   "Strøm",
+   4302
+  ],
+  [
+   "Helland",
+   4295
+  ],
+  [
+   "Tangen",
+   4283
+  ],
+  [
+   "Ødegård",
+   4230
+  ],
+  [
+   "Mikkelsen",
+   4170
+  ],
+  [
+   "Bøe",
+   4149
+  ],
+  [
+   "Eliassen",
+   4141
+  ],
+  [
+   "Aune",
+   4140
+  ],
+  [
+   "Jenssen",
+   4033
+  ],
+  [
+   "Tveit",
+   4002
+  ],
+  [
+   "Brekke",
+   3935
+  ],
+  [
+   "Mohamed",
+   3885
+  ],
+  [
+   "Abrahamsen",
+   3792
+  ],
+  [
+   "Madsen",
+   3746
+  ],
+  [
+   "Engen",
+   3707
+  ],
+  [
+   "Sunde",
+   3639
+  ],
+  [
+   "Christiansen",
+   3582
+  ],
+  [
+   "Bjerke",
+   3566
+  ],
+  [
+   "Khan",
+   3505
+  ],
+  [
+   "Hassan",
+   3495
+  ],
+  [
+   "Hovland",
+   3470
+  ],
+  [
+   "Torgersen",
+   3455
+  ],
+  [
+   "Mortensen",
+   3423
+  ],
+  [
+   "Mikalsen",
+   3399
+  ],
+  [
+   "Gjerde",
+   3391
+  ],
+  [
+   "Thoresen",
+   3389
+  ],
+  [
+   "Hermansen",
+   3355
+  ],
+  [
+   "Dale",
+   3324
+  ],
+  [
+   "Magnussen",
+   3318
+  ],
+  [
+   "Helgesen",
+   3314
+  ],
+  [
+   "Wold",
+   3274
+  ],
+  [
+   "Nygaard",
+   3253
+  ],
+  [
+   "Tran",
+   3253
+  ],
+  [
+   "Dahle",
+   3229
+  ],
+  [
+   "Nilssen",
+   3195
+  ],
+  [
+   "Bråthen",
+   3190
+  ],
+  [
+   "Eilertsen",
+   3151
+  ],
+  [
+   "Wilhelmsen",
+   3149
+  ],
+  [
+   "Håland",
+   3112
+  ],
+  [
+   "Sætre",
+   3108
+  ],
+  [
+   "Foss",
+   3097
+  ],
+  [
+   "Steen",
+   3093
+  ],
+  [
+   "Hammer",
+   3054
+  ],
+  [
+   "Jansen",
+   3038
+  ],
+  [
+   "Bjørnstad",
+   3035
+  ],
+  [
+   "Gabrielsen",
+   3035
+  ],
+  [
+   "Lorentzen",
+   2861
+  ],
+  [
+   "Solli",
+   2838
+  ],
+  [
+   "Hoff",
+   2818
+  ],
+  [
+   "Gustavsen",
+   2817
+  ],
+  [
+   "Hoel",
+   2814
+  ],
+  [
+   "Ingebrigtsen",
+   2790
+  ],
+  [
+   "Holmen",
+   2746
+  ],
+  [
+   "Sandnes",
+   2739
+  ],
+  [
+   "Ibrahim",
+   2737
+  ],
+  [
+   "Bråten",
+   2708
+  ],
+  [
+   "Carlsen",
+   2680
+  ],
+  [
+   "Ludvigsen",
+   2644
+  ],
+  [
+   "Fossum",
+   2639
+  ],
+  [
+   "Rønningen",
+   2627
+  ],
+  [
+   "Engebretsen",
+   2626
+  ],
+  [
+   "Samuelsen",
+   2620
+  ],
+  [
+   "Solbakken",
+   2612
+  ]
+ ],
+ "women": [
+  [
+   "Anne",
+   55625
+  ],
+  [
+   "Inger",
+   25001
+  ],
+  [
+   "Ingrid",
+   24062
+  ],
+  [
+   "Marit",
+   22507
+  ],
+  [
+   "Kari",
+   22263
+  ],
+  [
+   "Maria",
+   20692
+  ],
+  [
+   "Anna",
+   20390
+  ],
+  [
+   "Liv",
+   20317
+  ],
+  [
+   "Ida",
+   20093
+  ],
+  [
+   "Eva",
+   18578
+  ],
+  [
+   "Nina",
+   18134
+  ],
+  [
+   "Hilde",
+   17762
+  ],
+  [
+   "Marianne",
+   17446
+  ],
+  [
+   "Elisabeth",
+   17147
+  ],
+  [
+   "Kristin",
+   16958
+  ],
+  [
+   "Astrid",
+   15815
+  ],
+  [
+   "Bente",
+   15640
+  ],
+  [
+   "Heidi",
+   15595
+  ],
+  [
+   "Silje",
+   15539
+  ],
+  [
+   "Hanne",
+   15042
+  ],
+  [
+   "Linda",
+   14943
+  ],
+  [
+   "Berit",
+   14718
+  ],
+  [
+   "Anita",
+   14382
+  ],
+  [
+   "Tone",
+   14372
+  ],
+  [
+   "Emma",
+   14281
+  ],
+  [
+   "Elin",
+   14200
+  ],
+  [
+   "Randi",
+   13894
+  ],
+  [
+   "Solveig",
+   13880
+  ],
+  [
+   "Julie",
+   13869
+  ],
+  [
+   "Camilla",
+   13722
+  ],
+  [
+   "Tove",
+   13236
+  ],
+  [
+   "Nora",
+   13125
+  ],
+  [
+   "Wenche",
+   12869
+  ],
+  [
+   "Hege",
+   12738
+  ],
+  [
+   "Marie",
+   12611
+  ],
+  [
+   "Bjørg",
+   12489
+  ],
+  [
+   "Mona",
+   12286
+  ],
+  [
+   "Emilie",
+   12185
+  ],
+  [
+   "Ann",
+   12038
+  ],
+  [
+   "Sara",
+   12023
+  ],
+  [
+   "Thea",
+   11790
+  ],
+  [
+   "Ellen",
+   11778
+  ],
+  [
+   "Monica",
+   11721
+  ],
+  [
+   "Mari",
+   11200
+  ],
+  [
+   "Kristine",
+   11101
+  ],
+  [
+   "Helene",
+   11079
+  ],
+  [
+   "Ragnhild",
+   11038
+  ],
+  [
+   "Stine",
+   10836
+  ],
+  [
+   "Sofie",
+   10437
+  ],
+  [
+   "Karin",
+   10264
+  ],
+  [
+   "Malin",
+   10136
+  ],
+  [
+   "Line",
+   10043
+  ],
+  [
+   "Laila",
+   9744
+  ],
+  [
+   "Lene",
+   9718
+  ],
+  [
+   "Gerd",
+   9475
+  ],
+  [
+   "Sissel",
+   9472
+  ],
+  [
+   "Trine",
+   9472
+  ],
+  [
+   "Frida",
+   9435
+  ],
+  [
+   "Vilde",
+   9356
+  ],
+  [
+   "Mette",
+   9304
+  ],
+  [
+   "Turid",
+   9201
+  ],
+  [
+   "Aud",
+   9176
+  ],
+  [
+   "Amalie",
+   9159
+  ],
+  [
+   "Åse",
+   8749
+  ],
+  [
+   "Hanna",
+   8667
+  ],
+  [
+   "Gunn",
+   8505
+  ],
+  [
+   "Lise",
+   8473
+  ],
+  [
+   "Mia",
+   8464
+  ],
+  [
+   "Anette",
+   8410
+  ],
+  [
+   "Jorunn",
+   8400
+  ],
+  [
+   "Linn",
+   8389
+  ],
+  [
+   "Else",
+   8307
+  ],
+  [
+   "Cecilie",
+   8301
+  ],
+  [
+   "Marte",
+   8266
+  ],
+  [
+   "Siri",
+   8256
+  ],
+  [
+   "May",
+   8217
+  ],
+  [
+   "Unni",
+   8122
+  ],
+  [
+   "Andrea",
+   8111
+  ],
+  [
+   "Grethe",
+   8025
+  ],
+  [
+   "Jenny",
+   7920
+  ],
+  [
+   "Grete",
+   7903
+  ],
+  [
+   "Elise",
+   7828
+  ],
+  [
+   "Martine",
+   7763
+  ],
+  [
+   "Reidun",
+   7549
+  ],
+  [
+   "Gro",
+   7428
+  ],
+  [
+   "Karoline",
+   7391
+  ],
+  [
+   "Kjersti",
+   7330
+  ],
+  [
+   "Sigrid",
+   7327
+  ],
+  [
+   "Eli",
+   7277
+  ],
+  [
+   "Irene",
+   7273
+  ],
+  [
+   "Victoria",
+   7271
+  ],
+  [
+   "Hedda",
+   7247
+  ],
+  [
+   "Ella",
+   7234
+  ],
+  [
+   "Janne",
+   7219
+  ],
+  [
+   "Siv",
+   6999
+  ],
+  [
+   "Lena",
+   6831
+  ],
+  [
+   "Oda",
+   6828
+  ],
+  [
+   "Britt",
+   6823
+  ],
+  [
+   "Maja",
+   6756
+  ],
+  [
+   "Tonje",
+   6750
+  ],
+  [
+   "Maren",
+   6720
+  ],
+  [
+   "Tuva",
+   6546
+  ],
+  [
+   "Cathrine",
+   6544
+  ],
+  [
+   "Ingeborg",
+   6498
+  ],
+  [
+   "Rita",
+   6447
+  ],
+  [
+   "Charlotte",
+   6437
+  ],
+  [
+   "Ingvild",
+   6387
+  ],
+  [
+   "Sandra",
+   6280
+  ],
+  [
+   "Kirsten",
+   6268
+  ],
+  [
+   "Therese",
+   6214
+  ],
+  [
+   "Linnea",
+   6110
+  ],
+  [
+   "Torill",
+   6078
+  ],
+  [
+   "Aurora",
+   6051
+  ],
+  [
+   "Mathilde",
+   5997
+  ],
+  [
+   "Selma",
+   5776
+  ],
+  [
+   "Signe",
+   5764
+  ],
+  [
+   "Christine",
+   5745
+  ],
+  [
+   "Ingunn",
+   5693
+  ],
+  [
+   "Caroline",
+   5678
+  ],
+  [
+   "Olivia",
+   5636
+  ],
+  [
+   "Vigdis",
+   5553
+  ],
+  [
+   "Karen",
+   5552
+  ],
+  [
+   "Eline",
+   5547
+  ],
+  [
+   "Lisbeth",
+   5466
+  ],
+  [
+   "Johanne",
+   5440
+  ],
+  [
+   "Synnøve",
+   5402
+  ],
+  [
+   "Ruth",
+   5386
+  ],
+  [
+   "Lillian",
+   5377
+  ],
+  [
+   "Marthe",
+   5371
+  ],
+  [
+   "Lisa",
+   5314
+  ],
+  [
+   "Tina",
+   5289
+  ],
+  [
+   "Tiril",
+   5288
+  ],
+  [
+   "Brit",
+   5228
+  ],
+  [
+   "Leah",
+   5191
+  ],
+  [
+   "Sofia",
+   5177
+  ],
+  [
+   "Henriette",
+   5017
+  ],
+  [
+   "Merete",
+   5015
+  ],
+  [
+   "Julia",
+   5008
+  ],
+  [
+   "Amanda",
+   4918
+  ],
+  [
+   "Bodil",
+   4901
+  ],
+  [
+   "Trude",
+   4888
+  ],
+  [
+   "Vibeke",
+   4829
+  ],
+  [
+   "Kristina",
+   4823
+  ],
+  [
+   "Mina",
+   4802
+  ],
+  [
+   "Sunniva",
+   4766
+  ],
+  [
+   "Pernille",
+   4704
+  ],
+  [
+   "Sonja",
+   4656
+  ],
+  [
+   "Katrine",
+   4653
+  ],
+  [
+   "Christina",
+   4647
+  ],
+  [
+   "Kaja",
+   4647
+  ]
+ ],
+ "men": [
+  [
+   "Jan",
+   43472
+  ],
+  [
+   "Bjørn",
+   33777
+  ],
+  [
+   "Per",
+   32539
+  ],
+  [
+   "Ole",
+   29629
+  ],
+  [
+   "Lars",
+   28943
+  ],
+  [
+   "Thomas",
+   24574
+  ],
+  [
+   "Martin",
+   22203
+  ],
+  [
+   "Kjell",
+   22024
+  ],
+  [
+   "Knut",
+   21598
+  ],
+  [
+   "Svein",
+   21554
+  ],
+  [
+   "Andreas",
+   21394
+  ],
+  [
+   "Morten",
+   21377
+  ],
+  [
+   "Geir",
+   21081
+  ],
+  [
+   "Erik",
+   20811
+  ],
+  [
+   "Daniel",
+   19867
+  ],
+  [
+   "Tor",
+   19643
+  ],
+  [
+   "Hans",
+   19176
+  ],
+  [
+   "Terje",
+   18994
+  ],
+  [
+   "Anders",
+   18845
+  ],
+  [
+   "Arne",
+   18477
+  ],
+  [
+   "Rune",
+   18303
+  ],
+  [
+   "Magnus",
+   18091
+  ],
+  [
+   "Henrik",
+   17407
+  ],
+  [
+   "John",
+   17082
+  ],
+  [
+   "Marius",
+   16845
+  ],
+  [
+   "Kristian",
+   16505
+  ],
+  [
+   "Trond",
+   16160
+  ],
+  [
+   "Jonas",
+   16019
+  ],
+  [
+   "Odd",
+   15904
+  ],
+  [
+   "Stian",
+   15177
+  ],
+  [
+   "Fredrik",
+   14847
+  ],
+  [
+   "Jon",
+   14743
+  ],
+  [
+   "Olav",
+   14724
+  ],
+  [
+   "Tom",
+   14413
+  ],
+  [
+   "Christian",
+   14344
+  ],
+  [
+   "Tore",
+   14077
+  ],
+  [
+   "Eirik",
+   14054
+  ],
+  [
+   "Espen",
+   14015
+  ],
+  [
+   "Emil",
+   13738
+  ],
+  [
+   "Håkon",
+   13574
+  ],
+  [
+   "Øyvind",
+   13398
+  ],
+  [
+   "Mathias",
+   12894
+  ],
+  [
+   "Alexander",
+   12422
+  ],
+  [
+   "Harald",
+   12204
+  ],
+  [
+   "Nils",
+   11733
+  ],
+  [
+   "Tobias",
+   11048
+  ],
+  [
+   "Jørgen",
+   10915
+  ],
+  [
+   "Adrian",
+   10801
+  ],
+  [
+   "Frode",
+   10785
+  ],
+  [
+   "Sebastian",
+   10723
+  ],
+  [
+   "William",
+   10639
+  ],
+  [
+   "Sander",
+   10554
+  ],
+  [
+   "Rolf",
+   10536
+  ],
+  [
+   "Gunnar",
+   10471
+  ],
+  [
+   "Helge",
+   10464
+  ],
+  [
+   "Øystein",
+   10406
+  ],
+  [
+   "Leif",
+   10217
+  ],
+  [
+   "Kristoffer",
+   10171
+  ],
+  [
+   "Petter",
+   10118
+  ],
+  [
+   "Kjetil",
+   10106
+  ],
+  [
+   "Steinar",
+   9926
+  ],
+  [
+   "Einar",
+   9827
+  ],
+  [
+   "Johannes",
+   9818
+  ],
+  [
+   "Johan",
+   9810
+  ],
+  [
+   "Oliver",
+   9728
+  ],
+  [
+   "Sondre",
+   9642
+  ],
+  [
+   "Elias",
+   9540
+  ],
+  [
+   "Kenneth",
+   9314
+  ],
+  [
+   "Ola",
+   9313
+  ],
+  [
+   "Håvard",
+   9236
+  ],
+  [
+   "Benjamin",
+   9219
+  ],
+  [
+   "Arild",
+   9134
+  ],
+  [
+   "Frank",
+   9080
+  ],
+  [
+   "Tommy",
+   9056
+  ],
+  [
+   "Stig",
+   9025
+  ],
+  [
+   "Stein",
+   8970
+  ],
+  [
+   "Pål",
+   8907
+  ],
+  [
+   "Dag",
+   8887
+  ],
+  [
+   "Vidar",
+   8745
+  ],
+  [
+   "Markus",
+   8685
+  ],
+  [
+   "Simen",
+   8652
+  ],
+  [
+   "Sverre",
+   8517
+  ],
+  [
+   "Even",
+   8374
+  ],
+  [
+   "Jens",
+   8373
+  ],
+  [
+   "Roger",
+   8365
+  ],
+  [
+   "Vegard",
+   8331
+  ],
+  [
+   "Eivind",
+   8281
+  ],
+  [
+   "Robert",
+   8189
+  ],
+  [
+   "Noah",
+   8130
+  ],
+  [
+   "Kim",
+   7995
+  ],
+  [
+   "David",
+   7790
+  ],
+  [
+   "Jakob",
+   7769
+  ],
+  [
+   "Karl",
+   7733
+  ],
+  [
+   "Aleksander",
+   7674
+  ],
+  [
+   "Sindre",
+   7672
+  ],
+  [
+   "Ivar",
+   7636
+  ],
+  [
+   "Sigurd",
+   7629
+  ],
+  [
+   "Isak",
+   7541
+  ],
+  [
+   "Magne",
+   7241
+  ],
+  [
+   "Mats",
+   7125
+  ],
+  [
+   "Joakim",
+   7028
+  ],
+  [
+   "Roy",
+   6932
+  ],
+  [
+   "Erlend",
+   6823
+  ],
+  [
+   "Thor",
+   6753
+  ],
+  [
+   "Andre",
+   6527
+  ],
+  [
+   "Aksel",
+   6509
+  ],
+  [
+   "Kåre",
+   6467
+  ],
+  [
+   "Egil",
+   6447
+  ],
+  [
+   "Torbjørn",
+   6331
+  ],
+  [
+   "Alf",
+   6232
+  ],
+  [
+   "Roar",
+   6230
+  ],
+  [
+   "Oskar",
+   6148
+  ],
+  [
+   "Jarle",
+   5955
+  ],
+  [
+   "Marcus",
+   5915
+  ],
+  [
+   "Simon",
+   5878
+  ],
+  [
+   "Mohammad",
+   5818
+  ],
+  [
+   "Herman",
+   5766
+  ],
+  [
+   "Adam",
+   5760
+  ],
+  [
+   "Lucas",
+   5658
+  ],
+  [
+   "Finn",
+   5652
+  ],
+  [
+   "Jørn",
+   5646
+  ],
+  [
+   "Filip",
+   5577
+  ],
+  [
+   "Jostein",
+   5574
+  ],
+  [
+   "Ronny",
+   5525
+  ],
+  [
+   "Liam",
+   5516
+  ],
+  [
+   "Lasse",
+   5487
+  ],
+  [
+   "Theodor",
+   5460
+  ],
+  [
+   "Atle",
+   5371
+  ],
+  [
+   "Ove",
+   5336
+  ],
+  [
+   "Erling",
+   5324
+  ],
+  [
+   "Michael",
+   5242
+  ],
+  [
+   "Henning",
+   5197
+  ],
+  [
+   "Robin",
+   5178
+  ],
+  [
+   "Asbjørn",
+   5147
+  ],
+  [
+   "Lukas",
+   5124
+  ],
+  [
+   "Leon",
+   5049
+  ],
+  [
+   "Kasper",
+   5046
+  ],
+  [
+   "Christoffer",
+   4962
+  ],
+  [
+   "Mikkel",
+   4944
+  ],
+  [
+   "Peter",
+   4935
+  ],
+  [
+   "Bjørnar",
+   4715
+  ],
+  [
+   "Kai",
+   4694
+  ],
+  [
+   "Vetle",
+   4670
+  ],
+  [
+   "Trygve",
+   4635
+  ],
+  [
+   "Reidar",
+   4615
+  ],
+  [
+   "Jonathan",
+   4584
+  ],
+  [
+   "Nikolai",
+   4575
+  ],
+  [
+   "Kevin",
+   4549
+  ],
+  [
+   "Julian",
+   4536
+  ],
+  [
+   "Oscar",
+   4505
+  ]
+ ],
+ "babyNames": {
+  "1950": {
+   "girls": [
+    [
+     "Anne",
+     1491
+    ],
+    [
+     "Inger",
+     956
+    ],
+    [
+     "Marit",
+     800
+    ],
+    [
+     "Liv",
+     750
+    ],
+    [
+     "Kari",
+     705
+    ],
+    [
+     "Berit",
+     618
+    ],
+    [
+     "Bjørg",
+     548
+    ],
+    [
+     "Randi",
+     504
+    ],
+    [
+     "Eva",
+     458
+    ],
+    [
+     "Karin",
+     418
+    ],
+    [
+     "Aud",
+     415
+    ],
+    [
+     "Gerd",
+     413
+    ],
+    [
+     "Wenche",
+     392
+    ],
+    [
+     "Solveig",
+     386
+    ],
+    [
+     "Astrid",
+     384
+    ],
+    [
+     "Tove",
+     375
+    ],
+    [
+     "Turid",
+     374
+    ],
+    [
+     "Unni",
+     354
+    ],
+    [
+     "Else",
+     350
+    ],
+    [
+     "Reidun",
+     343
+    ],
+    [
+     "Torill",
+     324
+    ],
+    [
+     "Jorunn",
+     313
+    ],
+    [
+     "Sissel",
+     308
+    ],
+    [
+     "Grethe",
+     305
+    ],
+    [
+     "Grete",
+     296
+    ],
+    [
+     "Åse",
+     293
+    ],
+    [
+     "Kirsten",
+     286
+    ],
+    [
+     "Vigdis",
+     285
+    ],
+    [
+     "Ragnhild",
+     279
+    ],
+    [
+     "Ellen",
+     270
+    ],
+    [
+     "Ingrid",
+     268
+    ],
+    [
+     "Bente",
+     259
+    ],
+    [
+     "Brit",
+     258
+    ],
+    [
+     "Laila",
+     256
+    ],
+    [
+     "Eli",
+     232
+    ],
+    [
+     "Britt",
+     213
+    ],
+    [
+     "Bodil",
+     205
+    ],
+    [
+     "Elisabeth",
+     204
+    ],
+    [
+     "Elin",
+     189
+    ],
+    [
+     "Gunn",
+     181
+    ],
+    [
+     "May",
+     178
+    ],
+    [
+     "Toril",
+     175
+    ],
+    [
+     "Kirsti",
+     165
+    ],
+    [
+     "Lisbeth",
+     157
+    ],
+    [
+     "Lillian",
+     152
+    ],
+    [
+     "Torhild",
+     146
+    ],
+    [
+     "Ruth",
+     143
+    ],
+    [
+     "Rigmor",
+     139
+    ],
+    [
+     "Tone",
+     135
+    ],
+    [
+     "Synnøve",
+     129
+    ],
+    [
+     "Marianne",
+     128
+    ],
+    [
+     "Ann",
+     124
+    ],
+    [
+     "Gunvor",
+     123
+    ],
+    [
+     "Anna",
+     121
+    ],
+    [
+     "Torunn",
+     120
+    ],
+    [
+     "Gro",
+     118
+    ],
+    [
+     "Mette",
+     116
+    ],
+    [
+     "Irene",
+     115
+    ],
+    [
+     "Kristin",
+     114
+    ],
+    [
+     "Torild",
+     110
+    ]
+   ],
+   "boys": [
+    [
+     "Jan",
+     1303
+    ],
+    [
+     "Per",
+     1063
+    ],
+    [
+     "Bjørn",
+     939
+    ],
+    [
+     "Svein",
+     910
+    ],
+    [
+     "Kjell",
+     900
+    ],
+    [
+     "Arne",
+     747
+    ],
+    [
+     "Knut",
+     668
+    ],
+    [
+     "Terje",
+     604
+    ],
+    [
+     "Odd",
+     589
+    ],
+    [
+     "Tor",
+     512
+    ],
+    [
+     "Gunnar",
+     496
+    ],
+    [
+     "Ole",
+     483
+    ],
+    [
+     "Hans",
+     471
+    ],
+    [
+     "Rolf",
+     422
+    ],
+    [
+     "Harald",
+     417
+    ],
+    [
+     "John",
+     405
+    ],
+    [
+     "Helge",
+     393
+    ],
+    [
+     "Tore",
+     389
+    ],
+    [
+     "Leif",
+     367
+    ],
+    [
+     "Steinar",
+     363
+    ],
+    [
+     "Nils",
+     328
+    ],
+    [
+     "Lars",
+     322
+    ],
+    [
+     "Erik",
+     319
+    ],
+    [
+     "Arild",
+     317
+    ],
+    [
+     "Kåre",
+     302
+    ],
+    [
+     "Olav",
+     291
+    ],
+    [
+     "Einar",
+     288
+    ],
+    [
+     "Egil",
+     287
+    ],
+    [
+     "Magne",
+     278
+    ],
+    [
+     "Trond",
+     261
+    ],
+    [
+     "Geir",
+     260
+    ],
+    [
+     "Tom",
+     256
+    ],
+    [
+     "Ivar",
+     251
+    ],
+    [
+     "Jon",
+     238
+    ],
+    [
+     "Alf",
+     220
+    ],
+    [
+     "Arvid",
+     217
+    ],
+    [
+     "Finn",
+     213
+    ],
+    [
+     "Asbjørn",
+     211
+    ],
+    [
+     "Reidar",
+     208
+    ],
+    [
+     "Karl",
+     207
+    ],
+    [
+     "Stein",
+     201
+    ],
+    [
+     "Øyvind",
+     181
+    ],
+    [
+     "Dag",
+     178
+    ],
+    [
+     "Sverre",
+     178
+    ],
+    [
+     "Øystein",
+     178
+    ],
+    [
+     "Thor",
+     177
+    ],
+    [
+     "Torbjørn",
+     169
+    ],
+    [
+     "Vidar",
+     167
+    ],
+    [
+     "Frank",
+     163
+    ],
+    [
+     "Oddvar",
+     161
+    ],
+    [
+     "Bjarne",
+     155
+    ],
+    [
+     "Rune",
+     153
+    ],
+    [
+     "Ragnar",
+     151
+    ],
+    [
+     "Åge",
+     148
+    ],
+    [
+     "Roar",
+     147
+    ],
+    [
+     "Jens",
+     143
+    ],
+    [
+     "Johan",
+     142
+    ],
+    [
+     "Inge",
+     140
+    ],
+    [
+     "Ove",
+     135
+    ],
+    [
+     "Erling",
+     134
+    ]
+   ]
+  },
+  "1980": {
+   "girls": [
+    [
+     "Anne",
+     513
+    ],
+    [
+     "Camilla",
+     489
+    ],
+    [
+     "Marianne",
+     461
+    ],
+    [
+     "Linda",
+     460
+    ],
+    [
+     "Maria",
+     416
+    ],
+    [
+     "Lene",
+     411
+    ],
+    [
+     "Elisabeth",
+     399
+    ],
+    [
+     "Silje",
+     389
+    ],
+    [
+     "Kristin",
+     371
+    ],
+    [
+     "Hilde",
+     366
+    ],
+    [
+     "Nina",
+     343
+    ],
+    [
+     "Monica",
+     339
+    ],
+    [
+     "Hanne",
+     336
+    ],
+    [
+     "Linn",
+     319
+    ],
+    [
+     "Anette",
+     306
+    ],
+    [
+     "Hege",
+     293
+    ],
+    [
+     "Anna",
+     292
+    ],
+    [
+     "Elin",
+     285
+    ],
+    [
+     "Heidi",
+     280
+    ],
+    [
+     "Stine",
+     273
+    ],
+    [
+     "Ingrid",
+     263
+    ],
+    [
+     "Cecilie",
+     262
+    ],
+    [
+     "Tone",
+     255
+    ],
+    [
+     "Kristine",
+     253
+    ],
+    [
+     "Ann",
+     244
+    ],
+    [
+     "Cathrine",
+     225
+    ],
+    [
+     "Line",
+     224
+    ],
+    [
+     "Anita",
+     223
+    ],
+    [
+     "Lena",
+     213
+    ],
+    [
+     "Marit",
+     211
+    ],
+    [
+     "Therese",
+     192
+    ],
+    [
+     "Trine",
+     184
+    ],
+    [
+     "Siri",
+     180
+    ],
+    [
+     "Mona",
+     176
+    ],
+    [
+     "Janne",
+     172
+    ],
+    [
+     "Marte",
+     172
+    ],
+    [
+     "Mari",
+     170
+    ],
+    [
+     "Inger",
+     168
+    ],
+    [
+     "Eva",
+     165
+    ],
+    [
+     "Kjersti",
+     164
+    ],
+    [
+     "Tonje",
+     164
+    ],
+    [
+     "Siv",
+     161
+    ],
+    [
+     "Ragnhild",
+     160
+    ],
+    [
+     "Ida",
+     157
+    ],
+    [
+     "Ingvild",
+     156
+    ],
+    [
+     "Renate",
+     156
+    ],
+    [
+     "Veronica",
+     154
+    ],
+    [
+     "Helene",
+     144
+    ],
+    [
+     "Lise",
+     144
+    ],
+    [
+     "Christine",
+     139
+    ],
+    [
+     "Kathrine",
+     139
+    ],
+    [
+     "Monika",
+     139
+    ],
+    [
+     "Ellen",
+     138
+    ],
+    [
+     "Vibeke",
+     136
+    ],
+    [
+     "Marie",
+     128
+    ],
+    [
+     "Kari",
+     125
+    ],
+    [
+     "May",
+     125
+    ],
+    [
+     "Bente",
+     124
+    ],
+    [
+     "Mette",
+     123
+    ],
+    [
+     "Irene",
+     121
+    ]
+   ],
+   "boys": [
+    [
+     "Thomas",
+     698
+    ],
+    [
+     "Lars",
+     566
+    ],
+    [
+     "Jan",
+     539
+    ],
+    [
+     "Stian",
+     525
+    ],
+    [
+     "Anders",
+     501
+    ],
+    [
+     "Morten",
+     468
+    ],
+    [
+     "Ole",
+     430
+    ],
+    [
+     "Christian",
+     418
+    ],
+    [
+     "Øyvind",
+     363
+    ],
+    [
+     "Bjørn",
+     358
+    ],
+    [
+     "Andreas",
+     356
+    ],
+    [
+     "Kristian",
+     356
+    ],
+    [
+     "Espen",
+     341
+    ],
+    [
+     "Marius",
+     319
+    ],
+    [
+     "Kenneth",
+     308
+    ],
+    [
+     "Rune",
+     305
+    ],
+    [
+     "Erik",
+     304
+    ],
+    [
+     "Kjetil",
+     302
+    ],
+    [
+     "Kim",
+     301
+    ],
+    [
+     "Tor",
+     301
+    ],
+    [
+     "Daniel",
+     300
+    ],
+    [
+     "Martin",
+     300
+    ],
+    [
+     "Per",
+     290
+    ],
+    [
+     "Geir",
+     287
+    ],
+    [
+     "Hans",
+     275
+    ],
+    [
+     "Trond",
+     275
+    ],
+    [
+     "Øystein",
+     274
+    ],
+    [
+     "Jon",
+     266
+    ],
+    [
+     "Tom",
+     257
+    ],
+    [
+     "Tommy",
+     257
+    ],
+    [
+     "Magnus",
+     234
+    ],
+    [
+     "Knut",
+     226
+    ],
+    [
+     "John",
+     222
+    ],
+    [
+     "Fredrik",
+     218
+    ],
+    [
+     "Frode",
+     218
+    ],
+    [
+     "Håvard",
+     215
+    ],
+    [
+     "Robert",
+     210
+    ],
+    [
+     "Jørgen",
+     198
+    ],
+    [
+     "Pål",
+     191
+    ],
+    [
+     "Terje",
+     186
+    ],
+    [
+     "Eirik",
+     185
+    ],
+    [
+     "Stig",
+     180
+    ],
+    [
+     "Svein",
+     178
+    ],
+    [
+     "Roger",
+     175
+    ],
+    [
+     "Marcin",
+     174
+    ],
+    [
+     "Ronny",
+     172
+    ],
+    [
+     "Kjell",
+     171
+    ],
+    [
+     "Andre",
+     170
+    ],
+    [
+     "Tomasz",
+     167
+    ],
+    [
+     "Frank",
+     166
+    ],
+    [
+     "Tore",
+     163
+    ],
+    [
+     "Håkon",
+     152
+    ],
+    [
+     "Krzysztof",
+     150
+    ],
+    [
+     "Eivind",
+     149
+    ],
+    [
+     "Erlend",
+     147
+    ],
+    [
+     "Vegard",
+     145
+    ],
+    [
+     "Henrik",
+     141
+    ],
+    [
+     "Petter",
+     140
+    ],
+    [
+     "Pawel",
+     139
+    ],
+    [
+     "Alexander",
+     136
+    ]
+   ]
+  },
+  "2000": {
+   "girls": [
+    [
+     "Ida",
+     546
+    ],
+    [
+     "Emilie",
+     526
+    ],
+    [
+     "Julie",
+     463
+    ],
+    [
+     "Thea",
+     451
+    ],
+    [
+     "Ingrid",
+     450
+    ],
+    [
+     "Maria",
+     445
+    ],
+    [
+     "Malin",
+     414
+    ],
+    [
+     "Nora",
+     388
+    ],
+    [
+     "Anna",
+     387
+    ],
+    [
+     "Emma",
+     382
+    ],
+    [
+     "Sara",
+     364
+    ],
+    [
+     "Silje",
+     362
+    ],
+    [
+     "Andrea",
+     325
+    ],
+    [
+     "Sofie",
+     321
+    ],
+    [
+     "Amalie",
+     314
+    ],
+    [
+     "Vilde",
+     314
+    ],
+    [
+     "Victoria",
+     313
+    ],
+    [
+     "Martine",
+     302
+    ],
+    [
+     "Marie",
+     295
+    ],
+    [
+     "Helene",
+     283
+    ],
+    [
+     "Frida",
+     265
+    ],
+    [
+     "Stine",
+     246
+    ],
+    [
+     "Camilla",
+     242
+    ],
+    [
+     "Marte",
+     239
+    ],
+    [
+     "Kristine",
+     236
+    ],
+    [
+     "Oda",
+     231
+    ],
+    [
+     "Karoline",
+     226
+    ],
+    [
+     "Mia",
+     224
+    ],
+    [
+     "Mathilde",
+     222
+    ],
+    [
+     "Hedda",
+     220
+    ],
+    [
+     "Maren",
+     215
+    ],
+    [
+     "Elise",
+     208
+    ],
+    [
+     "Sunniva",
+     205
+    ],
+    [
+     "Hanna",
+     204
+    ],
+    [
+     "Mari",
+     204
+    ],
+    [
+     "Synne",
+     202
+    ],
+    [
+     "Henriette",
+     188
+    ],
+    [
+     "Celine",
+     186
+    ],
+    [
+     "Sandra",
+     186
+    ],
+    [
+     "Jenny",
+     177
+    ],
+    [
+     "Hanne",
+     169
+    ],
+    [
+     "Anne",
+     164
+    ],
+    [
+     "Eline",
+     161
+    ],
+    [
+     "Marthe",
+     161
+    ],
+    [
+     "Maja",
+     157
+    ],
+    [
+     "Kaja",
+     155
+    ],
+    [
+     "Andrine",
+     154
+    ],
+    [
+     "Caroline",
+     149
+    ],
+    [
+     "Hannah",
+     149
+    ],
+    [
+     "Tuva",
+     143
+    ],
+    [
+     "Johanne",
+     142
+    ],
+    [
+     "Pernille",
+     128
+    ],
+    [
+     "Sarah",
+     127
+    ],
+    [
+     "Kristin",
+     124
+    ],
+    [
+     "Mina",
+     123
+    ],
+    [
+     "Charlotte",
+     122
+    ],
+    [
+     "Tonje",
+     122
+    ],
+    [
+     "Aurora",
+     118
+    ],
+    [
+     "Ingeborg",
+     117
+    ],
+    [
+     "Elisabeth",
+     116
+    ]
+   ],
+   "boys": [
+    [
+     "Martin",
+     597
+    ],
+    [
+     "Sander",
+     585
+    ],
+    [
+     "Andreas",
+     550
+    ],
+    [
+     "Jonas",
+     507
+    ],
+    [
+     "Mathias",
+     499
+    ],
+    [
+     "Daniel",
+     485
+    ],
+    [
+     "Henrik",
+     478
+    ],
+    [
+     "Marius",
+     436
+    ],
+    [
+     "Magnus",
+     432
+    ],
+    [
+     "Tobias",
+     417
+    ],
+    [
+     "Simen",
+     413
+    ],
+    [
+     "Fredrik",
+     407
+    ],
+    [
+     "Thomas",
+     400
+    ],
+    [
+     "Adrian",
+     394
+    ],
+    [
+     "Kristian",
+     370
+    ],
+    [
+     "Sebastian",
+     360
+    ],
+    [
+     "Markus",
+     358
+    ],
+    [
+     "Sondre",
+     344
+    ],
+    [
+     "Ole",
+     337
+    ],
+    [
+     "Lars",
+     330
+    ],
+    [
+     "Benjamin",
+     329
+    ],
+    [
+     "Kristoffer",
+     327
+    ],
+    [
+     "Eirik",
+     325
+    ],
+    [
+     "Emil",
+     318
+    ],
+    [
+     "Jørgen",
+     288
+    ],
+    [
+     "Marcus",
+     274
+    ],
+    [
+     "Alexander",
+     270
+    ],
+    [
+     "Erik",
+     266
+    ],
+    [
+     "Christian",
+     249
+    ],
+    [
+     "Stian",
+     249
+    ],
+    [
+     "Sindre",
+     248
+    ],
+    [
+     "Håkon",
+     245
+    ],
+    [
+     "Anders",
+     244
+    ],
+    [
+     "Elias",
+     232
+    ],
+    [
+     "Joakim",
+     226
+    ],
+    [
+     "Mats",
+     222
+    ],
+    [
+     "Håvard",
+     217
+    ],
+    [
+     "Aleksander",
+     211
+    ],
+    [
+     "Vegard",
+     210
+    ],
+    [
+     "Simon",
+     207
+    ],
+    [
+     "Even",
+     191
+    ],
+    [
+     "Erlend",
+     181
+    ],
+    [
+     "William",
+     177
+    ],
+    [
+     "Herman",
+     168
+    ],
+    [
+     "Christoffer",
+     166
+    ],
+    [
+     "Hans",
+     164
+    ],
+    [
+     "Robin",
+     162
+    ],
+    [
+     "Kevin",
+     158
+    ],
+    [
+     "Petter",
+     158
+    ],
+    [
+     "Johannes",
+     157
+    ],
+    [
+     "Sivert",
+     150
+    ],
+    [
+     "Isak",
+     145
+    ],
+    [
+     "Nikolai",
+     144
+    ],
+    [
+     "Vetle",
+     143
+    ],
+    [
+     "Sigurd",
+     138
+    ],
+    [
+     "Eivind",
+     135
+    ],
+    [
+     "Jakob",
+     134
+    ],
+    [
+     "Trym",
+     133
+    ],
+    [
+     "Espen",
+     129
+    ],
+    [
+     "Johan",
+     129
+    ]
+   ]
+  },
+  "2025": {
+   "girls": [
+    [
+     "Emma",
+     386
+    ],
+    [
+     "Olivia",
+     368
+    ],
+    [
+     "Nora",
+     357
+    ],
+    [
+     "Ella",
+     348
+    ],
+    [
+     "Frida",
+     337
+    ],
+    [
+     "Sofie",
+     336
+    ],
+    [
+     "Ellinor",
+     308
+    ],
+    [
+     "Alma",
+     297
+    ],
+    [
+     "Astrid",
+     296
+    ],
+    [
+     "Hedda",
+     296
+    ],
+    [
+     "Selma",
+     292
+    ],
+    [
+     "Leah",
+     279
+    ],
+    [
+     "Sofia",
+     266
+    ],
+    [
+     "Aurora",
+     238
+    ],
+    [
+     "Ingrid",
+     237
+    ],
+    [
+     "Emilie",
+     231
+    ],
+    [
+     "Iben",
+     222
+    ],
+    [
+     "Ada",
+     221
+    ],
+    [
+     "Hedvig",
+     219
+    ],
+    [
+     "Hennie",
+     217
+    ],
+    [
+     "Mia",
+     213
+    ],
+    [
+     "Eva",
+     198
+    ],
+    [
+     "Anna",
+     196
+    ],
+    [
+     "Josefine",
+     187
+    ],
+    [
+     "Amalie",
+     186
+    ],
+    [
+     "Tiril",
+     185
+    ],
+    [
+     "Maja",
+     178
+    ],
+    [
+     "Solveig",
+     178
+    ],
+    [
+     "Jenny",
+     176
+    ],
+    [
+     "Tuva",
+     170
+    ],
+    [
+     "Linnea",
+     167
+    ],
+    [
+     "Vilde",
+     167
+    ],
+    [
+     "Ellie",
+     163
+    ],
+    [
+     "Mathilde",
+     163
+    ],
+    [
+     "Sonja",
+     162
+    ],
+    [
+     "Saga",
+     152
+    ],
+    [
+     "Ida",
+     151
+    ],
+    [
+     "Lilly",
+     145
+    ],
+    [
+     "Amelia",
+     144
+    ],
+    [
+     "Live",
+     144
+    ],
+    [
+     "Signe",
+     143
+    ],
+    [
+     "Sigrid",
+     143
+    ],
+    [
+     "Sara",
+     140
+    ],
+    [
+     "Eira",
+     139
+    ],
+    [
+     "Marie",
+     138
+    ],
+    [
+     "Ylva",
+     135
+    ],
+    [
+     "Johanne",
+     134
+    ],
+    [
+     "Mie",
+     133
+    ],
+    [
+     "Agnes",
+     127
+    ],
+    [
+     "Thea",
+     127
+    ],
+    [
+     "Oline",
+     126
+    ],
+    [
+     "Amanda",
+     125
+    ],
+    [
+     "Hanna",
+     125
+    ],
+    [
+     "Klara",
+     117
+    ],
+    [
+     "Mille",
+     116
+    ],
+    [
+     "Frøya",
+     114
+    ],
+    [
+     "Kaja",
+     113
+    ],
+    [
+     "Eline",
+     112
+    ],
+    [
+     "Louise",
+     111
+    ],
+    [
+     "Julie",
+     108
+    ]
+   ],
+   "boys": [
+    [
+     "Noah",
+     460
+    ],
+    [
+     "Emil",
+     405
+    ],
+    [
+     "William",
+     368
+    ],
+    [
+     "Elias",
+     357
+    ],
+    [
+     "Oliver",
+     343
+    ],
+    [
+     "Isak",
+     320
+    ],
+    [
+     "Liam",
+     314
+    ],
+    [
+     "Johannes",
+     305
+    ],
+    [
+     "Jakob",
+     297
+    ],
+    [
+     "Olav",
+     285
+    ],
+    [
+     "Theodor",
+     276
+    ],
+    [
+     "Matheo",
+     264
+    ],
+    [
+     "Ludvig",
+     262
+    ],
+    [
+     "Ulrik",
+     259
+    ],
+    [
+     "Tobias",
+     257
+    ],
+    [
+     "Henrik",
+     256
+    ],
+    [
+     "Magnus",
+     252
+    ],
+    [
+     "Birk",
+     251
+    ],
+    [
+     "Gustav",
+     250
+    ],
+    [
+     "Herman",
+     241
+    ],
+    [
+     "Oskar",
+     236
+    ],
+    [
+     "Theo",
+     232
+    ],
+    [
+     "Kasper",
+     227
+    ],
+    [
+     "Lucas",
+     225
+    ],
+    [
+     "Aksel",
+     222
+    ],
+    [
+     "Alfred",
+     211
+    ],
+    [
+     "Filip",
+     210
+    ],
+    [
+     "Leo",
+     201
+    ],
+    [
+     "Adam",
+     198
+    ],
+    [
+     "Jens",
+     195
+    ],
+    [
+     "Odin",
+     195
+    ],
+    [
+     "Vetle",
+     195
+    ],
+    [
+     "Sverre",
+     188
+    ],
+    [
+     "Iver",
+     186
+    ],
+    [
+     "Lukas",
+     186
+    ],
+    [
+     "Mikkel",
+     186
+    ],
+    [
+     "Håkon",
+     181
+    ],
+    [
+     "Sander",
+     181
+    ],
+    [
+     "Johan",
+     175
+    ],
+    [
+     "Felix",
+     174
+    ],
+    [
+     "Mathias",
+     173
+    ],
+    [
+     "Even",
+     163
+    ],
+    [
+     "Brage",
+     161
+    ],
+    [
+     "Gabriel",
+     155
+    ],
+    [
+     "Edvin",
+     148
+    ],
+    [
+     "Leon",
+     147
+    ],
+    [
+     "Sigurd",
+     145
+    ],
+    [
+     "Benjamin",
+     144
+    ],
+    [
+     "Jonas",
+     142
+    ],
+    [
+     "Henry",
+     138
+    ],
+    [
+     "Oscar",
+     138
+    ],
+    [
+     "Ole",
+     135
+    ],
+    [
+     "Sebastian",
+     131
+    ],
+    [
+     "Julian",
+     128
+    ],
+    [
+     "Jesper",
+     121
+    ],
+    [
+     "Bjørn",
+     119
+    ],
+    [
+     "Einar",
+     118
+    ],
+    [
+     "Albert",
+     116
+    ],
+    [
+     "Jacob",
+     116
+    ],
+    [
+     "Luca",
+     114
+    ]
+   ]
+  }
+ },
+ "municipalities": [
+  {
+   "name": "Kautokeino",
+   "area": 9707,
+   "cabins": 448,
+   "elk": 51
+  },
+  {
+   "name": "Karasjok",
+   "area": 5453,
+   "cabins": 317,
+   "elk": 123
+  },
+  {
+   "name": "Porsanger",
+   "area": 4874,
+   "cabins": 1080,
+   "elk": 105
+  },
+  {
+   "name": "Rana",
+   "area": 4460,
+   "cabins": 2061,
+   "elk": 326
+  },
+  {
+   "name": "Tana",
+   "area": 4051,
+   "cabins": 572,
+   "elk": 152
+  },
+  {
+   "name": "Sør-Varanger",
+   "area": 3971,
+   "cabins": 2060,
+   "elk": 82
+  },
+  {
+   "name": "Alta",
+   "area": 3849,
+   "cabins": 1377,
+   "elk": 51
+  },
+  {
+   "name": "Lebesby",
+   "area": 3461,
+   "cabins": 490,
+   "elk": 37
+  },
+  {
+   "name": "Nordreisa",
+   "area": 3438,
+   "cabins": 458,
+   "elk": 71
+  },
+  {
+   "name": "Narvik",
+   "area": 3432,
+   "cabins": 3573,
+   "elk": 292
+  },
+  {
+   "name": "Målselv",
+   "area": 3324,
+   "cabins": 1008,
+   "elk": 287
+  },
+  {
+   "name": "Ullensvang",
+   "area": 3230,
+   "cabins": 2359,
+   "elk": 8
+  },
+  {
+   "name": "Rendalen",
+   "area": 3180,
+   "cabins": 2298,
+   "elk": 357
+  },
+  {
+   "name": "Vinje",
+   "area": 3106,
+   "cabins": 5904,
+   "elk": 200
+  },
+  {
+   "name": "Trysil",
+   "area": 3014,
+   "cabins": 7063,
+   "elk": 629
+  },
+  {
+   "name": "Lierne",
+   "area": 2962,
+   "cabins": 1086,
+   "elk": 331
+  },
+  {
+   "name": "Luster",
+   "area": 2706,
+   "cabins": 666,
+   "elk": 6
+  },
+  {
+   "name": "Bardu",
+   "area": 2704,
+   "cabins": 613,
+   "elk": 185
+  },
+  {
+   "name": "Hammerfest",
+   "area": 2693,
+   "cabins": 1435,
+   "elk": 10
+  },
+  {
+   "name": "Hattfjelldal",
+   "area": 2684,
+   "cabins": 678,
+   "elk": 185
+  },
+  {
+   "name": "Tromsø",
+   "area": 2521,
+   "cabins": 1855,
+   "elk": 131
+  },
+  {
+   "name": "Nore og Uvdal",
+   "area": 2502,
+   "cabins": 4208,
+   "elk": 158
+  },
+  {
+   "name": "Snåsa",
+   "area": 2343,
+   "cabins": 372,
+   "elk": 250
+  },
+  {
+   "name": "Oppdal",
+   "area": 2274,
+   "cabins": 4276,
+   "elk": 57
+  },
+  {
+   "name": "Lesja",
+   "area": 2259,
+   "cabins": 2261,
+   "elk": 57
+  },
+  {
+   "name": "Saltdal",
+   "area": 2216,
+   "cabins": 1319,
+   "elk": 135
+  },
+  {
+   "name": "Sunnfjord",
+   "area": 2208,
+   "cabins": 1269,
+   "elk": 0
+  },
+  {
+   "name": "Engerdal",
+   "area": 2197,
+   "cabins": 1714,
+   "elk": 172
+  },
+  {
+   "name": "Stor-Elvdal",
+   "area": 2166,
+   "cabins": 2115,
+   "elk": 478
+  },
+  {
+   "name": "Namsos",
+   "area": 2132,
+   "cabins": 1590,
+   "elk": 435
+  },
+  {
+   "name": "Steinkjer",
+   "area": 2122,
+   "cabins": 2468,
+   "elk": 560
+  },
+  {
+   "name": "Kvænangen",
+   "area": 2110,
+   "cabins": 408,
+   "elk": 19
+  },
+  {
+   "name": "Skjåk",
+   "area": 2076,
+   "cabins": 725,
+   "elk": 99
+  },
+  {
+   "name": "Tinn",
+   "area": 2045,
+   "cabins": 3631,
+   "elk": 112
+  },
+  {
+   "name": "Voss",
+   "area": 2042,
+   "cabins": 3599,
+   "elk": 9
+  },
+  {
+   "name": "Hamarøy",
+   "area": 2020,
+   "cabins": 1284,
+   "elk": 203
+  },
+  {
+   "name": "Grane",
+   "area": 2004,
+   "cabins": 738,
+   "elk": 129
+  },
+  {
+   "name": "Lom",
+   "area": 1969,
+   "cabins": 270,
+   "elk": 46
+  },
+  {
+   "name": "Røros",
+   "area": 1957,
+   "cabins": 3431,
+   "elk": 230
+  },
+  {
+   "name": "Senja",
+   "area": 1946,
+   "cabins": 1741,
+   "elk": 193
+  },
+  {
+   "name": "Vefsn",
+   "area": 1929,
+   "cabins": 750,
+   "elk": 271
+  },
+  {
+   "name": "Orkland",
+   "area": 1906,
+   "cabins": 4594,
+   "elk": 247
+  },
+  {
+   "name": "Tynset",
+   "area": 1880,
+   "cabins": 1880,
+   "elk": 228
+  },
+  {
+   "name": "Midtre Gauldal",
+   "area": 1860,
+   "cabins": 2119,
+   "elk": 260
+  },
+  {
+   "name": "Hol",
+   "area": 1855,
+   "cabins": 6060,
+   "elk": 84
+  },
+  {
+   "name": "Suldal",
+   "area": 1736,
+   "cabins": 1919,
+   "elk": 1
+  },
+  {
+   "name": "Sunndal",
+   "area": 1713,
+   "cabins": 892,
+   "elk": 15
+  },
+  {
+   "name": "Sørfold",
+   "area": 1637,
+   "cabins": 592,
+   "elk": 134
+  },
+  {
+   "name": "Hemnes",
+   "area": 1590,
+   "cabins": 907,
+   "elk": 149
+  },
+  {
+   "name": "Røyrvik",
+   "area": 1585,
+   "cabins": 407,
+   "elk": 94
+  },
+  {
+   "name": "Ringerike",
+   "area": 1555,
+   "cabins": 3764,
+   "elk": 267
+  },
+  {
+   "name": "Sirdal",
+   "area": 1554,
+   "cabins": 4424,
+   "elk": 24
+  },
+  {
+   "name": "Verdal",
+   "area": 1548,
+   "cabins": 1355,
+   "elk": 171
+  },
+  {
+   "name": "Storfjord",
+   "area": 1543,
+   "cabins": 330,
+   "elk": 53
+  },
+  {
+   "name": "Vang",
+   "area": 1505,
+   "cabins": 1851,
+   "elk": 44
+  },
+  {
+   "name": "Molde",
+   "area": 1503,
+   "cabins": 1554,
+   "elk": 20
+  },
+  {
+   "name": "Eidfjord",
+   "area": 1498,
+   "cabins": 1330,
+   "elk": 13
+  },
+  {
+   "name": "Balsfjord",
+   "area": 1497,
+   "cabins": 1225,
+   "elk": 151
+  },
+  {
+   "name": "Aurland",
+   "area": 1468,
+   "cabins": 279,
+   "elk": 5
+  },
+  {
+   "name": "Bykle",
+   "area": 1467,
+   "cabins": 2861,
+   "elk": 35
+  },
+  {
+   "name": "Rauma",
+   "area": 1449,
+   "cabins": 1175,
+   "elk": 12
+  },
+  {
+   "name": "Nesseby",
+   "area": 1437,
+   "cabins": 392,
+   "elk": 38
+  },
+  {
+   "name": "Båtsfjord",
+   "area": 1435,
+   "cabins": 402,
+   "elk": 10
+  },
+  {
+   "name": "Namsskogan",
+   "area": 1417,
+   "cabins": 245,
+   "elk": 92
+  },
+  {
+   "name": "Gamvik",
+   "area": 1417,
+   "cabins": 243,
+   "elk": 0
+  },
+  {
+   "name": "Bodø",
+   "area": 1395,
+   "cabins": 2708,
+   "elk": 268
+  },
+  {
+   "name": "Stryn",
+   "area": 1382,
+   "cabins": 1321,
+   "elk": 0
+  },
+  {
+   "name": "Surnadal",
+   "area": 1366,
+   "cabins": 1399,
+   "elk": 48
+  },
+  {
+   "name": "Dovre",
+   "area": 1364,
+   "cabins": 669,
+   "elk": 54
+  },
+  {
+   "name": "Nærøysund",
+   "area": 1346,
+   "cabins": 1113,
+   "elk": 300
+  },
+  {
+   "name": "Lærdal",
+   "area": 1343,
+   "cabins": 502,
+   "elk": 4
+  },
+  {
+   "name": "Åmot",
+   "area": 1340,
+   "cabins": 2158,
+   "elk": 401
+  },
+  {
+   "name": "Vågå",
+   "area": 1330,
+   "cabins": 1088,
+   "elk": 74
+  },
+  {
+   "name": "Tydal",
+   "area": 1329,
+   "cabins": 1590,
+   "elk": 98
+  },
+  {
+   "name": "Åfjord",
+   "area": 1329,
+   "cabins": 1794,
+   "elk": 170
+  },
+  {
+   "name": "Bygland",
+   "area": 1312,
+   "cabins": 847,
+   "elk": 82
+  },
+  {
+   "name": "Ringsaker",
+   "area": 1280,
+   "cabins": 7251,
+   "elk": 271
+  },
+  {
+   "name": "Fyresdal",
+   "area": 1280,
+   "cabins": 1340,
+   "elk": 150
+  },
+  {
+   "name": "Folldal",
+   "area": 1277,
+   "cabins": 551,
+   "elk": 83
+  },
+  {
+   "name": "Meråker",
+   "area": 1274,
+   "cabins": 1274,
+   "elk": 68
+  },
+  {
+   "name": "Bindal",
+   "area": 1266,
+   "cabins": 311,
+   "elk": 202
+  },
+  {
+   "name": "Valle",
+   "area": 1265,
+   "cabins": 1627,
+   "elk": 52
+  },
+  {
+   "name": "Sogndal",
+   "area": 1258,
+   "cabins": 825,
+   "elk": 0
+  },
+  {
+   "name": "Vadsø",
+   "area": 1258,
+   "cabins": 845,
+   "elk": 31
+  },
+  {
+   "name": "Ringebu",
+   "area": 1248,
+   "cabins": 4549,
+   "elk": 226
+  },
+  {
+   "name": "Selbu",
+   "area": 1235,
+   "cabins": 1661,
+   "elk": 232
+  },
+  {
+   "name": "Elverum",
+   "area": 1229,
+   "cabins": 482,
+   "elk": 306
+  },
+  {
+   "name": "Beiarn",
+   "area": 1222,
+   "cabins": 576,
+   "elk": 123
+  },
+  {
+   "name": "Holtålen",
+   "area": 1210,
+   "cabins": 1142,
+   "elk": 89
+  },
+  {
+   "name": "Fauske",
+   "area": 1197,
+   "cabins": 1173,
+   "elk": 125
+  },
+  {
+   "name": "Fjord",
+   "area": 1191,
+   "cabins": 1009,
+   "elk": 3
+  },
+  {
+   "name": "Gausdal",
+   "area": 1191,
+   "cabins": 3259,
+   "elk": 254
+  },
+  {
+   "name": "Ål",
+   "area": 1175,
+   "cabins": 3170,
+   "elk": 83
+  },
+  {
+   "name": "Aurskog-Høland",
+   "area": 1145,
+   "cabins": 1379,
+   "elk": 229
+  },
+  {
+   "name": "Nord-Fron",
+   "area": 1141,
+   "cabins": 2544,
+   "elk": 158
+  },
+  {
+   "name": "Måsøy",
+   "area": 1137,
+   "cabins": 374,
+   "elk": 0
+  },
+  {
+   "name": "Grong",
+   "area": 1136,
+   "cabins": 400,
+   "elk": 157
+  },
+  {
+   "name": "Åmli",
+   "area": 1131,
+   "cabins": 873,
+   "elk": 105
+  },
+  {
+   "name": "Tolga",
+   "area": 1122,
+   "cabins": 708,
+   "elk": 204
+  },
+  {
+   "name": "Berlevåg",
+   "area": 1122,
+   "cabins": 364,
+   "elk": 10
+  },
+  {
+   "name": "Sør-Aurdal",
+   "area": 1109,
+   "cabins": 3648,
+   "elk": 248
+  },
+  {
+   "name": "Indre Fosen",
+   "area": 1096,
+   "cabins": 1955,
+   "elk": 171
+  },
+  {
+   "name": "Karlsøy",
+   "area": 1092,
+   "cabins": 709,
+   "elk": 57
+  },
+  {
+   "name": "Kvinnherad",
+   "area": 1091,
+   "cabins": 1439,
+   "elk": 0
+  },
+  {
+   "name": "Hjelmeland",
+   "area": 1068,
+   "cabins": 1119,
+   "elk": 0
+  },
+  {
+   "name": "Drangedal",
+   "area": 1063,
+   "cabins": 1488,
+   "elk": 109
+  },
+  {
+   "name": "Brønnøy",
+   "area": 1046,
+   "cabins": 670,
+   "elk": 126
+  },
+  {
+   "name": "Sandnes",
+   "area": 1041,
+   "cabins": 2681,
+   "elk": 3
+  },
+  {
+   "name": "Åsnes",
+   "area": 1041,
+   "cabins": 708,
+   "elk": 145
+  },
+  {
+   "name": "Os",
+   "area": 1041,
+   "cabins": 1143,
+   "elk": 158
+  },
+  {
+   "name": "Kongsvinger",
+   "area": 1036,
+   "cabins": 966,
+   "elk": 244
+  },
+  {
+   "name": "Gloppen",
+   "area": 1031,
+   "cabins": 587,
+   "elk": 0
+  },
+  {
+   "name": "Heim",
+   "area": 1025,
+   "cabins": 1993,
+   "elk": 49
+  },
+  {
+   "name": "Steigen",
+   "area": 1009,
+   "cabins": 564,
+   "elk": 231
+  },
+  {
+   "name": "Høyanger",
+   "area": 1001,
+   "cabins": 674,
+   "elk": 0
+  },
+  {
+   "name": "Kåfjord",
+   "area": 991,
+   "cabins": 134,
+   "elk": 15
+  },
+  {
+   "name": "Tokke",
+   "area": 985,
+   "cabins": 1186,
+   "elk": 172
+  },
+  {
+   "name": "Notodden",
+   "area": 984,
+   "cabins": 1349,
+   "elk": 100
+  },
+  {
+   "name": "Årdal",
+   "area": 977,
+   "cabins": 539,
+   "elk": 1
+  },
+  {
+   "name": "Øystre Slidre",
+   "area": 970,
+   "cabins": 3660,
+   "elk": 94
+  },
+  {
+   "name": "Kvinesdal",
+   "area": 963,
+   "cabins": 1361,
+   "elk": 42
+  },
+  {
+   "name": "Nordre Land",
+   "area": 955,
+   "cabins": 2678,
+   "elk": 241
+  },
+  {
+   "name": "Rennebu",
+   "area": 948,
+   "cabins": 2195,
+   "elk": 101
+  },
+  {
+   "name": "Alvdal",
+   "area": 942,
+   "cabins": 726,
+   "elk": 130
+  },
+  {
+   "name": "Stjørdal",
+   "area": 938,
+   "cabins": 1020,
+   "elk": 237
+  },
+  {
+   "name": "Lindesnes",
+   "area": 934,
+   "cabins": 3903,
+   "elk": 96
+  },
+  {
+   "name": "Nordkapp",
+   "area": 927,
+   "cabins": 306,
+   "elk": 0
+  },
+  {
+   "name": "Nord-Aurdal",
+   "area": 906,
+   "cabins": 4865,
+   "elk": 156
+  },
+  {
+   "name": "Sel",
+   "area": 905,
+   "cabins": 2103,
+   "elk": 82
+  },
+  {
+   "name": "Nissedal",
+   "area": 905,
+   "cabins": 2555,
+   "elk": 73
+  },
+  {
+   "name": "Åseral",
+   "area": 888,
+   "cabins": 2305,
+   "elk": 40
+  },
+  {
+   "name": "Volda",
+   "area": 876,
+   "cabins": 836,
+   "elk": 0
+  },
+  {
+   "name": "Meløy",
+   "area": 874,
+   "cabins": 604,
+   "elk": 73
+  },
+  {
+   "name": "Stranda",
+   "area": 866,
+   "cabins": 947,
+   "elk": 0
+  },
+  {
+   "name": "Sigdal",
+   "area": 842,
+   "cabins": 5227,
+   "elk": 131
+  },
+  {
+   "name": "Grue",
+   "area": 837,
+   "cabins": 746,
+   "elk": 161
+  },
+  {
+   "name": "Vik",
+   "area": 833,
+   "cabins": 360,
+   "elk": 0
+  },
+  {
+   "name": "Bremanger",
+   "area": 833,
+   "cabins": 468,
+   "elk": 0
+  },
+  {
+   "name": "Tjeldsund",
+   "area": 814,
+   "cabins": 890,
+   "elk": 154
+  },
+  {
+   "name": "Larvik",
+   "area": 813,
+   "cabins": 4908,
+   "elk": 53
+  },
+  {
+   "name": "Lyngen",
+   "area": 813,
+   "cabins": 413,
+   "elk": 34
+  },
+  {
+   "name": "Kinn",
+   "area": 812,
+   "cabins": 983,
+   "elk": 0
+  },
+  {
+   "name": "Nesbyen",
+   "area": 810,
+   "cabins": 4026,
+   "elk": 122
+  },
+  {
+   "name": "Kongsberg",
+   "area": 793,
+   "cabins": 2650,
+   "elk": 116
+  },
+  {
+   "name": "Hjartdal",
+   "area": 792,
+   "cabins": 2517,
+   "elk": 83
+  },
+  {
+   "name": "Indre Østfold",
+   "area": 791,
+   "cabins": 1537,
+   "elk": 135
+  },
+  {
+   "name": "Skien",
+   "area": 779,
+   "cabins": 986,
+   "elk": 75
+  },
+  {
+   "name": "Gran",
+   "area": 757,
+   "cabins": 1889,
+   "elk": 93
+  },
+  {
+   "name": "Hitra",
+   "area": 756,
+   "cabins": 2005,
+   "elk": 0
+  },
+  {
+   "name": "Høylandet",
+   "area": 755,
+   "cabins": 239,
+   "elk": 187
+  },
+  {
+   "name": "Hemsedal",
+   "area": 754,
+   "cabins": 2378,
+   "elk": 34
+  },
+  {
+   "name": "Stad",
+   "area": 753,
+   "cabins": 779,
+   "elk": 0
+  },
+  {
+   "name": "Sør-Fron",
+   "area": 742,
+   "cabins": 1995,
+   "elk": 75
+  },
+  {
+   "name": "Etne",
+   "area": 735,
+   "cabins": 717,
+   "elk": 0
+  },
+  {
+   "name": "Overhalla",
+   "area": 730,
+   "cabins": 288,
+   "elk": 216
+  },
+  {
+   "name": "Søndre Land",
+   "area": 728,
+   "cabins": 1129,
+   "elk": 196
+  },
+  {
+   "name": "Stange",
+   "area": 724,
+   "cabins": 960,
+   "elk": 147
+  },
+  {
+   "name": "Sortland",
+   "area": 722,
+   "cabins": 615,
+   "elk": 107
+  },
+  {
+   "name": "Ulvik",
+   "area": 722,
+   "cabins": 283,
+   "elk": 0
+  },
+  {
+   "name": "Seljord",
+   "area": 715,
+   "cabins": 1373,
+   "elk": 74
+  },
+  {
+   "name": "Vaksdal",
+   "area": 715,
+   "cabins": 758,
+   "elk": 0
+  },
+  {
+   "name": "Rødøy",
+   "area": 711,
+   "cabins": 564,
+   "elk": 71
+  },
+  {
+   "name": "Kviteseid",
+   "area": 708,
+   "cabins": 1329,
+   "elk": 123
+  },
+  {
+   "name": "Våler",
+   "area": 705,
+   "cabins": 711,
+   "elk": 150
+  },
+  {
+   "name": "Flå",
+   "area": 704,
+   "cabins": 2683,
+   "elk": 85
+  },
+  {
+   "name": "Melhus",
+   "area": 694,
+   "cabins": 1041,
+   "elk": 190
+  },
+  {
+   "name": "Loppa",
+   "area": 689,
+   "cabins": 151,
+   "elk": 0
+  },
+  {
+   "name": "Alver",
+   "area": 679,
+   "cabins": 3464,
+   "elk": 0
+  },
+  {
+   "name": "Gjøvik",
+   "area": 671,
+   "cabins": 978,
+   "elk": 145
+  },
+  {
+   "name": "Gildeskål",
+   "area": 665,
+   "cabins": 980,
+   "elk": 85
+  },
+  {
+   "name": "Ørsta",
+   "area": 662,
+   "cabins": 783,
+   "elk": 0
+  },
+  {
+   "name": "Andøy",
+   "area": 656,
+   "cabins": 625,
+   "elk": 97
+  },
+  {
+   "name": "Bjerkreim",
+   "area": 651,
+   "cabins": 884,
+   "elk": 3
+  },
+  {
+   "name": "Levanger",
+   "area": 646,
+   "cabins": 2156,
+   "elk": 147
+  },
+  {
+   "name": "Kristiansand",
+   "area": 645,
+   "cabins": 3416,
+   "elk": 56
+  },
+  {
+   "name": "Froland",
+   "area": 645,
+   "cabins": 876,
+   "elk": 68
+  },
+  {
+   "name": "Lyngdal",
+   "area": 643,
+   "cabins": 2113,
+   "elk": 58
+  },
+  {
+   "name": "Halden",
+   "area": 642,
+   "cabins": 1860,
+   "elk": 83
+  },
+  {
+   "name": "Aure",
+   "area": 641,
+   "cabins": 1398,
+   "elk": 14
+  },
+  {
+   "name": "Nes",
+   "area": 641,
+   "cabins": 690,
+   "elk": 111
+  },
+  {
+   "name": "Eidskog",
+   "area": 640,
+   "cabins": 660,
+   "elk": 192
+  },
+  {
+   "name": "Øyer",
+   "area": 640,
+   "cabins": 3785,
+   "elk": 111
+  },
+  {
+   "name": "Birkenes",
+   "area": 637,
+   "cabins": 813,
+   "elk": 59
+  },
+  {
+   "name": "Rindal",
+   "area": 632,
+   "cabins": 952,
+   "elk": 89
+  },
+  {
+   "name": "Vindafjord",
+   "area": 621,
+   "cabins": 1150,
+   "elk": 0
+  },
+  {
+   "name": "Gjesdal",
+   "area": 618,
+   "cabins": 859,
+   "elk": 5
+  },
+  {
+   "name": "Kvam",
+   "area": 617,
+   "cabins": 2846,
+   "elk": 0
+  },
+  {
+   "name": "Vardø",
+   "area": 601,
+   "cabins": 359,
+   "elk": 0
+  },
+  {
+   "name": "Gulen",
+   "area": 599,
+   "cabins": 982,
+   "elk": 0
+  },
+  {
+   "name": "Evje og Hornnes",
+   "area": 587,
+   "cabins": 1665,
+   "elk": 75
+  },
+  {
+   "name": "Hadsel",
+   "area": 567,
+   "cabins": 634,
+   "elk": 119
+  },
+  {
+   "name": "Østre Toten",
+   "area": 563,
+   "cabins": 1253,
+   "elk": 90
+  },
+  {
+   "name": "Flesberg",
+   "area": 562,
+   "cabins": 3725,
+   "elk": 105
+  },
+  {
+   "name": "Masfjorden",
+   "area": 556,
+   "cabins": 641,
+   "elk": 0
+  },
+  {
+   "name": "Hasvik",
+   "area": 555,
+   "cabins": 176,
+   "elk": 0
+  },
+  {
+   "name": "Sauda",
+   "area": 547,
+   "cabins": 1298,
+   "elk": 0
+  },
+  {
+   "name": "Flekkefjord",
+   "area": 544,
+   "cabins": 1005,
+   "elk": 14
+  },
+  {
+   "name": "Vevelstad",
+   "area": 539,
+   "cabins": 155,
+   "elk": 41
+  },
+  {
+   "name": "Gol",
+   "area": 533,
+   "cabins": 2726,
+   "elk": 90
+  },
+  {
+   "name": "Trondheim",
+   "area": 529,
+   "cabins": 1169,
+   "elk": 200
+  },
+  {
+   "name": "Lødingen",
+   "area": 527,
+   "cabins": 558,
+   "elk": 126
+  },
+  {
+   "name": "Hustadvika",
+   "area": 522,
+   "cabins": 813,
+   "elk": 12
+  },
+  {
+   "name": "Midt-Telemark",
+   "area": 519,
+   "cabins": 1468,
+   "elk": 66
+  },
+  {
+   "name": "Modum",
+   "area": 517,
+   "cabins": 613,
+   "elk": 79
+  },
+  {
+   "name": "Sør-Odal",
+   "area": 517,
+   "cabins": 559,
+   "elk": 116
+  },
+  {
+   "name": "Bjørnafjorden",
+   "area": 517,
+   "cabins": 1590,
+   "elk": 0
+  },
+  {
+   "name": "Kvæfjord",
+   "area": 513,
+   "cabins": 379,
+   "elk": 61
+  },
+  {
+   "name": "Nord-Odal",
+   "area": 508,
+   "cabins": 908,
+   "elk": 171
+  },
+  {
+   "name": "Vågan",
+   "area": 479,
+   "cabins": 842,
+   "elk": 59
+  },
+  {
+   "name": "Lillehammer",
+   "area": 478,
+   "cabins": 1745,
+   "elk": 84
+  },
+  {
+   "name": "Skjervøy",
+   "area": 474,
+   "cabins": 257,
+   "elk": 4
+  },
+  {
+   "name": "Leirfjord",
+   "area": 465,
+   "cabins": 502,
+   "elk": 64
+  },
+  {
+   "name": "Bergen",
+   "area": 465,
+   "cabins": 1315,
+   "elk": 0
+  },
+  {
+   "name": "Hægebostad",
+   "area": 461,
+   "cabins": 707,
+   "elk": 65
+  },
+  {
+   "name": "Etnedal",
+   "area": 459,
+   "cabins": 2555,
+   "elk": 155
+  },
+  {
+   "name": "Flatanger",
+   "area": 459,
+   "cabins": 546,
+   "elk": 76
+  },
+  {
+   "name": "Salangen",
+   "area": 458,
+   "cabins": 483,
+   "elk": 95
+  },
+  {
+   "name": "Lillestrøm",
+   "area": 457,
+   "cabins": 703,
+   "elk": 111
+  },
+  {
+   "name": "Øvre Eiker",
+   "area": 457,
+   "cabins": 639,
+   "elk": 25
+  },
+  {
+   "name": "Vestre Slidre",
+   "area": 457,
+   "cabins": 2903,
+   "elk": 82
+  },
+  {
+   "name": "Ørland",
+   "area": 457,
+   "cabins": 1347,
+   "elk": 29
+  },
+  {
+   "name": "Eidsvoll",
+   "area": 456,
+   "cabins": 622,
+   "elk": 58
+  },
+  {
+   "name": "Oslo",
+   "area": 454,
+   "cabins": 2183,
+   "elk": 73
+  },
+  {
+   "name": "Rollag",
+   "area": 449,
+   "cabins": 2488,
+   "elk": 57
+  },
+  {
+   "name": "Harstad",
+   "area": 445,
+   "cabins": 977,
+   "elk": 110
+  },
+  {
+   "name": "Rakkestad",
+   "area": 435,
+   "cabins": 264,
+   "elk": 65
+  },
+  {
+   "name": "Eigersund",
+   "area": 433,
+   "cabins": 1223,
+   "elk": 6
+  },
+  {
+   "name": "Holmestrand",
+   "area": 432,
+   "cabins": 1728,
+   "elk": 46
+  },
+  {
+   "name": "Nome",
+   "area": 430,
+   "cabins": 357,
+   "elk": 30
+  },
+  {
+   "name": "Tysvær",
+   "area": 426,
+   "cabins": 1367,
+   "elk": 0
+  },
+  {
+   "name": "Vestvågøy",
+   "area": 424,
+   "cabins": 883,
+   "elk": 23
+  },
+  {
+   "name": "Sandefjord",
+   "area": 422,
+   "cabins": 2779,
+   "elk": 17
+  },
+  {
+   "name": "Fjaler",
+   "area": 417,
+   "cabins": 546,
+   "elk": 0
+  },
+  {
+   "name": "Marker",
+   "area": 413,
+   "cabins": 565,
+   "elk": 70
+  },
+  {
+   "name": "Modalen",
+   "area": 412,
+   "cabins": 149,
+   "elk": 0
+  },
+  {
+   "name": "Lund",
+   "area": 408,
+   "cabins": 530,
+   "elk": 5
+  },
+  {
+   "name": "Sarpsborg",
+   "area": 406,
+   "cabins": 2807,
+   "elk": 63
+  },
+  {
+   "name": "Vestnes",
+   "area": 405,
+   "cabins": 735,
+   "elk": 0
+  },
+  {
+   "name": "Osen",
+   "area": 387,
+   "cabins": 354,
+   "elk": 67
+  },
+  {
+   "name": "Vanylven",
+   "area": 386,
+   "cabins": 454,
+   "elk": 0
+  },
+  {
+   "name": "Vennesla",
+   "area": 384,
+   "cabins": 355,
+   "elk": 59
+  },
+  {
+   "name": "Gjemnes",
+   "area": 382,
+   "cabins": 670,
+   "elk": 4
+  },
+  {
+   "name": "Asker",
+   "area": 377,
+   "cabins": 4001,
+   "elk": 18
+  },
+  {
+   "name": "Krødsherad",
+   "area": 375,
+   "cabins": 1894,
+   "elk": 90
+  },
+  {
+   "name": "Ålesund",
+   "area": 371,
+   "cabins": 1197,
+   "elk": 0
+  },
+  {
+   "name": "Løten",
+   "area": 369,
+   "cabins": 1399,
+   "elk": 76
+  },
+  {
+   "name": "Inderøy",
+   "area": 366,
+   "cabins": 790,
+   "elk": 116
+  },
+  {
+   "name": "Sørreisa",
+   "area": 363,
+   "cabins": 335,
+   "elk": 55
+  },
+  {
+   "name": "Vegårshei",
+   "area": 356,
+   "cabins": 767,
+   "elk": 56
+  },
+  {
+   "name": "Hamar",
+   "area": 351,
+   "cabins": 890,
+   "elk": 71
+  },
+  {
+   "name": "Nannestad",
+   "area": 341,
+   "cabins": 286,
+   "elk": 52
+  },
+  {
+   "name": "Sykkylven",
+   "area": 338,
+   "cabins": 739,
+   "elk": 0
+  },
+  {
+   "name": "Tingvoll",
+   "area": 337,
+   "cabins": 1034,
+   "elk": 10
+  },
+  {
+   "name": "Tønsberg",
+   "area": 329,
+   "cabins": 485,
+   "elk": 23
+  },
+  {
+   "name": "Askvoll",
+   "area": 326,
+   "cabins": 349,
+   "elk": 0
+  },
+  {
+   "name": "Gjerstad",
+   "area": 322,
+   "cabins": 328,
+   "elk": 42
+  },
+  {
+   "name": "Øksnes",
+   "area": 320,
+   "cabins": 373,
+   "elk": 38
+  },
+  {
+   "name": "Aremark",
+   "area": 319,
+   "cabins": 713,
+   "elk": 37
+  },
+  {
+   "name": "Drammen",
+   "area": 318,
+   "cabins": 1459,
+   "elk": 38
+  },
+  {
+   "name": "Øygarden",
+   "area": 315,
+   "cabins": 2859,
+   "elk": 0
+  },
+  {
+   "name": "Gratangen",
+   "area": 313,
+   "cabins": 314,
+   "elk": 37
+  },
+  {
+   "name": "Kragerø",
+   "area": 305,
+   "cabins": 3478,
+   "elk": 18
+  },
+  {
+   "name": "Bamble",
+   "area": 304,
+   "cabins": 2420,
+   "elk": 29
+  },
+  {
+   "name": "Grimstad",
+   "area": 304,
+   "cabins": 1358,
+   "elk": 8
+  },
+  {
+   "name": "Lier",
+   "area": 302,
+   "cabins": 381,
+   "elk": 36
+  },
+  {
+   "name": "Lavangen",
+   "area": 302,
+   "cabins": 191,
+   "elk": 25
+  },
+  {
+   "name": "Sokndal",
+   "area": 295,
+   "cabins": 298,
+   "elk": 0
+  },
+  {
+   "name": "Fredrikstad",
+   "area": 293,
+   "cabins": 4484,
+   "elk": 36
+  },
+  {
+   "name": "Lunner",
+   "area": 292,
+   "cabins": 1246,
+   "elk": 9
+  },
+  {
+   "name": "Dyrøy",
+   "area": 289,
+   "cabins": 222,
+   "elk": 55
+  },
+  {
+   "name": "Hurdal",
+   "area": 285,
+   "cabins": 718,
+   "elk": 35
+  },
+  {
+   "name": "Smøla",
+   "area": 272,
+   "cabins": 380,
+   "elk": 0
+  },
+  {
+   "name": "Arendal",
+   "area": 270,
+   "cabins": 1750,
+   "elk": 21
+  },
+  {
+   "name": "Samnanger",
+   "area": 269,
+   "cabins": 688,
+   "elk": 0
+  },
+  {
+   "name": "Lurøy",
+   "area": 265,
+   "cabins": 610,
+   "elk": 37
+  },
+  {
+   "name": "Farsund",
+   "area": 263,
+   "cabins": 1262,
+   "elk": 1
+  },
+  {
+   "name": "Stavanger",
+   "area": 262,
+   "cabins": 1481,
+   "elk": 0
+  },
+  {
+   "name": "Strand",
+   "area": 262,
+   "cabins": 1723,
+   "elk": 0
+  },
+  {
+   "name": "Iveland",
+   "area": 262,
+   "cabins": 266,
+   "elk": 30
+  },
+  {
+   "name": "Haram",
+   "area": 261,
+   "cabins": 325,
+   "elk": 0
+  },
+  {
+   "name": "Hyllestad",
+   "area": 259,
+   "cabins": 245,
+   "elk": 0
+  },
+  {
+   "name": "Hå",
+   "area": 258,
+   "cabins": 589,
+   "elk": 0
+  },
+  {
+   "name": "Våler",
+   "area": 257,
+   "cabins": 418,
+   "elk": 29
+  },
+  {
+   "name": "Tysnes",
+   "area": 255,
+   "cabins": 1022,
+   "elk": 0
+  },
+  {
+   "name": "Osterøy",
+   "area": 255,
+   "cabins": 769,
+   "elk": 0
+  },
+  {
+   "name": "Evenes",
+   "area": 253,
+   "cabins": 433,
+   "elk": 97
+  },
+  {
+   "name": "Ullensaker",
+   "area": 252,
+   "cabins": 100,
+   "elk": 77
+  },
+  {
+   "name": "Vestre Toten",
+   "area": 251,
+   "cabins": 302,
+   "elk": 85
+  },
+  {
+   "name": "Bø",
+   "area": 247,
+   "cabins": 332,
+   "elk": 83
+  },
+  {
+   "name": "Bømlo",
+   "area": 247,
+   "cabins": 852,
+   "elk": 0
+  },
+  {
+   "name": "Sveio",
+   "area": 246,
+   "cabins": 1266,
+   "elk": 0
+  },
+  {
+   "name": "Frøya",
+   "area": 241,
+   "cabins": 1061,
+   "elk": 0
+  },
+  {
+   "name": "Ibestad",
+   "area": 241,
+   "cabins": 426,
+   "elk": 62
+  },
+  {
+   "name": "Enebakk",
+   "area": 233,
+   "cabins": 1032,
+   "elk": 33
+  },
+  {
+   "name": "Karmøy",
+   "area": 230,
+   "cabins": 863,
+   "elk": 0
+  },
+  {
+   "name": "Solund",
+   "area": 228,
+   "cabins": 215,
+   "elk": 0
+  },
+  {
+   "name": "Jevnaker",
+   "area": 226,
+   "cabins": 404,
+   "elk": 44
+  },
+  {
+   "name": "Tvedestrand",
+   "area": 224,
+   "cabins": 1372,
+   "elk": 8
+  },
+  {
+   "name": "Skaun",
+   "area": 224,
+   "cabins": 578,
+   "elk": 93
+  },
+  {
+   "name": "Siljan",
+   "area": 214,
+   "cabins": 217,
+   "elk": 80
+  },
+  {
+   "name": "Nordre Follo",
+   "area": 204,
+   "cabins": 463,
+   "elk": 17
+  },
+  {
+   "name": "Sømna",
+   "area": 195,
+   "cabins": 167,
+   "elk": 46
+  },
+  {
+   "name": "Dønna",
+   "area": 193,
+   "cabins": 345,
+   "elk": 23
+  },
+  {
+   "name": "Hole",
+   "area": 193,
+   "cabins": 993,
+   "elk": 22
+  },
+  {
+   "name": "Bærum",
+   "area": 192,
+   "cabins": 683,
+   "elk": 10
+  },
+  {
+   "name": "Lillesand",
+   "area": 190,
+   "cabins": 1724,
+   "elk": 5
+  },
+  {
+   "name": "Alstahaug",
+   "area": 188,
+   "cabins": 351,
+   "elk": 44
+  },
+  {
+   "name": "Nittedal",
+   "area": 186,
+   "cabins": 560,
+   "elk": 25
+  },
+  {
+   "name": "Risør",
+   "area": 184,
+   "cabins": 1898,
+   "elk": 5
+  },
+  {
+   "name": "Time",
+   "area": 183,
+   "cabins": 53,
+   "elk": 0
+  },
+  {
+   "name": "Nesna",
+   "area": 183,
+   "cabins": 266,
+   "elk": 20
+  },
+  {
+   "name": "Flakstad",
+   "area": 179,
+   "cabins": 184,
+   "elk": 0
+  },
+  {
+   "name": "Averøy",
+   "area": 176,
+   "cabins": 389,
+   "elk": 5
+  },
+  {
+   "name": "Malvik",
+   "area": 168,
+   "cabins": 395,
+   "elk": 56
+  },
+  {
+   "name": "Vega",
+   "area": 165,
+   "cabins": 333,
+   "elk": 23
+  },
+  {
+   "name": "Porsgrunn",
+   "area": 164,
+   "cabins": 1382,
+   "elk": 4
+  },
+  {
+   "name": "Stord",
+   "area": 144,
+   "cabins": 326,
+   "elk": 0
+  },
+  {
+   "name": "Fitjar",
+   "area": 142,
+   "cabins": 642,
+   "elk": 0
+  },
+  {
+   "name": "Moss",
+   "area": 138,
+   "cabins": 1526,
+   "elk": 5
+  },
+  {
+   "name": "Vestby",
+   "area": 134,
+   "cabins": 1545,
+   "elk": 33
+  },
+  {
+   "name": "Herøy",
+   "area": 120,
+   "cabins": 170,
+   "elk": 0
+  },
+  {
+   "name": "Moskenes",
+   "area": 119,
+   "cabins": 134,
+   "elk": 0
+  },
+  {
+   "name": "Råde",
+   "area": 119,
+   "cabins": 982,
+   "elk": 14
+  },
+  {
+   "name": "Austevoll",
+   "area": 117,
+   "cabins": 1176,
+   "elk": 0
+  },
+  {
+   "name": "Klepp",
+   "area": 113,
+   "cabins": 178,
+   "elk": 0
+  },
+  {
+   "name": "Leka",
+   "area": 110,
+   "cabins": 116,
+   "elk": 13
+  },
+  {
+   "name": "Ås",
+   "area": 103,
+   "cabins": 544,
+   "elk": 12
+  },
+  {
+   "name": "Skiptvet",
+   "area": 101,
+   "cabins": 396,
+   "elk": 15
+  },
+  {
+   "name": "Askøy",
+   "area": 101,
+   "cabins": 927,
+   "elk": 0
+  },
+  {
+   "name": "Færder",
+   "area": 100,
+   "cabins": 3216,
+   "elk": 0
+  },
+  {
+   "name": "Ulstein",
+   "area": 97,
+   "cabins": 225,
+   "elk": 0
+  },
+  {
+   "name": "Sande",
+   "area": 93,
+   "cabins": 182,
+   "elk": 0
+  },
+  {
+   "name": "Hvaler",
+   "area": 90,
+   "cabins": 4292,
+   "elk": 0
+  },
+  {
+   "name": "Kristiansund",
+   "area": 87,
+   "cabins": 517,
+   "elk": 1
+  },
+  {
+   "name": "Frogn",
+   "area": 86,
+   "cabins": 2886,
+   "elk": 18
+  },
+  {
+   "name": "Gjerdrum",
+   "area": 83,
+   "cabins": 64,
+   "elk": 18
+  },
+  {
+   "name": "Hareid",
+   "area": 82,
+   "cabins": 122,
+   "elk": 0
+  },
+  {
+   "name": "Frosta",
+   "area": 76,
+   "cabins": 617,
+   "elk": 26
+  },
+  {
+   "name": "Haugesund",
+   "area": 73,
+   "cabins": 212,
+   "elk": 0
+  },
+  {
+   "name": "Rælingen",
+   "area": 72,
+   "cabins": 121,
+   "elk": 1
+  },
+  {
+   "name": "Lørenskog",
+   "area": 71,
+   "cabins": 19,
+   "elk": 8
+  },
+  {
+   "name": "Horten",
+   "area": 71,
+   "cabins": 368,
+   "elk": 1
+  },
+  {
+   "name": "Sola",
+   "area": 69,
+   "cabins": 278,
+   "elk": 0
+  },
+  {
+   "name": "Herøy",
+   "area": 64,
+   "cabins": 617,
+   "elk": 2
+  },
+  {
+   "name": "Aukra",
+   "area": 61,
+   "cabins": 58,
+   "elk": 1
+  },
+  {
+   "name": "Nesodden",
+   "area": 61,
+   "cabins": 1432,
+   "elk": 11
+  },
+  {
+   "name": "Sula",
+   "area": 59,
+   "cabins": 128,
+   "elk": 0
+  },
+  {
+   "name": "Austrheim",
+   "area": 58,
+   "cabins": 352,
+   "elk": 0
+  },
+  {
+   "name": "Bokn",
+   "area": 47,
+   "cabins": 209,
+   "elk": 0
+  },
+  {
+   "name": "Giske",
+   "area": 41,
+   "cabins": 33,
+   "elk": 0
+  },
+  {
+   "name": "Randaberg",
+   "area": 25,
+   "cabins": 125,
+   "elk": 0
+  },
+  {
+   "name": "Værøy",
+   "area": 19,
+   "cabins": 16,
+   "elk": 0
+  },
+  {
+   "name": "Træna",
+   "area": 17,
+   "cabins": 40,
+   "elk": 0
+  },
+  {
+   "name": "Røst",
+   "area": 10,
+   "cabins": 38,
+   "elk": 0
+  },
+  {
+   "name": "Fedje",
+   "area": 9,
+   "cabins": 59,
+   "elk": 0
+  },
+  {
+   "name": "Kvitsøy",
+   "area": 6,
+   "cabins": 74,
+   "elk": 0
+  },
+  {
+   "name": "Utsira",
+   "area": 6,
+   "cabins": 9,
+   "elk": 0
+  }
+ ],
+ "carBrands": [
+  [
+   "Volkswagen",
+   372119
+  ],
+  [
+   "Toyota",
+   325232
+  ],
+  [
+   "Volvo",
+   251198
+  ],
+  [
+   "BMW",
+   197687
+  ],
+  [
+   "Tesla",
+   174133
+  ],
+  [
+   "Mercedes-Benz",
+   161369
+  ],
+  [
+   "Audi",
+   155229
+  ],
+  [
+   "Ford",
+   144839
+  ],
+  [
+   "Škoda",
+   126519
+  ],
+  [
+   "Nissan",
+   122291
+  ],
+  [
+   "Hyundai",
+   91445
+  ],
+  [
+   "Peugeot",
+   81894
+  ],
+  [
+   "Mitsubishi",
+   80890
+  ],
+  [
+   "Kia",
+   76850
+  ],
+  [
+   "Opel",
+   59225
+  ],
+  [
+   "Mazda",
+   58832
+  ],
+  [
+   "Suzuki",
+   51324
+  ],
+  [
+   "Subaru",
+   38501
+  ],
+  [
+   "Honda",
+   36780
+  ],
+  [
+   "Citroën",
+   33021
+  ],
+  [
+   "MG",
+   25710
+  ],
+  [
+   "Renault",
+   25332
+  ],
+  [
+   "Porsche",
+   19860
+  ],
+  [
+   "Polestar",
+   19452
+  ],
+  [
+   "Lexus",
+   16396
+  ],
+  [
+   "Chevrolet",
+   15987
+  ],
+  [
+   "Mini",
+   15499
+  ],
+  [
+   "BYD",
+   13351
+  ],
+  [
+   "Jaguar",
+   10812
+  ],
+  [
+   "Fiat",
+   9773
+  ]
+ ]
+}

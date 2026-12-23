@@ -36,7 +36,7 @@ export function WhereWhenStage({ view, ...props }: StageProps & { view: WhereWhe
                 </div>
                 <div className="flex justify-between text-sm font-semibold tabular-nums text-white/60">
                   <span>{formatKm(r.km)}</span>
-                  <span>{formatYear(r.year)}</span>
+                  <span>{r.year === null ? '–' : formatYear(r.year)}</span>
                 </div>
               </div>
             ))}

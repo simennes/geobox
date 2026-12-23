@@ -28,8 +28,10 @@ export function sanitizeAction(input: unknown): PlayerAction | null {
     }
     case 'pinYear': {
       const isCoordinate = (v: unknown, limit: number): v is number => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= limit;
-      const validYear = isInteger(a.year) && a.year >= -5000 && a.year <= 2100;
-      return isCoordinate(a.lat, 90) && isCoordinate(a.lng, 180) && validYear ? { type: 'pinYear', lat: a.lat, lng: a.lng, year: a.year as number } : null;
+      const draft = a.draft === true;
+      const year = isInteger(a.year) && a.year >= -5000 && a.year <= 2100 ? a.year : null;
+      if (!isCoordinate(a.lat, 90) || !isCoordinate(a.lng, 180) || (year === null && !draft)) return null;
+      return { type: 'pinYear', lat: a.lat, lng: a.lng, year, ...(draft && { draft }) };
     }
     case 'tapRegion':
       return typeof a.id === 'string' && a.id.length <= MAX_TEXT_LENGTH ? { type: 'tapRegion', id: a.id } : null;

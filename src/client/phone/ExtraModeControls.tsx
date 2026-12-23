@@ -109,7 +109,7 @@ export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & 
       <p className="text-center text-white/70">{view.question}</p>
       {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="mx-auto h-20" />}
       {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={160} className="mx-auto" />}
-      {view.prompt.audioId && <div className="text-center font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
+      {(view.prompt.audioId || view.prompt.audioUrl) && <div className="text-center font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
       {view.prompt.text && <div className="text-center text-2xl font-extrabold">{view.prompt.text}</div>}
       {view.reveal ? (
         <div className="flex flex-col items-center gap-1 py-4">

@@ -116,6 +116,8 @@ export interface Prompt {
   shapeCode?: string;
   image?: { url: string; credit: string };
   audioId?: string;
+  /** A clip we host ourselves, such as a national anthem. */
+  audioUrl?: string;
 }
 
 export interface TurnEvent {
@@ -367,13 +369,25 @@ export interface BlurAnswerView {
   points: number;
 }
 
+/** One step of a clue ladder. Pictures get a blurred clue first and a sharp one later. */
+export interface ClueView {
+  kind: 'text' | 'flag' | 'shape' | 'anthem' | 'picture';
+  text: string;
+  flagCode?: string;
+  shapeCode?: string;
+  audioUrl?: string;
+  image?: { url: string; credit: string };
+  /** Blur radius in pixels; missing means sharp. */
+  blur?: number;
+}
+
 export interface BlurView {
   kind: 'blur';
   question: string;
   image: { url: string; credit: string } | null;
   flagCode: string | null;
   audioId: string | null;
-  clues: string[] | null;
+  clues: ClueView[] | null;
   index: number;
   total: number;
   step: number;
@@ -422,7 +436,7 @@ export interface WhereWhenView {
     target: [number, number];
     radiusKm: number;
     year: number;
-    pins: Record<string, { latlng: [number, number]; year: number; km: number; points: number }>;
+    pins: Record<string, { latlng: [number, number]; year: number | null; km: number; points: number }>;
   } | null;
 }
 

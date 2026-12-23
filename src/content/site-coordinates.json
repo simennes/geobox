@@ -1,0 +1,794 @@
+{
+ "pompeii": [
+  40.75,
+  14.4861
+ ],
+ "trullo": [
+  40.7821,
+  17.2369
+ ],
+ "cinque-terre": [
+  44.1194,
+  9.7167
+ ],
+ "sassi-di-matera": [
+  40.6667,
+  16.6083
+ ],
+ "palace-of-versailles": [
+  48.8047,
+  2.1203
+ ],
+ "pont-du-gard": [
+  43.9472,
+  4.5356
+ ],
+ "carcassonne": [
+  43.2133,
+  2.3508
+ ],
+ "aqueduct-of-segovia": [
+  40.9479,
+  -4.1178
+ ],
+ "mosque-cathedral-of-cordoba": [
+  37.8792,
+  -4.7797
+ ],
+ "giant-s-causeway": [
+  55.2408,
+  -6.5117
+ ],
+ "hadrian-s-wall": [
+  55.0167,
+  -2.2833
+ ],
+ "skellig-michael": [
+  51.7714,
+  -10.5389
+ ],
+ "bryggen": [
+  60.3972,
+  5.3231
+ ],
+ "urnes-stave-church": [
+  61.2981,
+  7.3226
+ ],
+ "rock-carvings-at-alta": [
+  69.9469,
+  23.1878
+ ],
+ "meteora": [
+  39.7142,
+  21.6311
+ ],
+ "delphi": [
+  38.4823,
+  22.5013
+ ],
+ "diocletian-s-palace": [
+  43.5083,
+  16.44
+ ],
+ "rila-monastery": [
+  42.1333,
+  23.3403
+ ],
+ "voronet-monastery": [
+  47.5171,
+  25.8642
+ ],
+ "kizhi-pogost": [
+  62.0667,
+  35.225
+ ],
+ "hallstatt": [
+  47.562,
+  13.649
+ ],
+ "speicherstadt": [
+  53.5433,
+  9.9919
+ ],
+ "ggantija": [
+  36.0472,
+  14.2692
+ ],
+ "gobekli-tepe": [
+  37.2236,
+  38.9217
+ ],
+ "cappadocia": [
+  38.6183,
+  34.8672
+ ],
+ "ephesus": [
+  37.9411,
+  27.3419
+ ],
+ "pamukkale": [
+  37.9239,
+  29.1233
+ ],
+ "baalbek": [
+  34.0063,
+  36.2073
+ ],
+ "persepolis": [
+  29.935,
+  52.89
+ ],
+ "registan": [
+  39.6547,
+  66.9756
+ ],
+ "shibam": [
+  15.9269,
+  48.6267
+ ],
+ "karnak": [
+  25.7183,
+  32.6583
+ ],
+ "leptis-magna": [
+  32.6392,
+  14.2906
+ ],
+ "amphitheatre-of-el-jem": [
+  35.2964,
+  10.7069
+ ],
+ "ait-benhaddou": [
+  31.0472,
+  -7.1289
+ ],
+ "great-zimbabwe": [
+  -20.2667,
+  30.9333
+ ],
+ "meroe": [
+  16.9333,
+  33.7264
+ ],
+ "goree": [
+  14.6669,
+  -17.3983
+ ],
+ "hampi": [
+  15.3344,
+  76.4622
+ ],
+ "ajanta-caves": [
+  20.5533,
+  75.7003
+ ],
+ "ellora-caves": [
+  20.0268,
+  75.1771
+ ],
+ "konark-sun-temple": [
+  19.8875,
+  86.0947
+ ],
+ "sigiriya": [
+  7.9569,
+  80.7597
+ ],
+ "bagan": [
+  21.1725,
+  94.86
+ ],
+ "boudhanath": [
+  27.7214,
+  85.3619
+ ],
+ "potala-palace": [
+  29.6578,
+  91.1169
+ ],
+ "himeji-castle": [
+  34.8394,
+  134.6939
+ ],
+ "prambanan": [
+  -7.7522,
+  110.4917
+ ],
+ "banaue-rice-terraces": [
+  16.9,
+  121.05
+ ],
+ "teotihuacan": [
+  19.6925,
+  -98.8439
+ ],
+ "palenque": [
+  17.4842,
+  -92.0464
+ ],
+ "tikal": [
+  17.2219,
+  -89.6236
+ ],
+ "copan": [
+  14.8375,
+  -89.1425
+ ],
+ "nazca-lines": [
+  -14.6975,
+  -75.135
+ ],
+ "tiwanaku": [
+  -16.5547,
+  -68.6733
+ ],
+ "old-havana": [
+  23.1359,
+  -82.3583
+ ],
+ "independence-hall": [
+  39.9489,
+  -75.15
+ ],
+ "mesa-verde-national-park": [
+  37.1838,
+  -108.4887
+ ],
+ "l-anse-aux-meadows": [
+  51.5964,
+  -55.5333
+ ],
+ "akershus-fortress": [
+  59.9067,
+  10.7361
+ ],
+ "kronborg": [
+  56.0386,
+  12.6219
+ ],
+ "frederiksborg-castle": [
+  55.935,
+  12.3012
+ ],
+ "egeskov-castle": [
+  55.1764,
+  10.4894
+ ],
+ "kalmar-castle": [
+  56.658,
+  16.355
+ ],
+ "gripsholm-castle": [
+  59.2561,
+  17.2192
+ ],
+ "olavinlinna": [
+  61.8639,
+  28.9011
+ ],
+ "trakai-island-castle": [
+  54.6525,
+  24.9331
+ ],
+ "malbork-castle": [
+  54.0397,
+  19.0278
+ ],
+ "prague-castle": [
+  50.09,
+  14.4
+ ],
+ "karlstejn": [
+  49.9394,
+  14.1881
+ ],
+ "bojnice-castle": [
+  48.78,
+  18.5778
+ ],
+ "spis-castle": [
+  49.0006,
+  20.7683
+ ],
+ "bran-castle": [
+  45.515,
+  25.3672
+ ],
+ "peles-castle": [
+  45.3598,
+  25.5426
+ ],
+ "corvin-castle": [
+  45.7492,
+  22.8883
+ ],
+ "bled-castle": [
+  46.3697,
+  14.1006
+ ],
+ "predjama-castle": [
+  45.8153,
+  14.1267
+ ],
+ "hohensalzburg-fortress": [
+  47.795,
+  13.0472
+ ],
+ "hohenwerfen-castle": [
+  47.4819,
+  13.1878
+ ],
+ "hohenzollern-castle": [
+  48.3232,
+  8.9677
+ ],
+ "eltz-castle": [
+  50.2051,
+  7.3366
+ ],
+ "chillon-castle": [
+  46.4142,
+  6.9275
+ ],
+ "vaduz-castle": [
+  47.1394,
+  9.5244
+ ],
+ "chateau-de-chambord": [
+  47.6161,
+  1.5172
+ ],
+ "chateau-de-chenonceau": [
+  47.3247,
+  1.0704
+ ],
+ "alcazar-of-segovia": [
+  40.9525,
+  -4.1325
+ ],
+ "pena-palace": [
+  38.7878,
+  -9.3906
+ ],
+ "windsor-castle": [
+  51.4839,
+  -0.6044
+ ],
+ "eilean-donan": [
+  57.274,
+  -5.5161
+ ],
+ "bodiam-castle": [
+  51.0023,
+  0.5435
+ ],
+ "caernarfon-castle": [
+  53.1393,
+  -4.2769
+ ],
+ "blarney-castle": [
+  51.9289,
+  -8.5708
+ ],
+ "muiderslot": [
+  52.3343,
+  5.0714
+ ],
+ "castel-del-monte-apulia": [
+  41.0848,
+  16.2709
+ ],
+ "castel-sant-angelo": [
+  41.9031,
+  12.4663
+ ],
+ "buda-castle": [
+  47.4961,
+  19.0397
+ ],
+ "krak-des-chevaliers": [
+  34.757,
+  36.2947
+ ],
+ "bodrum-castle": [
+  37.0317,
+  27.4294
+ ],
+ "osaka-castle": [
+  34.6872,
+  135.5258
+ ],
+ "matsumoto-castle": [
+  36.2389,
+  137.9692
+ ],
+ "amber-fort": [
+  26.9859,
+  75.8507
+ ],
+ "mehrangarh": [
+  26.2981,
+  73.0189
+ ],
+ "red-fort": [
+  28.6558,
+  77.2408
+ ],
+ "lahore-fort": [
+  31.5878,
+  74.315
+ ],
+ "castle-of-good-hope": [
+  -33.9259,
+  18.4278
+ ],
+ "mir-castle-complex": [
+  53.4512,
+  26.473
+ ],
+ "mount-vesuvius": [
+  40.8214,
+  14.4261
+ ],
+ "mount-etna": [
+  37.755,
+  14.995
+ ],
+ "stromboli": [
+  38.7939,
+  15.2111
+ ],
+ "eyjafjallajokull": [
+  63.62,
+  -19.6133
+ ],
+ "hekla": [
+  63.9922,
+  -19.6658
+ ],
+ "teide": [
+  28.2731,
+  -16.6394
+ ],
+ "santorini": [
+  36.415,
+  25.4325
+ ],
+ "beerenberg": [
+  71.0767,
+  -8.1644
+ ],
+ "krakatoa": [
+  -6.102,
+  105.423
+ ],
+ "mount-tambora": [
+  -8.25,
+  118
+ ],
+ "mount-bromo": [
+  -7.9417,
+  112.95
+ ],
+ "mount-merapi": [
+  -7.5414,
+  110.4461
+ ],
+ "mount-pinatubo": [
+  15.1417,
+  120.35
+ ],
+ "mayon": [
+  13.2567,
+  123.685
+ ],
+ "taal-volcano": [
+  14.01,
+  120.9975
+ ],
+ "sakurajima": [
+  31.5806,
+  130.6581
+ ],
+ "mount-aso": [
+  32.8844,
+  131.1039
+ ],
+ "klyuchevskaya-sopka": [
+  56.056,
+  160.6441
+ ],
+ "mount-elbrus": [
+  43.355,
+  42.4392
+ ],
+ "mount-st-helens": [
+  46.1912,
+  -122.1944
+ ],
+ "mount-rainier": [
+  46.8517,
+  -121.7603
+ ],
+ "mauna-loa": [
+  19.4794,
+  -155.6028
+ ],
+ "popocatepetl": [
+  19.0222,
+  -98.6278
+ ],
+ "paricutin": [
+  19.4931,
+  -102.2511
+ ],
+ "volcan-de-fuego": [
+  14.4747,
+  -90.8808
+ ],
+ "arenal-volcano": [
+  10.4625,
+  -84.7033
+ ],
+ "cotopaxi": [
+  -0.6806,
+  -78.4378
+ ],
+ "chimborazo": [
+  -1.4692,
+  -78.8175
+ ],
+ "nevado-del-ruiz": [
+  4.8925,
+  -75.3233
+ ],
+ "villarrica-volcano": [
+  -39.4208,
+  -71.9392
+ ],
+ "ojos-del-salado": [
+  -27.1097,
+  -68.5414
+ ],
+ "mount-nyiragongo": [
+  -1.5219,
+  29.2494
+ ],
+ "ol-doinyo-lengai": [
+  -2.764,
+  35.914
+ ],
+ "erta-ale": [
+  13.6064,
+  40.6614
+ ],
+ "mount-cameroon": [
+  4.2167,
+  9.1725
+ ],
+ "piton-de-la-fournaise": [
+  -21.2425,
+  55.7089
+ ],
+ "mount-ruapehu": [
+  -39.28,
+  175.57
+ ],
+ "mount-erebus": [
+  -77.5297,
+  167.1533
+ ],
+ "mount-damavand": [
+  35.951,
+  52.109
+ ],
+ "mount-ararat": [
+  39.7019,
+  44.2983
+ ],
+ "mount-pico": [
+  38.4689,
+  -28.3989
+ ],
+ "soufriere-hills": [
+  16.7167,
+  -62.1833
+ ],
+ "mount-pelee": [
+  14.8167,
+  -61.1667
+ ],
+ "yellowstone-national-park": [
+  44.6,
+  -110.5
+ ],
+ "yosemite-national-park": [
+  37.85,
+  -119.5167
+ ],
+ "zion-national-park": [
+  37.3,
+  -113
+ ],
+ "arches-national-park": [
+  38.7281,
+  -109.54
+ ],
+ "everglades-national-park": [
+  25.3125,
+  -80.6875
+ ],
+ "bryce-canyon-national-park": [
+  37.64,
+  -112.17
+ ],
+ "banff-national-park": [
+  51.5,
+  -116
+ ],
+ "jotunheimen-national-park": [
+  61.5,
+  8.3667
+ ],
+ "rondane-national-park": [
+  61.8333,
+  9.5
+ ],
+ "hardangervidda": [
+  60.05,
+  7.4167
+ ],
+ "sarek-national-park": [
+  67.2833,
+  17.7
+ ],
+ "abisko-national-park": [
+  68.3167,
+  18.6833
+ ],
+ "ingvellir": [
+  64.2538,
+  -21.0373
+ ],
+ "vatnajokull-national-park": [
+  64.5,
+  -17
+ ],
+ "plitvice-lakes-national-park": [
+  44.8806,
+  15.6161
+ ],
+ "triglav-national-park": [
+  46.3333,
+  13.7667
+ ],
+ "bia-owieza-forest": [
+  52.75,
+  23.95
+ ],
+ "saxon-switzerland-national-park": [
+  50.9142,
+  14.2783
+ ],
+ "snowdonia": [
+  52.9,
+  -3.85
+ ],
+ "lake-district": [
+  54.5,
+  -3.1667
+ ],
+ "killarney-national-park": [
+  52.021,
+  -9.5066
+ ],
+ "serengeti-national-park": [
+  -2.4,
+  34.6
+ ],
+ "ngorongoro-conservation-area": [
+  -3.21,
+  35.46
+ ],
+ "maasai-mara": [
+  -1.49,
+  35.14
+ ],
+ "amboseli-national-park": [
+  -2.6414,
+  37.2481
+ ],
+ "kruger-national-park": [
+  -24,
+  31.5
+ ],
+ "etosha-national-park": [
+  -18.9453,
+  15.8978
+ ],
+ "sossusvlei": [
+  -24.7398,
+  15.2876
+ ],
+ "chobe-national-park": [
+  -18.65,
+  24.4
+ ],
+ "virunga-national-park": [
+  -0.9167,
+  29.1667
+ ],
+ "volcanoes-national-park": [
+  -1.4675,
+  29.4925
+ ],
+ "bwindi-impenetrable-national-park": [
+  -1.0167,
+  29.6833
+ ],
+ "ranthambore-national-park": [
+  26.0173,
+  76.5026
+ ],
+ "chitwan-national-park": [
+  27.5,
+  84.3333
+ ],
+ "zhangjiajie-national-forest-park": [
+  29.3499,
+  110.4352
+ ],
+ "jiuzhaigou": [
+  33.2,
+  103.9
+ ],
+ "komodo-national-park": [
+  -8.5433,
+  119.4894
+ ],
+ "gunung-mulu-national-park": [
+  4.0425,
+  114.8125
+ ],
+ "phong-nha-ke-bang-national-park": [
+  17.5372,
+  106.1514
+ ],
+ "kakadu-national-park": [
+  -13.1,
+  132.6
+ ],
+ "fiordland-national-park": [
+  -45.4167,
+  167.7167
+ ],
+ "tongariro-national-park": [
+  -39.2908,
+  175.5622
+ ],
+ "galapagos-national-park": [
+  -0.3333,
+  -90
+ ],
+ "canaima-national-park": [
+  6.1667,
+  -62.5
+ ],
+ "los-glaciares-national-park": [
+  -50,
+  -73.2494
+ ],
+ "manu-national-park": [
+  -11.8564,
+  -71.7214
+ ],
+ "corcovado-national-park": [
+  8.55,
+  -83.5833
+ ],
+ "tortuguero-national-park": [
+  10.5411,
+  -83.5022
+ ]
+}

@@ -1,6 +1,7 @@
 import type { ModeId, RankingView } from '../../shared/types';
 import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import { MEASURE_LISTS, TIMELINE_LISTS, type ValueItem, type ValueList } from '../content/lists';
+import { NORWAY_MEASURE_LISTS } from '../content/norwayStats';
 import { SONG_TIMELINE_LISTS } from '../content/songs';
 import { WIKIDATA_MEASURE_LISTS, WIKIDATA_TIMELINE_LISTS } from '../content/wikidata';
 import { STAT_LISTS } from '../content/statLists';
@@ -121,7 +122,7 @@ export const rankingMode = createLineMode(
   'ranking',
   'Ranking line',
   'Everyone places the same item on a shared line at once. A wrong spot knocks you out.',
-  [...STAT_LISTS, ...MEASURE_LISTS, ...WIKIDATA_MEASURE_LISTS],
+  [...STAT_LISTS, ...MEASURE_LISTS, ...NORWAY_MEASURE_LISTS, ...WIKIDATA_MEASURE_LISTS],
 );
 
 export const timelineMode = createLineMode(

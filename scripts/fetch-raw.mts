@@ -32,6 +32,41 @@ export const OWID_STATS = {
   co2Total: 'annual-co2-emissions-per-country',
   renewableElectricity: 'share-electricity-renewables',
   electricityPerCapita: 'per-capita-electricity-generation',
+  beer: 'beer-consumption-per-person',
+  apples: 'apple-production',
+  avocados: 'avocado-production',
+  oranges: 'orange-production',
+  tomatoes: 'tomato-production',
+  wheat: 'wheat-production',
+  maize: 'maize-production',
+  palmOil: 'palm-oil-production',
+  cattle: 'cattle-livestock-count-heads',
+  pigs: 'pig-livestock-count-heads',
+  milk: 'milk-production-tonnes',
+  milkPerCapita: 'per-capita-milk-consumption',
+  eggsPerCapita: 'per-capita-egg-consumption-kilograms-per-year',
+  fishPerCapita: 'fish-and-seafood-consumption-per-capita',
+  fishCatch: 'fish-seafood-production',
+  cerealYield: 'cereal-yield',
+  oil: 'oil-production-by-country',
+  gas: 'gas-production-by-country',
+  coal: 'coal-production-by-country',
+  energyPerCapita: 'per-capita-energy-use',
+  nuclearElectricity: 'share-electricity-nuclear',
+  windElectricity: 'share-electricity-wind',
+  electricCars: 'electric-car-sales-share',
+  happiness: 'happiness-cantril-ladder',
+  humanDevelopment: 'human-development-index',
+  corruption: 'ti-corruption-perception-index',
+  schooling: 'average-years-of-schooling',
+  workingHours: 'annual-working-hours-per-worker',
+  smokers: 'share-of-adults-who-smoke',
+  homicides: 'homicide-rate-unodc',
+  soldiers: 'armed-forces-personnel',
+  militarySpending: 'military-spending-as-a-share-of-gdp-sipri',
+  womenInParliament: 'share-of-women-in-parliament',
+  mobilePhones: 'mobile-cellular-subscriptions-per-100-people',
+  airPassengers: 'air-passengers-carried',
 } as const;
 
 const FACTBOOK_TREE = 'https://api.github.com/repos/factbook/factbook.json/git/trees/master?recursive=1';
@@ -62,6 +97,11 @@ export async function fetchOwidStats(keys: (keyof typeof OWID_STATS)[]): Promise
   for (const key of keys) {
     await save(`owid-${key}.csv`, await download(`https://ourworldindata.org/grapher/${OWID_STATS[key]}.csv?csvType=full`));
   }
+}
+
+/** The Economist's Big Mac Index: burger prices in local currency and US dollars. */
+export async function fetchBigMacPrices(): Promise<void> {
+  await save('big-mac.csv', await download('https://raw.githubusercontent.com/TheEconomist/big-mac-data/master/output-data/big-mac-full-index.csv'));
 }
 
 /** Monthly ERA5 surface temperatures; build-content averages them over a climate normal. */
@@ -114,6 +154,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   await save('wikidata-countries.csv', await download(sparqlUrl, { headers: { Accept: 'text/csv' } }));
   await fetchCapitalCoordinates();
   await fetchOwidStats(Object.keys(OWID_STATS) as (keyof typeof OWID_STATS)[]);
+  await fetchBigMacPrices();
   await fetchTemperature();
   await fetchFactbook();
 }

@@ -14,4 +14,7 @@ export const MODE_INTRO_TIPS: Partial<Record<ModeId, string>> = {
   minefield: 'Countries already revealed cannot be selected again.',
   pointless: '0% is best; answers outside the list earn no points.',
   top10: 'Already revealed answers cannot be used again.',
+  clueLadder: 'Every clue makes it easier, but costs a point.',
+  whereWhen: 'The place and the year are scored separately, so guess both.',
+  bidProve: 'Bid too high and everyone else gets a point.',
 };

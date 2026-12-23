@@ -5,6 +5,17 @@ import { translateUiText } from '../i18n';
 /** Newest first. A new id makes the notes open by themselves again. New text needs Norwegian in build-translations. */
 const RELEASES = [
   {
+    id: '2026-12-23',
+    date: '23.12.2026',
+    notes: [
+      'New game: Clue ladder. Guess the country, person or animal from clues that get easier and easier.',
+      'New game: Where and when. Place the event on the map and guess the year.',
+      'New game: Bid and prove. Bid on how many you can name, then prove it.',
+      'New topics: castles, World Heritage, volcanoes, national parks, dishes, dog breeds, car brands and national anthems.',
+      'Lots of new statistics, including Norwegian names, cabins, moose and cars.',
+    ],
+  },
+  {
     id: '2026-12-22',
     date: '22.12.2026',
     notes: [

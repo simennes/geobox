@@ -1,4 +1,274 @@
 {
+  "animals/bat.jpg": {
+    "file": "Myotis.jpg",
+    "artist": "Urheber: Manuel Werner, Germany, Wikipedia-Kontakt: http://de.wikipedia.org/wiki/Benutzer:Werner,_Deutschland",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Myotis.jpg"
+  },
+  "animals/beaver.jpg": {
+    "file": "Beaver pho34.jpg",
+    "artist": "Per Harald Olsen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg"
+  },
+  "animals/bee.jpg": {
+    "file": "Apis mellifera Western honey bee.jpg",
+    "artist": "Andreas Trepte",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
+  },
+  "animals/blue-whale.jpg": {
+    "file": "Anim1754 - Flickr - NOAA Photo Library.jpg",
+    "artist": "NOAA Photo Library",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+  },
+  "animals/camel.jpg": {
+    "file": "Camelus dromedarius in Nuweiba.jpg",
+    "artist": "Florian Prischl",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
+  },
+  "animals/chameleon.jpg": {
+    "file": "Panther chameleon (Furcifer pardalis) male Nosy Be.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg"
+  },
+  "animals/cheetah.jpg": {
+    "file": "Male cheetah facing left in South Africa.jpg",
+    "artist": "AfricanConservation",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg"
+  },
+  "animals/crocodile.jpg": {
+    "file": "NileCrocodile.jpg",
+    "artist": "Dewet",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg"
+  },
+  "animals/dolphin.jpg": {
+    "file": "Tursiops truncatus 01-cropped.jpg",
+    "artist": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+  },
+  "animals/elephant.jpg": {
+    "file": "178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "animals/flamingo.jpg": {
+    "file": "American Flamingo JG.jpg",
+    "artist": "JeffreyGammon",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg"
+  },
+  "animals/giant-panda.jpg": {
+    "file": "Grosser Panda.JPG",
+    "artist": "J. Patrick Fischer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+  },
+  "animals/giraffe.jpg": {
+    "file": "Giraffe Mikumi National Park.jpg",
+    "artist": "Muhammad Mahdi Karim Facebook The making of this document was supported by Wikimedia CH. (Submit your project!) For all the files concerned, please see the category Supported by Wikimedia CH. العربية ∙ বাংলা ∙ čeština ∙ Deutsch ∙ English ∙ Esperanto ∙ español ∙ français ∙ galego ∙ हिन्दी ∙ magyar ∙ italiano ∙ 日本語 ∙ македонски ∙ Nederlands ∙ português do Brasil ∙ rumantsch ∙ русский ∙ sicilianu ∙ slovenščina ∙ தமிழ் ∙ українська ∙ 中文 ∙ +/−",
+    "license": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg"
+  },
+  "animals/gorilla.jpg": {
+    "file": "WesternLowlandGorilla03.jpg",
+    "artist": "Greg Hume",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:WesternLowlandGorilla03.jpg"
+  },
+  "animals/hedgehog.jpg": {
+    "file": "Erinaceus europaeus LC0119.jpg",
+    "artist": "Jörg Hempel",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg"
+  },
+  "animals/hippopotamus.jpg": {
+    "file": "Portrait Hippopotamus in the water.jpg",
+    "artist": "Muhammad Mahdi Karim",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg"
+  },
+  "animals/hummingbird.jpg": {
+    "file": "Anna's hummingbird (Calypte anna) male in flight Campbell River.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anna%27s_hummingbird_(Calypte_anna)_male_in_flight_Campbell_River.jpg"
+  },
+  "animals/kangaroo.jpg": {
+    "file": "Red kangaroo - melbourne zoo.jpg",
+    "artist": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-200mm f/2.8 L",
+    "license": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg"
+  },
+  "animals/koala.jpg": {
+    "file": "Koala climbing tree.jpg",
+    "artist": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
+  },
+  "animals/komodo-dragon.jpg": {
+    "file": "202306 Varanus komodoensis.jpg",
+    "artist": "James Jolokia (james1203)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg"
+  },
+  "animals/lion.jpg": {
+    "file": "020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "animals/meerkat.jpg": {
+    "file": "Meerkat (Suricata suricatta) Tswalu.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_Tswalu.jpg"
+  },
+  "animals/moose.jpg": {
+    "file": "Alaska moose.jpg",
+    "artist": "Paxson Woelber",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg"
+  },
+  "animals/narwhal.jpg": {
+    "file": "Нарвал в российской Арктике.jpg",
+    "artist": "пресс-служба ПАО \"Газпром нефть\"",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg"
+  },
+  "animals/octopus.jpg": {
+    "file": "Octopus2.jpg",
+    "artist": "albert kok",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg"
+  },
+  "animals/orca.jpg": {
+    "file": "Killerwhales jumping.jpg",
+    "artist": "Robert Pittman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+  },
+  "animals/ostrich.jpg": {
+    "file": "Struthio camelus - Etosha 2014 (3).jpg",
+    "artist": "Yathin S Krishnappa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg"
+  },
+  "animals/owl.jpg": {
+    "file": "Bubo bubo 3 (Martin Mecnarowski).jpg",
+    "artist": "Martin Mecnarowski (http://www.photomecan.eu/)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_3_(Martin_Mecnarowski).jpg"
+  },
+  "animals/peacock.jpg": {
+    "file": "Peacock on tree (52077240794).jpg",
+    "artist": "Kandukuru Nagarjun from Bangalore, India",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg"
+  },
+  "animals/penguin.jpg": {
+    "file": "SGI-2016-South Georgia (Fortuna Bay)–King penguin (Aptenodytes patagonicus) 04.jpg",
+    "artist": "Godot13",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:SGI-2016-South_Georgia_(Fortuna_Bay)%E2%80%93King_penguin_(Aptenodytes_patagonicus)_04.jpg"
+  },
+  "animals/platypus.jpg": {
+    "file": "Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg"
+  },
+  "animals/polar-bear.jpg": {
+    "file": "Polar Bear - Alaska (cropped).jpg",
+    "artist": "Alan Wilson",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
+  },
+  "animals/puffin.jpg": {
+    "file": "Puffin (Fratercula arctica).jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg"
+  },
+  "animals/reindeer.jpg": {
+    "file": "Reinbukken på frisk grønt beite. - panoramio.jpg",
+    "artist": "Are G Nilsen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reinbukken_p%C3%A5_frisk_gr%C3%B8nt_beite._-_panoramio.jpg"
+  },
+  "animals/rhinoceros.jpg": {
+    "file": "109 Male White rhinoceros walking in the Kalahari Desert of Namibia Photo by Giles Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg"
+  },
+  "animals/seahorse.jpg": {
+    "file": "Hippocampus hippocampus (on Ascophyllum nodosum).jpg",
+    "artist": "Hans Hillewaert",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg"
+  },
+  "animals/shark.jpg": {
+    "file": "White shark.jpg",
+    "artist": "Pterantula (Terry Goss) at en.wikipedia",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg"
+  },
+  "animals/sloth.jpg": {
+    "file": "Bicho-preguiça 3.jpg",
+    "artist": "Daniella Maraschiello",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg"
+  },
+  "animals/snail.jpg": {
+    "file": "Helix pomatia 89a.jpg",
+    "artist": "Waugsberg",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_89a.jpg"
+  },
+  "animals/tasmanian-devil.jpg": {
+    "file": "Sarcophilus harrisii taranna.jpg",
+    "artist": "JJ Harrison (https://www.jjharrison.com.au/)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna.jpg"
+  },
+  "animals/tiger.jpg": {
+    "file": "Bengal tiger in Sanjay Dubri Tiger Reserve December 2024 by Tisha Mukherjee 11.jpg",
+    "artist": "Tisha Mukherjee",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_in_Sanjay_Dubri_Tiger_Reserve_December_2024_by_Tisha_Mukherjee_11.jpg"
+  },
+  "animals/walrus.jpg": {
+    "file": "Walrus in the Russian Arctic National Park, Novaya Zemlya 2015-2.jpg",
+    "artist": "Nixette",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg"
+  },
+  "animals/wolf.jpg": {
+    "file": "Eurasian wolf 2.jpg",
+    "artist": "User:Mas3cf",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg"
+  },
+  "animals/woodpecker.jpg": {
+    "file": "Great spotted woodpecker (Dendrocopos major) male Drenthe.jpg",
+    "artist": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_spotted_woodpecker_(Dendrocopos_major)_male_Drenthe.jpg"
+  },
+  "animals/zebra.jpg": {
+    "file": "Equus quagga burchellii - Etosha, 2014.jpg",
+    "artist": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+  },
   "arms/ad.png": {
     "file": "Coat of Arms of Andorra.svg",
     "artist": "Heralder",
@@ -1169,6 +1439,1512 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_Zimbabwe.svg"
   },
+  "castles/akershus-fortress.jpg": {
+    "file": "14-09-02-oslo-RalfR-370.jpg",
+    "artist": "Ralf Roletschek",
+    "license": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:14-09-02-oslo-RalfR-370.jpg"
+  },
+  "castles/alcazar-of-segovia.jpg": {
+    "file": "Segovia - Alcázar de Segovia 22 2017-10-24.jpg",
+    "artist": "Rafa Esteve",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Segovia_-_Alc%C3%A1zar_de_Segovia_22_2017-10-24.jpg"
+  },
+  "castles/amber-fort.jpg": {
+    "file": "20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
+    "artist": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191219_Fort_Amber,_Amer,_Jaipur_0955_9481.jpg"
+  },
+  "castles/blarney-castle.jpg": {
+    "file": "Blarney Castle Ireland.jpg",
+    "artist": "Ryanhuntmuzik",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blarney_Castle_Ireland.jpg"
+  },
+  "castles/bled-castle.jpg": {
+    "file": "The Great Bled Castle.jpg",
+    "artist": "Gilad Topaz",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Great_Bled_Castle.jpg"
+  },
+  "castles/bodiam-castle.jpg": {
+    "file": "Bodiam-castle-10My8-1197.jpg",
+    "artist": "Antony McCallum",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bodiam-castle-10My8-1197.jpg"
+  },
+  "castles/bodrum-castle.jpg": {
+    "file": "BodrumCastlesoutheast.jpg",
+    "artist": "User: (WT-shared) Johnycanal at wts wikivoyage",
+    "license": "CC BY-SA 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BodrumCastlesoutheast.jpg"
+  },
+  "castles/bojnice-castle.jpg": {
+    "file": "Bojnice (Bojnitz) Castle (by Pudelek).jpg",
+    "artist": "Pudelek (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bojnice_(Bojnitz)_Castle_(by_Pudelek).jpg"
+  },
+  "castles/bran-castle.jpg": {
+    "file": "Castelul Bran2.jpg",
+    "artist": "Dobre Cezar",
+    "license": "CC BY-SA 3.0 ro",
+    "source": "https://commons.wikimedia.org/wiki/File:Castelul_Bran2.jpg"
+  },
+  "castles/buda-castle.jpg": {
+    "file": "Budavári Palota, ABCDEF épület.jpg",
+    "artist": "Varius",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Budav%C3%A1ri_Palota,_ABCDEF_%C3%A9p%C3%BClet.jpg"
+  },
+  "castles/caernarfon-castle.jpg": {
+    "file": "Caernarfon Castle 1994.jpg",
+    "artist": "Herbert Ortner",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Caernarfon_Castle_1994.jpg"
+  },
+  "castles/castel-del-monte-apulia.jpg": {
+    "file": "Castel del Monte - Andria.jpg",
+    "artist": "ParisTaras",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castel_del_Monte_-_Andria.jpg"
+  },
+  "castles/castel-sant-angelo.jpg": {
+    "file": "Roma - Castel Sant'Angelo - 202209222015.jpg",
+    "artist": "RIphoto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roma_-_Castel_Sant%27Angelo_-_202209222015.jpg"
+  },
+  "castles/castle-of-good-hope.jpg": {
+    "file": "Castle of Good Hope, Cape Town 01.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope,_Cape_Town_01.jpg"
+  },
+  "castles/chateau-de-chambord.jpg": {
+    "file": "Aerial image of Château de Chambord (view from the southeast).jpg",
+    "artist": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Ch%C3%A2teau_de_Chambord_(view_from_the_southeast).jpg"
+  },
+  "castles/chateau-de-chenonceau.jpg": {
+    "file": "Chateau de Chenonceau 2008E (adjusted2).jpg",
+    "artist": "It is a derivative work of Ra-smit's photo.",
+    "license": "GFDL",
+    "source": "https://commons.wikimedia.org/wiki/File:Chateau_de_Chenonceau_2008E_(adjusted2).jpg"
+  },
+  "castles/chillon-castle.jpg": {
+    "file": "001 Chateau de Chillon and Dents du Midi Photo by Giles Laurent.jpg",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Chateau_de_Chillon_and_Dents_du_Midi_Photo_by_Giles_Laurent.jpg"
+  },
+  "castles/citadel-of-aleppo.jpg": {
+    "file": "Citadel of Aleppo.jpg",
+    "artist": "Memorino",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citadel_of_Aleppo.jpg"
+  },
+  "castles/corvin-castle.jpg": {
+    "file": "Hunedoara castle.jpg",
+    "artist": "Paszczur01",
+    "license": "CC BY-SA 3.0 ro",
+    "source": "https://commons.wikimedia.org/wiki/File:Hunedoara_castle.jpg"
+  },
+  "castles/egeskov-castle.jpg": {
+    "file": "Egeskov Slot spejling Edit 2.jpg",
+    "artist": "Malene Thyssen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Egeskov_Slot_spejling_Edit_2.jpg"
+  },
+  "castles/eilean-donan.jpg": {
+    "file": "Eilean Donan Castle, Scotland - Jan 2011.jpg",
+    "artist": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eilean_Donan_Castle,_Scotland_-_Jan_2011.jpg"
+  },
+  "castles/eltz-castle.jpg": {
+    "file": "Le château d'Eltz (Burg Eltz) en allemagne (cropped).jpg",
+    "artist": "Clementp.fr",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_ch%C3%A2teau_d%27Eltz_(Burg_Eltz)_en_allemagne_(cropped).jpg"
+  },
+  "castles/frederiksborg-castle.jpg": {
+    "file": "Frederiksborg Castle and boat crop.jpg",
+    "artist": "Casper Moller from London, United Kingdom",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frederiksborg_Castle_and_boat_crop.jpg"
+  },
+  "castles/gravensteen.jpg": {
+    "file": "Gent Gravensteen R01.jpg",
+    "artist": "Marc Ryckaert (MJJR)",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gent_Gravensteen_R01.jpg"
+  },
+  "castles/gripsholm-castle.jpg": {
+    "file": "Gripsholms slott view2.jpg",
+    "artist": "Xauxa Håkan Svensson",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gripsholms_slott_view2.jpg"
+  },
+  "castles/heidelberg-castle.jpg": {
+    "file": "Heidelberg-2726936.jpg",
+    "artist": "Motatcho",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Heidelberg-2726936.jpg"
+  },
+  "castles/hohensalzburg-fortress.jpg": {
+    "file": "Salzburg - Festung Hohensalzburg.JPG",
+    "artist": "C.Stadler/Bwag",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salzburg_-_Festung_Hohensalzburg.JPG"
+  },
+  "castles/hohenwerfen-castle.jpg": {
+    "file": "Hohenwerfen castle.jpg",
+    "artist": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Hohenwerfen_castle.jpg"
+  },
+  "castles/hohenzollern-castle.jpg": {
+    "file": "Burg Hohenzollern 10-2016.jpg",
+    "artist": "A.Savin",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Burg_Hohenzollern_10-2016.jpg"
+  },
+  "castles/kalmar-castle.jpg": {
+    "file": "1285Kalmar slott.jpg",
+    "artist": "L.G.foto",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1285Kalmar_slott.jpg"
+  },
+  "castles/karlstejn.jpg": {
+    "file": "Burg Karlstein - Karlštejn - panoramio.jpg",
+    "artist": "Jürgen Regel, Marian…",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burg_Karlstein_-_Karl%C5%A1tejn_-_panoramio.jpg"
+  },
+  "castles/krak-des-chevaliers.jpg": {
+    "file": "KRAK DES CHEVALIERS - GAR - 6-00.jpg",
+    "artist": "Gianfranco Gazzetti",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KRAK_DES_CHEVALIERS_-_GAR_-_6-00.jpg"
+  },
+  "castles/kronborg.jpg": {
+    "file": "Kronborg April 2026 10.jpg",
+    "artist": "ArildV",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kronborg_April_2026_10.jpg"
+  },
+  "castles/lahore-fort.jpg": {
+    "file": "Lahore Fort view from Baradari.jpg",
+    "artist": "Rohaan Bhatti",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lahore_Fort_view_from_Baradari.jpg"
+  },
+  "castles/malbork-castle.jpg": {
+    "file": "Zespół Zamku Krzyżackiego MALBORK 01.jpg",
+    "artist": "Gregy",
+    "license": "CC BY-SA 3.0 pl",
+    "source": "https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_Zamku_Krzy%C5%BCackiego_MALBORK_01.jpg"
+  },
+  "castles/matsumoto-castle.jpg": {
+    "file": "Matsumoto Castle Keep Tower.jpg",
+    "artist": "Lightning toothed whale (稲妻ノ歯鯨) This photo was taken with Canon EOS 500D",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matsumoto_Castle_Keep_Tower.jpg"
+  },
+  "castles/mehrangarh.jpg": {
+    "file": "Mehrangarh Fort sanhita.jpg",
+    "artist": "Sanhitasinha",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mehrangarh_Fort_sanhita.jpg"
+  },
+  "castles/mir-castle-complex.jpg": {
+    "file": "Комплекс Мирского замка.JPG",
+    "artist": "Вадзім Новикаў",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9C%D0%B8%D1%80%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%B7%D0%B0%D0%BC%D0%BA%D0%B0.JPG"
+  },
+  "castles/muiderslot.jpg": {
+    "file": "Muiderslot by Edi Weissmann.jpg",
+    "artist": "Edi Weissmann from Amsterdam, Netherlands",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muiderslot_by_Edi_Weissmann.jpg"
+  },
+  "castles/olavinlinna.jpg": {
+    "file": "Olavinlinna Savonlinna Finland.jpg",
+    "artist": "HENKKA5",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olavinlinna_Savonlinna_Finland.jpg"
+  },
+  "castles/osaka-castle.jpg": {
+    "file": "Osaka Castle 03bs3200.jpg",
+    "artist": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_03bs3200.jpg"
+  },
+  "castles/peles-castle.jpg": {
+    "file": "01 Chateau Peles.jpg",
+    "artist": "Myrabella",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Chateau_Peles.jpg"
+  },
+  "castles/pena-palace.jpg": {
+    "file": "Sintra - Palacio da Pena (20332995770).jpg",
+    "artist": "Singa Hitam",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg"
+  },
+  "castles/prague-castle.jpg": {
+    "file": "Karlův most Praha, Staré Město 20170810 007.jpg",
+    "artist": "Tilman2007",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg"
+  },
+  "castles/predjama-castle.jpg": {
+    "file": "Höhlenburg Predjama in Slovenien.jpg",
+    "artist": "Lettkemann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:H%C3%B6hlenburg_Predjama_in_Slovenien.jpg"
+  },
+  "castles/red-fort.jpg": {
+    "file": "Delhi fort.jpg",
+    "artist": "PerSona77",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delhi_fort.jpg"
+  },
+  "castles/trakai-island-castle.jpg": {
+    "file": "Traku pilis by Augustas Didzgalvis.jpg",
+    "artist": "BigHead",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Traku_pilis_by_Augustas_Didzgalvis.jpg"
+  },
+  "castles/vaduz-castle.jpg": {
+    "file": "Liechtenstein asv2022-10 img22 Vaduz Schloss.jpg",
+    "artist": "A.Savin",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Liechtenstein_asv2022-10_img22_Vaduz_Schloss.jpg"
+  },
+  "castles/windsor-castle.jpg": {
+    "file": "Windsor Castle at Sunset - Nov 2006.jpg",
+    "artist": "Diliff",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Windsor_Castle_at_Sunset_-_Nov_2006.jpg"
+  },
+  "dishes/arepa.jpg": {
+    "file": "Arepitas Food Macro.jpg",
+    "artist": "Steven Depolo from Grand Rapids, MI, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arepitas_Food_Macro.jpg"
+  },
+  "dishes/asado.jpg": {
+    "file": "Asado 2005.jpg",
+    "artist": "Unknown",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Asado_2005.jpg"
+  },
+  "dishes/bacalhau-a-bras.jpg": {
+    "file": "Bacalhau a Bras.jpg",
+    "artist": "Fpenteado at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg"
+  },
+  "dishes/baklava.png": {
+    "file": "Baklava(1).png",
+    "artist": "Sakaman",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Baklava(1).png"
+  },
+  "dishes/banh-mi.png": {
+    "file": "Bánh mì thịt nướng.png",
+    "artist": "nsaum75¡שיחת!‎",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png"
+  },
+  "dishes/bibimbap.jpg": {
+    "file": "Dolsot-bibimbap.jpg",
+    "artist": "Sous Chef",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg"
+  },
+  "dishes/bigos.jpg": {
+    "file": "Bigos (1).jpg",
+    "artist": "Dr. Bernd Gross",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bigos_(1).jpg"
+  },
+  "dishes/biltong.jpg": {
+    "file": "Sliced Biltong.jpg",
+    "artist": "Delia du Plessis",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sliced_Biltong.jpg"
+  },
+  "dishes/biryani.jpg": {
+    "file": "\"Hyderabadi Dum Biryani\".jpg",
+    "artist": "Mahi Tatavarty",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg"
+  },
+  "dishes/bitterballen.jpg": {
+    "file": "Bitterballen mosterd mayo.jpg",
+    "artist": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bitterballen_mosterd_mayo.jpg"
+  },
+  "dishes/blini.jpg": {
+    "file": "50 блінкоў на талерцы 240 мм.jpg",
+    "artist": "Maksim L.",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:50_%D0%B1%D0%BB%D1%96%D0%BD%D0%BA%D0%BE%D1%9E_%D0%BD%D0%B0_%D1%82%D0%B0%D0%BB%D0%B5%D1%80%D1%86%D1%8B_240_%D0%BC%D0%BC.jpg"
+  },
+  "dishes/bobotie.jpg": {
+    "file": "Bobotie, South African dish.jpg",
+    "artist": "Olga Ernst",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bobotie,_South_African_dish.jpg"
+  },
+  "dishes/borscht.jpg": {
+    "file": "Borscht served.jpg",
+    "artist": "liz west from Boxborough, MA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Borscht_served.jpg"
+  },
+  "dishes/bouillabaisse.jpg": {
+    "file": "Bullabessa.jpg",
+    "artist": "Slastic",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bullabessa.jpg"
+  },
+  "dishes/brunost.jpg": {
+    "file": "Brunost.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brunost.jpg"
+  },
+  "dishes/carbonara.jpg": {
+    "file": "Espaguetis carbonara.jpg",
+    "artist": "Javier Somoza",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
+  },
+  "dishes/ceviche.jpg": {
+    "file": "Cebiche de corvina.JPG",
+    "artist": "Picanteria karol",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cebiche_de_corvina.JPG"
+  },
+  "dishes/chiles-en-nogada.jpg": {
+    "file": "Chile en Nogada en plato de Talavera.jpg",
+    "artist": "Germán María Abal Bazzano (@ariutokintumi)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chile_en_Nogada_en_plato_de_Talavera.jpg"
+  },
+  "dishes/churro.jpg": {
+    "file": "Chocolate con churros (27343655726).jpg",
+    "artist": "Joy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+  },
+  "dishes/clam-chowder.jpg": {
+    "file": "Quail 07 bg 041506.jpg",
+    "artist": "Jon SullivanThe original uploader was Y6y6y6 at English Wikipedia.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Quail_07_bg_041506.jpg"
+  },
+  "dishes/coq-au-vin.jpg": {
+    "file": "Gourmet coq au vin.jpg",
+    "artist": "Beck from East Midlands, United Kingdon",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gourmet_coq_au_vin.jpg"
+  },
+  "dishes/croque-monsieur.jpg": {
+    "file": "Croque monsieur.jpg",
+    "artist": "Michael Brewer",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg"
+  },
+  "dishes/currywurst.jpg": {
+    "file": "20220430 currywurst.jpg",
+    "artist": "Ziko van Dijk",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20220430_currywurst.jpg"
+  },
+  "dishes/doner-kebab.jpg": {
+    "file": "Döner kebab slicing.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_kebab_slicing.jpg"
+  },
+  "dishes/farikal.jpg": {
+    "file": "Får i kål.jpg",
+    "artist": "Jarvin",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:F%C3%A5r_i_k%C3%A5l.jpg"
+  },
+  "dishes/feijoada-brazilian-dish.jpg": {
+    "file": "Feijoada 01.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Feijoada_01.jpg"
+  },
+  "dishes/fish-and-chips.jpg": {
+    "file": "Fish and chips blackpool.jpg",
+    "artist": "Matthias Meckel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg"
+  },
+  "dishes/fondue.jpg": {
+    "file": "Fondue dish.jpg",
+    "artist": "Juliano Mendes",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fondue_dish.jpg"
+  },
+  "dishes/full-breakfast.jpg": {
+    "file": "Full English breakfast (cropped).jpg",
+    "artist": "Joadl",
+    "license": "CC BY-SA 3.0 at",
+    "source": "https://commons.wikimedia.org/wiki/File:Full_English_breakfast_(cropped).jpg"
+  },
+  "dishes/gazpacho.jpg": {
+    "file": "Gazpacho Malagueño con su “picaíto” - Moreno, Playa Burriana (cropped).jpg",
+    "artist": "Haydn Blackey",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno,_Playa_Burriana_(cropped).jpg"
+  },
+  "dishes/goulash.jpg": {
+    "file": "Gulyas080.jpg",
+    "artist": "Lily15",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gulyas080.jpg"
+  },
+  "dishes/greek-salad.jpg": {
+    "file": "Greece Food Horiatiki.JPG",
+    "artist": "User:Jpatokal",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Greece_Food_Horiatiki.JPG"
+  },
+  "dishes/haggis.jpg": {
+    "file": "Scotland Haggis.jpg",
+    "artist": "Chris Brown",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scotland_Haggis.jpg"
+  },
+  "dishes/hakarl.jpg": {
+    "file": "Hakarl near Bjarnahöfn in Iceland.JPG",
+    "artist": "Chris 73",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hakarl_near_Bjarnah%C3%B6fn_in_Iceland.JPG"
+  },
+  "dishes/hamburger.jpg": {
+    "file": "RedDot Burger.jpg",
+    "artist": "Hongreddotbrewhouse",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg"
+  },
+  "dishes/injera.jpg": {
+    "file": "Injera with eight kinds of stew.jpg",
+    "artist": "Artem.G",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg"
+  },
+  "dishes/irish-stew.jpg": {
+    "file": "Irish Beef Stew (34046928633).jpg",
+    "artist": "A Healthier Michigan from Detroit, United States",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irish_Beef_Stew_(34046928633).jpg"
+  },
+  "dishes/jerk-cooking.jpg": {
+    "file": "BBQJerk Chicken.jpg",
+    "artist": "OUTography.com from Gilbert, AZ, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BBQJerk_Chicken.jpg"
+  },
+  "dishes/jollof-rice.jpg": {
+    "file": "Jollof Rice with Stew.jpg",
+    "artist": "Noahalorwu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jollof_Rice_with_Stew.jpg"
+  },
+  "dishes/karelian-pasty.jpg": {
+    "file": "Karjalanpiirakka-20060227.jpg",
+    "artist": "Jarno Elonen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Karjalanpiirakka-20060227.jpg"
+  },
+  "dishes/khachapuri.jpg": {
+    "file": "Old Tbilisi, Georgian khachapuri, Georgia.jpg",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_Tbilisi,_Georgian_khachapuri,_Georgia.jpg"
+  },
+  "dishes/khinkali.jpg": {
+    "file": "Khinkali, Restaurant Aragvi.jpg",
+    "artist": "Sandra C from Canada",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Khinkali,_Restaurant_Aragvi.jpg"
+  },
+  "dishes/kimchi.jpg": {
+    "file": "Various kimchi.jpg",
+    "artist": "국립국어원",
+    "license": "CC BY-SA 2.0 kr",
+    "source": "https://commons.wikimedia.org/wiki/File:Various_kimchi.jpg"
+  },
+  "dishes/koshary.jpg": {
+    "file": "Egyptian food Koshary.jpg",
+    "artist": "Dina Said",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+  },
+  "dishes/langos.jpg": {
+    "file": "Langos Eger Hungary.jpg",
+    "artist": "sikeri",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Langos_Eger_Hungary.jpg"
+  },
+  "dishes/lasagna.jpg": {
+    "file": "Lasagne - stonesoup.jpg",
+    "artist": "jules / stonesoup",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg"
+  },
+  "dishes/lutefisk.jpg": {
+    "file": "ForkLutefisk.jpg",
+    "artist": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ForkLutefisk.jpg"
+  },
+  "dishes/mapo-tofu.jpg": {
+    "file": "Chen Mapo Tofu.jpg",
+    "artist": "ZhengZhou",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg"
+  },
+  "dishes/masala-dosa.jpg": {
+    "file": "Masala Dosa 2023.jpg",
+    "artist": "Yakshitha",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+  },
+  "dishes/mole-sauce.jpg": {
+    "file": "ChickRedMole.JPG",
+    "artist": "AlejandroLinaresGarcia",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ChickRedMole.JPG"
+  },
+  "dishes/moules-frites.jpg": {
+    "file": "Moules-frites at Chez Leon in Brussels.jpg",
+    "artist": "Edward",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moules-frites_at_Chez_Leon_in_Brussels.jpg"
+  },
+  "dishes/moussaka.jpg": {
+    "file": "MussakasMeMelitsanesKePatates01.JPG",
+    "artist": "Robert Kindermann aka RobertK",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:MussakasMeMelitsanesKePatates01.JPG"
+  },
+  "dishes/nasi-goreng.jpg": {
+    "file": "Nasi Goreng Kampung (11967588375).jpg",
+    "artist": "shankar s. from Dubai, united arab emirates",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Kampung_(11967588375).jpg"
+  },
+  "dishes/nasi-lemak.jpg": {
+    "file": "Nasi Lemak dengan Chili Nasi Lemak dan Sotong Pedas, di Penang Summer Restaurant.jpg",
+    "artist": "Meandkancil2020",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak_dengan_Chili_Nasi_Lemak_dan_Sotong_Pedas,_di_Penang_Summer_Restaurant.jpg"
+  },
+  "dishes/okonomiyaki.jpg": {
+    "file": "Okonomiyaki 001.jpg",
+    "artist": "ume-y",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg"
+  },
+  "dishes/pad-thai.jpg": {
+    "file": "Phat Thai kung Chang Khien street stall.jpg",
+    "artist": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  },
+  "dishes/paella.jpg": {
+    "file": "01 Paella Valenciana original.jpg",
+    "artist": "Jan Harenburg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+  },
+  "dishes/pastel-de-nata.jpg": {
+    "file": "Pasteis de Belem.jpg",
+    "artist": "Mon Œil",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasteis_de_Belem.jpg"
+  },
+  "dishes/pavlova-dessert.jpg": {
+    "file": "Pavlova dessert.JPG",
+    "artist": "Hazel Fowler",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pavlova_dessert.JPG"
+  },
+  "dishes/pecan-pie.jpg": {
+    "file": "My first pecan pie!.jpg",
+    "artist": "Librarygroover",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:My_first_pecan_pie!.jpg"
+  },
+  "dishes/peking-duck.jpg": {
+    "file": "Peking Duck, 2014 (02).jpg",
+    "artist": "City Foodsters",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg"
+  },
+  "dishes/pelmeni.jpg": {
+    "file": "Pelmeni Russian.jpg",
+    "artist": "Eugene Kim @ Flickr",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pelmeni_Russian.jpg"
+  },
+  "dishes/philippine-adobo.jpg": {
+    "file": "Adobo DSCF4391.jpg",
+    "artist": "Joy D. Ganaden",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adobo_DSCF4391.jpg"
+  },
+  "dishes/pho.jpg": {
+    "file": "Bowl of Meatball pho.jpg",
+    "artist": "SerraKnightz",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg"
+  },
+  "dishes/pierogi.jpg": {
+    "file": "Pierogi z masłem - 2023.03.31.jpg",
+    "artist": "Aw58",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierogi_z_mas%C5%82em_-_2023.03.31.jpg"
+  },
+  "dishes/pizza-margherita.jpg": {
+    "file": "Neapolitan pizza at Trappica (48701940197).jpg",
+    "artist": "Bex Walton from London, England",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+  },
+  "dishes/poutine.jpg": {
+    "file": "Food at WIkimanian 2017 02.jpg",
+    "artist": "Camelia.boban",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Food_at_WIkimanian_2017_02.jpg"
+  },
+  "dishes/pretzel.jpg": {
+    "file": "BrezelnSalz02 (cropped).JPG",
+    "artist": "Sundar1",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BrezelnSalz02_(cropped).JPG"
+  },
+  "dishes/ramen.jpg": {
+    "file": "Shoyu Ramen（Tokyo Ramen） - 01.jpg",
+    "artist": "Quercus acuta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"
+  },
+  "dishes/ratatouille.jpg": {
+    "file": "Ratatouille home cooked.jpg",
+    "artist": "Jack145945",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ratatouille_home_cooked.jpg"
+  },
+  "dishes/rendang.jpg": {
+    "file": "Rendang daging sapi asli Padang.JPG",
+    "artist": "Midori",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rendang_daging_sapi_asli_Padang.JPG"
+  },
+  "dishes/rosti.jpg": {
+    "file": "Roesti.jpg",
+    "artist": "Benutzer:Mussklprozz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Roesti.jpg"
+  },
+  "dishes/sachertorte.jpg": {
+    "file": "Sachertorte DSC03027.JPG",
+    "artist": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sachertorte_DSC03027.JPG"
+  },
+  "dishes/samosa.jpg": {
+    "file": "Samosas, snack food at Wikipedia's 16th Birthday celebration in Chittagong (01).jpg",
+    "artist": "Moheen Reeyad",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+  },
+  "dishes/sarma-food.jpg": {
+    "file": "Yaprak sarma, Kayseri style.jpg",
+    "artist": "E4024",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yaprak_sarma,_Kayseri_style.jpg"
+  },
+  "dishes/sm-rrebr-d.jpg": {
+    "file": "Ida Davidsen udsnit af glasmontren.JPG",
+    "artist": "User:Nillerdk",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ida_Davidsen_udsnit_af_glasmontren.JPG"
+  },
+  "dishes/smorgastarta.jpg": {
+    "file": "Plate of smörgåstårta (cropped).jpg",
+    "artist": "Rose Abrams",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Plate_of_sm%C3%B6rg%C3%A5st%C3%A5rta_(cropped).jpg"
+  },
+  "dishes/stroopwafel.jpg": {
+    "file": "Stroopwafels 01.jpg",
+    "artist": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg"
+  },
+  "dishes/surstromming.jpg": {
+    "file": "Surströmming.jpg",
+    "artist": "Lapplaender",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Surstr%C3%B6mming.jpg"
+  },
+  "dishes/sushi.jpg": {
+    "file": "Sushi platter.jpg",
+    "artist": "chidorian from Japan",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"
+  },
+  "dishes/svickova.jpg": {
+    "file": "Svíčková na smetaně.JPG",
+    "artist": "Matyáš Havel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sv%C3%AD%C4%8Dkov%C3%A1_na_smetan%C4%9B.JPG"
+  },
+  "dishes/taco.jpg": {
+    "file": "001 Tacos de carnitas, carne asada y al pastor.jpg",
+    "artist": "Larry Miller",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+  },
+  "dishes/tajine.jpg": {
+    "file": "Tajine-marocain-un-plat-varie-et-sain (cropped).jpg",
+    "artist": "BBouchra00",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tajine-marocain-un-plat-varie-et-sain_(cropped).jpg"
+  },
+  "dishes/takoyaki.jpg": {
+    "file": "ソースとポン酢のたこ焼き.jpg",
+    "artist": "加茂川の民",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%A8%E3%83%9D%E3%83%B3%E9%85%A2%E3%81%AE%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D.jpg"
+  },
+  "dishes/tiramisu.jpg": {
+    "file": "Tiramisu - Raffaele Diomede.jpg",
+    "artist": "Raffaele Diomede from Pordenone, ITALIA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg"
+  },
+  "dishes/tom-yum.jpg": {
+    "file": "Tom yam kung maenam.jpg",
+    "artist": "Takeaway",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"
+  },
+  "dishes/vegemite.png": {
+    "file": "Vegemite brand logo.png",
+    "artist": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vegemite_brand_logo.png"
+  },
+  "dishes/wiener-schnitzel.jpg": {
+    "file": "Wiener-Schnitzel02.jpg",
+    "artist": "Kobako",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg"
+  },
+  "dishes/xiaolongbao.jpg": {
+    "file": "A Xiaolongbao from The Modern Shanghai.jpg",
+    "artist": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Xiaolongbao_from_The_Modern_Shanghai.jpg"
+  },
+  "dogs/afghan-hound.jpg": {
+    "file": "Afghan dog - cropped.jpg",
+    "artist": "Weaveravel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Afghan_dog_-_cropped.jpg"
+  },
+  "dogs/airedale-terrier.jpg": {
+    "file": "Airedale Terrier.jpg",
+    "artist": "by Jane@rangeairevision.com",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Airedale_Terrier.jpg"
+  },
+  "dogs/akita.png": {
+    "file": "Akita Collage.png",
+    "artist": "Peter Theakston; Keetanii; Melodorakitas; Sevenfatdogs",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Akita_Collage.png"
+  },
+  "dogs/australian-shepherd.jpg": {
+    "file": "Australian Shepherd Blue Merle.jpg",
+    "artist": "Martin Voss",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Australian_Shepherd_Blue_Merle.jpg"
+  },
+  "dogs/basset-hound.jpg": {
+    "file": "BassetHound profil.jpg",
+    "artist": "Cali1008",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:BassetHound_profil.jpg"
+  },
+  "dogs/beagle.jpg": {
+    "file": "Beagle 600.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beagle_600.jpg"
+  },
+  "dogs/bernese-mountain-dog.jpg": {
+    "file": "3-BerneseMountainDogInGrass.jpg",
+    "artist": "FriendlyToaster",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:3-BerneseMountainDogInGrass.jpg"
+  },
+  "dogs/border-collie.jpg": {
+    "file": "Border Collie 600.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Border_Collie_600.jpg"
+  },
+  "dogs/boxer.jpg": {
+    "file": "Male fawn Boxer undocked.jpg",
+    "artist": "Mood210",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Male_fawn_Boxer_undocked.jpg"
+  },
+  "dogs/bull-terrier.jpg": {
+    "file": "Bullterrier-3453301920.jpg",
+    "artist": "Pixabay User TC-TORRES",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bullterrier-3453301920.jpg"
+  },
+  "dogs/chihuahua.jpg": {
+    "file": "Chihuahua1 bvdb.jpg",
+    "artist": "Bonnie van den Born, http://www.bonfoto.nl. The original uploader was Cwazi at Dutch Wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chihuahua1_bvdb.jpg"
+  },
+  "dogs/chow-chow.jpg": {
+    "file": "Chow-chow in Tallinn.JPG",
+    "artist": "Томасина",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chow-chow_in_Tallinn.JPG"
+  },
+  "dogs/dachshund.jpg": {
+    "file": "닥스훈트(단모종) (Dachshund (Short)).jpg",
+    "artist": "Katemil94",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%EB%8B%A5%EC%8A%A4%ED%9B%88%ED%8A%B8(%EB%8B%A8%EB%AA%A8%EC%A2%85)_(Dachshund_(Short)).jpg"
+  },
+  "dogs/dalmatian.jpg": {
+    "file": "Sun Dog Dalmatian.jpg",
+    "artist": "Bradlien",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sun_Dog_Dalmatian.jpg"
+  },
+  "dogs/dobermann.jpg": {
+    "file": "Dobermann handling.jpg",
+    "artist": "Miroslav Cacik",
+    "license": "Copyrighted free use",
+    "source": "https://commons.wikimedia.org/wiki/File:Dobermann_handling.jpg"
+  },
+  "dogs/english-bulldog.jpg": {
+    "file": "Whitebulldog.jpg",
+    "artist": "Av3553 at English Wikipedia.",
+    "license": "GFDL",
+    "source": "https://commons.wikimedia.org/wiki/File:Whitebulldog.jpg"
+  },
+  "dogs/english-cocker-spaniel.jpg": {
+    "file": "\"Bill\" - Cocker spaniel anglais 2.JPG",
+    "artist": "Jean-Pol GRANDMONT",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22Bill%22_-_Cocker_spaniel_anglais_2.JPG"
+  },
+  "dogs/french-bulldog.jpg": {
+    "file": "2008-07-28 Dog at Frolick Field.jpg",
+    "artist": "Ildar Sagdejev (Specious)",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2008-07-28_Dog_at_Frolick_Field.jpg"
+  },
+  "dogs/german-shepherd.jpg": {
+    "file": "German Shepherd - DSC 0346 (10096362833).jpg",
+    "artist": "gomagoti",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:German_Shepherd_-_DSC_0346_(10096362833).jpg"
+  },
+  "dogs/golden-retriever.jpg": {
+    "file": "Golden Retriever Dukedestiny01 drvd.jpg",
+    "artist": "Dukedestiny01.jpg: \"Janneke Vreugdenhil\" derivative work: Anka Friedrich ([[User talk:Ankaaswe Trix Friedrich|talk]])",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg"
+  },
+  "dogs/great-dane.jpg": {
+    "file": "Dog niemiecki żółty LM980.jpg",
+    "artist": "Lilly M",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Dog_niemiecki_%C5%BC%C3%B3%C5%82ty_LM980.jpg"
+  },
+  "dogs/greyhound.jpg": {
+    "file": "GraceTheGreyhound.jpg",
+    "artist": "Neurodoc",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:GraceTheGreyhound.jpg"
+  },
+  "dogs/irish-setter.jpg": {
+    "file": "Can Setter dog GFDL.jpg",
+    "artist": "Luis Miguel Bugallo Sánchez (Lmbuga Commons)(Lmbuga Galipedia) Publicada por/Publish by: Luis Miguel Bugallo Sánchez",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Can_Setter_dog_GFDL.jpg"
+  },
+  "dogs/irish-wolfhound.jpg": {
+    "file": "(2) Irish Wolfhound 4.jpg",
+    "artist": "Dux",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(2)_Irish_Wolfhound_4.jpg"
+  },
+  "dogs/jack-russell-terrier.jpg": {
+    "file": "Jack Russell Terrier 1.jpg",
+    "artist": "Plank",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Russell_Terrier_1.jpg"
+  },
+  "dogs/labrador-retriever.jpg": {
+    "file": "Labrador on Quantock (2175262184).jpg",
+    "artist": "IDS.photos from Tiverton, UK",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Labrador_on_Quantock_(2175262184).jpg"
+  },
+  "dogs/newfoundland.jpg": {
+    "file": "Newfoundland dog Smoky.jpg",
+    "artist": "Flickr user DanDee Shots",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Newfoundland_dog_Smoky.jpg"
+  },
+  "dogs/norwegian-buhund.jpg": {
+    "file": "Norwegian Buhund 600.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Norwegian_Buhund_600.jpg"
+  },
+  "dogs/norwegian-elkhound.jpg": {
+    "file": "Elkhound2020 (cropped).jpg",
+    "artist": "HawkNightingale175",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elkhound2020_(cropped).jpg"
+  },
+  "dogs/norwegian-lundehund.jpg": {
+    "file": "Lundehund-2003.jpg",
+    "artist": "Karen Elise Dahlmo",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lundehund-2003.jpg"
+  },
+  "dogs/papillon.jpeg": {
+    "file": "Outdoor Continental Toy Spaniel Papillon.jpeg",
+    "artist": "Gvdmoort",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Outdoor_Continental_Toy_Spaniel_Papillon.jpeg"
+  },
+  "dogs/pekingese.jpg": {
+    "file": "1AKC Pekingese Dog Show 2011.jpg",
+    "artist": "SheltieBoy",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1AKC_Pekingese_Dog_Show_2011.jpg"
+  },
+  "dogs/pembroke-welsh-corgi.jpg": {
+    "file": "Welsh Pembroke Corgi.jpg",
+    "artist": "Dog breed facts",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Welsh_Pembroke_Corgi.jpg"
+  },
+  "dogs/pomeranian.jpg": {
+    "file": "Pomeranian.JPG",
+    "artist": "Blackoranges",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pomeranian.JPG"
+  },
+  "dogs/poodle.jpg": {
+    "file": "Full attention (8067543690).jpg",
+    "artist": "Tim Wilson from Blaine, MN, USA",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Full_attention_(8067543690).jpg"
+  },
+  "dogs/pug.jpg": {
+    "file": "Mops-duke-mopszucht-vom-maegdebrunnen.jpg",
+    "artist": "Xidrep",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mops-duke-mopszucht-vom-maegdebrunnen.jpg"
+  },
+  "dogs/puli.jpg": {
+    "file": "PuliBlack wb.jpg",
+    "artist": "Original uploader was Elf at en.wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PuliBlack_wb.jpg"
+  },
+  "dogs/rottweiler.jpg": {
+    "file": "Rottweiler standing facing left.jpg",
+    "artist": "Dr. Manfred Herrmann Allgemeiner Deutscher Rottweiler-Klub (ADRK) e.V. http://www.ADRK.de",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rottweiler_standing_facing_left.jpg"
+  },
+  "dogs/rough-collie.jpg": {
+    "file": "Rough-Collie-japan08 (cropped).jpg",
+    "artist": "Yasu w",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rough-Collie-japan08_(cropped).jpg"
+  },
+  "dogs/saint-bernard.jpg": {
+    "file": "Hummel Vedor vd Robandahoeve.jpg",
+    "artist": "Blanky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hummel_Vedor_vd_Robandahoeve.jpg"
+  },
+  "dogs/samoyed.jpg": {
+    "file": "Samojed00.jpg",
+    "artist": "No machine-readable author provided. Pleple2000 assumed (based on copyright claims).",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samojed00.jpg"
+  },
+  "dogs/schnauzer.jpg": {
+    "file": "Standard Grey Schnauzer (cropped).JPG",
+    "artist": "Tamorlan",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Standard_Grey_Schnauzer_(cropped).JPG"
+  },
+  "dogs/shar-pei.jpg": {
+    "file": "Adult sharpei.jpg",
+    "artist": "Yan Mis/&amp;Den Rakov",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Adult_sharpei.jpg"
+  },
+  "dogs/shiba-inu.jpg": {
+    "file": "Taka Shiba.jpg",
+    "artist": "Takashiba at English Wikipedia",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Taka_Shiba.jpg"
+  },
+  "dogs/shih-tzu.jpg": {
+    "file": "Shihtzu (cropped).jpg",
+    "artist": "Canino21",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Shihtzu_(cropped).jpg"
+  },
+  "dogs/siberian-husky.jpg": {
+    "file": "Husky L.jpg",
+    "artist": "xJaM (talk · contribs)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Husky_L.jpg"
+  },
+  "dogs/weimaraner.jpg": {
+    "file": "Weimaraner Freika-2.jpg",
+    "artist": "Rufus46",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Weimaraner_Freika-2.jpg"
+  },
+  "dogs/west-highland-white-terrier.jpg": {
+    "file": "West Highland White Terrier Krakow.jpg",
+    "artist": "Christopher Walker from Krakow, Poland",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:West_Highland_White_Terrier_Krakow.jpg"
+  },
+  "dogs/whippet.jpg": {
+    "file": "Whippet 2018 6.jpg",
+    "artist": "Canarian",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Whippet_2018_6.jpg"
+  },
+  "dogs/yorkshire-terrier.jpg": {
+    "file": "(2 version) Grupp 3, YORKSHIRETERRIER, NO UCH SE UCH Oxzar Amazing Bel’s Toffy (24310212305).jpg",
+    "artist": "Svenska Mässan from Sweden",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(2_version)_Grupp_3,_YORKSHIRETERRIER,_NO_UCH_SE_UCH_Oxzar_Amazing_Bel%E2%80%99s_Toffy_(24310212305).jpg"
+  },
+  "heritage/ait-benhaddou.jpg": {
+    "file": "Ksar Aït Benhaddou, Marocco (أيت بن حدو، المغرب, ⴰⵢⵜ ⵃⴰⴷⴷⵓ).jpg",
+    "artist": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ksar_A%C3%AFt_Benhaddou,_Marocco_(%D8%A3%D9%8A%D8%AA_%D8%A8%D9%86_%D8%AD%D8%AF%D9%88%D8%8C_%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8,_%E2%B4%B0%E2%B5%A2%E2%B5%9C_%E2%B5%83%E2%B4%B0%E2%B4%B7%E2%B4%B7%E2%B5%93).jpg"
+  },
+  "heritage/ajanta-caves.jpg": {
+    "file": "Ajanta (63).jpg",
+    "artist": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Ajanta_(63).jpg"
+  },
+  "heritage/amphitheatre-of-el-jem.jpg": {
+    "file": "The Amphitheatre of El Jem, built around AD 238 in Thysdrus in Africa Proconsularis, the estimated capacity is 35,000, Tunisia - 52717762494.jpg",
+    "artist": "Carole Raddato",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Amphitheatre_of_El_Jem,_built_around_AD_238_in_Thysdrus_in_Africa_Proconsularis,_the_estimated_capacity_is_35,000,_Tunisia_-_52717762494.jpg"
+  },
+  "heritage/aqueduct-of-segovia.jpg": {
+    "file": "Aqueduct of Segovia 08.jpg",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg"
+  },
+  "heritage/baalbek.jpg": {
+    "file": "Temple of Bacchus, Baalbek, Lebanon (49890013476).jpg",
+    "artist": "Lodo from Moscow, Russia",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Bacchus,_Baalbek,_Lebanon_(49890013476).jpg"
+  },
+  "heritage/bagan.jpg": {
+    "file": "Bagan, Burma.jpg",
+    "artist": "Corto Maltese 1999",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bagan,_Burma.jpg"
+  },
+  "heritage/banaue-rice-terraces.jpg": {
+    "file": "Banaue-terrace.JPG",
+    "artist": "User: (WT-shared) Roundtheworld at wts wikivoyage",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG"
+  },
+  "heritage/boudhanath.jpg": {
+    "file": "Boudhanath Stupa – A Sacred Buddhist Monument of Kathmandu, Nepal.jpg",
+    "artist": "Sunuwargr",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boudhanath_Stupa_%E2%80%93_A_Sacred_Buddhist_Monument_of_Kathmandu,_Nepal.jpg"
+  },
+  "heritage/bryggen.jpg": {
+    "file": "Bryggen, Bergen, Noruega, 2019-09-08, DD 115-117 PAN.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bryggen,_Bergen,_Noruega,_2019-09-08,_DD_115-117_PAN.jpg"
+  },
+  "heritage/cappadocia.jpg": {
+    "file": "Cappadocia balloon trip, Ortahisar Castle (11893715185).jpg",
+    "artist": "Arian Zwegers from Brussels, Belgium",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg"
+  },
+  "heritage/carcassonne.jpg": {
+    "file": "1 carcassonne aerial 2016.jpg",
+    "artist": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_carcassonne_aerial_2016.jpg"
+  },
+  "heritage/cinque-terre.jpg": {
+    "file": "Cinque Terre (Italy, October 2020) - 24 (50543603956).jpg",
+    "artist": "Bruno Rijsman",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cinque_Terre_(Italy,_October_2020)_-_24_(50543603956).jpg"
+  },
+  "heritage/copan.jpg": {
+    "file": "Copan sculpture.jpg",
+    "artist": "Adalberto Hernandez Vega from Copan Ruinas, Honduras",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Copan_sculpture.jpg"
+  },
+  "heritage/delphi.jpg": {
+    "file": "Delphi, Greece - panoramio.jpg",
+    "artist": "tamara semina",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delphi,_Greece_-_panoramio.jpg"
+  },
+  "heritage/diocletian-s-palace.jpg": {
+    "file": "Croatia-01239 - The Peristil (9551533404).jpg",
+    "artist": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Croatia-01239_-_The_Peristil_(9551533404).jpg"
+  },
+  "heritage/ephesus.jpg": {
+    "file": "Ephesus Celsus Library Façade.jpg",
+    "artist": "Benh LIEU SONG",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg"
+  },
+  "heritage/ggantija.jpg": {
+    "file": "Ggantija Temple on Gozo.jpg",
+    "artist": "FritzPhotography",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ggantija_Temple_on_Gozo.jpg"
+  },
+  "heritage/giant-s-causeway.jpg": {
+    "file": "Causeway-code poet-4.jpg",
+    "artist": "code poet on flickr.",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Causeway-code_poet-4.jpg"
+  },
+  "heritage/gobekli-tepe.jpg": {
+    "file": "Göbekli Tepe, Urfa.jpg",
+    "artist": "Teomancimit",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg"
+  },
+  "heritage/goree.jpg": {
+    "file": "Ile-de-goree.jpg",
+    "artist": "Gregor Rom",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ile-de-goree.jpg"
+  },
+  "heritage/great-zimbabwe.jpg": {
+    "file": "Conical Tower - Great Enclosure III (33736918448).jpg",
+    "artist": "Andrew Moore from Johannesburg, South Africa",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Conical_Tower_-_Great_Enclosure_III_(33736918448).jpg"
+  },
+  "heritage/hadrian-s-wall.png": {
+    "file": "Hadrians Wall map.svg",
+    "artist": "Hadrians_Wall_map.png: Created by NormanEinstein, September 20, 2005 derivative work: Talifero (talk)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hadrians_Wall_map.svg"
+  },
+  "heritage/hallstatt.jpg": {
+    "file": "Hallstatt - Zentrum .JPG",
+    "artist": "C.Stadler/Bwag",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG"
+  },
+  "heritage/hampi.jpg": {
+    "file": "Wide angle of Galigopuram of Virupaksha Temple, Hampi (04) (cropped).jpg",
+    "artist": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg"
+  },
+  "heritage/himeji-castle.jpg": {
+    "file": "Himeji castle in may 2015.jpg",
+    "artist": "Nikos Kitsakis",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg"
+  },
+  "heritage/independence-hall.jpg": {
+    "file": "Independence Hall.jpg",
+    "artist": "Rdsmith4",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Independence_Hall.jpg"
+  },
+  "heritage/itsukushima-shrine.jpg": {
+    "file": "Itsukushima Shrine Torii Gate (13890465459).jpg",
+    "artist": "redlegsfan21",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Itsukushima_Shrine_Torii_Gate_(13890465459).jpg"
+  },
+  "heritage/karnak.jpg": {
+    "file": "Temple de Louxor 68.jpg",
+    "artist": "René Hourdry",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg"
+  },
+  "heritage/kizhi-pogost.jpg": {
+    "file": "Kizhi 06-2017 img08 Pogost view.jpg",
+    "artist": "A.Savin",
+    "license": "FAL",
+    "source": "https://commons.wikimedia.org/wiki/File:Kizhi_06-2017_img08_Pogost_view.jpg"
+  },
+  "heritage/konark-sun-temple.jpg": {
+    "file": "Konarka Temple.jpg",
+    "artist": "Subham9423",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg"
+  },
+  "heritage/l-anse-aux-meadows.jpg": {
+    "file": "Authentic Viking recreation.jpg",
+    "artist": "Dylan Kereluk from White Rock, Canada",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Authentic_Viking_recreation.jpg"
+  },
+  "heritage/leptis-magna.jpg": {
+    "file": "Leptis Magna (29) (8288918733).jpg",
+    "artist": "joepyrek from Richmond, Va, USA",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leptis_Magna_(29)_(8288918733).jpg"
+  },
+  "heritage/leshan-giant-buddha.jpg": {
+    "file": "Leshan Buddha Statue View.JPG",
+    "artist": "Ariel Steiner",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Leshan_Buddha_Statue_View.JPG"
+  },
+  "heritage/meroe.jpg": {
+    "file": "NubianMeroePyramids30sep2005(2).jpg",
+    "artist": "Wufei07",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NubianMeroePyramids30sep2005(2).jpg"
+  },
+  "heritage/mesa-verde-national-park.jpg": {
+    "file": "Cliff Palace-Colorado-Mesa Verde NP.jpg",
+    "artist": "Tobi 87",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cliff_Palace-Colorado-Mesa_Verde_NP.jpg"
+  },
+  "heritage/meteora.jpg": {
+    "file": "Meteora's monastery 2.jpg",
+    "artist": "Stathis floros",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meteora%27s_monastery_2.jpg"
+  },
+  "heritage/mosque-cathedral-of-cordoba.jpg": {
+    "file": "Mezquita de Córdoba desde el aire (Córdoba, España).jpg",
+    "artist": "Toni Castillo Quero",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mezquita_de_C%C3%B3rdoba_desde_el_aire_(C%C3%B3rdoba,_Espa%C3%B1a).jpg"
+  },
+  "heritage/nazca-lines.jpg": {
+    "file": "Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 49.JPG",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_49.JPG"
+  },
+  "heritage/old-havana.png": {
+    "file": "Havana Map - Habana Vieja.png",
+    "artist": "Dэя-Бøяg",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Havana_Map_-_Habana_Vieja.png"
+  },
+  "heritage/palace-of-versailles.jpg": {
+    "file": "Versailles Palace (FRA) – Equestrian Olympic Venue.jpg",
+    "artist": "ToucanWings",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg"
+  },
+  "heritage/palenque.jpg": {
+    "file": "Palenque Collage.jpg",
+    "artist": "Ricraider",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palenque_Collage.jpg"
+  },
+  "heritage/pamukkale.jpg": {
+    "file": "Pamukkale, Denizli 2026 68.jpg",
+    "artist": "Biologg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg"
+  },
+  "heritage/persepolis.jpg": {
+    "file": "2018-09-21 Iran, Persepolis, Tachara (from the southeast).jpg",
+    "artist": "Laurens R. Krol",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg"
+  },
+  "heritage/pompeii.jpg": {
+    "file": "Aerial image of Pompeii and Mount Vesuvius (view from the southeast).jpg",
+    "artist": "Carsten Steger",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Pompeii_and_Mount_Vesuvius_(view_from_the_southeast).jpg"
+  },
+  "heritage/pont-du-gard.jpg": {
+    "file": "Pont du Gard BLS.jpg",
+    "artist": "Benh LIEU SONG (Flickr)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg"
+  },
+  "heritage/potala-palace.jpg": {
+    "file": "Potala.jpg",
+    "artist": "Ondřej Žváček",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Potala.jpg"
+  },
+  "heritage/prambanan.jpg": {
+    "file": "Yogyakarta Indonesia Prambanan-temple-complex-02.jpg",
+    "artist": "CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg"
+  },
+  "heritage/registan.jpg": {
+    "file": "RegistanSquare Samarkand.jpg",
+    "artist": "Registan_-_Gusjer.jpg: Gustavo Jeronimo from Aranjuez, Spain derivative work: MrPanyGoff",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:RegistanSquare_Samarkand.jpg"
+  },
+  "heritage/rila-monastery.jpg": {
+    "file": "Rila Monastery, August 2013.jpg",
+    "artist": "Raggatt2000",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rila_Monastery,_August_2013.jpg"
+  },
+  "heritage/rock-carvings-at-alta.jpg": {
+    "file": "Alta-Carvings-2012-07-17-12-15-018.jpg",
+    "artist": "Karl Brodowsky",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alta-Carvings-2012-07-17-12-15-018.jpg"
+  },
+  "heritage/sassi-di-matera.jpg": {
+    "file": "Matera boenisch nov 2005.jpg",
+    "artist": "Bönisch",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Matera_boenisch_nov_2005.jpg"
+  },
+  "heritage/shibam.jpg": {
+    "file": "مدينة شبام حضرموت.jpg",
+    "artist": "Bkar6190",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AF%D9%8A%D9%86%D8%A9_%D8%B4%D8%A8%D8%A7%D9%85_%D8%AD%D8%B6%D8%B1%D9%85%D9%88%D8%AA.jpg"
+  },
+  "heritage/sigiriya.jpeg": {
+    "file": "Sigiriya (141688197).jpeg",
+    "artist": "Wrobell",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg"
+  },
+  "heritage/skellig-michael.jpg": {
+    "file": "Skellig Michael03(js).jpg",
+    "artist": "Jerzy Strzelecki",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skellig_Michael03(js).jpg"
+  },
+  "heritage/speicherstadt.jpg": {
+    "file": "Speicherstadt abends.jpg",
+    "artist": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Speicherstadt_abends.jpg"
+  },
+  "heritage/stari-most.jpg": {
+    "file": "Mostar Old Town Panorama 2007.jpg",
+    "artist": "Ramirez",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
+  },
+  "heritage/teotihuacan.jpg": {
+    "file": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
+    "artist": "Hdlrosa",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg"
+  },
+  "heritage/tikal.jpg": {
+    "file": "Tikal 3.jpg",
+    "artist": "Mundo Maya",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tikal_3.jpg"
+  },
+  "heritage/tiwanaku.jpg": {
+    "file": "PUERTA DEL SOL TIWANAKU.jpg",
+    "artist": "CLAUDIOLD",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PUERTA_DEL_SOL_TIWANAKU.jpg"
+  },
+  "heritage/trullo.jpg": {
+    "file": "Alberobello BW 2016-10-16 13-43-03.jpg",
+    "artist": "Berthold Werner",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alberobello_BW_2016-10-16_13-43-03.jpg"
+  },
+  "heritage/urnes-stave-church.jpg": {
+    "file": "Urnes Stave Church 1.jpg",
+    "artist": "Leo-setä",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Urnes_Stave_Church_1.jpg"
+  },
+  "heritage/voronet-monastery.jpg": {
+    "file": "Voronet Intrare.JPG",
+    "artist": "Dstefanescu",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Voronet_Intrare.JPG"
+  },
+  "heritage/walls-of-dubrovnik.jpg": {
+    "file": "Dubrovnik s 24.jpg",
+    "artist": "Miroslav.vajdic",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dubrovnik_s_24.jpg"
+  },
   "landmarks/abu-simbel-temples.jpg": {
     "file": "Ramsis, Aswan Governorate, Egypt - panoramio.jpg",
     "artist": "youssef_alam",
@@ -1852,6 +3628,294 @@
     "artist": "Godot13",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace_(crop).jpg"
+  },
+  "parks/abisko-national-park.jpg": {
+    "file": "Lapporten 2.jpg",
+    "artist": "Lapplaender",
+    "license": "CC BY-SA 2.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Lapporten_2.jpg"
+  },
+  "parks/amboseli-national-park.jpg": {
+    "file": "Elephants at Amboseli national park against Mount Kilimanjaro.jpg",
+    "artist": "Amoghavarsha JS amoghavarsha.com",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg"
+  },
+  "parks/arches-national-park.jpg": {
+    "file": "Delicate arch sunset.jpg",
+    "artist": "Palacemusic",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delicate_arch_sunset.jpg"
+  },
+  "parks/banff-national-park.jpg": {
+    "file": "Moraine Lake 17092005.jpg",
+    "artist": "Gorgo",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+  },
+  "parks/bia-owieza-forest.jpg": {
+    "file": "Bialowieza National Park in Poland0029.JPG",
+    "artist": "Jacek Karczmarz",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bialowieza_National_Park_in_Poland0029.JPG"
+  },
+  "parks/bryce-canyon-national-park.jpg": {
+    "file": "Inspiration Point Bryce Canyon November 2018 panorama.jpg",
+    "artist": "King of Hearts",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inspiration_Point_Bryce_Canyon_November_2018_panorama.jpg"
+  },
+  "parks/bwindi-impenetrable-national-park.jpg": {
+    "file": "Bwindi.JPG",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bwindi.JPG"
+  },
+  "parks/canaima-national-park.jpg": {
+    "file": "Wadakapiapo Yuruani tepuy 2010.jpg",
+    "artist": "Paolo Costa Baldi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wadakapiapo_Yuruani_tepuy_2010.jpg"
+  },
+  "parks/chitwan-national-park.jpg": {
+    "file": "Chitwan swamp.jpg",
+    "artist": "Vadim Tolbatov",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitwan_swamp.jpg"
+  },
+  "parks/chobe-national-park.jpg": {
+    "file": "Gnus zebras chobe national park.jpg",
+    "artist": "Gorgo",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Gnus_zebras_chobe_national_park.jpg"
+  },
+  "parks/corcovado-national-park.jpg": {
+    "file": "Sirena Station at Corcovado National Park Costa Rica.jpg",
+    "artist": "Julio-César Chávez",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sirena_Station_at_Corcovado_National_Park_Costa_Rica.jpg"
+  },
+  "parks/etosha-national-park.jpg": {
+    "file": "Dust Cloud in Etosha National Park.jpg",
+    "artist": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dust_Cloud_in_Etosha_National_Park.jpg"
+  },
+  "parks/everglades-national-park.jpg": {
+    "file": "Sunset over the River of Grass, NPSphoto, G.Gardner (9255157507).jpg",
+    "artist": "Everglades NPS from Homestead, Florida, United States",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_River_of_Grass,_NPSphoto,_G.Gardner_(9255157507).jpg"
+  },
+  "parks/fiordland-national-park.jpg": {
+    "file": "Hollyford River NZ 11.jpg",
+    "artist": "Krzysztof Golik",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hollyford_River_NZ_11.jpg"
+  },
+  "parks/galapagos-national-park.jpg": {
+    "file": "Galapagos-satellite-esislandnames.jpg",
+    "artist": "labeled by Storpilot",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Galapagos-satellite-esislandnames.jpg"
+  },
+  "parks/gunung-mulu-national-park.jpg": {
+    "file": "Mulu.JPG",
+    "artist": "Juanita at the Japanese wikpedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mulu.JPG"
+  },
+  "parks/hardangervidda.jpg": {
+    "file": "Hardangervidda.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hardangervidda.jpg"
+  },
+  "parks/ingvellir.jpg": {
+    "file": "Þingvellir from the information centre.JPG",
+    "artist": "Ivan Sabljak",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%C3%9Eingvellir_from_the_information_centre.JPG"
+  },
+  "parks/jiuzhaigou.jpg": {
+    "file": "1 jiuzhaigou valley wu hua hai 2011b.jpg",
+    "artist": "Chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg"
+  },
+  "parks/jotunheimen-national-park.jpg": {
+    "file": "Jotun600.jpg",
+    "artist": "Jack R. Johanson",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jotun600.jpg"
+  },
+  "parks/kakadu-national-park.jpg": {
+    "file": "Kakadu 2431.jpg",
+    "artist": "Tourism NT",
+    "license": "Attribution",
+    "source": "https://commons.wikimedia.org/wiki/File:Kakadu_2431.jpg"
+  },
+  "parks/killarney-national-park.jpg": {
+    "file": "Ladies view.jpg",
+    "artist": "Ingo Mehling",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ladies_view.jpg"
+  },
+  "parks/komodo-national-park.jpg": {
+    "file": "Komodo dragon at Komodo National Park.jpg",
+    "artist": "Adhi Rachdian from Indonesia",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Komodo_dragon_at_Komodo_National_Park.jpg"
+  },
+  "parks/kruger-national-park.jpg": {
+    "file": "Kruger Zebra.JPG",
+    "artist": "Nithin bolar k",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kruger_Zebra.JPG"
+  },
+  "parks/lake-district.jpg": {
+    "file": "Derwent Water, Lake District, Cumbria - June 2009.jpg",
+    "artist": "User:Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Derwent_Water,_Lake_District,_Cumbria_-_June_2009.jpg"
+  },
+  "parks/los-glaciares-national-park.jpg": {
+    "file": "Emblema Parque Nacional Los Glaciares.jpg",
+    "artist": "Unknown",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Emblema_Parque_Nacional_Los_Glaciares.jpg"
+  },
+  "parks/maasai-mara.jpg": {
+    "file": "Sunset and clouds over Maasai Mara savanna landscape, Kenya.jpg",
+    "artist": "Daniel Case",
+    "license": "GFDL",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_and_clouds_over_Maasai_Mara_savanna_landscape,_Kenya.jpg"
+  },
+  "parks/manu-national-park.jpg": {
+    "file": "Manu riverbank.jpg",
+    "artist": "As578",
+    "license": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Manu_riverbank.jpg"
+  },
+  "parks/ngorongoro-conservation-area.jpg": {
+    "file": "Ngorongoro-1001-2.jpg",
+    "artist": "Grahampurse",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ngorongoro-1001-2.jpg"
+  },
+  "parks/phong-nha-ke-bang-national-park.jpg": {
+    "file": "Phongnhakebang6.jpg",
+    "artist": "Genghiskhanviet",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Phongnhakebang6.jpg"
+  },
+  "parks/plitvice-lakes-national-park.jpg": {
+    "file": "View in Plitvice Lakes National Park.jpg",
+    "artist": "Zysko serhii",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_in_Plitvice_Lakes_National_Park.jpg"
+  },
+  "parks/ranthambore-national-park.jpg": {
+    "file": "Ranthambore National Park.JPG",
+    "artist": "THerrington",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranthambore_National_Park.JPG"
+  },
+  "parks/rondane-national-park.jpg": {
+    "file": "Rondane.jpg",
+    "artist": "Ot at German Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rondane.jpg"
+  },
+  "parks/sarek-national-park.jpg": {
+    "file": "Sarek aerial 1.jpg",
+    "artist": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sarek_aerial_1.jpg"
+  },
+  "parks/saxon-switzerland-national-park.jpg": {
+    "file": "Lilienstein Saxon Switzerland.jpg",
+    "artist": "Merops",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lilienstein_Saxon_Switzerland.jpg"
+  },
+  "parks/serengeti-national-park.jpg": {
+    "file": "Serengeti-Landscape-2012.JPG",
+    "artist": "Bjørn Christian Tørrissen",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Serengeti-Landscape-2012.JPG"
+  },
+  "parks/snowdonia.jpg": {
+    "file": "Snowdon Ranger path on a cold February day. (16431627106).jpg",
+    "artist": "Scott Wylie from UK",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snowdon_Ranger_path_on_a_cold_February_day._(16431627106).jpg"
+  },
+  "parks/sossusvlei.jpg": {
+    "file": "Sossusvlei.jpg",
+    "artist": "Ikiwaner",
+    "license": "GFDL 1.2",
+    "source": "https://commons.wikimedia.org/wiki/File:Sossusvlei.jpg"
+  },
+  "parks/tongariro-national-park.jpg": {
+    "file": "Tongariro Mahuia River n.jpg",
+    "artist": "Unknown",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tongariro_Mahuia_River_n.jpg"
+  },
+  "parks/tortuguero-national-park.jpg": {
+    "file": "Tortuguero Nationalpark.jpg",
+    "artist": "Leyo",
+    "license": "CC BY-SA 2.5 ch",
+    "source": "https://commons.wikimedia.org/wiki/File:Tortuguero_Nationalpark.jpg"
+  },
+  "parks/tsingy-de-bemaraha-national-park.jpg": {
+    "file": "Tsingy de Bemaraha.jpg",
+    "artist": "My father (who approves of its use)",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tsingy_de_Bemaraha.jpg"
+  },
+  "parks/vatnajokull-national-park.jpg": {
+    "file": "Hvannadalshnjukur-Vatnajokull National Park.JPG",
+    "artist": "Gummao",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hvannadalshnjukur-Vatnajokull_National_Park.JPG"
+  },
+  "parks/virunga-national-park.jpg": {
+    "file": "Virunga National Park-107997.jpg",
+    "artist": "Yvette Kaboza",
+    "license": "CC BY-SA 3.0 igo",
+    "source": "https://commons.wikimedia.org/wiki/File:Virunga_National_Park-107997.jpg"
+  },
+  "parks/volcanoes-national-park.gif": {
+    "file": "Volcanoes National Park Banner Image.gif",
+    "artist": "Volcanoes National Park",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volcanoes_National_Park_Banner_Image.gif"
+  },
+  "parks/yellowstone-national-park.jpg": {
+    "file": "Grand Canyon of the Yellowstone Lower Falls (95819p).jpg",
+    "artist": "Rhododendrites",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Canyon_of_the_Yellowstone_Lower_Falls_(95819p).jpg"
+  },
+  "parks/yosemite-national-park.jpg": {
+    "file": "Half Dome with Eastern Yosemite Valley (50MP).jpg",
+    "artist": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(50MP).jpg"
+  },
+  "parks/zhangjiajie-national-forest-park.jpg": {
+    "file": "1 tianzishan wulingyuan zhangjiajie 2012.jpg",
+    "artist": "chensiyuan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_tianzishan_wulingyuan_zhangjiajie_2012.jpg"
+  },
+  "parks/zion-national-park.jpg": {
+    "file": "Zion angels landing view.jpg",
+    "artist": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zion_angels_landing_view.jpg"
   },
   "people/abraham-lincoln.jpg": {
     "file": "Abraham Lincoln O-77 matte collodion print.jpg",

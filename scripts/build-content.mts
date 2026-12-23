@@ -61,6 +61,13 @@ async function readLatestOwidValues(key: string): Promise<Map<string, number>> {
   return new Map([...latest].map(([code, { value }]) => [code, value]));
 }
 
+/** Latest Big Mac price in US dollars; the euro area is one row there, so its members have no value. */
+async function readBigMacPrices(): Promise<Map<string, number>> {
+  const rows = (await readFile(new URL('big-mac.csv', RAW_DIR), 'utf8')).trim().split('\n').slice(1).map(parseCsvLine);
+  const latest = rows.map(([date]) => date).sort().at(-1);
+  return new Map(rows.filter(([date]) => date === latest).map((row) => [row[1], Math.round(Number(row[6]) * 100) / 100]));
+}
+
 /** Mean of all monthly values in the climate normal; countries missing any month are skipped. */
 async function readTemperatureNormals(): Promise<Map<string, number>> {
   const lines = (await readFile(new URL('owid-temperatureMonthly.csv', RAW_DIR), 'utf8')).trim().split('\n').slice(1);
@@ -183,6 +190,7 @@ const stats = Object.fromEntries(
 
 const temperatures = await readTemperatureNormals();
 const factbook = await readFactbook();
+const bigMacPrices = await readBigMacPrices();
 
 const countries = included
   .map((c) => {
@@ -194,6 +202,8 @@ const countries = included
     }
     const temperature = temperatures.get(c.cca3);
     if (temperature !== undefined) countryStats.temperature = temperature;
+    const bigMac = bigMacPrices.get(c.cca3);
+    if (bigMac !== undefined) countryStats.bigMac = bigMac;
     const geography = factbook.get(c.cca2);
     Object.assign(countryStats, geography?.stats);
     const nameNb = names?.nb && names.nb !== c.name.common ? names.nb : undefined;

@@ -82,7 +82,7 @@ async function checkStaticFiles(): Promise<void> {
     check(response.ok && (await response.text()).includes('<div id="root">'), `page ${path}`);
   }
   const image = readdirSync(new URL('../data/images/arms', import.meta.url))[0];
-  for (const [path, type] of [['/flags/no.svg', 'svg'], ['/maps/world/countries-50m.json', 'json'], ['/maps/usa/states-10m.json', 'json'], [`/images/arms/${image}`, 'image'], ['/health', 'json']]) {
+  for (const [path, type] of [['/flags/no.svg', 'svg'], ['/maps/world/countries-50m.json', 'json'], ['/maps/usa/states-10m.json', 'json'], [`/images/arms/${image}`, 'image'], ['/audio/anthems/no.mp3', 'audio'], ['/health', 'json']]) {
     const response = await fetch(`${base}${path}`);
     check(response.ok && response.headers.get('content-type')?.includes(type), `file ${path}`);
   }
@@ -170,7 +170,8 @@ async function main(): Promise<void> {
   for (const partyMode of [false, true]) {
     const set = await host.socket.emitWithAck('host:updateSettings', { partyMode, language: 'nb', showTutorials: partyMode });
     check(set.ok, `${partyMode ? 'Party' : 'Classic'} Mode`);
-    for (const mode of MODES) {
+    const playable = MODES.filter((mode) => !partyMode || mode.topics.some((topic) => mode.partyEligible?.(topic.id, players.length * 2, 'nb') ?? true));
+    for (const mode of playable) {
       try {
         await playMode(host, players, mode.id);
       } catch (error) {

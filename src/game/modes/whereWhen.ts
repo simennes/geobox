@@ -2,7 +2,7 @@ import { WHERE_WHEN_TOPICS, type WhereWhenEvent } from '../content/whereWhen';
 import type { Mode } from '../mode';
 import { RuleError, sample } from '../util';
 import { measurePinErrorKm } from './map';
-import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
+import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, lockSimultaneousDrafts, recordSimultaneousAnswer, recordSimultaneousDraft, type SimultaneousRound } from './simultaneous';
 
 const EVENTS_PER_ROUND = 5;
 /** Distances (km) that earn 2 and 1 points; Norway is a smaller map. */
@@ -10,7 +10,8 @@ const PLACE_TIERS_KM = { world: [150, 750], norway: [30, 150] } as const;
 
 interface PinYear {
   latlng: [number, number];
-  year: number;
+  /** Missing when time ran out before the player typed one. */
+  year: number | null;
 }
 
 type WhereWhenRound = SimultaneousRound<WhereWhenEvent, PinYear> & { topicId: string; region: 'world' | 'norway' };
@@ -31,6 +32,7 @@ export function scorePinYear(event: WhereWhenEvent, answer: PinYear, region: 'wo
   const [near, far] = PLACE_TIERS_KM[region];
   const km = measurePinErrorKm(answer.latlng, event);
   const placePoints = km === 0 ? 3 : km <= near ? 2 : km <= far ? 1 : 0;
+  if (answer.year === null) return placePoints;
   const off = Math.abs(answer.year - event.year);
   const tolerance = findYearToleranceFor(event.year);
   const yearPoints = off === 0 ? 3 : off <= tolerance ? 2 : off <= tolerance * 4 ? 1 : 0;
@@ -66,9 +68,15 @@ export const whereWhenMode: Mode<WhereWhenRound> = {
   },
   act(round, playerId, action, now) {
     if (action.type !== 'pinYear') throw new RuleError('Drop a pin and pick a year');
-    recordSimultaneousAnswer(round, playerId, { latlng: [action.lat, action.lng], year: action.year }, now, scoreEvent);
+    const answer: PinYear = { latlng: [action.lat, action.lng], year: action.year };
+    if (action.draft) return recordSimultaneousDraft(round, playerId, answer, now);
+    if (answer.year === null) throw new RuleError('Drop a pin and pick a year');
+    recordSimultaneousAnswer(round, playerId, answer, now, scoreEvent);
   },
-  timeout: (round, now) => advanceSimultaneousRound(round, now, scoreEvent),
+  timeout(round, now) {
+    lockSimultaneousDrafts(round);
+    advanceSimultaneousRound(round, now, scoreEvent);
+  },
   advance: advanceAfterReveal,
   deadline: (round) => round.deadline,
   isFinished: (round) => round.stage === 'done',

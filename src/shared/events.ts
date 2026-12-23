@@ -12,7 +12,8 @@ export type PlayerAction =
   /** pairs[i] is the right-hand index paired with left item i. */
   | { type: 'match'; pairs: number[] }
   /** Negative years are BC. */
-  | { type: 'pinYear'; lat: number; lng: number; year: number }
+  /** Only a draft may lack a year. */
+  | { type: 'pinYear'; lat: number; lng: number; year: number | null; draft?: boolean }
   | { type: 'guess'; value: number }
   | { type: 'pin'; lat: number; lng: number; draft?: boolean }
   | { type: 'tapRegion'; id: string }

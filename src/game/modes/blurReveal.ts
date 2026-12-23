@@ -1,5 +1,5 @@
 import { matchAnswer, type AnswerEntry } from '../../shared/answers';
-import type { BlurAnswerView, CategoryId, ModeId } from '../../shared/types';
+import type { BlurAnswerView, CategoryId, ClueView, ModeId } from '../../shared/types';
 import {
   COUNTRIES,
   COUNTRY_BY_CODE,
@@ -16,12 +16,14 @@ import { findImage, type ImageRef } from '../content/images';
 import { LANDMARKS, NORWEGIAN_LANDMARK_PHOTOS, type Landmark } from '../content/landmarks';
 import { SONG_INTRO_TOPICS } from '../content/songs';
 import type { Mode } from '../mode';
-import { RuleError, shuffle } from '../util';
+import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer } from './simultaneous';
 
 const PICTURES_PER_ROUND = 6;
 export const BLUR_STEPS = 5;
 const MIN_STEP_MS = 6_000;
+/** Longer clue ladders get shorter steps, so a picture takes about as long as one with the usual number of steps. */
+const MIN_CLUE_STEP_MS = 8_000;
 /** Fewer possible answers than this makes guessing too easy, e.g. Oceania landmarks are all Australia or New Zealand. */
 const MIN_DISTINCT_ANSWERS = 10;
 
@@ -30,7 +32,7 @@ export interface BlurPicture {
   flagCode: string | null;
   audioId?: string;
   /** Hard to easy, one per step. */
-  clues?: string[];
+  clues?: ClueView[];
   answerId: string;
   /** Other answers that also count, e.g. any credited artist on a song. */
   acceptedIds?: string[];
@@ -45,6 +47,9 @@ export interface BlurTopic {
   universe: AnswerEntry[];
   suggestions: string[];
   pictures: BlurPicture[];
+  /** Builds pictures with fresh random clues for each round. */
+  buildPictures?(rng: Rng): BlurPicture[];
+  picturesPerRound?: number;
 }
 
 const toLandmarkPicture = (l: Landmark): BlurPicture[] => {
@@ -110,7 +115,7 @@ interface BlurRound {
   pictures: BlurPicture[];
   index: number;
   step: number;
-  stepMs: number;
+  turnMs: number;
   deadline: number | null;
   playerIds: string[];
   answers: Record<string, BlurAnswer>;
@@ -120,24 +125,31 @@ interface BlurRound {
   over: boolean;
 }
 
-const pointsForStep = (step: number) => BLUR_STEPS - step;
+const countSteps = (round: BlurRound) => round.pictures[round.index]?.clues?.length ?? BLUR_STEPS;
+const pointsForStep = (round: BlurRound, step: number) => countSteps(round) - step;
+
+function findStepDeadline(round: BlurRound, now: number): number {
+  const steps = countSteps(round);
+  if (steps === BLUR_STEPS) return now + Math.max(MIN_STEP_MS, round.turnMs / 2);
+  return now + Math.max(MIN_CLUE_STEP_MS, (round.turnMs / 2) * (BLUR_STEPS / steps));
+}
 
 function revealPicture(round: BlurRound): void {
   round.revealed = true;
   round.deadline = null;
   for (const [playerId, answer] of Object.entries(round.answers)) {
-    if (answer.correct) round.scores[playerId] += pointsForStep(answer.step);
+    if (answer.correct) round.scores[playerId] += pointsForStep(round, answer.step);
   }
 }
 
 function advanceStep(round: BlurRound, now: number): void {
-  if (round.step + 1 >= BLUR_STEPS) {
+  if (round.step + 1 >= countSteps(round)) {
     revealPicture(round);
     return;
   }
   round.step++;
   round.passed = [];
-  round.deadline = now + round.stepMs;
+  round.deadline = findStepDeadline(round, now);
 }
 
 function advanceStepIfEveryoneActed(round: BlurRound, now: number): void {
@@ -157,7 +169,7 @@ function showNextPicture(round: BlurRound, now: number): void {
   round.answers = {};
   round.passed = [];
   round.revealed = false;
-  round.deadline = now + round.stepMs;
+  round.deadline = findStepDeadline(round, now);
 }
 
 export function createStepRevealMode(id: ModeId, name: string, description: string, topics: BlurTopic[]): Mode<BlurRound> {
@@ -168,18 +180,18 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
     description,
     metricLabel: 'points',
     topics: topics.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+    persistent: Object.fromEntries(topicById),
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const pictures = shuffle(topic.pictures, ctx.rng).slice(0, PICTURES_PER_ROUND);
-      const stepMs = Math.max(MIN_STEP_MS, ctx.turnSeconds * 500);
-      return {
+      const pictures = shuffle(topic.buildPictures?.(ctx.rng) ?? topic.pictures, ctx.rng).slice(0, topic.picturesPerRound ?? PICTURES_PER_ROUND);
+      const round: BlurRound = {
         topic,
         pictures,
         index: 0,
         step: 0,
-        stepMs,
-        deadline: ctx.now + stepMs,
+        turnMs: ctx.turnSeconds * 1000,
+        deadline: null,
         playerIds: ctx.playerIds,
         answers: {},
         passed: [],
@@ -187,6 +199,8 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
         revealed: false,
         over: pictures.length === 0,
       };
+      round.deadline = findStepDeadline(round, ctx.now);
+      return round;
     },
     act(round, playerId, action, now) {
       if (!round.playerIds.includes(playerId)) throw new RuleError('You are not in this round');
@@ -218,9 +232,10 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
     view(round) {
       const picture = round.pictures[Math.min(round.index, round.pictures.length - 1)];
       const results: Record<string, BlurAnswerView> = Object.fromEntries(
-        Object.entries(round.answers).map(([id, a]) => [id, { ...a, points: a.correct ? pointsForStep(a.step) : 0 }]),
+        Object.entries(round.answers).map(([id, a]) => [id, { ...a, points: a.correct ? pointsForStep(round, a.step) : 0 }]),
       );
-      const step = round.revealed ? BLUR_STEPS : round.step;
+      const steps = countSteps(round);
+      const step = round.revealed ? steps : round.step;
       return {
         kind: 'blur',
         question: round.topic.question,
@@ -231,7 +246,7 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
         index: round.index,
         total: round.pictures.length,
         step,
-        steps: BLUR_STEPS,
+        steps,
         deadline: round.deadline,
         answered: [...new Set([...Object.keys(round.answers), ...round.passed])],
         locked: Object.keys(round.answers),

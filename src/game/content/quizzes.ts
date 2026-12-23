@@ -11,6 +11,7 @@ export interface ClosestTopic {
   id: string;
   title: string;
   category?: CategoryId;
+  theme?: string;
   questions: ClosestQuestion[];
 }
 

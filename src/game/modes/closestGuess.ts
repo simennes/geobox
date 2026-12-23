@@ -1,5 +1,7 @@
 import { formatNumber } from '../../shared/format';
 import { CLOSEST_TOPICS, type ClosestQuestion } from '../content/quizzes';
+import { COUNTRY_CLOSEST_TOPICS } from '../content/countryQuestions';
+import { NORWAY_CLOSEST_TOPICS } from '../content/norwayStats';
 import { SONG_YEAR_TOPICS } from '../content/songs';
 import { WIKIDATA_CLOSEST_TOPICS } from '../content/wikidata';
 import type { Mode } from '../mode';
@@ -7,7 +9,7 @@ import { RuleError, sample } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
 
 const QUESTIONS_PER_ROUND = 3;
-const TOPICS = [...CLOSEST_TOPICS, ...WIKIDATA_CLOSEST_TOPICS, ...SONG_YEAR_TOPICS];
+const TOPICS = [...CLOSEST_TOPICS, ...WIKIDATA_CLOSEST_TOPICS, ...COUNTRY_CLOSEST_TOPICS, ...NORWAY_CLOSEST_TOPICS, ...SONG_YEAR_TOPICS];
 const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
 
 type ClosestRound = SimultaneousRound<ClosestQuestion, number>;
@@ -43,7 +45,7 @@ export const closestGuessMode: Mode<ClosestRound> = {
   description: 'Everyone guesses a number at once. Closest wins.',
   metricLabel: 'points',
   turnSecondsFactor: 1.5,
-  topics: TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),
+  topics: TOPICS.map((t) => ({ id: t.id, title: t.title, theme: t.theme, category: t.category })),
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');

@@ -1,7 +1,7 @@
 import type { AnswerEntry } from '../../shared/answers';
 import type { CategoryId } from '../../shared/types';
 import type { BlurPicture, BlurTopic } from '../modes/blurReveal';
-import { COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES } from './countries';
+import { ANIMAL_TOPIC, COUNTRY_TOPICS, PEOPLE_TOPIC } from './mysteries';
 import { addNorwegianAnswerAliases } from './norwegian';
 
 const CLUES_PER_ITEM = 5;
@@ -21,69 +21,14 @@ function parseClueItems(text: string): { names: string[]; clues: string[] }[] {
 function createClueTopic(id: string, title: string, category: CategoryId, question: string, text: string): BlurTopic {
   const items = parseClueItems(text);
   const universe: AnswerEntry[] = addNorwegianAnswerAliases(items.map((item) => ({ id: item.names[0], names: item.names })), id);
-  const pictures: BlurPicture[] = items.map((item) => ({ image: null, flagCode: null, clues: item.clues, answerId: item.names[0], answerLabel: item.names[0] }));
+  const pictures: BlurPicture[] = items.map((item) => ({ image: null, flagCode: null, clues: item.clues.map((text) => ({ kind: 'text' as const, text })), answerId: item.names[0], answerLabel: item.names[0] }));
   return { id, title, category, question, universe, suggestions: items.map((item) => item.names[0]), pictures };
 }
 
-/** Answers are country codes. */
-function createCountryClueTopic(id: string, title: string, text: string): BlurTopic {
-  const pictures: BlurPicture[] = parseClueItems(text).map((item) => {
-    const country = COUNTRY_BY_CODE.get(item.names[0]);
-    if (!country) throw new Error(`Unknown country code in clues: ${item.names[0]}`);
-    return { image: null, flagCode: null, clues: item.clues, answerId: country.code, answerLabel: country.name };
-  });
-  return { id, title, category: 'geography', question: 'Which country is this?', universe: COUNTRY_ENTRIES, suggestions: COUNTRY_NAMES, pictures };
-}
-
 export const CLUE_TOPICS: BlurTopic[] = [
-  createCountryClueTopic(
-    'countries',
-    'Mystery countries',
-    `
-no | Its constitution from 1814 is among the oldest still in use | It has the world's longest road tunnel | Its oil fund is the world's largest sovereign wealth fund | It tops the medal table at many Winter Olympics | Its capital is Oslo
-se | It has not fought a war since 1814 | Alfred Nobel was born here | IKEA, Volvo and Spotify come from here | ABBA won Eurovision for it in 1974 | Its capital is Stockholm
-dk | Its flag is said to be the oldest national flag still in use | Greenland and the Faroe Islands belong to its kingdom | LEGO was invented here | The Little Mermaid statue is in its capital | Its capital is Copenhagen
-fi | It has around 188,000 lakes | It was part of the Russian Empire until 1917 | Nokia and Angry Birds come from here | Santa Claus officially lives in its Lapland region | Its capital is Helsinki
-is | Its parliament, the Althing, was founded in 930 | It has no standing army | A 2010 volcanic eruption here grounded flights across Europe | Björk comes from here | Its capital is Reykjavík
-jp | It is made up of four main islands and thousands of smaller ones | Its bullet trains began running in 1964 | Its flag is a red circle on white | Sushi, anime and Nintendo come from here | Its capital is Tokyo
-au | It has more than 10,000 beaches | Its capital was built as a compromise between two rival cities | The Great Barrier Reef lies off its coast | Kangaroos and koalas live here | Its biggest city is Sydney
-br | It borders every South American country except Chile and Ecuador | Its capital was moved inland in 1960 | It has won the men's football World Cup five times | Most of the Amazon rainforest lies here | Rio de Janeiro is here
-eg | It controls a canal that opened in 1869 | The Aswan High Dam holds back Lake Nasser here | Cleopatra ruled it | The Nile flows through it to the Mediterranean | The pyramids of Giza are here
-in | Its constitution is the longest written national constitution | It recognises 22 official languages | Its film industry makes more films than any other | It became the world's most populous country in 2023 | The Taj Mahal is here
-cn | It uses a single time zone despite spanning five | Paper, gunpowder and the compass were invented here | Giant pandas live here | The Great Wall runs across it | Its capital is Beijing
-us | It bought Alaska from Russia in 1867 | Its national anthem is about a flag over Fort McHenry | Its flag has 13 stripes | Hollywood is here | Its capital is Washington, D.C.
-ca | It has the longest coastline of any country | It has two official languages | Ice hockey is its national winter sport | A maple leaf is on its flag | Its biggest city is Toronto
-mx | The Aztec capital Tenochtitlan stood where its capital is now | It has the largest Spanish-speaking population in the world | The Day of the Dead is one of its best-known holidays | Tacos and tequila come from here | It is the United States' southern neighbour
-it | It surrounds two other independent countries | It has the most UNESCO World Heritage Sites | Its shape is often compared to a boot | Pizza and pasta come from here | Its capital is Rome
-fr | It has the most time zones of any country, thanks to overseas territories | Its motto is Liberté, égalité, fraternité | It is the world's most visited country | The Tour de France is held here | The Eiffel Tower is here
-de | It shares land borders with nine countries | It was reunified in 1990 | Gutenberg built his printing press here | Oktoberfest is held here | Its capital is Berlin
-es | It has two cities on the North African coast | It was ruled by Francisco Franco until 1975 | The Sagrada Família is here | Flamenco and paella come from here | Its capital is Madrid
-gb | Its flag combines three crosses | It has no single written constitution | It left the EU in 2020 | It is made up of England, Scotland, Wales and Northern Ireland | Its capital is London
-ie | Its national symbol is a harp | A famine in the 1840s led millions to emigrate | Guinness is brewed here | St Patrick is its patron saint | Its capital is Dublin
-nl | About a quarter of it lies below sea level | Its royal house is named after the French town of Orange | It has more bicycles than people | Tulips and windmills are its symbols | Its capital is Amsterdam
-ch | It has four national languages | The Red Cross was founded here | It stayed neutral in both world wars | It is famous for chocolate, cheese and watches | The Matterhorn is on its border with Italy
-gr | Its national anthem has 158 verses | It has about 6,000 islands | The first modern Olympics were held here in 1896 | Democracy was born here | Its capital is Athens
-tr | Its founder Atatürk introduced the Latin alphabet in 1928 | Mount Ararat is here | It spans Europe and Asia | Its biggest city is Istanbul | Its capital is Ankara
-ru | It has 11 time zones | It sold Alaska in 1867 | The Trans-Siberian Railway crosses it | It is the largest country in the world | Its capital is Moscow
-za | It has three capital cities | It has 12 official languages | Nelson Mandela was its first black president | It hosted the 2010 FIFA World Cup | Cape Town is here
-ng | It moved its capital to Abuja in 1991 | Its flag is green, white and green | Its film industry is called Nollywood | It is Africa's most populous country | Its biggest city is Lagos
-ke | Its early railway was nicknamed the Lunatic Express | Its runners dominate the marathon | The Maasai Mara is here | It lies on the Equator in East Africa | Its capital is Nairobi
-ar | Ushuaia, often called the southernmost city in the world, is here | The tango was born here | Lionel Messi comes from here | It won the 2022 football World Cup | Its capital is Buenos Aires
-pe | Lake Titicaca is on its border | The potato was first farmed in this region | Llamas and alpacas are its symbols | Machu Picchu is here | Its capital is Lima
-th | It was never colonised by a European power | Its capital's full ceremonial name is the world's longest place name | Its currency is the baht | Pad thai comes from here | Its capital is Bangkok
-vn | Its biggest city was renamed after a revolutionary leader in 1976 | Its long, thin shape curves like the letter S | Pho comes from here | A long war here ended in 1975 | Its capital is Hanoi
-kr | Its alphabet was created by King Sejong in the 1440s | It hosted the 2018 Winter Olympics | Samsung and Hyundai come from here | K-pop comes from here | Its capital is Seoul
-nz | It was the first country to give women the vote, in 1893 | Its Māori name is Aotearoa | The Lord of the Rings films were shot here | Its rugby team is the All Blacks | Its biggest city is Auckland
-pt | Its borders have barely changed since 1297 | Vasco da Gama sailed from here to India in 1497 | It is the world's largest cork producer | Cristiano Ronaldo comes from here | Its capital is Lisbon
-pl | Its constitution of 1791 was Europe's first modern written one | It was split between three neighbours for 123 years | Copernicus was born here | Chopin and Marie Curie were born here | Its capital is Warsaw
-cu | The Bay of Pigs invasion took place here in 1961 | It is the largest island in the Caribbean | Fidel Castro led it for nearly 50 years | It is famous for cigars and classic American cars | Its capital is Havana
-ma | Its university in Fez is often called the oldest still operating | Its town Chefchaouen is painted blue | Couscous and tagine are national dishes | It reached the football World Cup semi-finals in 2022 | Marrakesh and Casablanca are here
-et | It uses its own calendar, about seven years behind | Coffee is believed to have been first found here | It was never colonised, apart from an Italian occupation in 1936–41 | Haile Gebrselassie ran for it | Its capital is Addis Ababa
-id | It has more than 17,000 islands | It has the world's largest Muslim population | Komodo dragons live here | Bali is part of it | Its capital is Jakarta
-sa | It has no permanent rivers | Its flag has a sword and Arabic writing on green | It is one of the world's biggest oil exporters | Mecca and Medina are here | Its capital is Riyadh
-at | Its red-white-red flag is one of the oldest | It is a landlocked alpine country | The Sound of Music is set here | Mozart was born here | Its capital is Vienna
-`,
-  ),
+  ...COUNTRY_TOPICS,
+  PEOPLE_TOPIC,
+  ANIMAL_TOPIC,
   createClueTopic(
     'cities',
     'Mystery cities',
@@ -113,7 +58,7 @@ Athens;Athen | It is named after a goddess | It hosted the first modern Olympics
 Prague;Praha | Its astronomical clock dates from 1410 | Franz Kafka was born here | The Charles Bridge is here | It is called the city of a hundred spires | It is the capital of the Czech Republic
 Vienna;Wien | Its giant Ferris wheel has turned since 1897 | Sigmund Freud worked here | Mozart, Haydn and Beethoven worked here | Its New Year's Concert is broadcast worldwide | It is the capital of Austria
 Mumbai;Bombay | It was built on seven islands | It was called Bombay until 1995 | The Gateway of India is here | It is India's financial capital | Bollywood is based here
-Beijing;Peking | It has hosted both the Summer and the Winter Olympics | Peking duck comes from here | Tiananmen Square is here | The Forbidden City is here | It is the capital of China
+Beijing;Peking | It has hosted both the Summer and the Winter Olympics | Kublai Khan ruled his empire from here | Tiananmen Square is here | The Forbidden City is here | It is the capital of China
 Buenos Aires | Its name means 'good airs' | Its avenue 9 de Julio is one of the widest in the world | Tango was born in its port districts | Pope Francis was born here | It is the capital of Argentina
 San Francisco | A great earthquake destroyed much of it in 1906 | Alcatraz prison stands in its bay | Its cable cars are famous | Silicon Valley lies just south of it | The Golden Gate Bridge is here
 Jerusalem | It has been destroyed at least twice | Its Old City has four quarters | The Church of the Holy Sepulchre is here | The Western Wall is here | It is holy to Jews, Christians and Muslims
@@ -121,82 +66,6 @@ Edinburgh | Its castle sits on an extinct volcano | Arthur's Seat looks over it 
 Kyoto | It has around 1,600 Buddhist temples | A 1997 climate treaty is named after it | Geishas walk its Gion district | It was Japan's imperial capital for over 1,000 years | It is Japan's old capital
 Trondheim | It was once called Nidaros | It was Norway's capital in the Viking Age | Rosenborg is its football club | Nidaros Cathedral is here | It is Norway's third-largest city
 Las Vegas;Vegas | It was founded in 1905 as a railway town | The Hoover Dam is nearby | The Strip is here | It is known as Sin City | It is famous for its casinos
-`,
-  ),
-  createClueTopic(
-    'people',
-    'Mystery people',
-    'history',
-    'Who is this?',
-    `
-Napoleon Bonaparte;Napoleon | He was born on Corsica | He sold Louisiana to the United States | He was exiled to Elba and later Saint Helena | He was defeated at Waterloo | He crowned himself Emperor of the French
-Julius Caesar;Caesar | Pirates captured him as a young man | A month is named after him | He crossed the Rubicon | He was stabbed on the Ides of March | He was a Roman dictator
-Cleopatra | She was of Macedonian Greek descent | She had a son with Julius Caesar | She allied with Mark Antony | Legend says she died from a snake bite | She was the last active pharaoh of Egypt
-Abraham Lincoln;Lincoln | He was the tallest US president | He gave the Gettysburg Address | He issued the Emancipation Proclamation | He was shot at Ford's Theatre | He was the 16th US president
-Winston Churchill;Churchill | He won the Nobel Prize in Literature | He was born at Blenheim Palace | He led the Admiralty in both world wars | He offered 'blood, toil, tears and sweat' | He was Britain's prime minister during World War II
-Elizabeth II;Queen Elizabeth;Queen Elizabeth II | She trained as a mechanic during World War II | She was crowned in 1953 | Her reign lasted 70 years | Her son became Charles III | She was Britain's longest-reigning monarch
-Mahatma Gandhi;Gandhi | He trained as a lawyer in London | He worked in South Africa for 21 years | He led the Salt March in 1930 | He preached non-violent resistance | He led India's independence movement
-Nelson Mandela;Mandela | His clan name was Madiba | He shared the Nobel Peace Prize in 1993 | He spent 18 years on Robben Island | He was freed in 1990 after 27 years in prison | He became South Africa's first black president
-Martin Luther King Jr.;Martin Luther King;MLK | He led the Montgomery bus boycott | He won the Nobel Peace Prize in 1964 | He was shot in Memphis in 1968 | A US holiday in January honours him | He gave the 'I Have a Dream' speech
-Christopher Columbus;Columbus | He was born in Genoa | He sailed for the Spanish crown | His ships were the Niña, the Pinta and the Santa María | He reached the Caribbean in 1492 | He is said to have discovered America
-Leonardo da Vinci;Leonardo;da Vinci | He wrote his notes in mirror writing | He sketched flying machines | He painted The Last Supper | He was an Italian Renaissance genius | He painted the Mona Lisa
-William Shakespeare;Shakespeare | He married Anne Hathaway | His company played at the Globe | He was born in Stratford-upon-Avon | He wrote Hamlet and Macbeth | He wrote Romeo and Juliet
-Joan of Arc;Jeanne d'Arc | She was a peasant girl from Domrémy | She said she heard the voices of saints | She lifted the siege of Orléans | She was burned at the stake in 1431 | She is called the Maid of Orléans
-Genghis Khan | His birth name was Temüjin | He united the steppe tribes in 1206 | His empire became the largest connected land empire | He founded the Mongol Empire | He was the first Great Khan of the Mongols
-Alexander the Great;Alexander | Aristotle was his tutor | His horse was called Bucephalus | He founded a city in Egypt named after himself | He conquered the Persian Empire | He was a king of Macedon
-Henry VIII | He wrote a book defending the pope before breaking with him | He founded the Church of England | He was the father of Elizabeth I | Two of his wives were beheaded | He married six times
-Marie Antoinette | She was born in Vienna | She was a daughter of Empress Maria Theresa | She married the future Louis XVI | She was guillotined in 1793 | She supposedly said 'Let them eat cake'
-Vladimir Lenin;Lenin | His real surname was Ulyanov | He returned to Russia in a sealed train in 1917 | His embalmed body lies in Red Square | He led the Bolsheviks | He led the October Revolution
-George Washington;Washington | He never lived in the White House | He led the Continental Army | He crossed the Delaware on Christmas night 1776 | A state and the capital are named after him | He was the first US president
-Neil Armstrong;Armstrong | He flew combat missions in the Korean War | He commanded Gemini 8 | His crewmates were Buzz Aldrin and Michael Collins | He spoke of 'one small step for man' | He was the first person to walk on the Moon
-Roald Amundsen;Amundsen | He was first to sail through the Northwest Passage | He disappeared in 1928 searching for a lost airship crew | He beat a British rival using sled dogs | He was Norwegian | He was first to reach the South Pole
-Marco Polo | He dictated his travels while in a Genoese prison | He served Kublai Khan | He came from Venice | He travelled the Silk Road to China | A swimming pool game is named after him
-Charles Darwin;Darwin | He trained as a doctor and then a clergyman | He studied finches and giant tortoises | He sailed on HMS Beagle | He wrote On the Origin of Species | He explained evolution by natural selection
-Albert Einstein;Einstein | He worked in a patent office in Bern | He was offered the presidency of Israel | He won the Nobel Prize for the photoelectric effect | He developed the theory of relativity | E = mc²
-Isaac Newton;Newton | He was Master of the Royal Mint | He built the first reflecting telescope | He co-invented calculus | He wrote the Principia | A falling apple supposedly inspired his theory of gravity
-Marie Curie;Curie | She was born Maria Skłodowska | She named an element after her homeland | She was the first woman to win a Nobel Prize | She won Nobel Prizes in two different sciences | She pioneered research on radioactivity
-Galileo Galilei;Galileo | He was tried by the Inquisition in 1633 | He discovered four moons of Jupiter | He supported Copernicus | He improved the telescope | He is called the father of modern astronomy
-Nikola Tesla;Tesla | He was born in today's Croatia | He fought the 'war of the currents' with Edison | He developed alternating current systems | A unit of magnetic field strength bears his name | An electric car company is named after him
-Thomas Edison;Edison | He was nicknamed the Wizard of Menlo Park | He invented the phonograph | He held more than 1,000 patents | He championed direct current against Tesla | He is credited with the practical light bulb
-Fridtjof Nansen;Nansen | A passport for refugees was named after him | He won the Nobel Peace Prize in 1922 | His ship Fram drifted across the Arctic | He crossed Greenland on skis in 1888 | He was a Norwegian polar explorer
-`,
-  ),
-  createClueTopic(
-    'animals',
-    'Mystery animals',
-    'nature',
-    'Which animal is this?',
-    `
-Giraffe | Its tongue can be about 50 cm long | It has the same number of neck bones as a human | Its heart weighs about 11 kg | It lives on the African savanna | It is the tallest land animal
-Elephant | It can recognise itself in a mirror | Its pregnancy lasts about 22 months | It drinks and smells with its trunk | It has ivory tusks | It is the largest land animal
-Penguin | Its colouring is called countershading | One species keeps its egg on its feet through the winter | It 'flies' underwater | It is a bird that cannot fly | Many live in Antarctica
-Octopus | It has three hearts | Its blood is blue | It can change colour and texture | It squirts ink | It has eight arms
-Kangaroo | A group of them is called a mob | It cannot easily walk backwards | Its baby is called a joey | It carries its young in a pouch | It hops and is a symbol of Australia
-Polar bear | Its skin is black | Its fur is not white but see-through | It is classed as a marine mammal | It hunts seals on the sea ice | It is the largest land carnivore
-Cheetah | It cannot roar | It has black 'tear marks' on its face | It can reach 100 km/h in about three seconds | It is a spotted big cat | It is the fastest land animal
-Blue whale | Its tongue can weigh as much as an elephant | Its calls carry for hundreds of kilometres | It eats tiny krill | It can grow to 30 metres | It is the largest animal ever known
-Koala | Its fingerprints are almost identical to ours | It sleeps up to 20 hours a day | It eats eucalyptus leaves | It is a marsupial, not a bear | It looks like a teddy bear and lives in Australia
-Giant panda;Panda | It has a 'false thumb' | It eats for up to 14 hours a day | It is the symbol of WWF | It eats almost only bamboo | It is a black and white bear from China
-Flamingo | It eats with its head upside down | Its chicks are grey | It often stands on one leg | Its colour comes from its food | It is a pink bird
-Owl | It cannot move its eyes in their sockets | It can turn its head about 270 degrees | Its flight is almost silent | It is a symbol of wisdom | It hunts at night and hoots
-Shark | Its skeleton is cartilage, not bone | Some kinds must keep swimming to breathe | It replaces thousands of teeth in its life | A 1975 Spielberg film is about one | It is a fish with a fin sticking out of the water
-Dolphin | It sleeps with half its brain at a time | It uses echolocation | It breathes through a blowhole | It is a mammal, not a fish | Flipper was one
-Camel | Its humps store fat, not water | It can drink about 100 litres in ten minutes | It has three eyelids | Dromedaries have one hump, Bactrians two | It is the ship of the desert
-Bat | It hangs upside down to rest | Most kinds have just one pup a year | Many kinds use echolocation | It is the only mammal that can truly fly | Batman is named after it
-Chameleon | Its eyes can move independently | Its tongue can be longer than its body | About half of all kinds live on Madagascar | It is a lizard | It changes colour
-Hummingbird | It can fly backwards | Its heart can beat over 1,000 times a minute | It lays the smallest eggs of any bird | It hovers to drink nectar | Its wings beat so fast they hum
-Crocodile | It swallows stones to help digestion | It cannot stick out its tongue | It has the strongest bite ever measured | It is a reptile with a long snout | Its close cousin is the alligator
-Wolf | It was reintroduced to Yellowstone in 1995 | Its pack is usually a family | It is the ancestor of the dog | It howls | It is the big bad villain of fairy tales
-Moose;Elk;Elg | Its antlers can span almost 2 metres | It can dive to eat water plants | It is the largest kind of deer | It is called 'elg' in Norway | It is the king of the Scandinavian forest
-Bee;Honeybee;Honey bee | It has five eyes | It communicates with a waggle dance | Each colony has one queen | It pollinates crops | It makes honey
-Snail | It has thousands of tiny teeth | It is a gastropod | It glides on a layer of slime | It carries its home on its back | It is famously slow
-Peacock;Peafowl | It is India's national bird | Only the male has the long train | Its feathers have 'eyes' | It fans its tail to impress | It is a blue and green bird with a huge tail
-Gorilla | It shares about 98% of its DNA with us | Adult males are called silverbacks | It beats its chest | King Kong was a giant one | It is the largest ape
-Sloth | Algae grows in its fur | It comes down from its tree about once a week to go to the toilet | It can hold its breath for 40 minutes | It lives in Central and South American rainforests | It is famously slow
-Lion | The females do most of the hunting | A group of them is called a pride | Only the males have a mane | It is called the king of the jungle | Simba is one
-Zebra | Its pattern may keep biting flies away | Every one has a unique pattern | It is related to the horse | It lives in Africa | It has black and white stripes
-Platypus | The male has a venomous spur | It finds prey by sensing electric fields | It is a mammal that lays eggs | It has a bill like a duck | It lives in eastern Australia
-Ostrich | Its eye is bigger than its brain | It can run at about 70 km/h | It lays the largest egg of any living bird | It cannot fly | It is the largest bird
 `,
   ),
   createClueTopic(
@@ -330,7 +199,7 @@ Oxygen | Scheele and Priestley discovered it | Its atomic number is 8 | Ozone is
 Gold | Its symbol comes from the Latin 'aurum' | It never rusts | Its atomic number is 79 | Olympic winners get a medal of it | A precious yellow metal
 Helium | It was found in the Sun before it was found on Earth | It is the second lightest element | It makes your voice squeaky | It fills party balloons | Its symbol is He
 Iron | Earth's core is mostly it | Its symbol is Fe | Your blood needs it to carry oxygen | Steel is mostly it | It rusts
-Carbon | Its isotope carbon-14 is used for dating | Diamonds are made of it | Pencil graphite is made of it | All known life is based on it | Its symbol is C
+Carbon | One of its isotopes is used to date old finds | Diamonds are made of it | Pencil graphite is made of it | All known life is based on it | Its symbol is C
 Hydrogen | It is the most common element in the universe | The Hindenburg airship was filled with it | Its atomic number is 1 | It is the lightest element | Water has two of it for each oxygen
 Silver | Its symbol Ag comes from the Latin 'argentum' | It conducts electricity better than any other metal | A country is named after it | Second place at the Olympics gets it | A shiny grey precious metal
 Uranium | It is named after a planet | Its isotope 235 is used in nuclear reactors | Its atomic number is 92 | It was used in the Hiroshima bomb | A radioactive fuel for nuclear power

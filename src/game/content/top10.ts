@@ -2,6 +2,7 @@ import type { AnswerEntry } from '../../shared/answers';
 import type { CategoryId } from '../../shared/types';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, listCountryNames, type Country, type StatKey } from './countries';
 import { COUNTRY_SETS } from './sets';
+import { NORWAY_TOP10_LISTS } from './norwayStats';
 import { addNorwegianAnswerAliases } from './norwegian';
 
 export interface Top10Entry {
@@ -65,6 +66,8 @@ function rankCountries(
 const inContinent = (continent: string) => (c: Country) => c.continent === continent;
 const inAmericas = (c: Country) => c.continent === 'North America' || c.continent === 'South America';
 const percent = (v: number) => `${v.toFixed(0)} %`;
+const onePercentDecimal = (v: number) => `${v.toFixed(1)} %`;
+const terawattHours = (v: number) => `${spaced(v)} TWh`;
 const metres = (v: number) => `${spaced(v)} m`;
 const kilometres = (v: number) => `${spaced(v)} km`;
 const celsius = (v: number) => `${v.toFixed(1)} °C`;
@@ -157,6 +160,33 @@ export const TOP10_LISTS: Top10List[] = [
   rankCountries('alcohol', 'Biggest drinkers', 'Name the 10 countries that drink the most alcohol per adult', 'alcohol', (v) => `${v.toFixed(1)} l`, { category: 'food' }),
   rankCountries('rice', 'Rice producers', 'Name the 10 biggest rice producers', 'rice', formatTonnes, { category: 'food' }),
   rankCountries('potatoes', 'Potato producers', 'Name the 10 biggest potato producers', 'potatoes', formatTonnes, { category: 'food' }),
+  rankCountries('beer', 'Biggest beer drinkers', 'Name the 10 countries that drink the most beer per adult', 'beer', (v) => `${v.toFixed(2)} l`, { category: 'food' }),
+  rankCountries('apples', 'Apple producers', 'Name the 10 biggest apple producers', 'apples', formatTonnes, { category: 'food' }),
+  rankCountries('avocados', 'Avocado producers', 'Name the 10 biggest avocado producers', 'avocados', formatTonnes, { category: 'food' }),
+  rankCountries('oranges', 'Orange producers', 'Name the 10 biggest orange producers', 'oranges', formatTonnes, { category: 'food' }),
+  rankCountries('tomatoes', 'Tomato producers', 'Name the 10 biggest tomato producers', 'tomatoes', formatTonnes, { category: 'food' }),
+  rankCountries('wheat', 'Wheat producers', 'Name the 10 biggest wheat producers', 'wheat', formatTonnes, { category: 'food' }),
+  rankCountries('maize', 'Maize producers', 'Name the 10 biggest maize producers', 'maize', formatTonnes, { category: 'food' }),
+  rankCountries('palmOil', 'Palm oil producers', 'Name the 10 biggest palm oil producers', 'palmOil', formatTonnes, { category: 'food' }),
+  rankCountries('cattle', 'Most cattle', 'Name the 10 countries with the most cattle', 'cattle', millions, { category: 'food' }),
+  rankCountries('pigs', 'Most pigs', 'Name the 10 countries with the most pigs', 'pigs', millions, { category: 'food' }),
+  rankCountries('milk', 'Milk producers', 'Name the 10 biggest milk producers', 'milk', formatTonnes, { category: 'food' }),
+  rankCountries('fishEaters', 'Biggest fish eaters', 'Name the 10 countries that eat the most fish and seafood per person', 'fishPerCapita', (v) => `${v.toFixed(1)} kg`, { category: 'food' }),
+  rankCountries('fishCatch', 'Fishing nations', 'Name the 10 countries that catch and farm the most fish and seafood', 'fishCatch', formatTonnes, { category: 'food' }),
+  rankCountries('oil', 'Oil producers', 'Name the 10 biggest oil producers', 'oil', terawattHours),
+  rankCountries('gas', 'Gas producers', 'Name the 10 biggest natural gas producers', 'gas', terawattHours),
+  rankCountries('coal', 'Coal producers', 'Name the 10 biggest coal producers', 'coal', terawattHours),
+  rankCountries('energyUse', 'Biggest energy users', 'Name the 10 countries that use the most energy per person', 'energyPerCapita', (v) => `${spaced(v)} kWh`, { category: 'science' }),
+  rankCountries('nuclearElectricity', 'Most nuclear power', 'Name the 10 countries that get the largest share of their electricity from nuclear power', 'nuclearElectricity', onePercentDecimal, { category: 'science' }),
+  rankCountries('windElectricity', 'Most wind power', 'Name the 10 countries that get the largest share of their electricity from wind', 'windElectricity', onePercentDecimal, { category: 'science' }),
+  rankCountries('electricCars', 'Electric car countries', 'Name the 10 countries where the largest share of new cars are electric or plug-in hybrid', 'electricCars', percent, { category: 'science' }),
+  rankCountries('happiest', 'Happiest countries', 'Name the 10 countries where people say they are happiest', 'happiness', (v) => v.toFixed(2)),
+  rankCountries('shortestHours', 'Shortest working hours', 'Name the 10 countries where workers put in the fewest hours each year', 'workingHours', (v) => `${spaced(v)} hours`, { lowest: true }),
+  rankCountries('soldiers', 'Biggest armies', 'Name the 10 countries with the most people in the armed forces', 'soldiers', (v) => spaced(v)),
+  rankCountries('militarySpending', 'Biggest military spenders', 'Name the 10 countries that spend the largest share of GDP on the military', 'militarySpending', onePercentDecimal),
+  rankCountries('airPassengers', 'Biggest airline countries', 'Name the 10 countries whose own airlines fly the most passengers', 'airPassengers', millions),
+  rankCountries('dearBigMac', 'Most expensive Big Macs', 'Name the 10 countries outside the euro area with the most expensive Big Macs (2026)', 'bigMac', (v) => `$${v.toFixed(2)}`, { category: 'food' }),
+  rankCountries('cheapBigMac', 'Cheapest Big Macs', 'Name the 10 countries with the cheapest Big Macs (2026, among those The Economist checks)', 'bigMac', (v) => `$${v.toFixed(2)}`, { lowest: true, category: 'food' }),
   createCountryList(
     'tourism',
     'Most visited countries',
@@ -445,22 +475,5 @@ Hydrogen|0.5 ppm
 Nitrous oxide;Laughing gas;N2O|0.3 ppm
 `,
   ),
-  createList(
-    'surnames',
-    'Norwegian surnames',
-    'culture',
-    'Name the 10 most common surnames in Norway',
-    `
-Hansen|about 49 000
-Johansen|about 46 000
-Olsen|about 45 000
-Larsen|about 34 000
-Andersen|about 33 000
-Pedersen|about 30 000
-Nilsen|about 30 000
-Kristiansen|about 21 000
-Jensen|about 21 000
-Karlsen|about 19 000
-`,
-  ),
+  ...NORWAY_TOP10_LISTS,
 ].map((list) => (SHARED_THEMES[list.id] ? { ...list, theme: SHARED_THEMES[list.id] } : list));

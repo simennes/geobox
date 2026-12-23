@@ -1,9 +1,10 @@
 import { translateUiText } from '../i18n';
 import { Music, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import type { Prompt } from '../../shared/types';
 
-/** Plays a Deezer preview on the TV, restarting whenever playKey changes and stopping after maxSeconds. */
-export function SongAudio({ audioId, playKey, maxSeconds }: { audioId: string; playKey: string; maxSeconds?: number }) {
+/** Plays a sound on the TV, restarting whenever playKey changes and stopping after maxSeconds. */
+export function SoundPlayer({ src, playKey, maxSeconds }: { src: string; playKey: string; maxSeconds?: number }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -18,14 +19,14 @@ export function SongAudio({ audioId, playKey, maxSeconds }: { audioId: string; p
       .catch(() => setBlocked(true));
   };
 
-  useEffect(play, [audioId, playKey]);
+  useEffect(play, [src, playKey]);
   useEffect(() => () => audioRef.current?.pause(), []);
 
   return (
     <div className="flex items-center gap-3">
       <audio
         ref={audioRef}
-        src={`/api/preview/${audioId}`}
+        src={src}
         preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -43,4 +44,15 @@ export function SongAudio({ audioId, playKey, maxSeconds }: { audioId: string; p
       </button>
     </div>
   );
+}
+
+/** The sound of a prompt: a song preview or one of our own clips. */
+export function PromptAudio({ prompt, playKey }: { prompt: Prompt; playKey?: string }) {
+  const src = prompt.audioId ? `/api/preview/${prompt.audioId}` : prompt.audioUrl;
+  return src ? <SoundPlayer src={src} playKey={playKey ?? src} /> : null;
+}
+
+/** Plays a Deezer preview. */
+export function SongAudio({ audioId, ...props }: { audioId: string; playKey: string; maxSeconds?: number }) {
+  return <SoundPlayer src={`/api/preview/${audioId}`} {...props} />;
 }

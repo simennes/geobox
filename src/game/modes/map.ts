@@ -18,6 +18,7 @@ import {
   WORLD_LANDMARKS,
   type MapPlace,
 } from '../content/mapPlaces';
+import { listSitePlaces } from '../content/sites';
 import { US_STATES } from '../content/places';
 import { COUNTRY_SET_BY_ID } from '../content/sets';
 import type { Mode } from '../mode';
@@ -318,6 +319,10 @@ const PIN_TOPICS: PinTopic[] = [
   { id: 'norwegianLakes', title: 'Norwegian lakes', region: 'norway', places: () => NORWEGIAN_LAKES },
   { id: 'norwegianFjords', title: 'Norwegian fjords', region: 'norway', places: () => NORWEGIAN_FJORDS },
   { id: 'sportsVenues', title: 'Sports venues', category: 'sport', region: 'world', places: () => SPORTS_VENUES },
+  { id: 'heritageSites', title: 'World Heritage', category: 'history', region: 'world', places: () => listSitePlaces('heritage') },
+  { id: 'castles', title: 'Castles', category: 'history', region: 'world', places: () => listSitePlaces('castles') },
+  { id: 'volcanoes', title: 'Volcanoes', region: 'world', places: () => listSitePlaces('volcanoes') },
+  { id: 'nationalParks', title: 'National parks', region: 'world', places: () => listSitePlaces('parks') },
   { id: 'historicEvents', title: 'Where it happened', category: 'history', region: 'world', places: () => HISTORIC_EVENTS },
 ];
 

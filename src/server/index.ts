@@ -55,6 +55,7 @@ app.use('/flags', express.static(`${projectRoot}node_modules/flag-icons/flags/4x
 app.use('/maps/world', express.static(`${projectRoot}node_modules/world-atlas`, { maxAge: '7d', immutable: true }));
 app.use('/maps/usa', express.static(`${projectRoot}node_modules/us-atlas`, { maxAge: '7d', immutable: true }));
 app.use('/images', express.static(`${projectRoot}data/images`, { maxAge: '7d' }));
+app.use('/audio', express.static(`${projectRoot}data/audio`, { maxAge: '7d' }));
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
 

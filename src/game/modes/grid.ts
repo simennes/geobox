@@ -41,6 +41,8 @@ const stat = (key: StatKey, label: string, group: string, test: (value: number) 
   test: (c) => c.stats[key] !== undefined && test(c.stats[key]),
 });
 
+const OIL_TOP_20 = COUNTRIES.map((c) => c.stats.oil ?? 0).sort((a, b) => b - a)[19];
+
 const CONDITIONS: Condition[] = [
   ...['Europe', 'Africa', 'Asia', 'North America', 'South America', 'Oceania'].map((name) => continent(name)),
   { label: 'Landlocked', group: 'geography', test: (c) => c.landlocked },
@@ -74,6 +76,18 @@ const CONDITIONS: Condition[] = [
   stat('heightMen', 'Men average over 178 cm', 'living', (v) => v > 178),
   stat('forestShare', 'Over half covered by forest', 'land', (v) => v > 50),
   stat('populationDensity', 'Over 200 people per km²', 'land', (v) => v > 200),
+  { label: 'More cattle than people', group: 'food', test: (c) => (c.stats.cattle ?? 0) > population(c) },
+  stat('coffee', 'Grows over 100 000 t of coffee a year', 'food', (v) => v > 100_000),
+  stat('bananas', 'Grows over 1 million t of bananas a year', 'food', (v) => v > 1e6),
+  stat('wine', 'Makes over 100 000 t of wine a year', 'food', (v) => v > 100_000),
+  stat('nuclearElectricity', 'Has nuclear power', 'energy', (v) => v > 0),
+  stat('oil', 'Among the 20 biggest oil producers', 'energy', (v) => v >= OIL_TOP_20),
+  stat('womenInParliament', 'At least 40% women in parliament', 'society', (v) => v >= 40),
+  stat('tourists', 'Over 10 million foreign tourists a year', 'society', (v) => v > 10e6),
+  stat('highestPoint', 'Has a peak over 4 000 m', 'height', (v) => v > 4_000),
+  stat('highestPoint', 'Highest point under 500 m', 'height', (v) => v < 500),
+  stat('temperature', 'Average temperature over 25 °C', 'climate', (v) => v > 25),
+  stat('temperature', 'Average temperature under 10 °C', 'climate', (v) => v < 10),
   inSet('worldCup', 'Has hosted the World Cup', 'sport'),
   inSet('eurovision', 'Has won Eurovision', 'sport'),
   inSet('summerOlympics', 'Has hosted the Summer Olympics', 'sport'),
@@ -112,7 +126,9 @@ const GRID_TOPICS: GridTopic[] = [
   { id: 'clubs', title: 'Clubs and alliances', theme: listConditionsInGroups('alliances', 'power') },
   { id: 'languages', title: 'Languages', theme: listConditionsInGroups('language') },
   { id: 'letters', title: 'Names and letters', theme: listConditionsInGroups('firstLetter', 'nameShape') },
-  { id: 'numbers', title: 'By the numbers', theme: listConditionsInGroups('living', 'land', 'size', 'wealth') },
+  { id: 'numbers', title: 'By the numbers', theme: listConditionsInGroups('living', 'land', 'size', 'wealth', 'society') },
+  { id: 'foodAndEnergy', title: 'Food and energy', theme: listConditionsInGroups('food', 'energy') },
+  { id: 'climateAndHeights', title: 'Climate and heights', theme: listConditionsInGroups('climate', 'height') },
   { id: 'sportAndPower', title: 'Sport and power', theme: listConditionsInGroups('sport', 'power') },
   { id: 'landAndBorders', title: 'Land and borders', theme: listConditionsInGroups('geography', 'size') },
 ];

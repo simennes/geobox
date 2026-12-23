@@ -197,11 +197,11 @@ describe('Norwegian typed answers', () => {
     const original = {
       kind: 'blur',
       question: 'Which country is this?',
-      clues: ['Its capital is Oslo', 'The Eiffel Tower is here'],
+      clues: [{ kind: 'text', text: 'Its capital is Oslo' }, { kind: 'text', text: 'The Statue of Liberty is here' }],
       reveal: { answer: 'Germany', results: { player: { text: 'Next', correct: false, step: 0, points: 0 } } },
     };
     const translated = translatePublicGame(original, 'nb');
-    expect(translated.clues).toEqual(['Hovedstaden er Oslo', 'Eiffeltårnet er her']);
+    expect(translated.clues.map((clue) => clue.text)).toEqual(['Hovedstaden er Oslo', 'Her står Frihetsgudinnen']);
     expect(translated.reveal.answer).toBe('Tyskland');
     expect(translated.reveal.results.player.text).toBe('Next');
     expect(translatePublicGame(original, 'en')).toBe(original);
