@@ -294,7 +294,7 @@ describe('round flow', () => {
     expect(revealed.reveal.label).toBe('Stonehenge');
   });
 
-  it('publishes Norwegian feedback for an invalid list answer', () => {
+  it('explains impossible list answers in Norwegian and lets the player try again until time runs out', () => {
     const state = createStartedGame(2);
     updateSettings(state, { language: 'nb' });
     state.board[0] = { ...state.board[0], modeId: 'letterChallenge', topicId: 'fourLetters' };
@@ -302,10 +302,17 @@ describe('round flow', () => {
     skipIntro(state, 0);
     const view = toPublicState(state, 0).round!.view;
     if (view.kind !== 'typed') throw new Error('Expected list round');
-    act(state, view.turn.activePlayerId!, { type: 'answer', text: 'Next' }, 1);
-    const revealed = toPublicState(state, 1).round!.view;
-    if (revealed.kind !== 'typed') throw new Error('Expected list round');
-    expect(revealed.turn.lastEvent?.text).toBe('"Next" er ikke på listen');
+    const playerId = view.turn.activePlayerId!;
+    const answer = (text: string) => {
+      act(state, playerId, { type: 'answer', text }, 1);
+      const next = toPublicState(state, 1).round!.view;
+      if (next.kind !== 'typed') throw new Error('Expected list round');
+      return next.turn;
+    };
+    expect(answer('Next').lastEvent).toMatchObject({ retry: true, text: '"Next" ble ikke gjenkjent. Sjekk stavemåten' });
+    expect(answer('Tyskland').lastEvent).toMatchObject({ retry: true, text: 'Tyskland har 8 bokstaver, ikke 4' });
+    expect(answer('Norge')).toMatchObject({ activePlayerId: playerId, eliminated: [], deadline: view.turn.deadline });
+    expect(answer('Cuba').lastEvent).toMatchObject({ correct: true });
   });
 
   it('applies the selected language when starting and scoring a letter round', () => {

@@ -519,6 +519,13 @@ Object.assign(NEW_TOPIC_TRANSLATIONS, {
   'Locked in. Wait for the reveal.': 'Svaret er låst. Vent på fasiten.',
   'You got the point!': 'Du fikk poenget!',
   'Enter a year': 'Skriv et år',
+  'Impossible answers get an explanation, and you can try again until the time runs out.': 'Umulige svar får en forklaring, og du kan prøve igjen til tiden går ut.',
+  'Your phone vibrates when you answer, place a pin or are about to run out of time.': 'Mobilen vibrerer når du svarer, setter en nål eller snart går tom for tid.',
+  'Timeline and Ranking line show more clearly which end is which.': 'Tidslinje og Rangering viser tydeligere hvilken ende som er hva.',
+  'Oldest': 'Eldst',
+  'Newest': 'Nyest',
+  'Type an answer': 'Skriv et svar',
+  'Try again': 'Prøv igjen',
 });
 for (const year of [1950, 1980, 2000, 2025]) {
   for (const [english, norwegian, title] of [['boys', 'gutter', 'Guttenavn'], ['girls', 'jenter', 'Jentenavn']]) {

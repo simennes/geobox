@@ -8,7 +8,7 @@ export function ModeToggles({ settings, modes, onChange }: { settings: Settings;
   return (
     <div className="flex flex-col gap-2">
       <span className="text-white/80">{translateUiText("Modes")}</span>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {modes.map(({ id, modeName }) => {
           const Icon = MODE_ICONS[id];
           const on = !settings.disabledModes.includes(id);
@@ -18,7 +18,7 @@ export function ModeToggles({ settings, modes, onChange }: { settings: Settings;
               onClick={() => onChange(on ? [...settings.disabledModes, id] : settings.disabledModes.filter((m) => m !== id))}
               disabled={on && enabledCount === 1}
               aria-pressed={on}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${on ? 'text-ink' : 'bg-white/10 text-white/40 line-through'}`}
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'text-ink' : 'bg-white/10 text-white/40 line-through'}`}
               style={on ? { background: MODE_ACCENTS[id] } : undefined}
             >
               <Icon size={16} strokeWidth={2.5} />

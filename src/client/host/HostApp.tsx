@@ -1,5 +1,6 @@
 import { translateUiText } from '../i18n';
 import confetti from 'canvas-confetti';
+import { Crown, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { TopicCatalogMode } from '../../shared/events';
@@ -56,7 +57,7 @@ export function HostApp() {
 
   return (
     <Backdrop>
-      <div className="h-dvh overflow-y-auto p-8">
+      <div className="h-dvh overflow-y-auto p-6">
         <AnimatePresence mode="wait">
           <motion.div key={state?.phase ?? 'loading'} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="h-full">
             {content}
@@ -123,58 +124,60 @@ function Lobby({ state }: { state: PublicState }) {
   const [startError, setStartError] = useState<string | null>(null);
   const start = () => socket.emit('host:startGame', (res) => setStartError(res.ok ? null : res.error));
 
+  const crowded = state.players.length > 7;
+
   return (
-    <div className="mx-auto grid h-full max-w-6xl grid-cols-[1fr_22rem] gap-8">
-      <div className="flex flex-col gap-6">
+    <div className="mx-auto grid max-w-[100rem] gap-6 lg:h-full lg:grid-cols-[14rem_minmax(0,1fr)_38rem] xl:grid-cols-[17rem_minmax(0,1fr)_40rem] 2xl:grid-cols-[20rem_minmax(0,1fr)_40rem]">
+      <div className="flex min-h-0 flex-col gap-4">
         <div>
-          <Logo className="text-8xl" />
-          <p className="mt-2 text-xl text-white/60">{translateUiText("Geography, flags, facts and history. First to ")}{state.settings.targetScore}{translateUiText(" points wins.")}</p>
+          <Logo className="text-5xl xl:text-6xl" />
+          <p className="mt-2 text-white/60">{translateUiText("Geography, flags, facts and history. First to ")}{state.settings.targetScore}{translateUiText(" points wins.")}</p>
         </div>
-        <div className="panel flex-1 rounded-3xl p-6">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Players (")}{state.players.length})</h2>
-          <div className="grid grid-cols-2 gap-3">
+        <div className="panel flex flex-col items-center gap-2 rounded-3xl p-4">
+          {info ? (
+            <>
+              <div className="w-full max-w-80 overflow-hidden rounded-2xl bg-white p-2" dangerouslySetInnerHTML={{ __html: info.qrSvg }} />
+              <div className="max-w-full break-all text-center font-mono text-xs text-white/70">{info.joinUrl}</div>
+              <div className="text-center font-bold">{translateUiText("Lobby code: ")}<div className="font-mono text-3xl tracking-widest text-amber">{info.code}</div></div>
+              {!info.lanFound && <div className="text-center text-sm text-coral">{translateUiText("No network found. Connect the laptop to Wi-Fi.")}</div>}
+            </>
+          ) : (
+            <div className="aspect-square w-full max-w-72 animate-pulse rounded-2xl bg-white/10" />
+          )}
+        </div>
+      </div>
+      <div className="flex min-h-0 flex-col gap-4">
+        <div className="panel flex min-h-0 flex-1 flex-col rounded-3xl p-5">
+          <h2 className="mb-3 text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Players (")}{state.players.length})</h2>
+          <div className={`grid min-h-0 content-start gap-2 overflow-y-auto ${crowded ? 'grid-cols-2' : 'grid-cols-1 2xl:grid-cols-2'}`}>
             <AnimatePresence>
               {state.players.map((p) => (
-                <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: p.connected ? 1 : 0.4, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} className="group flex items-center gap-3 rounded-2xl bg-white/5 px-4 py-3">
-                  <PlayerAvatar player={p} size={40} />
-                  <span className="flex-1 truncate text-xl font-bold">{p.name}</span>
+                <motion.div key={p.id} layout initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: p.connected ? 1 : 0.4, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} className={`flex min-w-0 items-center gap-2 rounded-xl bg-white/5 ${crowded ? 'px-2 py-1' : 'px-3 py-2'}`}>
+                  <PlayerAvatar player={p} size={crowded ? 26 : 34} />
+                  <span className={`min-w-0 flex-1 truncate font-bold ${crowded ? 'text-base' : 'text-xl'}`}>{p.name}</span>
                   {state.hostPlayerId === p.id ? (
-                    <span className="rounded-md bg-amber px-2 text-sm font-bold text-ink">{translateUiText("Host phone")}</span>
+                    <span role="img" aria-label={translateUiText("Host phone")} title={translateUiText("Host phone")} className="shrink-0 rounded-md bg-amber p-1 text-ink"><Crown size={16} strokeWidth={2.5} /></span>
                   ) : p.bot ? (
-                    <span className="rounded-md bg-white/10 px-2 text-sm font-bold text-white/60">{translateUiText("Bot")}</span>
+                    <span className="shrink-0 rounded-md bg-white/10 px-2 text-xs font-bold text-white/60">{translateUiText("Bot")}</span>
                   ) : (
-                    <button onClick={() => socket.emit('host:setHostPlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-amber">{translateUiText("Make host")}</button>
+                    <button onClick={() => socket.emit('host:setHostPlayer', p.id)} aria-label={translateUiText("Make host")} title={translateUiText("Make host")} className="shrink-0 rounded-md p-1 text-white/30 hover:text-amber"><Crown size={16} strokeWidth={2.5} /></button>
                   )}
-                  <button onClick={() => socket.emit('host:removePlayer', p.id)} className="text-white/30 opacity-0 transition group-hover:opacity-100 hover:text-coral">{translateUiText("Remove")}</button>
+                  <button onClick={() => socket.emit('host:removePlayer', p.id)} aria-label={translateUiText("Remove")} title={translateUiText("Remove")} className="shrink-0 rounded-md p-1 text-white/30 hover:text-coral"><X size={16} strokeWidth={3} /></button>
                 </motion.div>
               ))}
             </AnimatePresence>
             {state.players.length === 0 && <p className="text-white/40">{translateUiText("Scan the QR code to join.")}</p>}
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="px-10 py-4 text-2xl">{translateUiText("Start game")}</Button>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="flex-1 whitespace-nowrap px-6 py-3 text-2xl">{translateUiText("Start game")}</Button>
           {state.settings.debug && (
             <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>
           )}
-          {startError && <span className="text-coral">{translateUiText(startError)}</span>}
+          {startError && <span className="w-full text-coral">{translateUiText(startError)}</span>}
         </div>
       </div>
-      <div className="flex flex-col gap-6">
-        <div className="panel flex flex-col items-center gap-3 rounded-3xl p-6">
-          {info ? (
-            <>
-              <div className="w-full overflow-hidden rounded-2xl bg-white p-2" dangerouslySetInnerHTML={{ __html: info.qrSvg }} />
-              <div className="max-w-full break-all text-center font-mono text-sm text-white/70">{info.joinUrl}</div>
-              <div className="text-center text-xl font-bold">{translateUiText("Lobby code: ")}<span className="font-mono tracking-widest text-amber">{info.code}</span></div>
-              {!info.lanFound && <div className="text-center text-sm text-coral">{translateUiText("No network found. Connect the laptop to Wi-Fi.")}</div>}
-            </>
-          ) : (
-            <div className="aspect-square w-full animate-pulse rounded-2xl bg-white/10" />
-          )}
-        </div>
-        <SettingsPanel settings={state.settings} modes={state.modes} playerCount={state.players.length} allowDebug={info !== null && !info.hosted} />
-      </div>
+      <SettingsPanel settings={state.settings} modes={state.modes} playerCount={state.players.length} allowDebug={info !== null && !info.hosted} />
     </div>
   );
 }
@@ -192,78 +195,82 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
   useEffect(() => setPointsText(settings.pointsByPlace.join(', ')), [settings.pointsByPlace.join(',')]);
 
   return (
-    <div className="panel flex flex-col gap-3 rounded-3xl p-6">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Settings")}</h2>
-      <fieldset className="flex items-center justify-between gap-3">
-        <legend className="sr-only">{translateUiText("Language / Språk")}</legend>
-        <span className="text-white/80">{translateUiText("Language / Språk")}</span>
-        <div className="flex rounded-lg bg-white/10 p-1">
-          {([{ id: 'en', label: 'English' }, { id: 'nb', label: 'Norsk' }] as const).map(({ id, label }) => (
-            <button key={id} type="button" aria-pressed={settings.language === id} onClick={() => update({ language: id })} className={`rounded-md px-3 py-1.5 font-bold ${settings.language === id ? 'bg-teal text-ink' : 'text-white/70'}`}>
+    <div className="panel grid min-h-0 content-start gap-x-6 gap-y-3 overflow-y-auto rounded-3xl p-5 sm:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="flex flex-col gap-3">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Settings")}</h2>
+        <fieldset className="flex items-center justify-between gap-3">
+          <legend className="sr-only">{translateUiText("Language / Språk")}</legend>
+          <span className="text-white/80">{translateUiText("Language / Språk")}</span>
+          <div className="flex rounded-lg bg-white/10 p-1">
+            {([{ id: 'en', label: 'English' }, { id: 'nb', label: 'Norsk' }] as const).map(({ id, label }) => (
+              <button key={id} type="button" aria-pressed={settings.language === id} onClick={() => update({ language: id })} className={`rounded-md px-3 py-1.5 font-bold ${settings.language === id ? 'bg-teal text-ink' : 'text-white/70'}`}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        <div className="flex gap-2">
+          {GAME_LENGTHS.map(({ label, targetScore }) => (
+            <button
+              key={label}
+              onClick={() => update({ targetScore })}
+              className={`flex-1 rounded-xl py-2 font-bold ${settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
+            >
               {translateUiText(label)}
             </button>
           ))}
         </div>
-      </fieldset>
-      <div className="flex gap-2">
-        {GAME_LENGTHS.map(({ label, targetScore }) => (
-          <button
-            key={label}
-            onClick={() => update({ targetScore })}
-            className={`flex-1 rounded-xl py-2 font-bold ${settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
-          >
-            {translateUiText(label)}
-          </button>
-        ))}
+        <Stepper label="Points to win" value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
+        <Stepper label="Seconds per turn" value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
+        <label className="flex items-center justify-between gap-3">
+          <span className="font-bold text-white/80">{translateUiText('Show round tutorials')}</span>
+          <input type="checkbox" checked={settings.showTutorials} onChange={(e) => update({ showTutorials: e.target.checked })} className="h-5 w-5 accent-teal" />
+        </label>
+        <label className="flex items-center justify-between gap-3">
+          <span className="font-bold text-white/80">{translateUiText("Party Mode")}</span>
+          <input type="checkbox" checked={settings.partyMode} disabled={playerCount < MIN_PARTY_PLAYERS} onChange={(e) => update({ partyMode: e.target.checked })} className="h-5 w-5 accent-teal" />
+        </label>
+        <p className="text-sm text-white/50">{playerCount < MIN_PARTY_PLAYERS ? translateUiText('Available with 6 or more players.') : translateUiText('Play selected rounds together; shorter turn-based topics are left out.')}</p>
+        <label className="flex items-center justify-between gap-3">
+          <span className="text-white/80">{translateUiText("Points by place")}</span>
+          <input
+            value={pointsText}
+            onChange={(e) => setPointsText(e.target.value)}
+            onBlur={() => update({ pointsByPlace: pointsText.split(/[,\s]+/).filter(Boolean).map(Number).filter(Number.isFinite) })}
+            className="w-28 rounded-xl bg-white/10 px-3 py-1.5 text-right font-bold outline-none focus:ring-2 focus:ring-teal"
+          />
+        </label>
+        {allowDebug && <label className="flex items-center justify-between gap-3">
+          <span className="text-white/80">{translateUiText("Debug mode")}</span>
+          <input type="checkbox" checked={settings.debug} onChange={(e) => update({ debug: e.target.checked })} className="h-5 w-5 accent-teal" />
+        </label>}
+        {settings.debug && <p className="text-sm text-white/50">{translateUiText("Play solo, add bots that answer at random, and pick any topic between rounds.")}</p>}
+        {settingsError && <p className="text-sm text-coral">{translateUiText(settingsError)}</p>}
       </div>
-      <Stepper label="Points to win" value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
-      <Stepper label="Seconds per turn" value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
-      <label className="flex items-center justify-between gap-3">
-        <span className="font-bold text-white/80">{translateUiText('Show round tutorials')}</span>
-        <input type="checkbox" checked={settings.showTutorials} onChange={(e) => update({ showTutorials: e.target.checked })} className="h-5 w-5 accent-teal" />
-      </label>
-      <label className="flex items-center justify-between gap-3">
-        <span className="font-bold text-white/80">{translateUiText("Party Mode")}</span>
-        <input type="checkbox" checked={settings.partyMode} disabled={playerCount < MIN_PARTY_PLAYERS} onChange={(e) => update({ partyMode: e.target.checked })} className="h-5 w-5 accent-teal" />
-      </label>
-      <p className="text-sm text-white/50">{playerCount < MIN_PARTY_PLAYERS ? translateUiText('Available with 6 or more players.') : translateUiText('Play selected rounds together; shorter turn-based topics are left out.')}</p>
-      <label className="flex items-center justify-between gap-3">
-        <span className="text-white/80">{translateUiText("Points by place")}</span>
-        <input
-          value={pointsText}
-          onChange={(e) => setPointsText(e.target.value)}
-          onBlur={() => update({ pointsByPlace: pointsText.split(/[,\s]+/).filter(Boolean).map(Number).filter(Number.isFinite) })}
-          className="w-32 rounded-xl bg-white/10 px-3 py-2 text-right font-bold outline-none focus:ring-2 focus:ring-teal"
-        />
-      </label>
-      <div className="flex flex-col gap-2">
-        <span className="text-white/80">{translateUiText("Categories")}</span>
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map(({ id, label }) => {
-            const Icon = CATEGORY_ICONS[id];
-            const on = settings.categories.includes(id);
-            const toggle = () => update({ categories: on ? settings.categories.filter((c) => c !== id) : [...settings.categories, id] });
-            return (
-              <button
-                key={id}
-                onClick={toggle}
-                disabled={on && settings.categories.length === 1}
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${on ? 'bg-teal text-ink' : 'bg-white/10 text-white/60'}`}
-              >
-                <Icon size={16} strokeWidth={2.5} />
-                {translateUiText(label)}
-              </button>
-            );
-          })}
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <span className="text-white/80">{translateUiText("Categories")}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {CATEGORIES.map(({ id, label }) => {
+              const Icon = CATEGORY_ICONS[id];
+              const on = settings.categories.includes(id);
+              const toggle = () => update({ categories: on ? settings.categories.filter((c) => c !== id) : [...settings.categories, id] });
+              return (
+                <button
+                  key={id}
+                  onClick={toggle}
+                  disabled={on && settings.categories.length === 1}
+                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'bg-teal text-ink' : 'bg-white/10 text-white/60'}`}
+                >
+                  <Icon size={16} strokeWidth={2.5} />
+                  {translateUiText(label)}
+                </button>
+              );
+            })}
+          </div>
         </div>
+        <ModeToggles settings={settings} modes={modes} onChange={(disabledModes) => update({ disabledModes })} />
       </div>
-      <ModeToggles settings={settings} modes={modes} onChange={(disabledModes) => update({ disabledModes })} />
-      {allowDebug && <label className="flex items-center justify-between gap-3">
-        <span className="text-white/80">{translateUiText("Debug mode")}</span>
-        <input type="checkbox" checked={settings.debug} onChange={(e) => update({ debug: e.target.checked })} className="h-5 w-5 accent-teal" />
-      </label>}
-      {settings.debug && <p className="text-sm text-white/50">{translateUiText("Play solo, add bots that answer at random, and pick any topic between rounds.")}</p>}
-      {settingsError && <p className="text-sm text-coral">{translateUiText(settingsError)}</p>}
     </div>
   );
 }
@@ -273,9 +280,9 @@ function Stepper({ label, value, step, onChange }: { label: string; value: numbe
     <div className="flex items-center justify-between gap-3">
       <span className="text-white/80">{translateUiText(label)}</span>
       <div className="flex items-center gap-2">
-        <button onClick={() => onChange(value - step)} className="h-9 w-9 rounded-xl bg-white/10 text-xl font-bold">−</button>
+        <button onClick={() => onChange(value - step)} className="h-8 w-8 rounded-xl bg-white/10 text-xl font-bold">−</button>
         <span className="w-10 text-center text-xl font-extrabold tabular-nums">{value}</span>
-        <button onClick={() => onChange(value + step)} className="h-9 w-9 rounded-xl bg-white/10 text-xl font-bold">+</button>
+        <button onClick={() => onChange(value + step)} className="h-8 w-8 rounded-xl bg-white/10 text-xl font-bold">+</button>
       </div>
     </div>
   );

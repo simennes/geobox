@@ -16,7 +16,7 @@ import {
 import { NORWEGIAN_COUNTIES, US_STATES } from '../content/places';
 import { COUNTRY_SETS } from '../content/sets';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, recordTurnResult, toTurnView, type Turns } from '../turns';
+import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, noteRejectedAnswer, recordTurnResult, toTurnView, type Turns } from '../turns';
 import { pickRandom, RuleError, type Rng } from '../util';
 
 export interface ListTopic {
@@ -32,6 +32,8 @@ export interface ListTopic {
     universe: AnswerEntry[];
     suggestions: string[] | null;
     flagCodes?: boolean;
+    /** Tells a player why a known answer can't be right. {answer} and {letters} are filled in. */
+    missReason?: string;
   };
   /** Randomized topics must check whether at least one variant meets the minimum. */
   partyEligible?(language: GameLanguage, minimumAnswers: number): boolean;
@@ -41,13 +43,14 @@ const CAPITAL_ENTRIES = COUNTRIES_WITH_CAPITAL.map(toCapitalEntry);
 const US_STATE_ENTRIES = US_STATES.map((s) => ({ id: s.name, names: [s.name] }));
 const COUNTY_ENTRIES = NORWEGIAN_COUNTIES.map((names) => ({ id: names[0], names }));
 
-function countryList(id: string, title: string, question: string, test: (c: Country) => boolean, mapRegion?: MapRegionId): ListTopic {
+function countryList(id: string, title: string, question: string, missReason: string, test: (c: Country) => boolean, mapRegion?: MapRegionId): ListTopic {
   return {
     id,
     title,
     mapRegion,
     build: () => ({
       question,
+      missReason,
       answers: COUNTRY_ENTRIES.filter((e) => test(COUNTRIES.find((c) => c.code === e.id)!)),
       universe: COUNTRY_ENTRIES,
       suggestions: COUNTRY_NAMES,
@@ -56,33 +59,44 @@ function countryList(id: string, title: string, question: string, test: (c: Coun
   };
 }
 
+const SET_MISS_REASONS: Record<string, string> = {
+  eu: '{answer} is not in the EU',
+  nato: '{answer} is not in NATO',
+  monarchy: '{answer} is not a monarchy',
+  euro: '{answer} does not use the euro',
+  schengen: '{answer} is not in Schengen',
+  commonwealth: '{answer} is not in the Commonwealth',
+};
+
 export const LIST_TOPICS: ListTopic[] = [
-  countryList('europe', 'Countries in Europe', 'Name countries in Europe', (c) => c.continent === 'Europe', 'europe'),
-  countryList('africa', 'Countries in Africa', 'Name countries in Africa', (c) => c.continent === 'Africa', 'africa'),
-  countryList('asia', 'Countries in Asia', 'Name countries in Asia', (c) => c.continent === 'Asia', 'asia'),
-  countryList('southAmerica', 'Countries in South America', 'Name countries in South America', (c) => c.continent === 'South America', 'americas'),
+  countryList('europe', 'Countries in Europe', 'Name countries in Europe', '{answer} is not in Europe', (c) => c.continent === 'Europe', 'europe'),
+  countryList('africa', 'Countries in Africa', 'Name countries in Africa', '{answer} is not in Africa', (c) => c.continent === 'Africa', 'africa'),
+  countryList('asia', 'Countries in Asia', 'Name countries in Asia', '{answer} is not in Asia', (c) => c.continent === 'Asia', 'asia'),
+  countryList('southAmerica', 'Countries in South America', 'Name countries in South America', '{answer} is not in South America', (c) => c.continent === 'South America', 'americas'),
   countryList(
     'northAmerica',
     'Countries in North and Central America',
     'Name countries in North and Central America',
+    '{answer} is not in North and Central America',
     (c) => c.continent === 'North America',
     'americas',
   ),
-  countryList('oceania', 'Countries in Oceania', 'Name countries in Oceania', (c) => c.continent === 'Oceania', 'world'),
-  ...COUNTRY_SETS.filter((s) => ['eu', 'nato', 'monarchy', 'euro', 'schengen', 'commonwealth'].includes(s.id)).map((s) => {
+  countryList('oceania', 'Countries in Oceania', 'Name countries in Oceania', '{answer} is not in Oceania', (c) => c.continent === 'Oceania', 'world'),
+  ...COUNTRY_SETS.filter((s) => s.id in SET_MISS_REASONS).map((s) => {
     const codes = new Set(s.codes);
     return countryList(
       s.id,
       s.description,
       `Name ${s.description.charAt(0).toLowerCase()}${s.description.slice(1)}`,
+      SET_MISS_REASONS[s.id],
       (c) => codes.has(c.code),
       s.id === 'monarchy' || s.id === 'commonwealth' ? 'world' : 'europe',
     );
   }),
-  countryList('landlocked', 'Landlocked countries', 'Name landlocked countries', (c) => c.landlocked, 'world'),
-  countryList('french', 'French-speaking countries', 'Name countries where French is official', (c) => speaksLanguage(c, 'French'), 'world'),
-  countryList('spanish', 'Spanish-speaking countries', 'Name countries where Spanish is official', (c) => speaksLanguage(c, 'Spanish'), 'world'),
-  countryList('arabic', 'Arabic-speaking countries', 'Name countries where Arabic is official', (c) => speaksLanguage(c, 'Arabic'), 'world'),
+  countryList('landlocked', 'Landlocked countries', 'Name landlocked countries', '{answer} has a coastline', (c) => c.landlocked, 'world'),
+  countryList('french', 'French-speaking countries', 'Name countries where French is official', '{answer} does not have French as an official language', (c) => speaksLanguage(c, 'French'), 'world'),
+  countryList('spanish', 'Spanish-speaking countries', 'Name countries where Spanish is official', '{answer} does not have Spanish as an official language', (c) => speaksLanguage(c, 'Spanish'), 'world'),
+  countryList('arabic', 'Arabic-speaking countries', 'Name countries where Arabic is official', '{answer} does not have Arabic as an official language', (c) => speaksLanguage(c, 'Arabic'), 'world'),
   {
     id: 'usStates',
     title: 'US states',
@@ -99,6 +113,7 @@ export const LIST_TOPICS: ListTopic[] = [
     title: 'European capitals',
     build: () => ({
       question: 'Name capitals in Europe',
+      missReason: '{answer} is not in Europe',
       answers: CAPITAL_ENTRIES.filter((e) => COUNTRIES.find((c) => c.code === e.id)!.continent === 'Europe'),
       universe: CAPITAL_ENTRIES,
       suggestions: CAPITAL_NAMES,
@@ -110,6 +125,7 @@ export const LIST_TOPICS: ListTopic[] = [
       title: `${continent === 'Africa' ? 'African' : continent === 'Asia' ? 'Asian' : 'South American'} capitals`,
       build: () => ({
         question: `Name capitals in ${continent}`,
+        missReason: `{answer} is not in ${continent}`,
         answers: CAPITAL_ENTRIES.filter((e) => COUNTRY_BY_CODE.get(e.id)!.continent === continent),
         universe: CAPITAL_ENTRIES,
         suggestions: CAPITAL_NAMES,
@@ -150,6 +166,7 @@ export const LETTER_TOPICS: ListTopic[] = [
       const letter = pickRandom(qualifyingLetters(COUNTRY_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers), rng);
       return {
         question: `Name countries starting with ${letter.toUpperCase()}`,
+        missReason: `{answer} does not start with ${letter.toUpperCase()}`,
         answers: COUNTRY_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
         universe: COUNTRY_ENTRIES,
         suggestions: COUNTRY_NAMES,
@@ -165,6 +182,7 @@ export const LETTER_TOPICS: ListTopic[] = [
       const letter = pickRandom(qualifyingLetters(CAPITAL_ENTRIES.map((entry) => displayAnswerName(entry, language)), language, minimumAnswers), rng);
       return {
         question: `Name capitals starting with ${letter.toUpperCase()}`,
+        missReason: `{answer} does not start with ${letter.toUpperCase()}`,
         answers: CAPITAL_ENTRIES.filter((e) => startsWith(displayAnswerName(e, language), letter, language)),
         universe: CAPITAL_ENTRIES,
         suggestions: null,
@@ -176,6 +194,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Countries ending in -ia',
     build: (_rng, language = 'en') => ({
       question: 'Name countries ending in "-ia"',
+      missReason: '{answer} does not end in -ia',
       answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language).endsWith('ia')),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -187,6 +206,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Four-letter countries',
     build: (_rng, language = 'en') => ({
       question: 'Name countries with exactly four letters',
+      missReason: '{answer} has {letters} letters, not 4',
       answers: COUNTRY_ENTRIES.filter((e) => /^\p{L}{4}$/u.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -198,6 +218,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Countries ending in -stan or -land',
     build: (_rng, language = 'en') => ({
       question: 'Name countries ending in "-stan", "-land" or "-lands"',
+      missReason: '{answer} does not end in -stan or -land',
       answers: COUNTRY_ENTRIES.filter((e) => /(stan|lands?)$/.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -209,6 +230,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Five-letter countries',
     build: (_rng, language = 'en') => ({
       question: 'Name countries with exactly five letters',
+      missReason: '{answer} has {letters} letters, not 5',
       answers: COUNTRY_ENTRIES.filter((e) => /^\p{L}{5}$/u.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -220,6 +242,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Double letters',
     build: (_rng, language = 'en') => ({
       question: 'Name countries with a double letter, like Greece',
+      missReason: '{answer} has no double letter',
       answers: COUNTRY_ENTRIES.filter((e) => /(\p{L})\1/iu.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -231,6 +254,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Z, X or Q',
     build: (_rng, language = 'en') => ({
       question: 'Name countries containing a Z, X or Q',
+      missReason: '{answer} has no Z, X or Q',
       answers: COUNTRY_ENTRIES.filter((e) => /[zxq]/i.test(displayAnswerName(e, language))),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -242,6 +266,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Capital with the same initial',
     build: (_rng, language = 'en') => ({
       question: 'Name capitals that start with the same letter as their country',
+      missReason: '{answer} does not start with the same letter as its country',
       answers: CAPITAL_ENTRIES.filter((e) => initialLetter(displayAnswerName(e, language), language) === initialLetter(translateGameText(COUNTRY_BY_CODE.get(e.id)!.name, language), language)),
       universe: CAPITAL_ENTRIES,
       suggestions: null,
@@ -252,6 +277,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Same first and last letter',
     build: (_rng, language = 'en') => ({
       question: 'Name countries that start and end with the same letter',
+      missReason: '{answer} does not start and end with the same letter',
       answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language)[0].toLowerCase() === displayAnswerName(e, language).at(-1)!.toLowerCase()),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -263,6 +289,7 @@ export const LETTER_TOPICS: ListTopic[] = [
     title: 'Names with several words',
     build: (_rng, language = 'en') => ({
       question: 'Name countries whose name has more than one word',
+      missReason: '{answer} is only one word',
       answers: COUNTRY_ENTRIES.filter((e) => displayAnswerName(e, language).includes(' ')),
       universe: COUNTRY_ENTRIES,
       suggestions: null,
@@ -278,6 +305,7 @@ export const LETTER_TOPICS: ListTopic[] = [
       const shown = letters.map((l) => l.toUpperCase());
       return {
         question: `Name US states starting with ${shown.slice(0, -1).join(', ')} or ${shown.at(-1)}`,
+        missReason: `{answer} does not start with ${shown.join('/')}`,
         answers: statesStartingWith(letters),
         universe: US_STATE_ENTRIES,
         suggestions: null,
@@ -292,29 +320,35 @@ function partyEligibleListTopic(topic: ListTopic, language: GameLanguage, minimu
     : topic.build(() => 0, language).answers.length >= minimumAnswers;
 }
 
-interface ListRound {
+/** The parts of a round needed to check one answer; shared with Bid and prove. */
+export interface AnswerList {
+  answers: AnswerEntry[];
+  universe: AnswerEntry[];
+  missReason?: string;
+  language: GameLanguage;
+  found: { id: string }[];
+}
+
+interface ListRound extends AnswerList {
   question: string;
   mapRegion?: MapRegionId;
   turns: Turns;
-  answers: AnswerEntry[];
-  universe: AnswerEntry[];
   suggestions: string[] | null;
   flagCodes: boolean;
   found: { id: string; label: string; playerId: string }[];
 }
 
-function submitAnswer(round: ListRound, playerId: string, text: string | null, now: number): void {
-  const id = text === null ? null : matchAnswer(text, round.universe);
-  const answer = round.answers.find((a) => a.id === id);
-  const alreadyFound = round.found.some((f) => f.id === id);
-  const correct = !!answer && !alreadyFound;
-  if (correct) round.found.push({ id: answer.id, label: answer.names[0], playerId });
-  let shown = answer?.names[0] ?? `"${text}"`;
-  if (text === null) shown = "Time's up";
-  else if (alreadyFound) shown = `${shown} was already named`;
-  else if (!answer) shown = `${shown} is not on the list`;
-  recordTurnResult(round.turns, correct, shown, now);
-  if (round.found.length === round.answers.length) endTurns(round.turns);
+/** Finds the answer the text refers to, or the reason it can't be right. */
+export function checkListAnswer(list: AnswerList, text: string): { answer: AnswerEntry } | { rejection: string } {
+  const id = matchAnswer(text, list.universe);
+  const known = list.universe.find((entry) => entry.id === id);
+  if (!known) return { rejection: `"${text}" was not recognised. Check the spelling` };
+  const name = known.names[0];
+  if (list.found.some((f) => f.id === id)) return { rejection: `${name} was already named` };
+  const answer = list.answers.find((entry) => entry.id === id);
+  if (answer) return { answer };
+  const letters = displayAnswerName(known, list.language).match(/\p{L}/gu)?.length ?? 0;
+  return { rejection: (list.missReason ?? '{answer} is not on the list').replace('{answer}', name).replace('{letters}', String(letters)) };
 }
 
 function createListMode(id: ModeId, name: string, description: string, topics: ListTopic[]): Mode<ListRound> {
@@ -336,17 +370,26 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
       if (minimumAnswers > 0 && !partyEligibleListTopic(topic, ctx.language ?? 'en', minimumAnswers)) throw new RuleError('Not enough answers for Party Mode');
       const built = topic.build(ctx.rng, ctx.language, minimumAnswers);
       if (built.answers.length < minimumAnswers) throw new RuleError('Not enough answers for Party Mode');
-      return { ...built, mapRegion: topic.mapRegion, flagCodes: built.flagCodes ?? false, turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), found: [] };
+      return { ...built, mapRegion: topic.mapRegion, flagCodes: built.flagCodes ?? false, language: ctx.language ?? 'en', turns: createTurns(ctx.playerIds, ctx.now, ctx.turnSeconds), found: [] };
     },
     act(round, playerId, action, now) {
       assertActivePlayer(round.turns, playerId);
       if (action.type !== 'answer' || typeof action.text !== 'string') throw new RuleError('Type an answer');
-      submitAnswer(round, playerId, action.text.slice(0, 100), now);
+      const text = action.text.trim().slice(0, 100);
+      if (!text) throw new RuleError('Type an answer');
+      const result = checkListAnswer(round, text);
+      if ('rejection' in result) {
+        noteRejectedAnswer(round.turns, playerId, result.rejection);
+        return;
+      }
+      const { id, names } = result.answer;
+      round.found.push({ id, label: names[0], playerId });
+      recordTurnResult(round.turns, true, names[0], now);
+      if (round.found.length === round.answers.length) endTurns(round.turns);
     },
     timeout(round, now) {
       if (endTurnPause(round.turns, now)) return;
-      const playerId = round.turns.order[round.turns.index];
-      if (!round.turns.over) submitAnswer(round, playerId, null, now);
+      recordTurnResult(round.turns, false, "Time's up", now);
     },
     deadline: (round) => round.turns.deadline,
     isFinished: (round) => round.turns.over,
@@ -374,10 +417,10 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
   };
 }
 
-export const listRaceMode = createListMode('listRace', 'List race', 'Take turns naming answers that fit. A miss or repeat knocks you out.', LIST_TOPICS);
+export const listRaceMode = createListMode('listRace', 'List race', 'Take turns naming answers that fit. You are out if the time runs out.', LIST_TOPICS);
 export const letterChallengeMode = createListMode(
   'letterChallenge',
   'Letter challenge',
-  'Take turns naming answers that match the letter rule. A miss or repeat knocks you out.',
+  'Take turns naming answers that match the letter rule. You are out if the time runs out.',
   LETTER_TOPICS,
 );

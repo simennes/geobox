@@ -1,4 +1,5 @@
 import { translateUiText } from '../i18n';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import type { ReactNode } from 'react';
 import type {
@@ -126,13 +127,13 @@ export function EventToast({ event, players }: { event: TurnEvent | null; player
           <motion.div
             key={event.seq}
             initial={{ y: 16, opacity: 0, scale: 0.9 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
+            animate={{ y: 0, opacity: 1, scale: 1, x: event.retry ? [0, -14, 14, -9, 9, 0] : 0 }}
             exit={{ y: -16, opacity: 0 }}
             className="flex flex-col items-center gap-1"
           >
             <div className={`flex items-center gap-3 rounded-full px-5 py-2 text-lg font-bold ${event.correct ? 'bg-teal/20 text-teal' : 'bg-coral/20 text-coral'}`}>
               <PlayerName player={findPlayer(players, event.playerId)} />
-              <span>{event.correct ? translateUiText('Correct') : event.miss ? translateUiText('Miss') : translateUiText('Out')}</span>
+              <span>{event.correct ? translateUiText('Correct') : event.retry ? translateUiText('Try again') : event.miss ? translateUiText('Miss') : translateUiText('Out')}</span>
               <span className="font-medium text-white/80">{event.text}</span>
             </div>
             {event.answer && (
@@ -251,6 +252,16 @@ function RankingStage({ view, ...props }: StageProps & { view: RankingView }) {
   );
 }
 
+function LineEnd({ label, end }: { label: string; end: 'high' | 'low' }) {
+  const Arrow = end === 'high' ? ArrowRight : ArrowLeft;
+  return (
+    <div className={`flex max-w-40 shrink-0 flex-col items-center gap-1 rounded-2xl px-4 py-3 text-center text-xl font-extrabold uppercase leading-tight ${end === 'high' ? 'bg-amber/15 text-amber' : 'bg-sky/15 text-sky'}`}>
+      <Arrow size={32} strokeWidth={3} aria-hidden="true" />
+      {label}
+    </div>
+  );
+}
+
 function RankingItems({ view }: { view: RankingView | PartyRankingView }) {
   const long = view.line.length > LONG_LINE_ITEMS;
   return (
@@ -258,13 +269,13 @@ function RankingItems({ view }: { view: RankingView | PartyRankingView }) {
       {view.current?.audioId && <SongAudio audioId={view.current.audioId} playKey={view.current.audioId} />}
       {view.current && <ItemCard big label={view.current.label} flagCode={view.current.flagCode} />}
       <div className="flex w-full items-center gap-3">
-        <span className="shrink-0 text-sm font-bold uppercase tracking-widest text-white/50">{view.lowLabel}</span>
+        <LineEnd label={view.lowLabel} end="low" />
         <div className="flex flex-1 flex-wrap items-stretch justify-center gap-2 py-2">
           {view.line.map((item, i) => (
             <ItemCard key={item.label} {...item} compact={long} position={long ? i + 1 : undefined} />
           ))}
         </div>
-        <span className="shrink-0 text-sm font-bold uppercase tracking-widest text-white/50">{view.highLabel}</span>
+        <LineEnd label={view.highLabel} end="high" />
       </div>
     </>
   );
@@ -293,10 +304,7 @@ function TypedStage({ view, ...props }: StageProps & { view: TypedAnswerView }) 
           {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-48" />}
           {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={300} />}
           {view.prompt.image && (
-            <figure className="flex flex-col items-center gap-1">
-              <img src={view.prompt.image.url} alt="" className="max-h-[34vh] max-w-[60vw] rounded-2xl object-contain shadow-2xl" />
-              <figcaption className="text-xs text-white/40">{view.prompt.image.credit}</figcaption>
-            </figure>
+            <img src={view.prompt.image.url} alt="" className="max-h-[34vh] max-w-[60vw] rounded-2xl object-contain shadow-2xl" />
           )}
           {view.prompt.text && <div className="text-4xl font-extrabold">{view.prompt.text}</div>}
         </motion.div>
@@ -340,7 +348,8 @@ function TypedStage({ view, ...props }: StageProps & { view: TypedAnswerView }) 
   );
 }
 
-export function IdentificationPrompt({ prompt, compact = false, silent = false, playKey }: { prompt: Prompt; compact?: boolean; silent?: boolean; playKey?: string }) {
+/** Photo credits can give the answer away, so showCredit must wait for the reveal. */
+export function IdentificationPrompt({ prompt, compact = false, silent = false, showCredit = false, playKey }: { prompt: Prompt; compact?: boolean; silent?: boolean; showCredit?: boolean; playKey?: string }) {
   return (
     <div className="flex max-w-full flex-col items-center gap-3">
       {!silent && <PromptAudio prompt={prompt} playKey={playKey} />}
@@ -349,7 +358,7 @@ export function IdentificationPrompt({ prompt, compact = false, silent = false, 
       {prompt.image && (
         <figure className="flex max-w-full flex-col items-center gap-1">
           <img src={prompt.image.url} alt="" className={`${compact ? 'max-h-[24vh]' : 'max-h-[34vh]'} max-w-full rounded-lg object-contain`} />
-          <figcaption className="text-center text-xs text-white/40">{prompt.image.credit}</figcaption>
+          {showCredit && <figcaption className="text-center text-xs text-white/40">{prompt.image.credit}</figcaption>}
         </figure>
       )}
       {prompt.text && <div className={`${compact ? 'text-2xl' : 'text-4xl'} max-w-full break-words text-center font-extrabold`}>{prompt.text}</div>}
@@ -360,7 +369,7 @@ export function IdentificationPrompt({ prompt, compact = false, silent = false, 
 function NameItStage({ view, ...props }: StageProps & { view: NameItView }) {
   return (
     <StageLayout question={view.question} top={<SimultaneousHeader {...view} revealing={!!view.reveal} {...props} />}>
-      <IdentificationPrompt key={view.index} prompt={view.prompt} playKey={String(view.index)} />
+      <IdentificationPrompt key={view.index} prompt={view.prompt} playKey={String(view.index)} showCredit={!!view.reveal} />
       {view.reveal && (
         <>
           <div className="max-w-full break-words text-center text-4xl font-extrabold text-amber">{view.reveal.answer}</div>

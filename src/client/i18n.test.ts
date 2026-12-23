@@ -97,15 +97,15 @@ describe('Norwegian game screens', () => {
       expect(host).toContain('Fyll rutenettet sammen');
       expect(publicState.round?.description).toContain('Alle velger en rute samtidig');
       expect(phone).toContain('Festmodus');
-      for (let i = 1; i <= 6; i++) act(state, `p${i}`, { type: 'answer', text: 'Next', cell: 0 }, 1);
+      for (let i = 1; i <= 6; i++) act(state, `p${i}`, { type: 'answer', text: 'norge', cell: 0 }, 1);
       publicState = toPublicState(state, 1);
       const view = publicState.round!.view;
       if (view.kind !== 'partyGrid' || !view.reveal) throw new Error('Expected party grid reveal');
-      expect(view.reveal.answers.p1.text).toBe('Next');
+      expect(view.reveal.answers.p1.text).toBe('norge');
       const reveal = renderToStaticMarkup(createElement(RoundStage, {
         round: publicState.round!, players: publicState.players, clockOffset: 0, turnMs: 60_000,
       }));
-      expect(reveal).toContain('Next');
+      expect(reveal).toContain('norge');
       expect(reveal).toContain('Rute');
     } finally {
       setUiLanguage('en');

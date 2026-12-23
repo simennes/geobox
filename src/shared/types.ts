@@ -128,6 +128,8 @@ export interface TurnEvent {
   /** The right answer, shown after a wrong one. */
   answer?: string;
   miss?: boolean;
+  /** An impossible answer that was turned down; the player may try again until the time runs out. */
+  retry?: boolean;
 }
 
 export interface TurnView {

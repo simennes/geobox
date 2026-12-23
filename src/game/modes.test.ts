@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { chooseRandomAction, listActingPlayerIds } from './bots';
 import type { Mode } from './mode';
 import { MODES } from './modes';
+import { bidProveMode } from './modes/bidProve';
 import { clueLadderMode } from './modes/blurReveal';
 import { gridMode } from './modes/grid';
-import { LETTER_TOPICS, LIST_TOPICS } from './modes/listRace';
+import { checkListAnswer, LETTER_TOPICS, LIST_TOPICS, listRaceMode } from './modes/listRace';
 import { mapPinMode, measureDistanceKm, measurePinErrorKm } from './modes/map';
 import { COUNTRIES, COUNTRY_BY_CODE } from './content/countries';
 import { CLUE_TOPICS } from './content/clues';
@@ -236,6 +237,50 @@ describe('every mode and topic', () => {
   });
 });
 
+describe('impossible answers', () => {
+  const context = { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 };
+
+  it('a repeat keeps the player in, and only the clock knocks them out', () => {
+    const round = listRaceMode.start('europe', context);
+    const [first, second] = round.turns.order;
+    listRaceMode.act(round, first, { type: 'answer', text: 'Norway' }, 1);
+    for (const [text, reason] of [['Norway', 'Norway was already named'], ['Brazil', 'Brazil is not in Europe']]) {
+      listRaceMode.act(round, second, { type: 'answer', text }, 2);
+      expect(round.turns.lastEvent).toMatchObject({ retry: true, playerId: second, text: reason });
+    }
+    expect(round.turns.eliminated).toEqual([]);
+    expect(round.turns.order[round.turns.index]).toBe(second);
+    listRaceMode.timeout(round, 40_000);
+    expect(round.turns.eliminated).toEqual([second]);
+  });
+
+  it('gives every known answer that does not fit a complete reason', () => {
+    for (const topic of [...LIST_TOPICS, ...LETTER_TOPICS]) {
+      const built = topic.build(createSeededRng(3), 'en');
+      const right = new Set(built.answers.map((answer) => answer.id));
+      const wrong = built.universe.find((entry) => !right.has(entry.id));
+      if (!wrong) continue;
+      const result = checkListAnswer({ ...built, language: 'en', found: [] }, wrong.names[0]);
+      if (!('rejection' in result)) throw new Error(`${topic.id}: ${wrong.names[0]} was accepted`);
+      expect(result.rejection, topic.id).toContain(wrong.names[0]);
+      expect(result.rejection, topic.id).not.toMatch(/[{}]|not on the list/);
+      const norwegianReason = translateGameText(result.rejection, 'nb');
+      expect(norwegianReason, topic.id).toMatch(/ ikke | ingen | verken | bare | har kyst/);
+    }
+  });
+
+  it('a bidder can correct mistakes until the time runs out', () => {
+    const round = bidProveMode.start('europe', context);
+    const bidder = round.turns.order[round.turns.index];
+    bidProveMode.act(round, bidder, { type: 'bid', amount: 2 }, 1);
+    for (const id of round.turns.order.filter((id) => id !== bidder)) bidProveMode.act(round, id, { type: 'pass' }, 1);
+    for (const text of ['Norway', 'Norway', 'Brazil', 'qqq']) bidProveMode.act(round, bidder, { type: 'answer', text }, 2);
+    expect(round).toMatchObject({ outcome: null, found: [{ label: 'Norway' }] });
+    bidProveMode.act(round, bidder, { type: 'answer', text: 'Sweden' }, 3);
+    expect(round.outcome).toBeTruthy();
+  });
+});
+
 describe('clue ladder', () => {
   const start = (topicId: string) => clueLadderMode.start(topicId, { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
 
@@ -247,6 +292,10 @@ describe('clue ladder', () => {
     clueLadderMode.act(round, 'p2', { type: 'answer', text: answerLabel }, 3);
     clueLadderMode.act(round, 'p3', { type: 'answer', text: 'nobody' }, 4);
     expect(clueLadderMode.metrics(round)).toEqual({ p1: clues!.length, p2: clues!.length - 1, p3: 0 });
+  });
+
+  it('has three ladders per round in every topic', () => {
+    for (const topic of clueLadderMode.topics) expect(start(topic.id).pictures, topic.id).toHaveLength(3);
   });
 
   it('only sends the clues that have been reached', () => {

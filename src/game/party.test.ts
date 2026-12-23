@@ -34,7 +34,7 @@ function correctSlot(state: ReturnType<typeof createGame>): number {
 function partyGrid(count = 11) {
   const round = gridMode.start('general', context(count));
   round.grid.scope = undefined;
-  round.grid.rows = round.grid.rows.map((condition) => ({ ...condition, test: () => true }));
+  round.grid.rows = round.grid.rows.map((condition) => ({ ...condition, test: (country) => country.name !== 'Brazil' }));
   round.grid.columns = round.grid.columns.map((condition) => ({ ...condition, test: () => true }));
   return round;
 }
@@ -151,15 +151,16 @@ describe('simultaneous party grid', () => {
     const submissions = [
       ['p1', 'Norway', 0], ['p2', 'Norge', 0], ['p3', 'France', 0],
       ['p4', 'Germany', 1], ['p5', 'France', 1], ['p6', 'Germany', 1],
-      ['p7', 'Norway', 2], ['p8', 'Norway', 2], ['p9', 'not-a-country-xyz', 3],
+      ['p7', 'Norway', 2], ['p8', 'Norway', 2], ['p9', 'Brazil', 3],
       ['p10', 'Germany', 3],
     ] as const;
+    expect(() => gridMode.act(round, 'p9', { type: 'answer', text: 'not-a-country-xyz', cell: 3 }, 1)).toThrow('is not a country');
     for (const [id, text, cell] of submissions) gridMode.act(round, id, { type: 'answer', text, cell }, 1);
     const pending = gridMode.view(round);
     if (pending.kind !== 'partyGrid') throw new Error('Expected party grid');
     expect(pending.reveal).toBeNull();
     expect(pending.cells.every((cell) => cell === null)).toBe(true);
-    expect(JSON.stringify(pending)).not.toContain('not-a-country-xyz');
+    expect(JSON.stringify(pending)).not.toContain('"text":"Brazil"');
     expect(listActingPlayerIds(pending, players(11))).toEqual(['p11']);
     expect(() => gridMode.act(round, 'p1', { type: 'answer', text: 'France', cell: 0 }, 2)).toThrow('already answered');
     expect(() => gridMode.act(round, 'p11', { type: 'answer', text: 'Norway', cell: 4 }, 30_000)).toThrow("Time's up");

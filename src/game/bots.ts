@@ -6,6 +6,8 @@ import { SURVEY_TOPICS } from './content/pointlessSurvey';
 import { shuffle, type Rng } from './util';
 
 export const BOT_NAMES = ['Atlas', 'Mercator', 'Compass', 'Magellan', 'Sextant', 'Meridian', 'Polaris', 'Tundra'];
+/** After a rejected answer a bot may stop trying and let its time run out, so it does not guess on and on. */
+const BOT_GIVE_UP_CHANCE = 0.4;
 const SURVEY_BY_PROMPT = new Map(SURVEY_TOPICS.flatMap((topic) => topic.questions).flatMap((question) => [
   [question.prompt, question] as const,
   [translateGameText(question.prompt, 'nb'), question] as const,
@@ -19,6 +21,7 @@ export function chooseRandomAction(view: RoundView, rng: Rng): PlayerAction | nu
     case 'partyRanking':
       return { type: 'place', slot: Math.floor(rng() * (view.line.length + 1)) };
     case 'typed':
+      if (view.turn.lastEvent?.retry && rng() < BOT_GIVE_UP_CHANCE) return null;
       return { type: 'answer', text: pick(view.suggestions ?? COUNTRY_NAMES) };
     case 'nameIt':
       return view.reveal ? null : { type: 'answer', text: pick(view.suggestions?.length ? view.suggestions : COUNTRY_NAMES) };
@@ -49,6 +52,7 @@ export function chooseRandomAction(view: RoundView, rng: Rng): PlayerAction | nu
     case 'hotCold':
       return { type: 'answer', text: pick(view.suggestions) };
     case 'bid':
+      if (view.stage === 'proving' && view.turn.lastEvent?.retry && rng() < BOT_GIVE_UP_CHANCE) return null;
       if (view.stage === 'proving') return { type: 'answer', text: pick(view.suggestions ?? COUNTRY_NAMES) };
       return rng() < 0.4 && view.highBid ? { type: 'pass' } : { type: 'bid', amount: (view.highBid?.amount ?? 0) + 1 + Math.floor(rng() * 3) };
     case 'buzzer':

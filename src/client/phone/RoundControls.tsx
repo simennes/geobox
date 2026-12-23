@@ -1,5 +1,5 @@
 import { translateUiText } from '../i18n';
-import { Delete, GripVertical } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleAlert, Delete, GripVertical } from 'lucide-react';
 import { motion, Reorder } from 'motion/react';
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { MapViewport } from '../../shared/events';
@@ -18,11 +18,13 @@ import type {
   PublicState,
   QuizView,
   RankingView,
+  RoundView,
   TurnView,
   TypedAnswerView,
 } from '../../shared/types';
 import { formatNumber } from '../../shared/format';
-import { sendAction, socket, useRemainingMs, vibrate } from '../game';
+import { findDeadline, sendAction, socket, useLastSeconds, useRemainingMs } from '../game';
+import { HAPTICS, vibrate } from '../haptics';
 import { CountryShape, describeMapMarks, MapCanvas, type MapTransform } from '../components/MapCanvas';
 import { RoadMap } from '../components/RoadMap';
 import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
@@ -48,7 +50,7 @@ export function RoundControls(props: ControlProps) {
       body = <PartyGate key={`${round.number}-${view.index}`} view={view} {...props}><RankingControls view={view} /></PartyGate>;
       break;
     case 'typed':
-      body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} minimumLetters={round.modeId === 'letterChallenge' ? 3 : 2} /></TurnGate>;
+      body = <TurnGate turn={view.turn} {...props}><TypedControls view={view} me={props.me} minimumLetters={round.modeId === 'letterChallenge' ? 3 : 2} /></TurnGate>;
       break;
     case 'nameIt':
       body = <NameItControls key={`${round.number}-${view.index}`} view={view} {...props} />;
@@ -115,8 +117,27 @@ export function RoundControls(props: ControlProps) {
       </div>
       <DoubleButton {...props} />
       {body}
+      <TimeWarning deadline={isWaitingFor(view, props.me.id) ? findDeadline(view) : null} clockOffset={props.clockOffset} />
     </div>
   );
+}
+
+function isWaitingFor(view: RoundView, playerId: string): boolean {
+  if (view.kind === 'buzzer') return view.stage === 'answering' && view.buzzedBy === playerId;
+  if ('turn' in view) return !view.turn.paused && view.turn.activePlayerId === playerId;
+  if (view.reveal || view.answered.includes(playerId)) return false;
+  return !('order' in view) || (view.order.includes(playerId) && !view.eliminated.includes(playerId));
+}
+
+/** Buzzes and pulses the screen edge in the last seconds, only while this player still has to answer. */
+function TimeWarning({ deadline, clockOffset }: { deadline: number | null; clockOffset: number }) {
+  const [urgentDeadline, setUrgentDeadline] = useState<number | null>(null);
+  useLastSeconds(deadline, clockOffset, (second) => {
+    setUrgentDeadline(deadline);
+    vibrate(second === 1 ? HAPTICS.finalSecond : HAPTICS.lastSeconds);
+  });
+  if (deadline === null || urgentDeadline !== deadline) return null;
+  return <div aria-hidden="true" className="time-warning pointer-events-none fixed inset-0 z-50" />;
 }
 
 /** One 2x token per game, usable in the first seconds of any round. */
@@ -196,7 +217,7 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
   const lastEvent = turn.lastEvent;
   useEffect(() => {
     if (lastEvent?.playerId !== me.id) return;
-    vibrate(lastEvent.correct ? 40 : [60, 60, 60]);
+    vibrate(lastEvent.correct ? 40 : lastEvent.retry ? HAPTICS.rejected : [60, 60, 60]);
   }, [lastEvent?.seq]);
 
   if (!myTurn) {
@@ -248,25 +269,64 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
   );
 }
 
+/** seq makes the same message shake again when it is repeated. */
+interface SubmitError {
+  text: string;
+  seq: number;
+}
+
 export function useSubmit() {
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<SubmitError | null>(null);
+  const attempts = useRef(0);
   const submit = async (action: Parameters<typeof sendAction>[0]) => {
     if (busy) return;
+    vibrate(HAPTICS.lockIn);
     setBusy(true);
     const result = await sendAction(action);
     setBusy(false);
-    setError(result);
+    if (result) vibrate(HAPTICS.rejected);
+    setError(result ? { text: result, seq: ++attempts.current } : null);
   };
   return { busy, error, submit };
 }
 
-export function ErrorText({ error }: { error: string | null }) {
-  return error ? <p className="text-center text-sm text-coral">{translateUiText(error)}</p> : null;
+/** Why the game turned down this player's last answer, if it did. */
+export function findRejection(turn: TurnView, playerId: string): SubmitError | null {
+  const event = turn.lastEvent;
+  return event?.retry && event.playerId === playerId ? event : null;
+}
+
+export function ErrorText({ error }: { error: SubmitError | string | null }) {
+  if (!error) return null;
+  const { text, seq } = typeof error === 'string' ? { text: error, seq: 0 } : error;
+  return (
+    <motion.p
+      key={seq}
+      role="alert"
+      initial={{ x: 0 }}
+      animate={{ x: [0, -12, 12, -9, 9, -4, 0] }}
+      transition={{ duration: 0.45 }}
+      className="flex items-center justify-center gap-2 rounded-xl border-2 border-coral bg-coral/20 px-4 py-3 text-center font-bold text-coral"
+    >
+      <CircleAlert size={20} className="shrink-0" aria-hidden="true" />
+      <span className="min-w-0 break-words">{translateUiText(text)}</span>
+    </motion.p>
+  );
 }
 
 /** Stands in for the item being placed in the draggable list; no list item has an empty label. */
 const PLACING = '';
+
+function LineEnd({ label, end }: { label: string; end: 'high' | 'low' }) {
+  const Arrow = end === 'high' ? ArrowUp : ArrowDown;
+  return (
+    <div className={`flex items-center justify-center gap-2 rounded-xl py-2 text-lg font-extrabold uppercase tracking-wide ${end === 'high' ? 'bg-amber/15 text-amber' : 'bg-sky/15 text-sky'}`}>
+      <Arrow size={22} strokeWidth={3} aria-hidden="true" />
+      {label}
+    </div>
+  );
+}
 
 function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
   const { busy, error, submit } = useSubmit();
@@ -280,7 +340,9 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
     card.current?.scrollIntoView({ block: 'center' });
   }, []);
   useEffect(() => {
-    if (moved) void sendAction({ type: 'place', slot, draft: true });
+    if (!moved) return;
+    vibrate(HAPTICS.tap);
+    void sendAction({ type: 'place', slot, draft: true });
   }, [slot, moved]);
   // Highest at the top.
   const items = [...view.line].reverse();
@@ -290,7 +352,7 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
     <div className="flex flex-col gap-2">
       <p className="text-center text-sm text-white/60">{view.question}</p>
       <p className="text-center text-sm font-bold text-teal">{translateUiText("Drag the card to where it belongs")}</p>
-      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.highLabel}</div>
+      <LineEnd label={view.highLabel} end="high" />
       <Reorder.Group as="div" axis="y" values={order} onReorder={(next: string[]) => setSlot(view.line.length - next.indexOf(PLACING))} className="flex flex-col gap-2">
         {order.map((label) => {
           if (label === PLACING) {
@@ -312,7 +374,7 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
           );
         })}
       </Reorder.Group>
-      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/40">{view.lowLabel}</div>
+      <LineEnd label={view.lowLabel} end="low" />
       <ErrorText error={error} />
       <div className="sticky bottom-2 flex flex-col">
         <Button disabled={busy} onClick={() => submit({ type: 'place', slot })}>{translateUiText("Lock in")}</Button>
@@ -339,6 +401,8 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
     if (!value.trim()) return;
     onSubmit(value);
     change('');
+    // Lets the player type the next answer right away.
+    inputRef.current?.focus();
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -375,7 +439,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
   );
 }
 
-function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimumLetters: number }) {
+function TypedControls({ view, me, minimumLetters }: { view: TypedAnswerView; me: Player; minimumLetters: number }) {
   const { busy, error, submit } = useSubmit();
   return (
     <div className="flex flex-col gap-3">
@@ -389,8 +453,8 @@ function TypedControls({ view, minimumLetters }: { view: TypedAnswerView; minimu
           {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
         </div>
       )}
+      <ErrorText error={error ?? findRejection(view.turn, me.id)} />
       <AnswerInput suggestions={view.suggestions} minimumLetters={minimumLetters} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
-      <ErrorText error={error} />
     </div>
   );
 }
@@ -422,6 +486,10 @@ function PickControls({ view }: { view: Omit<PickView, 'kind' | 'turn'> }) {
 function GridControls({ view }: { view: GridView | PartyGridView }) {
   const { busy, error, submit } = useSubmit();
   const [cell, setCell] = useState<number | null>(null);
+  const chooseCell = (next: number) => {
+    vibrate(HAPTICS.tap);
+    setCell(next);
+  };
   const size = view.columns.length;
   const blocked = view.kind === 'partyGrid' ? view.blocked : [];
   const chosen = cell !== null && !view.cells[cell] && !blocked.includes(cell) ? cell : null;
@@ -434,9 +502,10 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
           <div key={c} className="flex items-end justify-center text-center font-bold leading-tight text-amber">{c}</div>
         ))}
         {view.rows.map((row, r) => (
-          <GridPhoneRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} blocked={blocked} chosen={chosen} onChoose={setCell} />
+          <GridPhoneRow key={row} row={row} cells={view.cells.slice(r * size, r * size + size)} startIndex={r * size} blocked={blocked} chosen={chosen} onChoose={chooseCell} />
         ))}
       </div>
+      <ErrorText error={error} />
       {chosen === null ? (
         <p className="text-center text-white/60">{translateUiText("Tap an empty square.")}</p>
       ) : (
@@ -449,7 +518,6 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
           onSubmit={(text) => submit({ type: 'answer', text, cell: chosen })}
         />
       )}
-      <ErrorText error={error} />
     </div>
   );
 }
@@ -616,7 +684,7 @@ function formatKeypadText(text: string): string {
 /** On-screen number pad, so players need no phone keyboard (many lack an easy "." key). */
 function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; onChange: (text: string) => void }) {
   const press = (key: (typeof KEYPAD_KEYS)[number] | 'sign') => {
-    vibrate(10);
+    vibrate(HAPTICS.tap);
     onChange(applyKeypadKey(text, key));
   };
   return (
@@ -685,7 +753,11 @@ function MapControls({ view, players }: { view: Omit<MapView, 'kind' | 'turn'>; 
         outlined={selected}
         interactive
         onViewChange={sendViewport}
-        onTapRegion={(id) => !(id in fills) && setSelected(id)}
+        onTapRegion={(id) => {
+          if (id in fills) return;
+          vibrate(HAPTICS.tap);
+          setSelected(id);
+        }}
         className="h-[55vh] w-full touch-none rounded-2xl bg-white/5"
       />
       <p className="text-center text-xs text-white/40">{translateUiText("Drag to turn, pinch to zoom, tap to select")}</p>
@@ -718,6 +790,7 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
         interactive
         onTapPoint={(latlng) => {
           if (answered || reveal) return;
+          vibrate(HAPTICS.tap);
           setPin(latlng);
           void sendAction({ type: 'pin', lat: latlng[0], lng: latlng[1], draft: true });
         }}

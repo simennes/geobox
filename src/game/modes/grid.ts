@@ -313,11 +313,12 @@ export const gridMode: Mode<PartyGridRound> = {
     const text = action.text.slice(0, 100);
     const code = matchAnswer(text, COUNTRY_ENTRIES);
     const country = code ? COUNTRY_BY_CODE.get(code) : undefined;
-    if (country && round.grid.scope && !round.grid.scope.test(country)) {
+    if (!country) throw new RuleError(`"${text}" is not a country`);
+    if (round.grid.scope && !round.grid.scope.test(country)) {
       throw new RuleError(`${country.name} is not in ${round.grid.scope.name}. Try another country`);
     }
     // Answers to the same question are not on the grid yet, so they may share a country.
-    if (country && isUsed(round.grid, country.code)) throw new RuleError(`${country.name} is already on the grid`);
+    if (isUsed(round.grid, country.code)) throw new RuleError(`${country.name} is already on the grid`);
     recordPartyAnswer(round.party, playerId, { text, cell, code }, now, () => revealGridAnswers(round));
   },
   timeout: (round) => revealGridAnswers(round),

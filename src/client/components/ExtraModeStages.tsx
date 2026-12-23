@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import type { BidView, BlurView, BuzzerView, ClueView, HotColdGuess, HotColdView, Player } from '../../shared/types';
 import { CountryShape, MapCanvas } from './MapCanvas';
-import { DraftText, findPlayer, SimultaneousHeader, StageLayout, TurnBanner, TurnStrip, type StageProps } from './RoundStage';
+import { DraftText, EventToast, findPlayer, SimultaneousHeader, StageLayout, TurnBanner, TurnStrip, type StageProps } from './RoundStage';
 import { PromptAudio, SongAudio, SoundPlayer } from './SongAudio';
 import { Flag, PlayerAvatar, PlayerName } from './ui';
 
@@ -116,7 +116,12 @@ export function BidStage({ view, ...props }: StageProps & { view: BidView }) {
               {view.outcome === 'made' ? translateUiText('Delivered!') : translateUiText(`Failed${view.lastMiss ? `: ${view.lastMiss}` : ''}`)}
             </motion.div>
           )}
-          {!view.outcome && <DraftText activePlayerId={view.turn.activePlayerId} turnKey={view.given.length} players={props.players} />}
+          {!view.outcome && (
+            <>
+              <DraftText activePlayerId={view.turn.activePlayerId} turnKey={view.turn.lastEvent?.seq} players={props.players} />
+              <EventToast event={view.turn.lastEvent?.retry ? view.turn.lastEvent : null} players={props.players} />
+            </>
+          )}
           <div className="flex max-w-5xl flex-wrap justify-center gap-2">
             {view.given.map((g) => (
               <motion.span key={g.label} initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-semibold">
@@ -141,7 +146,7 @@ function PromptDisplay({ view }: { view: BuzzerView }) {
       {prompt.image && (
         <figure className="flex flex-col items-center gap-1">
           <img src={prompt.image.url} alt="" className="max-h-[38vh] max-w-[60vw] rounded-2xl object-contain shadow-2xl" />
-          <figcaption className="text-xs text-white/40">{prompt.image.credit}</figcaption>
+          {view.reveal && <figcaption className="text-xs text-white/40">{prompt.image.credit}</figcaption>}
         </figure>
       )}
       {prompt.text && <div className="text-5xl font-extrabold">{prompt.text}</div>}
@@ -292,7 +297,7 @@ function ClueLadder({ clues, revealing, playKey }: { clues: ClueView[]; revealin
               <div className="overflow-hidden rounded-2xl">
                 <BlurredImage key={picture.image.url} url={picture.image.url} blur={revealing ? 0 : (picture.blur ?? 0)} className="max-h-[38vh] max-w-full" />
               </div>
-              <figcaption className="text-xs text-white/40">{picture.image.credit}</figcaption>
+              {revealing && <figcaption className="text-xs text-white/40">{picture.image.credit}</figcaption>}
             </figure>
           )}
           {shape?.shapeCode && <CountryShape code={shape.shapeCode} size={flag ? 180 : 260} />}

@@ -35,8 +35,8 @@ function LinePreview({ timeline, accent }: { timeline: boolean; accent: string }
         </div>
       </div>
       <div className="mt-3 flex justify-between text-xs font-bold uppercase tracking-wider text-white/50">
-        <span>{translateUiText(timeline ? 'Earliest' : 'Lowest')}</span>
-        <span>{translateUiText(timeline ? 'Latest' : 'Highest')}</span>
+        <span>{translateUiText(timeline ? 'Oldest' : 'Lowest')}</span>
+        <span>{translateUiText(timeline ? 'Newest' : 'Highest')}</span>
       </div>
     </div>
   );

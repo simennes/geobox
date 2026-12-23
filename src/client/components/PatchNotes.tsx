@@ -13,6 +13,9 @@ const RELEASES = [
       'New game: Bid and prove. Bid on how many you can name, then prove it.',
       'New topics: castles, World Heritage, volcanoes, national parks, dishes, dog breeds, car brands and national anthems.',
       'Lots of new statistics, including Norwegian names, cabins, moose and cars.',
+      'Impossible answers get an explanation, and you can try again until the time runs out.',
+      'Your phone vibrates when you answer, place a pin or are about to run out of time.',
+      'Timeline and Ranking line show more clearly which end is which.',
     ],
   },
   {

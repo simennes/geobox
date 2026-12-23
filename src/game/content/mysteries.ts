@@ -17,7 +17,6 @@ import { addNorwegianAnswerAliases } from './norwegian';
 import { PEOPLE } from './people';
 import { ANIMAL_PHOTOS } from './sites';
 
-const LONG_LADDER_PICTURES = 4;
 const MIN_CONTINENT_COUNTRIES = 8;
 const PHOTO_BLUR_PX = 14;
 
@@ -129,7 +128,6 @@ function createCountryTopic(id: string, title: string, lines: string[][]): BlurT
     suggestions: COUNTRY_NAMES,
     pictures: buildPictures(() => 0.5),
     buildPictures,
-    picturesPerRound: LONG_LADDER_PICTURES,
   };
 }
 
@@ -165,7 +163,6 @@ function createMysteryTopic(topic: Pick<BlurTopic, 'id' | 'title' | 'category' |
     universe: addNorwegianAnswerAliases(items.map(({ names }) => ({ id: names[0], names })), topic.id),
     suggestions: items.map(({ names }) => names[0]),
     pictures: items.map(({ names, clues }) => ({ image: null, flagCode: null, clues, answerId: names[0], answerLabel: names[0] })),
-    picturesPerRound: LONG_LADDER_PICTURES,
   };
 }
 

@@ -20,6 +20,8 @@ import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer } from './simultaneous';
 
 const PICTURES_PER_ROUND = 6;
+/** Each clue ladder takes a while, so a round has fewer of them. */
+const CLUE_LADDERS_PER_ROUND = 3;
 export const BLUR_STEPS = 5;
 const MIN_STEP_MS = 6_000;
 /** Longer clue ladders get shorter steps, so a picture takes about as long as one with the usual number of steps. */
@@ -49,7 +51,6 @@ export interface BlurTopic {
   pictures: BlurPicture[];
   /** Builds pictures with fresh random clues for each round. */
   buildPictures?(rng: Rng): BlurPicture[];
-  picturesPerRound?: number;
 }
 
 const toLandmarkPicture = (l: Landmark): BlurPicture[] => {
@@ -172,7 +173,7 @@ function showNextPicture(round: BlurRound, now: number): void {
   round.deadline = findStepDeadline(round, now);
 }
 
-export function createStepRevealMode(id: ModeId, name: string, description: string, topics: BlurTopic[]): Mode<BlurRound> {
+export function createStepRevealMode(id: ModeId, name: string, description: string, topics: BlurTopic[], picturesPerRound = PICTURES_PER_ROUND): Mode<BlurRound> {
   const topicById = new Map(topics.map((t) => [t.id, t]));
   return {
     id,
@@ -184,7 +185,7 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const pictures = shuffle(topic.buildPictures?.(ctx.rng) ?? topic.pictures, ctx.rng).slice(0, topic.picturesPerRound ?? PICTURES_PER_ROUND);
+      const pictures = shuffle(topic.buildPictures?.(ctx.rng) ?? topic.pictures, ctx.rng).slice(0, picturesPerRound);
       const round: BlurRound = {
         topic,
         pictures,
@@ -270,6 +271,7 @@ export const clueLadderMode = createStepRevealMode(
   'Clue ladder',
   'Clues go from hard to easy. Answer early for more points, or pass for another clue. A wrong answer scores nothing.',
   CLUE_TOPICS,
+  CLUE_LADDERS_PER_ROUND,
 );
 
 export const introRevealMode = createStepRevealMode(

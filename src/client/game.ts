@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MapViewport, PlayerAction } from '../shared/events';
 import { WS_PATH } from '../shared/protocol';
 import type { PublicState, RoundView } from '../shared/types';
@@ -127,10 +127,28 @@ export function useRemainingMs(deadline: number | null | undefined, clockOffset:
   return remaining;
 }
 
-export function sendAction(action: PlayerAction): Promise<string | null> {
-  return new Promise((resolve) => socket.emit('player:act', action, (res) => resolve(res.ok ? null : res.error)));
+export function findDeadline(view: RoundView | undefined): number | null {
+  if (!view) return null;
+  if ('turn' in view) return view.turn.paused ? null : view.turn.deadline;
+  return 'deadline' in view ? view.deadline : null;
 }
 
-export function vibrate(pattern: number | number[]): void {
-  navigator.vibrate?.(pattern);
+/** Calls onSecond with 5, 4, 3, 2 and 1 as a deadline gets close. */
+export function useLastSeconds(deadline: number | null, clockOffset: number, onSecond: (second: number) => void): void {
+  const callback = useRef(onSecond);
+  callback.current = onSecond;
+  useEffect(() => {
+    if (deadline === null) return;
+    let last = Infinity;
+    const timer = setInterval(() => {
+      const second = Math.ceil((deadline - (Date.now() + clockOffset)) / 1000);
+      if (second < last && second >= 1 && second <= 5) callback.current(second);
+      last = second;
+    }, 100);
+    return () => clearInterval(timer);
+  }, [deadline, clockOffset]);
+}
+
+export function sendAction(action: PlayerAction): Promise<string | null> {
+  return new Promise((resolve) => socket.emit('player:act', action, (res) => resolve(res.ok ? null : res.error)));
 }

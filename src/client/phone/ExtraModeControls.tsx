@@ -5,8 +5,9 @@ import type { BidView, BlurView, BuzzerView, HotColdView } from '../../shared/ty
 import { describeGuessHeat } from '../components/ExtraModeStages';
 import { CountryShape } from '../components/MapCanvas';
 import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
-import { useRemainingMs, vibrate } from '../game';
-import { AnswerInput, ErrorText, SimultaneousTimer, TurnGate, useSubmit, type ControlProps } from './RoundControls';
+import { useRemainingMs } from '../game';
+import { HAPTICS, vibrate } from '../haptics';
+import { AnswerInput, ErrorText, findRejection, SimultaneousTimer, TurnGate, useSubmit, type ControlProps } from './RoundControls';
 
 const BUZZER_ANSWER_MS = 10_000;
 
@@ -19,8 +20,8 @@ export function HotColdControls({ view, ...props }: ControlProps & { view: HotCo
         <p className="text-center text-white/70">
           {view.question} ({view.index + 1} / {view.total})
         </p>
-        <AnswerInput suggestions={view.suggestions} busy={busy} placeholder={translateUiText("Guess a country")} onSubmit={(text) => submit({ type: 'answer', text })} />
         <ErrorText error={error} />
+        <AnswerInput suggestions={view.suggestions} busy={busy} placeholder={translateUiText("Guess a country")} onSubmit={(text) => submit({ type: 'answer', text })} />
         {closest.length > 0 && (
           <div className="flex flex-col gap-1">
             <div className="text-xs font-bold uppercase tracking-widest text-white/40">{translateUiText("Closest so far")}</div>
@@ -45,6 +46,10 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
   const min = (view.highBid?.amount ?? 0) + 1;
   const [amount, setAmount] = useState(min);
   useEffect(() => setAmount(min), [min]);
+  const changeAmount = (step: number) => {
+    vibrate(HAPTICS.tap);
+    setAmount((current) => Math.max(min, Math.min(view.total, current + step)));
+  };
   return (
     <TurnGate turn={view.turn} hideCorrectCount {...props}>
       {view.stage === 'bidding' ? (
@@ -60,11 +65,11 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
             )}
           </p>
           <div className="flex items-center justify-center gap-4">
-            <Button variant="ghost" disabled={amount <= min} onClick={() => setAmount((a) => Math.max(min, a - 1))}>
+            <Button variant="ghost" disabled={amount <= min} onClick={() => changeAmount(-1)}>
               -
             </Button>
             <span className="w-20 text-center text-5xl font-extrabold tabular-nums text-amber">{amount}</span>
-            <Button variant="ghost" disabled={amount >= view.total} onClick={() => setAmount((a) => Math.min(view.total, a + 1))}>
+            <Button variant="ghost" disabled={amount >= view.total} onClick={() => changeAmount(1)}>
               +
             </Button>
           </div>
@@ -81,8 +86,8 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
           <div className="text-center text-3xl font-extrabold tabular-nums">
             {view.given.length} / {view.highBid?.amount}
           </div>
+          <ErrorText error={error ?? findRejection(view.turn, props.me.id)} />
           <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
-          <ErrorText error={error} />
         </div>
       )}
     </TurnGate>
@@ -146,6 +151,9 @@ export function BlurControls({ view, me, state, clockOffset }: ControlProps & { 
   const passed = !locked && view.answered.includes(me.id);
   const result = view.reveal?.results[me.id];
   const pointsNow = Math.max(0, view.steps - view.step);
+  useEffect(() => {
+    if (result) vibrate(result.correct ? 40 : [60, 60, 60]);
+  }, [view.index, !!result]);
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">

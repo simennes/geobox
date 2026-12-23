@@ -1,8 +1,7 @@
-import { matchAnswer, type AnswerEntry } from '../../shared/answers';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, getActivePlayer, noteTurnEvent, toTurnView, type Turns } from '../turns';
+import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, getActivePlayer, noteRejectedAnswer, noteTurnEvent, toTurnView, type Turns } from '../turns';
 import { RuleError } from '../util';
-import { LETTER_TOPICS, LIST_TOPICS } from './listRace';
+import { checkListAnswer, LETTER_TOPICS, LIST_TOPICS, type AnswerList } from './listRace';
 
 const TOPICS = [...LIST_TOPICS, ...LETTER_TOPICS];
 const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
@@ -11,10 +10,8 @@ const MAX_PROVE_SECONDS = 60;
 /** Bigger lists take longer to think through, so they get more time. */
 const measureProveSeconds = (answerCount: number) => Math.min(MAX_PROVE_SECONDS, 20 + answerCount);
 
-interface BidRound {
+interface BidRound extends AnswerList {
   question: string;
-  answers: AnswerEntry[];
-  universe: AnswerEntry[];
   suggestions: string[] | null;
   flagCodes: boolean;
   stage: 'bidding' | 'proving';
@@ -81,23 +78,22 @@ function endProving(round: BidRound, made: boolean): void {
   turns.deadline = null;
 }
 
-function submitProof(round: BidRound, playerId: string, text: string | null, now: number): void {
-  const id = text === null ? null : matchAnswer(text, round.universe);
-  const answer = round.answers.find((a) => a.id === id);
-  const alreadyFound = round.found.some((f) => f.id === id);
-  if (answer && !alreadyFound) {
-    round.found.push({ id: answer.id, label: answer.names[0] });
-    noteTurnEvent(round.turns, playerId, true, answer.names[0]);
-    round.turns.correct[playerId] = round.found.length;
-    if (round.found.length >= round.highBid!.amount) endProving(round, true);
+function submitProof(round: BidRound, playerId: string, text: string): void {
+  const result = checkListAnswer(round, text);
+  if ('rejection' in result) {
+    noteRejectedAnswer(round.turns, playerId, result.rejection);
     return;
   }
-  let shown = answer?.names[0] ?? `"${text}"`;
-  if (text === null) shown = "Time's up";
-  else if (alreadyFound) shown = `${shown} was already named`;
-  else shown = `${shown} is not on the list`;
-  round.lastMiss = shown;
-  noteTurnEvent(round.turns, playerId, false, shown);
+  const { id, names } = result.answer;
+  round.found.push({ id, label: names[0] });
+  noteTurnEvent(round.turns, playerId, true, names[0]);
+  round.turns.correct[playerId] = round.found.length;
+  if (round.found.length >= round.highBid!.amount) endProving(round, true);
+}
+
+function runOutOfTime(round: BidRound, playerId: string): void {
+  round.lastMiss = "Time's up";
+  noteTurnEvent(round.turns, playerId, false, round.lastMiss);
   endProving(round, false);
 }
 
@@ -112,11 +108,14 @@ export const bidProveMode: Mode<BidRound> = {
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    const built = topic.build(ctx.rng);
+    const language = ctx.language ?? 'en';
+    const built = topic.build(ctx.rng, language);
     return {
       question: built.question,
       answers: built.answers,
       universe: built.universe,
+      missReason: built.missReason,
+      language,
       suggestions: built.suggestions,
       flagCodes: built.flagCodes ?? false,
       stage: 'bidding',
@@ -139,13 +138,15 @@ export const bidProveMode: Mode<BidRound> = {
       return;
     }
     if (action.type !== 'answer' || typeof action.text !== 'string') throw new RuleError('Type an answer');
-    submitProof(round, playerId, action.text.slice(0, 100), now);
+    const text = action.text.trim().slice(0, 100);
+    if (!text) throw new RuleError('Type an answer');
+    submitProof(round, playerId, text);
   },
   timeout(round, now) {
     if (endTurnPause(round.turns, now)) return;
     const playerId = getActivePlayer(round.turns);
     if (!playerId) return;
-    if (round.stage === 'proving') submitProof(round, playerId, null, now);
+    if (round.stage === 'proving') runOutOfTime(round, playerId);
     else if (round.highBid) passBid(round, playerId, now);
     else placeBid(round, playerId, 1, now);
   },

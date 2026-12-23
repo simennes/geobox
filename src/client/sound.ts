@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PublicState, RoundView } from '../shared/types';
+import type { PublicState } from '../shared/types';
+import { findDeadline, useLastSeconds } from './game';
 
 const MUTED_KEY = 'geobox:muted';
 let context: AudioContext | null = null;
@@ -48,12 +49,6 @@ export function useMuted(): [boolean, () => void] {
   return [value, toggle];
 }
 
-function findDeadline(view: RoundView | undefined): number | null {
-  if (!view) return null;
-  if ('turn' in view) return view.turn.paused ? null : view.turn.deadline;
-  return 'deadline' in view ? view.deadline : null;
-}
-
 /** Plays sounds on the TV as the game state changes. */
 export function useGameSounds(state: PublicState | null, clockOffset: number): void {
   const view = state?.round?.view;
@@ -82,17 +77,5 @@ export function useGameSounds(state: PublicState | null, clockOffset: number): v
     return () => clearTimeout(timer);
   }, [phase]);
 
-  const lastTickSecond = useRef(Infinity);
-  useEffect(() => {
-    lastTickSecond.current = Infinity;
-  }, [deadline]);
-  useEffect(() => {
-    if (deadline === null) return;
-    const timer = setInterval(() => {
-      const second = Math.ceil((deadline - (Date.now() + clockOffset)) / 1000);
-      if (second < lastTickSecond.current && second >= 1 && second <= 5) playTickSound();
-      lastTickSecond.current = second;
-    }, 100);
-    return () => clearInterval(timer);
-  }, [deadline, clockOffset]);
+  useLastSeconds(deadline, clockOffset, playTickSound);
 }

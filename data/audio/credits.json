@@ -59,6 +59,18 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Amar_Sonar_Bangla_-_official_vocal_music_of_the_National_anthem_of_Bangladesh.ogg"
   },
+  "anthems/be.mp3": {
+    "file": "La Brabançonne.ogg",
+    "artist": "François van Campenhout and Alexandre Dechet (Jenneval)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Braban%C3%A7onne.ogg"
+  },
+  "anthems/bg.mp3": {
+    "file": "Mila Rodino.ogg",
+    "artist": "Tsvetan Radoslavov",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mila_Rodino.ogg"
+  },
   "anthems/br.mp3": {
     "file": "Hino-Nacional-Brasil-instrumental-mec.ogg",
     "artist": "Unknown",
@@ -82,6 +94,18 @@
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Swiss_Psalm.ogg"
+  },
+  "anthems/cu.mp3": {
+    "file": "La Bayamesa (1945).ogg",
+    "artist": "Perucho Figueredo and Antonio Rodríguez Ferrer; performed by the choir of Radio Progreso",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Bayamesa_(1945).ogg"
+  },
+  "anthems/cz.mp3": {
+    "file": "Kde domov muj.ogg",
+    "artist": "Alton C. Morris, Works Progress Administration",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kde_domov_muj.ogg"
   },
   "anthems/de.mp3": {
     "file": "National anthem of Germany - U.S. Army 1st Armored Division Band.ogg",
@@ -107,6 +131,12 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Bilady,_Bilady,_Bilady.ogg"
   },
+  "anthems/et.mp3": {
+    "file": "Wedefit Gesgeshi Widd Innat Ittyoppya.ogg",
+    "artist": "United States Navy Band, uploaded to Wikimedia by Arbegne",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Wedefit_Gesgeshi_Widd_Innat_Ittyoppya.ogg"
+  },
   "anthems/fi.mp3": {
     "file": "United States Navy Band - Maamme.ogg",
     "artist": "Unknown",
@@ -125,11 +155,35 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:God_Save_the_King_(1927).ogg"
   },
+  "anthems/ge.mp3": {
+    "file": "Tavisupleba instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tavisupleba_instrumental.ogg"
+  },
   "anthems/gr.mp3": {
     "file": "Hymn to liberty instrumental.oga",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Hymn_to_liberty_instrumental.oga"
+  },
+  "anthems/hr.mp3": {
+    "file": "Lijepa nasa domovino instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lijepa_nasa_domovino_instrumental.ogg"
+  },
+  "anthems/hu.mp3": {
+    "file": "Himnusz 1920s.ogg",
+    "artist": "Military Band of Hungary",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Himnusz_1920s.ogg"
+  },
+  "anthems/id.mp3": {
+    "file": "Indonesia Raya Simfoni dan Vokal 3 Bait.ogg",
+    "artist": "Song: Wage Rudolf SupratmanArrangement: Jos CleberPerformance: Gita Bahana Nusantara Choir and Orchestra",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Indonesia_Raya_Simfoni_dan_Vokal_3_Bait.ogg"
   },
   "anthems/ie.mp3": {
     "file": "Ireland National Anthem (Amhrán na bhFiann) 1960s.ogg",
@@ -137,11 +191,23 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Ireland_National_Anthem_(Amhr%C3%A1n_na_bhFiann)_1960s.ogg"
   },
+  "anthems/il.mp3": {
+    "file": "Hatikvah instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hatikvah_instrumental.ogg"
+  },
   "anthems/in.mp3": {
     "file": "Jana Gana Mana instrumental.ogg",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Jana_Gana_Mana_instrumental.ogg"
+  },
+  "anthems/ir.mp3": {
+    "file": "Sorud-e Mellí-e Yomhurí-e Eslamí-e Irán (instrumental).oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sorud-e_Mell%C3%AD-e_Yomhur%C3%AD-e_Eslam%C3%AD-e_Ir%C3%A1n_(instrumental).oga"
   },
   "anthems/is.mp3": {
     "file": "Lofsöngur (first recording).ogg",
@@ -155,17 +221,95 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Inno_di_Mameli_instrumental.ogg"
   },
+  "anthems/jo.mp3": {
+    "file": "National anthem of Jordan instrumental.ogg",
+    "artist": "United States Navy Band, uploaded to Wikimedia by Bart133",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Jordan_instrumental.ogg"
+  },
   "anthems/jp.mp3": {
     "file": "Kimi ga Yo instrumental.ogg",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Kimi_ga_Yo_instrumental.ogg"
   },
+  "anthems/ke.mp3": {
+    "file": "National anthem of Kenya, performed by the United States Navy Band.wav",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:National_anthem_of_Kenya,_performed_by_the_United_States_Navy_Band.wav"
+  },
+  "anthems/kh.mp3": {
+    "file": "United States Navy Band - Nokoreach.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Nokoreach.ogg"
+  },
+  "anthems/kr.mp3": {
+    "file": "National anthem of South Korea, performed by the United States Navy Band.wav",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:National_anthem_of_South_Korea,_performed_by_the_United_States_Navy_Band.wav"
+  },
+  "anthems/kz.mp3": {
+    "file": "Kazakhstan National Anthem 2012.ogg",
+    "artist": "Government of Kazakhstan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kazakhstan_National_Anthem_2012.ogg"
+  },
+  "anthems/lk.mp3": {
+    "file": "Sri Lankan national anthem, performed by the United States Navy Band.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sri_Lankan_national_anthem,_performed_by_the_United_States_Navy_Band.oga"
+  },
+  "anthems/lt.mp3": {
+    "file": "Tautiška giesme instrumental.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tauti%C5%A1ka_giesme_instrumental.oga"
+  },
+  "anthems/lu.mp3": {
+    "file": "Luxembourg National Anthem.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Luxembourg_National_Anthem.ogg"
+  },
+  "anthems/lv.mp3": {
+    "file": "Latvian National Anthem.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Latvian_National_Anthem.ogg"
+  },
+  "anthems/ma.mp3": {
+    "file": "National Anthem of Morocco.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Anthem_of_Morocco.ogg"
+  },
+  "anthems/mt.mp3": {
+    "file": "Malta anthem (instrumental).ogg",
+    "artist": "Manoel Theatre on behalf of the Government of Malta",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Malta_anthem_(instrumental).ogg"
+  },
   "anthems/mx.mp3": {
     "file": "Himno Nacional Mexicano instrumental.ogg",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Himno_Nacional_Mexicano_instrumental.ogg"
+  },
+  "anthems/my.mp3": {
+    "file": "Negaraku instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Negaraku_instrumental.ogg"
+  },
+  "anthems/ng.mp3": {
+    "file": "Nigeria We Hail Thee.ogg",
+    "artist": "Nigerian Army Band Corps",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Nigeria_We_Hail_Thee.ogg"
   },
   "anthems/nl.mp3": {
     "file": "Wilhelmus koor.oga",
@@ -179,16 +323,118 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Norway_(National_Anthem).ogg"
   },
+  "anthems/np.mp3": {
+    "file": "Sayaun Thunga Phool Ka (instrumental).ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Sayaun_Thunga_Phool_Ka_(instrumental).ogg"
+  },
+  "anthems/nz.mp3": {
+    "file": "God Defend New Zealand instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:God_Defend_New_Zealand_instrumental.ogg"
+  },
+  "anthems/pe.mp3": {
+    "file": "United States Navy Band - Marcha Nacional del Perú.ogg",
+    "artist": "United States Navy Band (performer) José de la Torre Ugarte (lyrics) José Bernardo Alcedo (music) Encoded in OGG by Linfocito B",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Marcha_Nacional_del_Per%C3%BA.ogg"
+  },
+  "anthems/ph.mp3": {
+    "file": "Lupang Hinirang instrumental.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Lupang_Hinirang_instrumental.ogg"
+  },
+  "anthems/pk.mp3": {
+    "file": "Pakistani national anthem - United States Navy Band.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Pakistani_national_anthem_-_United_States_Navy_Band.ogg"
+  },
+  "anthems/pl.mp3": {
+    "file": "Mazurek Dąbrowskiego (official instrumental).oga",
+    "artist": "Unknown authorUnknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mazurek_D%C4%85browskiego_(official_instrumental).oga"
+  },
+  "anthems/ro.mp3": {
+    "file": "Desteapta-te, romane!.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Desteapta-te,_romane!.ogg"
+  },
+  "anthems/rs.mp3": {
+    "file": "Serbian national anthem, instrumental.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Serbian_national_anthem,_instrumental.oga"
+  },
+  "anthems/ru.mp3": {
+    "file": "Russian Anthem chorus.ogg",
+    "artist": "А. Александров",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Russian_Anthem_chorus.ogg"
+  },
+  "anthems/sa.mp3": {
+    "file": "Saudi Arabian national anthem, performed by the United States Navy Band.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Saudi_Arabian_national_anthem,_performed_by_the_United_States_Navy_Band.oga"
+  },
   "anthems/se.mp3": {
     "file": "United States Navy Band - Sweden.ogg",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:United_States_Navy_Band_-_Sweden.ogg"
   },
+  "anthems/sg.mp3": {
+    "file": "Majulah Singapura.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Majulah_Singapura.ogg"
+  },
+  "anthems/si.mp3": {
+    "file": "Slovenia's national anthem, performed by the United States Navy Band.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Slovenia%27s_national_anthem,_performed_by_the_United_States_Navy_Band.oga"
+  },
+  "anthems/sk.mp3": {
+    "file": "Nad Tatrou sa blýska.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Nad_Tatrou_sa_bl%C3%BDska.ogg"
+  },
+  "anthems/th.mp3": {
+    "file": "Phleng Chat Thai (Fine Art Department Orchestra) - Rabbit Gramophone record N.123.ogg",
+    "artist": "The Orchestra of the Fine Arts Department of Thailand, Government Public Relations Department (PRD)",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Phleng_Chat_Thai_(Fine_Art_Department_Orchestra)_-_Rabbit_Gramophone_record_N.123.ogg"
+  },
+  "anthems/tr.mp3": {
+    "file": "Istiklâl Marsi instrumetal.ogg",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Istikl%C3%A2l_Marsi_instrumetal.ogg"
+  },
   "anthems/us.mp3": {
     "file": "Star Spangled Banner instrumental.ogg",
     "artist": "Unknown",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Star_Spangled_Banner_instrumental.ogg"
+  },
+  "anthems/vn.mp3": {
+    "file": "Vietnamese Tiến Quân Ca.ogg",
+    "artist": "Nguyễn Văn Cao",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_Ti%E1%BA%BFn_Qu%C3%A2n_Ca.ogg"
+  },
+  "anthems/za.mp3": {
+    "file": "South African national anthem.oga",
+    "artist": "Unknown",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:South_African_national_anthem.oga"
   }
 }

@@ -119,6 +119,12 @@ export function noteTurnEvent(turns: Turns, playerId: string, correct: boolean, 
   turns.lastEvent = { seq: (turns.lastEvent?.seq ?? 0) + 1, playerId, correct, text };
 }
 
+/** Tells everyone why an answer can't be right; the player keeps the turn and the clock keeps running. */
+export function noteRejectedAnswer(turns: Turns, playerId: string, text: string): void {
+  noteTurnEvent(turns, playerId, false, text);
+  turns.lastEvent!.retry = true;
+}
+
 export function toTurnView(turns: Turns): TurnView {
   return {
     activePlayerId: getActivePlayer(turns),

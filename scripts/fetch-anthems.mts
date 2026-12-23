@@ -40,8 +40,10 @@ await mkdir(new URL('anthems/', AUDIO_DIR), { recursive: true });
 const credits: Record<string, MediaCredit> = await readFile(CREDITS_FILE, 'utf8').then(JSON.parse, () => ({}));
 const files = await listAnthemFiles();
 // Wikimedia limits downloads, so the mystery countries come first.
+/** Cyprus uses Greece's anthem, Estonia Finland's tune and Liechtenstein Britain's, so a clip would fit two countries. */
+const SHARED_TUNES = new Set(['cy', 'ee', 'li']);
 const mysteryCodes = [FAMOUS_COUNTRY_FACTS, OTHER_COUNTRY_FACTS].flatMap((facts) => facts.trim().split('\n').map((line) => line.split('|')[0].trim()));
-const countries = [...mysteryCodes.map((code) => COUNTRIES.find((c) => c.code === code)!), ...COUNTRIES.filter((c) => !mysteryCodes.includes(c.code))];
+const countries = [...mysteryCodes.map((code) => COUNTRIES.find((c) => c.code === code)!), ...COUNTRIES.filter((c) => !mysteryCodes.includes(c.code))].filter((c) => !SHARED_TUNES.has(c.code));
 for (const country of countries) {
   const file = files.get(country.code)?.[0];
   const target = `anthems/${country.code}.mp3`;

@@ -5,6 +5,7 @@ import type { MatchingView, PartyTop10View, PointlessView, Top10View, WhereWhenV
 import { RoadMap } from '../components/RoadMap';
 import { formatYear } from '../components/TriviaStages';
 import { sendAction } from '../game';
+import { HAPTICS, vibrate } from '../haptics';
 import { Button, Flag } from '../components/ui';
 import { AnswerInput, ErrorText, SimultaneousTimer, useSubmit, type ControlProps } from './RoundControls';
 
@@ -43,7 +44,11 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
         target={reveal?.target ?? null}
         targetRadiusKm={reveal?.radiusKm}
         interactive
-        onTapPoint={(latlng) => !answered && !reveal && setPin(latlng)}
+        onTapPoint={(latlng) => {
+          if (answered || reveal) return;
+          vibrate(HAPTICS.tap);
+          setPin(latlng);
+        }}
         className="h-[34vh] w-full rounded-2xl bg-white/5"
       />
       {reveal ? (
@@ -124,6 +129,7 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
   const locked = answered || !!reveal;
   const complete = picks.length === view.left.length && picks.every((p) => p !== null);
   const assignRight = (r: number) => {
+    vibrate(HAPTICS.tap);
     const next = picks.map((p) => (p === r ? null : p));
     next[cursor] = r;
     setPicks(next);
@@ -189,8 +195,8 @@ export function Top10Controls({ view, me }: ControlProps & { view: Top10View | P
           <Heart key={i} size={20} className={i < lives ? 'fill-coral text-coral' : 'text-white/20'} />
         ))}
       </div>}
-      <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
       <ErrorText error={error} />
+      <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
       <div className="grid grid-cols-2 gap-1.5">
         {view.slots.map((slot) => (
           <div key={slot.rank} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm ${slot.label ? 'bg-teal/15' : 'bg-white/5'}`}>
