@@ -156,7 +156,7 @@ function Lobby({ state }: { state: PublicState }) {
                   <PlayerAvatar player={p} size={crowded ? 26 : 34} />
                   <span className={`min-w-0 flex-1 truncate font-bold ${crowded ? 'text-base' : 'text-xl'}`}>{p.name}</span>
                   {state.hostPlayerId === p.id ? (
-                    <span role="img" aria-label={translateUiText("Host phone")} title={translateUiText("Host phone")} className="shrink-0 rounded-md bg-amber p-1 text-ink"><Crown size={16} strokeWidth={2.5} /></span>
+                    <button onClick={() => socket.emit('host:setHostPlayer', null)} aria-label={translateUiText("Remove as host")} title={translateUiText("Remove as host")} className="shrink-0 rounded-md bg-amber p-1 text-ink hover:bg-amber/70"><Crown size={16} strokeWidth={2.5} /></button>
                   ) : p.bot ? (
                     <span className="shrink-0 rounded-md bg-white/10 px-2 text-xs font-bold text-white/60">{translateUiText("Bot")}</span>
                   ) : (

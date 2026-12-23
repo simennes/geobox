@@ -204,9 +204,7 @@ export class GameRoom {
       case 'host:removePlayer':
         return asHost(() => {
           if (this.state.phase !== 'lobby') throw new rules.RuleError('Players can only be removed in the lobby');
-          const removedHost = this.state.hostPlayerId === String(input);
           rules.removePlayer(this.state, String(input));
-          if (this.options.hosted && removedHost) this.state.hostPlayerId = null;
           this.playerSecrets.delete(String(input));
         });
       case 'host:backToLobby':
@@ -214,7 +212,7 @@ export class GameRoom {
       case 'host:playAgain':
         return asHost(() => rules.playAgain(this.state, rng));
       case 'host:setHostPlayer':
-        return asHost(() => rules.setHostPlayer(this.state, String(input)));
+        return asHost(() => rules.setHostPlayer(this.state, input === null ? null : String(input)));
       case 'host:addBot':
         return asHost(() => {
           if (this.state.phase !== 'lobby') throw new rules.RuleError('Bots can only join in the lobby');
@@ -232,9 +230,7 @@ export class GameRoom {
         if (playerId) return reply('Already joined');
         const id = crypto.randomUUID();
         const error = this.apply(() => {
-          const hostPlayerId = this.state.hostPlayerId;
           rules.addPlayer(this.state, { id, name: String(input?.name ?? ''), avatar: String(input?.avatar ?? ''), color: typeof input?.color === 'string' ? input.color : undefined, look: input?.look });
-          if (this.options.hosted) this.state.hostPlayerId = hostPlayerId;
         });
         if (error) return reply(error);
         const secret = randomHex(24);

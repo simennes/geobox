@@ -51,6 +51,9 @@ describe('a hosted room', () => {
     expect(startError()).toBe('Not the host');
     room.receive(screen.connection, 'host:setHostPlayer', [phone.connection.playerId]);
     expect(startError()).not.toBe('Not the host');
+    room.receive(screen.connection, 'host:setHostPlayer', [null]);
+    expect(startError()).toBe('Not the host');
+    room.receive(screen.connection, 'host:setHostPlayer', [phone.connection.playerId]);
     room.receive(screen.connection, 'host:removePlayer', [phone.connection.playerId]);
     expect(screen.state().hostPlayerId).toBeNull();
   });

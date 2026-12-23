@@ -56,7 +56,8 @@ export interface ClientToServerEvents {
   'host:removePlayer': (playerId: string) => void;
   'host:backToLobby': () => void;
   'host:playAgain': () => void;
-  'host:setHostPlayer': (playerId: string) => void;
+  /** Null takes the controls back, so only the host screen runs the game. */
+  'host:setHostPlayer': (playerId: string | null) => void;
   'host:addBot': () => void;
   'host:listTopics': (ack: Ack<{ modes: TopicCatalogMode[] }>) => void;
   'host:playTopic': (input: { modeId: string; topicId: string }) => void;

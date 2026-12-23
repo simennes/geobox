@@ -49,7 +49,7 @@ export interface PendingRound {
 export interface GameState {
   phase: PublicState['phase'];
   players: Player[];
-  /** The player whose phone may run the game like the host screen. */
+  /** The player whose phone may also run the game; null when only the host screen does. */
   hostPlayerId: string | null;
   settings: Settings;
   board: Tile[];
@@ -99,7 +99,6 @@ export function addPlayer(state: GameState, input: { id: string; name: string; a
   const color = pickFreeColor(state.players.map((p) => p.color), input.color, avatar.id)!;
   const player: Player = { id: input.id, name, avatar: avatar.id, look: normalizeLook(input.look), color, score: 0, connected: true };
   state.players.push(player);
-  state.hostPlayerId ??= player.id;
   return player;
 }
 
@@ -108,25 +107,23 @@ export function addBot(state: GameState, id: string): Player {
   const takenNames = new Set(state.players.map((p) => p.name.toLowerCase()));
   const name = BOT_NAMES.map((n) => `Bot ${n}`).find((n) => !takenNames.has(n.toLowerCase()));
   if (!name) throw new RuleError('No more bots');
-  const hostPlayerId = state.hostPlayerId;
   const pick = <T extends { id: string }>(items: readonly T[]) => items[Math.floor(Math.random() * items.length)].id;
   const taken = new Set(state.players.map((p) => p.color));
   const freeColors = PALETTE.filter((c) => !taken.has(c.hex));
   const color = freeColors[Math.floor(Math.random() * freeColors.length)]?.hex;
   const bot = addPlayer(state, { id, name, avatar: pick(AVATARS), color, look: { hat: pick(HATS), eyes: pick(EYEWEAR) } });
   bot.bot = true;
-  state.hostPlayerId = hostPlayerId;
   return bot;
 }
 
 export function removePlayer(state: GameState, playerId: string): void {
   state.players = state.players.filter((p) => p.id !== playerId);
-  if (state.hostPlayerId === playerId) state.hostPlayerId = state.players[0]?.id ?? null;
+  if (state.hostPlayerId === playerId) state.hostPlayerId = null;
   if (state.phase === 'lobby' && state.players.length < MIN_PARTY_PLAYERS) state.settings.partyMode = false;
 }
 
-export function setHostPlayer(state: GameState, playerId: string): void {
-  if (!state.players.some((p) => p.id === playerId && !p.bot)) throw new RuleError('Player not found');
+export function setHostPlayer(state: GameState, playerId: string | null): void {
+  if (playerId !== null && !state.players.some((p) => p.id === playerId && !p.bot)) throw new RuleError('Player not found');
   state.hostPlayerId = playerId;
 }
 

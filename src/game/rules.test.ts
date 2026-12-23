@@ -406,13 +406,14 @@ describe('round flow', () => {
 });
 
 describe('host', () => {
-  it('makes the first player the host player and passes it on when they leave', () => {
+  it('has no host player unless one is chosen, and none again when they leave', () => {
     const state = createGame();
     addPlayer(state, { id: 'a', name: 'A', avatar: '' });
     addPlayer(state, { id: 'b', name: 'B', avatar: '' });
-    expect(state.hostPlayerId).toBe('a');
+    expect(state.hostPlayerId).toBeNull();
+    setHostPlayer(state, 'a');
     removePlayer(state, 'a');
-    expect(state.hostPlayerId).toBe('b');
+    expect(state.hostPlayerId).toBeNull();
     expect(() => setHostPlayer(state, 'a')).toThrow('not found');
   });
 
