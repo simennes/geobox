@@ -520,7 +520,7 @@ Object.assign(NEW_TOPIC_TRANSLATIONS, {
   'You got the point!': 'Du fikk poenget!',
   'Enter a year': 'Skriv et år',
   'Impossible answers get an explanation, and you can try again until the time runs out.': 'Umulige svar får en forklaring, og du kan prøve igjen til tiden går ut.',
-  'Your phone vibrates when you answer, place a pin or are about to run out of time.': 'Mobilen vibrerer når du svarer, setter en nål eller snart går tom for tid.',
+  'Your phone vibrates when you answer, place a pin or are about to run out of time. iPhones only vibrate when you tap a button.': 'Mobilen vibrerer når du svarer, setter en nål eller snart går tom for tid. iPhone vibrerer bare når du trykker på en knapp.',
   'Timeline and Ranking line show more clearly which end is which.': 'Tidslinje og Rangering viser tydeligere hvilken ende som er hva.',
   'Oldest': 'Eldst',
   'Newest': 'Nyest',

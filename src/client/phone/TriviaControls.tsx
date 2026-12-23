@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { MatchingView, PartyTop10View, PointlessView, Top10View, WhereWhenView } from '../../shared/types';
 import { RoadMap } from '../components/RoadMap';
+import { TapTick } from '../components/TapTick';
 import { formatYear } from '../components/TriviaStages';
 import { sendAction } from '../game';
 import { HAPTICS, vibrate } from '../haptics';
@@ -68,7 +69,7 @@ export function WhereWhenControls({ view, me, state, clockOffset }: ControlProps
               onChange={(e) => setYearText(e.target.value.replace(/\D/g, '').slice(0, 4))}
               className="panel min-w-0 flex-1 rounded-xl px-4 py-3 text-center text-2xl font-extrabold tabular-nums outline-none"
             />
-            <button onClick={() => setBc(!bc)} className={`rounded-xl px-4 font-extrabold ${bc ? 'bg-amber text-ink' : 'panel text-white/60'}`}>{translateUiText("BC")}</button>
+            <button onClick={() => setBc(!bc)} className={`rounded-xl px-4 font-extrabold ${bc ? 'bg-amber text-ink' : 'panel text-white/60'}`}>{translateUiText("BC")}<TapTick /></button>
           </div>
           <Button disabled={busy || !pin || !validYear} onClick={() => pin && validYear && submit({ type: 'pinYear', lat: pin[0], lng: pin[1], year: year! })}>
             {pin ? (validYear ? translateUiText('Lock in') : translateUiText('Enter a year')) : translateUiText('Tap the map')}
@@ -157,6 +158,7 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
               {item.flagCode && <Flag code={item.flagCode} className={item.label ? 'h-5' : 'h-8'} />}
               <span className="flex-1 font-bold">{item.label}</span>
               <span className="text-sm font-semibold text-white/80">{pick !== null && pick !== undefined ? translateUiText(`${letterFor(pick)}  ${view.right[pick]}`) : translateUiText('?')}</span>
+              <TapTick />
             </button>
           );
         })}
@@ -167,6 +169,7 @@ export function MatchingControls({ view, me, state, clockOffset }: ControlProps 
             <button key={`${view.index}-${r}`} onClick={() => assignRight(r)} className={`rounded-xl px-3 py-2.5 text-left text-sm font-bold ${picks.includes(r) ? 'bg-white/5 text-white/40' : 'panel'}`}>
               <span className="mr-1.5 text-white/40">{letterFor(r)}</span>
               {translateUiText(label)}
+              <TapTick />
             </button>
           ))}
         </div>

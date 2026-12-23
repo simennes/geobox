@@ -96,3 +96,27 @@ input {
     opacity: 0.25;
   }
 }
+
+/* In the base layer so buttons that are already positioned keep their own position. */
+@layer base {
+  button:has(> .tap-tick) {
+    position: relative;
+  }
+}
+
+.tap-tick {
+  position: absolute;
+  inset: 0;
+  touch-action: manipulation;
+}
+
+.tap-tick > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+}
+
+button:disabled > .tap-tick {
+  display: none;
+}

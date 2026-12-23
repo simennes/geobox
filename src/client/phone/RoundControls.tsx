@@ -27,6 +27,7 @@ import { findDeadline, sendAction, socket, useLastSeconds, useRemainingMs } from
 import { HAPTICS, vibrate } from '../haptics';
 import { CountryShape, describeMapMarks, MapCanvas, type MapTransform } from '../components/MapCanvas';
 import { RoadMap } from '../components/RoadMap';
+import { TapTick } from '../components/TapTick';
 import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
 import { IdentificationPrompt } from '../components/RoundStage';
 import { BidControls, BlurControls, BuzzerControls, HotColdControls } from './ExtraModeControls';
@@ -155,6 +156,7 @@ function DoubleButton({ state, me, clockOffset }: ControlProps) {
       <motion.button whileTap={{ scale: 0.94 }} onClick={use} className="flex items-center gap-2 rounded-full border-2 border-amber px-5 py-2 font-extrabold text-amber">
         {translateUiText('Use 2×')}
         <span className="tabular-nums text-sm text-amber/70">{Math.ceil(remaining / 1000)}s</span>
+        <TapTick />
       </motion.button>
       <ErrorText error={error} />
     </div>
@@ -431,6 +433,7 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
           {matches.map((m) => (
             <button key={m} type="button" onClick={() => send(m)} className="rounded-xl bg-white/5 px-4 py-3 text-left text-lg font-semibold active:bg-teal/30">
               {m}
+              <TapTick />
             </button>
           ))}
         </div>
@@ -475,6 +478,7 @@ function PickControls({ view }: { view: Omit<PickView, 'kind' | 'turn'> }) {
           >
             {o.flagCode && <Flag code={o.flagCode} className="h-5" />}
             <span className="leading-tight">{o.label}</span>
+            <TapTick />
           </motion.button>
         ))}
       </div>
@@ -543,6 +547,7 @@ function GridPhoneRow({ row, cells, startIndex, blocked, chosen, onChoose }: { r
             ) : (
               <span className={`text-lg font-extrabold ${blocked.includes(index) ? 'text-coral/60' : 'text-white/20'}`}>{blocked.includes(index) ? '✕' : index + 1}</span>
             )}
+            <TapTick />
           </button>
         );
       })}
@@ -618,6 +623,7 @@ function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: Q
             >
               {o.flagCode && <Flag code={o.flagCode} className="h-7" />}
               {o.label}
+              <TapTick />
             </motion.button>
           );
         })}
@@ -692,6 +698,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
       <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3">
         <button type="button" onClick={() => press('sign')} className="rounded-lg bg-white/10 px-2 py-1 text-lg font-bold text-white/70 active:bg-white/25" aria-label={translateUiText("Toggle minus")}>
           +/−
+          <TapTick />
         </button>
         <span className="min-w-0 flex-1 truncate text-right text-3xl font-extrabold tabular-nums">
           {text ? formatKeypadText(text) : <span className="text-white/30">0</span>}
@@ -709,6 +716,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
             className="flex items-center justify-center rounded-2xl bg-white/10 py-3 text-2xl font-extrabold active:bg-white/25"
           >
             {key === 'back' ? <Delete className="h-7 w-7" /> : key}
+            <TapTick />
           </motion.button>
         ))}
       </div>

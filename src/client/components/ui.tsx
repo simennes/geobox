@@ -1,4 +1,5 @@
 import { translateUiText } from '../i18n';
+import { TapTick } from './TapTick';
 import {
   Bomb,
   Bell,
@@ -119,6 +120,7 @@ export function Button({
       style={variant === 'solid' ? { background: color, boxShadow: `0 6px 24px ${color}55` } : undefined}
     >
       {children}
+      <TapTick />
     </button>
   );
 }

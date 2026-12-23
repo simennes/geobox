@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { BidView, BlurView, BuzzerView, HotColdView } from '../../shared/types';
 import { describeGuessHeat } from '../components/ExtraModeStages';
 import { CountryShape } from '../components/MapCanvas';
+import { TapTick } from '../components/TapTick';
 import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
 import { useRemainingMs } from '../game';
 import { HAPTICS, vibrate } from '../haptics';
@@ -134,7 +135,10 @@ export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & 
           disabled={busy}
           onClick={() => submit({ type: 'buzz' })}
           className="mx-auto my-4 flex aspect-square w-56 items-center justify-center rounded-full bg-coral text-4xl font-extrabold text-ink shadow-xl active:bg-amber"
-        >{translateUiText("BUZZ")}</motion.button>
+        >
+          {translateUiText("BUZZ")}
+          <TapTick />
+        </motion.button>
       )}
       {view.lastMiss && !view.reveal && (
         <p className="text-center text-sm text-coral">

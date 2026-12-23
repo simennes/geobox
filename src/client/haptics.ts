@@ -1,19 +1,10 @@
-/** iPhones have no vibration API, but flipping a hidden native switch during a tap gives a small tick. */
-function flipHiddenSwitch(): void {
-  const label = document.createElement('label');
-  label.style.display = 'none';
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.setAttribute('switch', '');
-  label.append(input);
-  document.head.append(label);
-  label.click();
-  label.remove();
-}
-
+/** iPhones have no vibration API in any browser; there, TapTick covers button taps instead. */
 export function vibrate(pattern: number | number[]): void {
   if ('vibrate' in navigator) navigator.vibrate(pattern);
-  else if (window.matchMedia('(pointer: coarse)').matches) flipHiddenSwitch();
+}
+
+export function isIos(): boolean {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
 export const HAPTICS = {
