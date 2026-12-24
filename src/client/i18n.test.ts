@@ -96,7 +96,7 @@ describe('Norwegian game screens', () => {
       }));
       expect(host).toContain('Fyll rutenettet sammen');
       expect(publicState.round?.description).toContain('Alle velger en rute samtidig');
-      expect(phone).toContain('Festmodus');
+      expect(phone).toContain('Trykk på en tom firkant.');
       for (let i = 1; i <= 6; i++) act(state, `p${i}`, { type: 'answer', text: 'norge', cell: 0 }, 1);
       publicState = toPublicState(state, 1);
       const view = publicState.round!.view;

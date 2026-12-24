@@ -90,6 +90,8 @@ export interface RegionMap {
 
 export const GLOBE_HEIGHT = 760;
 export const GLOBE_RADIUS = 360;
+/** A phone map is taller than it is wide and also shows what lies above and below the globe box. */
+const TALLEST_VIEW = 1800;
 const USA_BOUNDS: [number, number, number, number] = [-125, 24, -66, 50];
 
 /** Every region except the USA is drawn on a globe. */
@@ -166,7 +168,7 @@ export function measureFeatureReach(f: MapFeature): FeatureReach {
 
 /** Drops features that cannot appear in the view, so zoomed-in detail stays fast. */
 export function selectFeaturesInGlobeView(features: MapFeature[], view: GlobeView): MapFeature[] {
-  const halfDiagonal = Math.hypot(MAP_WIDTH, GLOBE_HEIGHT) / 2;
+  const halfDiagonal = Math.hypot(MAP_WIDTH, TALLEST_VIEW) / 2;
   const visibleAngle = Math.asin(Math.min(1, halfDiagonal / (GLOBE_RADIUS * view.k)));
   const center: [number, number] = [-view.rotate[0], -view.rotate[1]];
   return features.filter((f) => {

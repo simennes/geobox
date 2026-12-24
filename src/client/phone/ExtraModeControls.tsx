@@ -5,20 +5,17 @@ import type { BidView, BlurView, BuzzerView, HotColdView } from '../../shared/ty
 import { describeGuessHeat } from '../components/ExtraModeStages';
 import { CountryShape } from '../components/MapCanvas';
 import { TapTick } from '../components/TapTick';
-import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
-import { useRemainingMs } from '../game';
+import { Button, Flag, PlayerName } from '../components/ui';
 import { HAPTICS, vibrate } from '../haptics';
-import { AnswerInput, ErrorText, findRejection, SimultaneousTimer, TurnGate, useSubmit, type ControlProps } from './RoundControls';
-
-const BUZZER_ANSWER_MS = 10_000;
+import { AnswerInput, ErrorText, findRejection, TurnGate, useSubmit, type ControlProps } from './RoundControls';
 
 export function HotColdControls({ view, ...props }: ControlProps & { view: HotColdView }) {
   const { busy, error, submit } = useSubmit();
   const closest = [...view.guesses].sort((a, b) => a.km - b.km).slice(0, 4);
   return (
     <TurnGate turn={view.turn} {...props}>
-      <div className="flex flex-col gap-3">
-        <p className="text-center text-white/70">
+      <div className="flex min-h-0 flex-1 flex-col gap-2">
+        <p className="text-center leading-tight text-white/70">
           {view.question} ({view.index + 1} / {view.total})
         </p>
         <ErrorText error={error} />
@@ -54,8 +51,8 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
   return (
     <TurnGate turn={view.turn} hideCorrectCount {...props}>
       {view.stage === 'bidding' ? (
-        <div className="flex flex-col gap-3">
-          <p className="text-center text-white/70">{view.question}</p>
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          <p className="text-center leading-tight text-white/70">{view.question}</p>
           <p className="text-center text-sm text-white/50">
             {view.total}{translateUiText(" possible answers, ")}{view.proveSeconds}{translateUiText(" seconds to deliver.")}{translateUiText(' ')}
             {view.highBid ? (
@@ -82,8 +79,8 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
           <ErrorText error={error} />
         </div>
       ) : (
-        <div className="flex flex-col gap-3">
-          <p className="text-center text-white/70">{view.question}</p>
+        <div className="flex min-h-0 flex-1 flex-col gap-2">
+          <p className="text-center leading-tight text-white/70">{view.question}</p>
           <div className="text-center text-3xl font-extrabold tabular-nums">
             {view.given.length} / {view.highBid?.amount}
           </div>
@@ -95,9 +92,8 @@ export function BidControls({ view, ...props }: ControlProps & { view: BidView }
   );
 }
 
-export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & { view: BuzzerView }) {
+export function BuzzerControls({ view, me, state }: ControlProps & { view: BuzzerView }) {
   const { busy, error, submit } = useSubmit();
-  const answerRemaining = useRemainingMs(view.stage === 'answering' ? view.deadline : null, clockOffset);
   const lockedOut = view.lockedOut.includes(me.id);
   const buzzer = state.players.find((p) => p.id === view.buzzedBy);
   const myBuzz = view.buzzedBy === me.id;
@@ -105,16 +101,10 @@ export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & 
     if (myBuzz) vibrate(80);
   }, [myBuzz]);
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}
-        </span>
-        {view.stage === 'open' && <SimultaneousTimer deadline={view.deadline} revealing={false} clockOffset={clockOffset} state={state} />}
-        {myBuzz && <TimerRing remainingMs={answerRemaining} totalMs={BUZZER_ANSWER_MS} size={52} />}
-      </div>
-      <p className="text-center text-white/70">{view.question}</p>
-      {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="mx-auto h-20" />}
-      {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={160} className="mx-auto" />}
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center leading-tight text-white/70">{view.question}</p>
+      {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="mx-auto h-20 group-data-keyboard/phone:h-14" />}
+      {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={160} className="mx-auto group-data-keyboard/phone:size-20" />}
       {(view.prompt.audioId || view.prompt.audioUrl) && <div className="text-center font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
       {view.prompt.text && <div className="text-center text-2xl font-extrabold">{view.prompt.text}</div>}
       {view.reveal ? (
@@ -130,15 +120,17 @@ export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & 
       ) : lockedOut ? (
         <div className="py-8 text-center text-xl font-bold text-coral">{translateUiText("Locked out of this one")}</div>
       ) : (
-        <motion.button
-          whileTap={{ scale: 0.92 }}
-          disabled={busy}
-          onClick={() => submit({ type: 'buzz' })}
-          className="mx-auto my-4 flex aspect-square w-56 items-center justify-center rounded-full bg-coral text-4xl font-extrabold text-ink shadow-xl active:bg-amber"
-        >
-          {translateUiText("BUZZ")}
-          <TapTick />
-        </motion.button>
+        <div className="flex min-h-36 flex-1 items-center justify-center">
+          <motion.button
+            whileTap={{ scale: 0.92 }}
+            disabled={busy}
+            onClick={() => submit({ type: 'buzz' })}
+            className="flex aspect-square h-full max-h-64 items-center justify-center rounded-full bg-coral text-4xl font-extrabold text-ink shadow-xl active:bg-amber"
+          >
+            {translateUiText("BUZZ")}
+            <TapTick />
+          </motion.button>
+        </div>
       )}
       {view.lastMiss && !view.reveal && (
         <p className="text-center text-sm text-coral">
@@ -149,7 +141,7 @@ export function BuzzerControls({ view, me, state, clockOffset }: ControlProps & 
   );
 }
 
-export function BlurControls({ view, me, state, clockOffset }: ControlProps & { view: BlurView }) {
+export function BlurControls({ view, me }: ControlProps & { view: BlurView }) {
   const { busy, error, submit } = useSubmit();
   const locked = view.locked.includes(me.id);
   const passed = !locked && view.answered.includes(me.id);
@@ -159,14 +151,8 @@ export function BlurControls({ view, me, state, clockOffset }: ControlProps & { 
     if (result) vibrate(result.correct ? 40 : [60, 60, 60]);
   }, [view.index, !!result]);
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">
-          {view.clues ? translateUiText('Mystery') : translateUiText('Picture')} {view.index + 1} / {view.total}
-        </span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
-      </div>
-      <p className="text-center text-white/70">{view.question}</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center leading-tight text-white/70">{view.question}</p>
       {view.reveal ? (
         <div className="flex flex-col items-center gap-1 py-4">
           <div className="text-3xl font-extrabold text-amber">{view.reveal.answer}</div>
@@ -180,7 +166,7 @@ export function BlurControls({ view, me, state, clockOffset }: ControlProps & { 
         <p className="py-6 text-center text-white/60">{translateUiText("Passed. Answer when ")}{view.clues ? translateUiText('the next clue comes') : translateUiText('the picture gets sharper')}.</p>
       ) : (
         <>
-          <p className="text-center text-sm text-white/50">{translateUiText("Look at the TV. Answer now for ")}<span className="font-bold text-amber">{pointsNow}{translateUiText(" points")}</span>{translateUiText(", or pass and wait.")}</p>
+          <p className="text-center text-sm leading-tight text-white/50">{translateUiText("Look at the TV. Answer now for ")}<span className="font-bold text-amber">{pointsNow}{translateUiText(" points")}</span>{translateUiText(", or pass and wait.")}</p>
           <AnswerInput suggestions={view.suggestions} busy={busy} onSubmit={(text) => submit({ type: 'answer', text })} />
           <Button variant="ghost" disabled={busy} onClick={() => submit({ type: 'pass' })}>{translateUiText("Pass")}</Button>
         </>

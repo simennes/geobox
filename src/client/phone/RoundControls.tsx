@@ -28,10 +28,12 @@ import { HAPTICS, vibrate } from '../haptics';
 import { CountryShape, describeMapMarks, MapCanvas, type MapTransform } from '../components/MapCanvas';
 import { RoadMap } from '../components/RoadMap';
 import { TapTick } from '../components/TapTick';
-import { Button, Flag, PlayerName, TimerRing } from '../components/ui';
+import { Button, Flag, PlayerAvatar, PlayerName, TimerRing } from '../components/ui';
 import { IdentificationPrompt } from '../components/RoundStage';
 import { BidControls, BlurControls, BuzzerControls, HotColdControls } from './ExtraModeControls';
 import { MatchingControls, PointlessControls, Top10Controls, WhereWhenControls } from './TriviaControls';
+
+const BUZZER_ANSWER_MS = 10_000;
 
 export interface ControlProps {
   state: PublicState;
@@ -112,12 +114,9 @@ export function RoundControls(props: ControlProps) {
       break;
   }
   return (
-    <div className="flex flex-col gap-4">
-      <div className="text-center text-xs font-bold uppercase tracking-widest text-white/50">
-        {round.modeName} · {round.topicTitle}
-      </div>
-      <DoubleButton {...props} />
-      {body}
+    <div className="flex min-h-0 flex-1 flex-col">
+      <RoundHeader {...props} />
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-2">{body}</div>
       <TimeWarning deadline={isWaitingFor(view, props.me.id) ? findDeadline(view) : null} clockOffset={props.clockOffset} />
     </div>
   );
@@ -141,29 +140,69 @@ function TimeWarning({ deadline, clockOffset }: { deadline: number | null; clock
   return <div aria-hidden="true" className="time-warning pointer-events-none fixed inset-0 z-50" />;
 }
 
-/** One 2x token per game, usable in the first seconds of any round. */
-function DoubleButton({ state, me, clockOffset }: ControlProps) {
+/** The countdown this player should see; null while someone else plays or an answer is shown. */
+function findOwnTimer(view: RoundView, playerId: string, turnSeconds: number): { deadline: number; totalMs: number } | null {
+  let deadline = findDeadline(view);
+  let totalMs = turnSeconds * 1000;
+  if ('turn' in view) {
+    if (view.turn.activePlayerId !== playerId) deadline = null;
+  } else if (view.kind === 'buzzer' && view.stage === 'answering') {
+    totalMs = BUZZER_ANSWER_MS;
+    if (view.buzzedBy !== playerId) deadline = null;
+  } else if (view.reveal) deadline = null;
+  return deadline === null ? null : { deadline, totalMs };
+}
+
+/** Everything that is not the game itself, in one slim row, so the controls get the rest of a small screen. */
+function RoundHeader({ state, me, clockOffset }: ControlProps) {
   const round = state.round!;
-  const remaining = useRemainingMs(round.doubleOpenUntil, clockOffset);
+  const view = round.view;
+  const timer = findOwnTimer(view, me.id, round.turnSeconds ?? state.settings.turnSeconds);
+  const remaining = useRemainingMs(timer?.deadline ?? null, clockOffset);
   const [error, setError] = useState<string | null>(null);
-  if (round.doubledPlayerIds.includes(me.id)) {
-    return <div className="self-center rounded-full bg-amber px-4 py-1 text-sm font-extrabold text-ink">{translateUiText('2× points this round')}</div>;
-  }
-  if (state.doubleUsedBy.includes(me.id) || remaining <= 0) return null;
-  const use = () => socket.emit('player:useDouble', (res) => setError(res.ok ? null : res.error));
+  const myTurn = 'turn' in view && view.turn.activePlayerId === me.id;
   return (
-    <div className="flex flex-col items-center gap-1">
-      <motion.button whileTap={{ scale: 0.94 }} onClick={use} className="flex items-center gap-2 rounded-full border-2 border-amber px-5 py-2 font-extrabold text-amber">
-        {translateUiText('Use 2×')}
-        <span className="tabular-nums text-sm text-amber/70">{Math.ceil(remaining / 1000)}s</span>
-        <TapTick />
-      </motion.button>
+    <div className="panel rounded-none border-x-0 border-t-0 px-3 py-1">
+      <div className="flex h-10 items-center gap-2">
+        <PlayerAvatar player={me} size={30} className="shrink-0" />
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className={`truncate text-sm font-extrabold ${myTurn ? 'text-teal' : ''}`}>
+            {myTurn ? translateUiText('Your turn') : round.modeName}
+            {'index' in view && 'total' in view && <span className="text-white/50"> {view.index + 1}/{view.total}</span>}
+          </div>
+          <div className="truncate text-xs text-white/50">{round.topicTitle}</div>
+        </div>
+        <DoubleButton state={state} me={me} clockOffset={clockOffset} onError={setError} />
+        <div className="shrink-0 text-sm font-extrabold tabular-nums">
+          {me.score}
+          <span className="text-white/40">/{state.settings.targetScore}</span>
+        </div>
+        {timer && <TimerRing remainingMs={remaining} totalMs={timer.totalMs} size={38} />}
+      </div>
       <ErrorText error={error} />
     </div>
   );
 }
 
-function PartyGate({ view, me, state, clockOffset, children }: ControlProps & { view: PartyStatusView; children: ReactNode }) {
+/** One 2x token per game, usable in the first seconds of any round. */
+function DoubleButton({ state, me, clockOffset, onError }: ControlProps & { onError: (error: string | null) => void }) {
+  const round = state.round!;
+  const remaining = useRemainingMs(round.doubleOpenUntil, clockOffset);
+  if (round.doubledPlayerIds.includes(me.id)) {
+    return <div role="img" aria-label={translateUiText('2× points this round')} className="shrink-0 rounded-full bg-amber px-2 py-0.5 text-sm font-extrabold text-ink">2×</div>;
+  }
+  if (state.doubleUsedBy.includes(me.id) || remaining <= 0) return null;
+  const use = () => socket.emit('player:useDouble', (res) => onError(res.ok ? null : res.error));
+  return (
+    <motion.button whileTap={{ scale: 0.94 }} onClick={use} className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 border-amber px-3 text-sm font-extrabold text-amber">
+      {translateUiText('Use 2×')}
+      <span className="tabular-nums text-xs text-amber/70">{Math.ceil(remaining / 1000)}s</span>
+      <TapTick />
+    </motion.button>
+  );
+}
+
+function PartyGate({ view, me, children }: ControlProps & { view: PartyStatusView; children: ReactNode }) {
   const result = view.reveal?.answers[me.id];
   const joined = view.order.includes(me.id);
   const out = view.eliminated.includes(me.id);
@@ -193,11 +232,7 @@ function PartyGate({ view, me, state, clockOffset, children }: ControlProps & { 
     content = children;
   }
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Party Mode")}</span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
       {content}
       {view.reveal && 'stuck' in view && view.stuck === true && <p className="text-center font-bold text-amber">{translateUiText("No more squares can be filled")}</p>}
     </div>
@@ -205,8 +240,7 @@ function PartyGate({ view, me, state, clockOffset, children }: ControlProps & { 
 }
 
 /** Shows the controls only on the player's turn; otherwise who is playing. */
-export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = false, children }: ControlProps & { turn: TurnView; hideCorrectCount?: boolean; children: ReactNode }) {
-  const remaining = useRemainingMs(turn.deadline, clockOffset);
+export function TurnGate({ turn, state, me, hideCorrectCount = false, children }: ControlProps & { turn: TurnView; hideCorrectCount?: boolean; children: ReactNode }) {
   const myTurn = turn.activePlayerId === me.id;
   const out = turn.eliminated.includes(me.id);
   const active = state.players.find((p) => p.id === turn.activePlayerId);
@@ -224,7 +258,7 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
 
   if (!myTurn) {
     return (
-      <div className="flex flex-col items-center gap-3 py-10 text-center">
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
         {turn.paused && lastEvent ? (
           <>
             <div className={`text-lg font-bold ${lastEvent.correct ? 'text-teal' : 'text-coral'}`}>
@@ -260,15 +294,7 @@ export function TurnGate({ turn, state, me, clockOffset, hideCorrectCount = fals
       </div>
     );
   }
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <div className="text-2xl font-extrabold text-teal">{translateUiText("Your turn")}</div>
-        <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />
-      </div>
-      {children}
-    </div>
-  );
+  return children;
 }
 
 /** seq makes the same message shake again when it is repeated. */
@@ -309,7 +335,7 @@ export function ErrorText({ error }: { error: SubmitError | string | null }) {
       initial={{ x: 0 }}
       animate={{ x: [0, -12, 12, -9, 9, -4, 0] }}
       transition={{ duration: 0.45 }}
-      className="flex items-center justify-center gap-2 rounded-xl border-2 border-coral bg-coral/20 px-4 py-3 text-center font-bold text-coral"
+      className="flex items-center justify-center gap-2 rounded-xl border-2 border-coral bg-coral/20 px-3 py-1.5 text-center leading-tight font-bold text-coral"
     >
       <CircleAlert size={20} className="shrink-0" aria-hidden="true" />
       <span className="min-w-0 break-words">{translateUiText(text)}</span>
@@ -323,8 +349,8 @@ const PLACING = '';
 function LineEnd({ label, end }: { label: string; end: 'high' | 'low' }) {
   const Arrow = end === 'high' ? ArrowUp : ArrowDown;
   return (
-    <div className={`flex items-center justify-center gap-2 rounded-xl py-2 text-lg font-extrabold uppercase tracking-wide ${end === 'high' ? 'bg-amber/15 text-amber' : 'bg-sky/15 text-sky'}`}>
-      <Arrow size={22} strokeWidth={3} aria-hidden="true" />
+    <div className={`flex items-center justify-center gap-2 shrink-0 rounded-xl py-1 text-sm font-extrabold uppercase tracking-wide ${end === 'high' ? 'bg-amber/15 text-amber' : 'bg-sky/15 text-sky'}`}>
+      <Arrow size={18} strokeWidth={3} aria-hidden="true" />
       {label}
     </div>
   );
@@ -336,11 +362,6 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
   const [slot, setSlot] = useState(view.line.length);
   // An untouched card is no answer unless the player locks it in.
   const [moved, setMoved] = useState(false);
-  const card = useRef<HTMLDivElement>(null);
-  // Keeps the sticky button from covering the card on short screens.
-  useEffect(() => {
-    card.current?.scrollIntoView({ block: 'center' });
-  }, []);
   useEffect(() => {
     if (!moved) return;
     vibrate(HAPTICS.tap);
@@ -351,36 +372,39 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
   const order = items.map((item) => item.label);
   order.splice(view.line.length - slot, 0, PLACING);
   return (
-    <div className="flex flex-col gap-2">
-      <p className="text-center text-sm text-white/60">{view.question}</p>
-      <p className="text-center text-sm font-bold text-teal">{translateUiText("Drag the card to where it belongs")}</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-1.5">
+      <p className="text-center text-sm leading-tight text-white/60">{view.question}</p>
       <LineEnd label={view.highLabel} end="high" />
-      <Reorder.Group as="div" axis="y" values={order} onReorder={(next: string[]) => setSlot(view.line.length - next.indexOf(PLACING))} className="flex flex-col gap-2">
-        {order.map((label) => {
-          if (label === PLACING) {
+      {/* Only a long line scrolls, so both ends and the button stay in view. */}
+      <motion.div layoutScroll className="no-scrollbar min-h-0 overflow-y-auto">
+        <Reorder.Group as="div" axis="y" values={order} onReorder={(next: string[]) => setSlot(view.line.length - next.indexOf(PLACING))} className="flex flex-col gap-1.5 px-1 py-0.5">
+          {order.map((label) => {
+            if (label === PLACING) {
+              return (
+                <Reorder.Item as="div" key={label} value={label} drag={busy ? false : 'y'} onDragStart={() => setMoved(true)} whileDrag={{ scale: 1.02 }} className="relative flex cursor-grab touch-none select-none items-center gap-3 rounded-2xl border-2 border-teal bg-ink px-3 py-2 text-lg leading-tight font-extrabold shadow-lg [-webkit-touch-callout:none]">
+                  <GripVertical className="shrink-0 text-teal" aria-hidden="true" />
+                  {view.current?.flagCode && <Flag code={view.current.flagCode} className="h-7" />}
+                  <span className="min-w-0 flex-1">
+                    {view.current?.label}
+                    <span className="block text-xs font-bold text-teal">{translateUiText("Drag the card to where it belongs")}</span>
+                  </span>
+                </Reorder.Item>
+              );
+            }
+            const item = items.find((other) => other.label === label)!;
             return (
-              <Reorder.Item as="div" ref={card} key={label} value={label} drag={busy ? false : 'y'} onDragStart={() => setMoved(true)} whileDrag={{ scale: 1.04 }} className="relative flex cursor-grab touch-none select-none items-center gap-3 rounded-2xl border-2 border-teal bg-ink px-4 py-4 text-xl font-extrabold shadow-lg [-webkit-touch-callout:none]">
-                <GripVertical className="shrink-0 text-teal" aria-hidden="true" />
-                {view.current?.flagCode && <Flag code={view.current.flagCode} className="h-8" />}
-                <span className="flex-1">{view.current?.label}</span>
+              <Reorder.Item as="div" key={label} value={label} drag={false} className="relative flex select-none items-center gap-3 rounded-xl bg-white/5 px-3 py-1.5 leading-tight">
+                {item.flagCode && <Flag code={item.flagCode} className="h-5" />}
+                <span className="min-w-0 flex-1 font-bold">{item.label}</span>
+                <span className="font-bold tabular-nums text-amber">{item.display}</span>
               </Reorder.Item>
             );
-          }
-          const item = items.find((other) => other.label === label)!;
-          return (
-            <Reorder.Item as="div" key={label} value={label} drag={false} className="relative flex select-none items-center gap-3 rounded-xl bg-white/5 px-4 py-2">
-              {item.flagCode && <Flag code={item.flagCode} className="h-5" />}
-              <span className="flex-1 font-bold">{item.label}</span>
-              <span className="font-bold tabular-nums text-amber">{item.display}</span>
-            </Reorder.Item>
-          );
-        })}
-      </Reorder.Group>
+          })}
+        </Reorder.Group>
+      </motion.div>
       <LineEnd label={view.lowLabel} end="low" />
       <ErrorText error={error} />
-      <div className="sticky bottom-2 flex flex-col">
-        <Button disabled={busy} onClick={() => submit({ type: 'place', slot })}>{translateUiText("Lock in")}</Button>
-      </div>
+      <Button disabled={busy} onClick={() => submit({ type: 'place', slot })} className="mt-auto shrink-0">{translateUiText("Lock in")}</Button>
     </div>
   );
 }
@@ -424,14 +448,14 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
           autoCapitalize="words"
           spellCheck={false}
           maxLength={60}
-          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-3 text-xl font-bold outline-none focus:ring-2 focus:ring-teal"
+          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-2.5 text-xl font-bold outline-none focus:ring-2 focus:ring-inset focus:ring-teal"
         />
         <Button type="submit" disabled={busy || !text.trim()}>{translateUiText("Go")}</Button>
       </div>
       {matches.length > 0 && (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-wrap gap-1.5">
           {matches.map((m) => (
-            <button key={m} type="button" onClick={() => send(m)} className="rounded-xl bg-white/5 px-4 py-3 text-left text-lg font-semibold active:bg-teal/30">
+            <button key={m} type="button" onClick={() => send(m)} className="grow rounded-xl bg-white/10 px-3 py-2 text-left font-semibold active:bg-teal/30">
               {m}
               <TapTick />
             </button>
@@ -445,14 +469,14 @@ export function AnswerInput({ suggestions, onSubmit, busy, placeholder = 'Type y
 function TypedControls({ view, me, minimumLetters }: { view: TypedAnswerView; me: Player; minimumLetters: number }) {
   const { busy, error, submit } = useSubmit();
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-center text-white/70">{view.question}</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center leading-tight text-white/70">{view.question}</p>
       {view.prompt && (
         <div className="flex flex-col items-center gap-2">
-          {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-28" />}
-          {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={180} />}
+          {view.prompt.flagCode && <Flag code={view.prompt.flagCode} className="h-24 group-data-keyboard/phone:h-14" />}
+          {view.prompt.shapeCode && <CountryShape code={view.prompt.shapeCode} size={160} className="group-data-keyboard/phone:size-20" />}
           {(view.prompt.audioId || view.prompt.audioUrl) && <div className="font-bold text-amber">{translateUiText("Listen to the TV")}</div>}
-          {view.prompt.image && <img src={view.prompt.image.url} alt="" className="max-h-48 rounded-xl object-contain" />}
+          {view.prompt.image && <img src={view.prompt.image.url} alt="" className="max-h-48 rounded-xl object-contain group-data-keyboard/phone:max-h-20" />}
           {view.prompt.text && <div className="text-2xl font-extrabold">{view.prompt.text}</div>}
         </div>
       )}
@@ -465,16 +489,16 @@ function TypedControls({ view, me, minimumLetters }: { view: TypedAnswerView; me
 function PickControls({ view }: { view: Omit<PickView, 'kind' | 'turn'> }) {
   const { busy, error, submit } = useSubmit();
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-center text-white/70">{view.question}</p>
-      <div className="grid grid-cols-2 gap-2">
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center leading-tight text-white/70">{view.question}</p>
+      <div className="grid min-h-0 max-h-[34rem] flex-1 auto-rows-[minmax(2.25rem,1fr)] grid-cols-2 gap-1.5">
         {view.options.map((o, i) => (
           <motion.button
             key={o.label}
             whileTap={{ scale: 0.94 }}
             disabled={busy || o.state !== 'open'}
             onClick={() => submit({ type: 'pick', index: i })}
-            className={`flex items-center gap-2 rounded-xl px-3 py-3 text-left font-bold ${o.state === 'open' ? 'panel' : o.state === 'correct' ? 'bg-teal/25 opacity-60' : 'bg-coral/25 opacity-60'}`}
+            className={`flex items-center gap-2 rounded-xl px-3 py-1 text-left font-bold ${o.state === 'open' ? 'panel' : o.state === 'correct' ? 'bg-teal/25 opacity-60' : 'bg-coral/25 opacity-60'}`}
           >
             {o.flagCode && <Flag code={o.flagCode} className="h-5" />}
             <span className="leading-tight">{o.label}</span>
@@ -499,8 +523,8 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
   const chosen = cell !== null && !view.cells[cell] && !blocked.includes(cell) ? cell : null;
   const unused = view.suggestions.filter((name) => !view.cells.some((c) => c?.label === name));
   return (
-    <div className="flex flex-col gap-3">
-      <div className="grid gap-1 text-[11px] [overflow-wrap:anywhere]" style={{ gridTemplateColumns: `4.5rem repeat(${size}, minmax(0, 1fr))` }}>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="no-scrollbar grid min-h-0 flex-1 gap-1 overflow-y-auto p-0.5 text-[11px] hyphens-auto [overflow-wrap:anywhere] group-data-keyboard/phone:flex-none" style={{ gridTemplateColumns: `4.5rem repeat(${size}, minmax(0, 1fr))`, gridTemplateRows: 'auto', gridAutoRows: 'minmax(3.25rem, 1fr)', maxHeight: `${size * 6 + 4}rem` }}>
         <div />
         {view.columns.map((c) => (
           <div key={c} className="flex items-end justify-center text-center font-bold leading-tight text-amber">{c}</div>
@@ -527,8 +551,9 @@ function GridControls({ view }: { view: GridView | PartyGridView }) {
 }
 
 function GridPhoneRow({ row, cells, startIndex, blocked, chosen, onChoose }: { row: string; cells: GridView['cells']; startIndex: number; blocked: number[]; chosen: number | null; onChoose: (cell: number) => void }) {
+  const hasChosen = chosen !== null && chosen >= startIndex && chosen < startIndex + cells.length;
   return (
-    <>
+    <div className={`contents ${chosen !== null && !hasChosen ? 'group-data-keyboard/phone:hidden' : ''}`}>
       <div className="flex items-center justify-end pr-1 text-right font-bold leading-tight text-teal">{row}</div>
       {cells.map((c, i) => {
         const index = startIndex + i;
@@ -537,7 +562,7 @@ function GridPhoneRow({ row, cells, startIndex, blocked, chosen, onChoose }: { r
             key={index}
             disabled={!!c || blocked.includes(index)}
             onClick={() => onChoose(index)}
-            className={`flex aspect-square flex-col items-center justify-center gap-1 rounded-xl p-1 ${c ? 'bg-white/5' : 'panel'} ${chosen === index ? 'ring-2 ring-teal' : ''}`}
+            className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl p-1 ${c ? 'bg-white/5' : 'panel'} ${chosen === index ? 'ring-2 ring-teal' : ''}`}
           >
             {c ? (
               <>
@@ -551,14 +576,8 @@ function GridPhoneRow({ row, cells, startIndex, blocked, chosen, onChoose }: { r
           </button>
         );
       })}
-    </>
+    </div>
   );
-}
-
-export function SimultaneousTimer({ deadline, revealing, clockOffset, state }: { deadline: number | null; revealing: boolean; clockOffset: number; state: PublicState }) {
-  const remaining = useRemainingMs(deadline, clockOffset);
-  if (deadline === null || revealing) return null;
-  return <TimerRing remainingMs={remaining} totalMs={(state.round?.turnSeconds ?? state.settings.turnSeconds) * 1000} size={52} />;
 }
 
 function NameItControls({ view, me, state, clockOffset }: ControlProps & { view: NameItView }) {
@@ -569,12 +588,8 @@ function NameItControls({ view, me, state, clockOffset }: ControlProps & { view:
     if (mine) vibrate(mine.correct ? 40 : [60, 60, 60]);
   }, [view.reveal]);
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
-      </div>
-      <p className="text-center text-white/70">{view.question}</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center leading-tight text-white/70">{view.question}</p>
       <IdentificationPrompt prompt={view.prompt} compact silent />
       {view.reveal ? (
         <>
@@ -601,13 +616,9 @@ function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: Q
     if (revealed && myPick !== undefined) vibrate(myPick === view.reveal!.correctIndex ? 40 : [60, 60, 60]);
   }, [revealed, view.index]);
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
-      </div>
-      <p className="text-center text-white/70">{view.question}</p>
-      <div className="text-center text-2xl font-extrabold">{view.current.prompt}</div>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <p className="text-center text-sm leading-tight text-white/70">{view.question}</p>
+      <div className="text-center text-xl font-extrabold leading-tight">{view.current.prompt}</div>
       <div className="flex flex-col gap-2">
         {view.current.options.map((o, i) => {
           let style = 'panel';
@@ -619,7 +630,7 @@ function QuizControls({ view, me, state, clockOffset }: ControlProps & { view: Q
               whileTap={{ scale: 0.95 }}
               disabled={busy || answered || !!view.reveal}
               onClick={() => submit({ type: 'choose', index: i })}
-              className={`flex items-center gap-3 rounded-2xl px-4 py-4 text-left text-lg font-bold disabled:opacity-90 ${style}`}
+              className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-lg leading-tight font-bold disabled:opacity-90 ${style}`}
             >
               {o.flagCode && <Flag code={o.flagCode} className="h-7" />}
               {o.label}
@@ -645,12 +656,8 @@ function ClosestControls({ view, me, state, clockOffset }: ControlProps & { view
     if (hasDigit) submit({ type: 'guess', value: Number(text) });
   };
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Question ")}{view.index + 1} / {view.total}</span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!view.reveal} clockOffset={clockOffset} state={state} />
-      </div>
-      <div className="text-center text-2xl font-extrabold">{view.prompt}</div>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="text-center text-xl font-extrabold leading-tight">{view.prompt}</div>
       {view.reveal ? (
         <div className="flex flex-col items-center gap-1">
           <div className="text-4xl font-extrabold text-amber">{view.reveal.display}</div>
@@ -661,7 +668,7 @@ function ClosestControls({ view, me, state, clockOffset }: ControlProps & { view
       ) : (
         <>
           <NumberKeypad text={text} unit={view.unit} onChange={setText} />
-          <Button onClick={send} disabled={busy || !hasDigit}>{translateUiText("Lock in")}</Button>
+          <Button onClick={send} disabled={busy || !hasDigit} className="shrink-0">{translateUiText("Lock in")}</Button>
         </>
       )}
       <ErrorText error={error} />
@@ -694,8 +701,8 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
     onChange(applyKeypadKey(text, key));
   };
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3">
+    <div className="flex min-h-0 max-h-[26rem] flex-1 flex-col gap-2">
+      <div className="flex shrink-0 items-center gap-2 rounded-2xl bg-white/10 px-4 py-2">
         <button type="button" onClick={() => press('sign')} className="rounded-lg bg-white/10 px-2 py-1 text-lg font-bold text-white/70 active:bg-white/25" aria-label={translateUiText("Toggle minus")}>
           +/−
           <TapTick />
@@ -705,7 +712,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
         </span>
         {unit && <span className="text-lg font-bold text-white/50">{unit}</span>}
       </div>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid min-h-0 flex-1 auto-rows-[minmax(2.25rem,1fr)] grid-cols-3 gap-2">
         {KEYPAD_KEYS.map((key) => (
           <motion.button
             key={key}
@@ -713,7 +720,7 @@ function NumberKeypad({ text, unit, onChange }: { text: string; unit: string; on
             whileTap={{ scale: 0.93 }}
             onClick={() => press(key)}
             aria-label={translateUiText(key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key)}
-            className="flex items-center justify-center rounded-2xl bg-white/10 py-3 text-2xl font-extrabold active:bg-white/25"
+            className="flex items-center justify-center rounded-2xl bg-white/10 text-2xl font-extrabold active:bg-white/25"
           >
             {key === 'back' ? <Delete className="h-7 w-7" /> : key}
             <TapTick />
@@ -752,8 +759,11 @@ function MapControls({ view, players }: { view: Omit<MapView, 'kind' | 'turn'>; 
   const sendViewport = useMapViewportSender(selected);
   useEffect(() => setSelected(null), [view.marks.length, view.prompt?.text]);
   return (
-    <div className="flex flex-col gap-3">
-      {view.prompt && <div className="text-center text-2xl font-extrabold text-amber">{view.prompt.text}</div>}
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="text-center leading-tight">
+        <p className="text-sm text-white/70">{view.question}</p>
+        {view.prompt && <div className="text-xl font-extrabold text-amber">{view.prompt.text}</div>}
+      </div>
       <MapCanvas
         region={view.region}
         selectable={view.selectable}
@@ -766,11 +776,10 @@ function MapControls({ view, players }: { view: Omit<MapView, 'kind' | 'turn'>; 
           vibrate(HAPTICS.tap);
           setSelected(id);
         }}
-        className="h-[55vh] w-full touch-none rounded-2xl bg-white/5"
+        className="h-0 min-h-28 w-full flex-1 touch-none rounded-2xl bg-white/5"
       />
-      <p className="text-center text-xs text-white/40">{translateUiText("Drag to turn, pinch to zoom, tap to select")}</p>
-      <Button disabled={busy || !selected} onClick={() => selected && submit({ type: 'tapRegion', id: selected })}>{translateUiText("Confirm")}</Button>
       <ErrorText error={error} />
+      <Button disabled={busy || !selected} onClick={() => selected && submit({ type: 'tapRegion', id: selected })} className="shrink-0">{selected ? translateUiText('Confirm') : translateUiText('Tap the map')}</Button>
     </div>
   );
 }
@@ -784,12 +793,8 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
   const mine = reveal?.pins[me.id];
   const pins = mine ? [{ key: me.id, color: me.color, latlng: mine.latlng }] : pin ? [{ key: me.id, color: me.color, latlng: pin }] : [];
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-bold text-white/50">{translateUiText("Pin ")}{view.index + 1} / {view.total}</span>
-        <SimultaneousTimer deadline={view.deadline} revealing={!!reveal} clockOffset={clockOffset} state={state} />
-      </div>
-      <div className="text-center text-2xl font-extrabold">{view.question}</div>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="text-center text-xl font-extrabold leading-tight">{view.question}</div>
       <RoadMap
         region={view.region}
         pins={pins}
@@ -802,18 +807,18 @@ function MapPinControls({ view, me, state, clockOffset }: ControlProps & { view:
           setPin(latlng);
           void sendAction({ type: 'pin', lat: latlng[0], lng: latlng[1], draft: true });
         }}
-        className="h-[55vh] w-full rounded-2xl bg-white/5"
+        className="h-0 min-h-28 w-full flex-1 rounded-2xl bg-white/5"
       />
+      <ErrorText error={error} />
       {reveal ? (
-        <p className="text-center text-lg font-bold text-amber">
-          {reveal.label}{mine ? (mine.km === 0 ? translateUiText(': spot on!') : translateUiText(`: ${mine.km.toLocaleString('en').replace(/,/g, ' ')} km away`)) : translateUiText('')}
+        <p className="flex min-h-12 shrink-0 items-center justify-center text-center text-lg font-bold leading-tight text-amber">
+          <span>{reveal.label}{mine ? (mine.km === 0 ? translateUiText(': spot on!') : translateUiText(`: ${mine.km.toLocaleString('en').replace(/,/g, ' ')} km away`)) : translateUiText('')}</span>
         </p>
       ) : answered ? (
-        <p className="text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
+        <p className="flex h-12 shrink-0 items-center justify-center text-center text-teal">{translateUiText("Locked in. Waiting for the others.")}</p>
       ) : (
-        <Button disabled={busy || !pin} onClick={() => pin && submit({ type: 'pin', lat: pin[0], lng: pin[1] })}>{translateUiText("Lock in")}</Button>
+        <Button disabled={busy || !pin} onClick={() => pin && submit({ type: 'pin', lat: pin[0], lng: pin[1] })} className="shrink-0">{pin ? translateUiText('Lock in') : translateUiText('Tap the map')}</Button>
       )}
-      <ErrorText error={error} />
     </div>
   );
 }

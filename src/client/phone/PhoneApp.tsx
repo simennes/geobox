@@ -28,8 +28,33 @@ function loadIdentity(lobbyCode: string): Identity | null {
   }
 }
 
+/** Browser toolbars hide less than this; an on-screen keyboard always hides more. */
+const MIN_KEYBOARD_HEIGHT = 120;
+
+/** The part of the screen above the on-screen keyboard, or null while it is closed. Phones slide the keyboard over the page without resizing it. */
+function useKeyboardFrame(): { top: number; height: number } | null {
+  const [frame, setFrame] = useState<{ top: number; height: number } | null>(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const update = () => {
+      const open = viewport.scale < 1.01 && window.innerHeight - viewport.height > MIN_KEYBOARD_HEIGHT;
+      setFrame(open ? { top: viewport.offsetTop, height: viewport.height } : null);
+    };
+    update();
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+    };
+  }, []);
+  return frame;
+}
+
 export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
   const { state, clockOffset, connected } = useGameState();
+  const keyboardFrame = useKeyboardFrame();
   const [identity, setIdentity] = useState<Identity | null>(() => loadIdentity(lobbyCode));
   const [verified, setVerified] = useState(false);
   const [sessionEnded, setSessionEnded] = useState(false);
@@ -88,13 +113,18 @@ export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
   } else if (!me) {
     content = <Centered><p className="text-white/60">{translateUiText("Connecting…")}</p></Centered>;
   } else {
+    const inRound = state.phase === 'round';
     content = (
-      <div className="flex h-dvh flex-col">
-        <PlayerHeader me={me} state={state} />
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div
+        data-keyboard={keyboardFrame ? '' : undefined}
+        className={`group/phone flex flex-col pb-[env(safe-area-inset-bottom)] ${keyboardFrame ? 'fixed inset-x-0' : 'h-dvh'}`}
+        style={keyboardFrame ?? undefined}
+      >
+        {!inRound && <PlayerHeader me={me} state={state} />}
+        <div className={`min-h-0 flex-1 ${inRound ? 'flex flex-col' : 'overflow-y-auto p-4'}`}>
           <PhoneGame state={state} me={me} clockOffset={clockOffset} />
         </div>
-        {state.hostPlayerId === me.id && <HostControls state={state} />}
+        {state.hostPlayerId === me.id && !keyboardFrame && <HostControls state={state} />}
       </div>
     );
   }

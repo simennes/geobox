@@ -67,8 +67,8 @@ export function HostControls({ state }: { state: PublicState }) {
     case 'round':
       buttons = (
         <div className="flex gap-2">
-          {canAdvanceRound(state.round!.view) && <Button onClick={() => socket.emit('host:next')} className="flex-1 py-4 text-xl">{translateUiText("Next")}</Button>}
-          <Button variant="ghost" onClick={() => socket.emit('host:endRound')} className="flex-1">{translateUiText("End round")}</Button>
+          {canAdvanceRound(state.round!.view) && <Button onClick={() => socket.emit('host:next')} className="flex-1 py-2">{translateUiText("Next")}</Button>}
+          <Button variant="ghost" onClick={() => socket.emit('host:endRound')} className="flex-1 py-2 text-sm">{translateUiText("End round")}</Button>
         </div>
       );
       break;
@@ -88,6 +88,9 @@ export function HostControls({ state }: { state: PublicState }) {
       );
       break;
   }
+
+  // A round needs the screen for the game, so it only gets the buttons.
+  if (state.phase === 'round') return <div className="panel rounded-none border-x-0 border-b-0 px-3 py-1.5">{buttons}</div>;
 
   return (
     <div className="panel flex flex-col gap-2 rounded-none border-x-0 border-b-0 px-4 py-3">

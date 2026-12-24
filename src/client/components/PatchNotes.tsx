@@ -16,6 +16,7 @@ const RELEASES = [
       'Impossible answers get an explanation, and you can try again until the time runs out.',
       'Your phone vibrates when you answer, place a pin or are about to run out of time. iPhones only vibrate when you tap a button.',
       'Timeline and Ranking line show more clearly which end is which.',
+      'Less scrolling on the phone: bigger maps, and the buttons stay on the screen.',
     ],
   },
   {

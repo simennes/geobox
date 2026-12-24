@@ -353,15 +353,15 @@ export function IdentificationPrompt({ prompt, compact = false, silent = false, 
   return (
     <div className="flex max-w-full flex-col items-center gap-3">
       {!silent && <PromptAudio prompt={prompt} playKey={playKey} />}
-      {prompt.flagCode && <Flag code={prompt.flagCode} className={compact ? 'h-20 max-w-full' : 'h-48 max-w-full'} />}
-      {prompt.shapeCode && <CountryShape code={prompt.shapeCode} size={compact ? 160 : 300} />}
+      {prompt.flagCode && <Flag code={prompt.flagCode} className={compact ? 'h-24 max-w-full group-data-keyboard/phone:h-14' : 'h-48 max-w-full'} />}
+      {prompt.shapeCode && <CountryShape code={prompt.shapeCode} size={compact ? 160 : 300} className={compact ? 'group-data-keyboard/phone:size-20' : ''} />}
       {prompt.image && (
         <figure className="flex max-w-full flex-col items-center gap-1">
-          <img src={prompt.image.url} alt="" className={`${compact ? 'max-h-[24vh]' : 'max-h-[34vh]'} max-w-full rounded-lg object-contain`} />
+          <img src={prompt.image.url} alt="" className={`${compact ? 'max-h-[28vh] group-data-keyboard/phone:max-h-20' : 'max-h-[34vh]'} max-w-full rounded-lg object-contain`} />
           {showCredit && <figcaption className="text-center text-xs text-white/40">{prompt.image.credit}</figcaption>}
         </figure>
       )}
-      {prompt.text && <div className={`${compact ? 'text-2xl' : 'text-4xl'} max-w-full break-words text-center font-extrabold`}>{prompt.text}</div>}
+      {prompt.text && <div className={`${compact ? 'text-xl leading-tight' : 'text-4xl'} max-w-full break-words text-center font-extrabold`}>{prompt.text}</div>}
     </div>
   );
 }

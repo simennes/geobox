@@ -14,6 +14,9 @@ const LINE_SOURCE = 'guess-lines';
 const AREA_SOURCE = 'target-area';
 const REVEAL_MAX_ZOOM = 9;
 const EARTH_RADIUS_KM = 6371;
+const TILE_SIZE = 512;
+const WORLD_CENTER: [number, number] = [10, 20];
+const CREDIT_MS = 5_000;
 
 export interface MapPinMarker {
   latlng: [number, number];
@@ -39,9 +42,25 @@ function hideLabelLayers(map: maplibregl.Map): void {
   }
 }
 
+/** The zoom where the whole globe just fits, given maplibre's camera (1.5 map heights away from the surface). */
+function findGlobeFitZoom(map: maplibregl.Map, lat: number): number {
+  const { clientWidth, clientHeight } = map.getContainer();
+  const distance = 1.5 * clientHeight;
+  const edge = Math.sin(Math.atan((0.48 * Math.min(clientWidth, clientHeight)) / distance));
+  const radius = (edge * distance) / (1 - edge);
+  return Math.log2((2 * Math.PI * radius * Math.cos((lat * Math.PI) / 180)) / TILE_SIZE);
+}
+
+/** Shrinks the map credit to its (i) button, which OpenStreetMap allows after five seconds. */
+function collapseCredit(map: maplibregl.Map): void {
+  const credit = map.getContainer().querySelector('.maplibregl-ctrl-attrib');
+  credit?.classList.remove('maplibregl-compact-show');
+  credit?.removeAttribute('open');
+}
+
 function showRegion(map: maplibregl.Map, region: MapRegionId, animate: boolean): void {
   if (region === 'world') {
-    map.easeTo({ center: [10, 20], zoom: 0.6, duration: animate ? 800 : 0 });
+    map.easeTo({ center: WORLD_CENTER, zoom: findGlobeFitZoom(map, WORLD_CENTER[1]), duration: animate ? 800 : 0 });
     return;
   }
   const [west, south, east, north] = getRegionBounds(region);
@@ -98,7 +117,7 @@ export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive 
       pitchWithRotate: false,
       touchPitch: false,
       attributionControl: { compact: true },
-      center: [10, 20],
+      center: WORLD_CENTER,
       zoom: 0.6,
     });
     if (interactive) map.touchZoomRotate.disableRotation();
@@ -114,7 +133,9 @@ export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive 
     });
     map.on('click', (event) => onTapPointRef.current?.([event.lngLat.lat, event.lngLat.lng]));
     mapRef.current = map;
+    const creditTimer = setTimeout(() => collapseCredit(map), CREDIT_MS);
     return () => {
+      clearTimeout(creditTimer);
       map.remove();
       mapRef.current = null;
       setReady(false);
