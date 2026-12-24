@@ -1,5 +1,6 @@
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { geoDistance, geoInterpolate } from 'd3-geo';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 import type { MapRegionId } from '../../shared/types';
@@ -12,7 +13,12 @@ maplibregl.setWorkerUrl(maplibreWorkerUrl);
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 const LINE_SOURCE = 'guess-lines';
 const AREA_SOURCE = 'target-area';
-const REVEAL_MAX_ZOOM = 9;
+const REVEAL_MS = 1500;
+/** Least distance shown around the answer, so the place is recognisable. */
+const REVEAL_MIN_KM = 120;
+const REVEAL_MIN_KM_NORWAY = 60;
+/** Beyond this angle from the answer a pin is close to the edge of the globe or behind it. */
+const REVEAL_MAX_ANGLE = (65 * Math.PI) / 180;
 const EARTH_RADIUS_KM = 6371;
 const TILE_SIZE = 512;
 const WORLD_CENTER: [number, number] = [10, 20];
@@ -42,13 +48,52 @@ function hideLabelLayers(map: maplibregl.Map): void {
   }
 }
 
-/** The zoom where the whole globe just fits, given maplibre's camera (1.5 map heights away from the surface). */
+/** Maplibre's camera sits this many map heights away from the surface. */
+const CAMERA_HEIGHTS = 1.5;
+
+const convertGlobeRadiusToZoom = (radius: number, lat: number) => Math.log2((2 * Math.PI * radius * Math.cos((lat * Math.PI) / 180)) / TILE_SIZE);
+
+/** The zoom where the whole globe just fits. */
 function findGlobeFitZoom(map: maplibregl.Map, lat: number): number {
   const { clientWidth, clientHeight } = map.getContainer();
-  const distance = 1.5 * clientHeight;
+  const distance = CAMERA_HEIGHTS * clientHeight;
   const edge = Math.sin(Math.atan((0.48 * Math.min(clientWidth, clientHeight)) / distance));
-  const radius = (edge * distance) / (1 - edge);
-  return Math.log2((2 * Math.PI * radius * Math.cos((lat * Math.PI) / 180)) / TILE_SIZE);
+  return convertGlobeRadiusToZoom((edge * distance) / (1 - edge), lat);
+}
+
+/** The zoom where everything within `km` of the centre fits. */
+function findZoomAround(map: maplibregl.Map, lat: number, km: number): number {
+  const wholeGlobe = findGlobeFitZoom(map, lat);
+  const angle = km / EARTH_RADIUS_KM;
+  if (angle > REVEAL_MAX_ANGLE) return wholeGlobe;
+  const { clientWidth, clientHeight } = map.getContainer();
+  const distance = CAMERA_HEIGHTS * clientHeight;
+  const reach = 0.42 * Math.min(clientWidth, clientHeight);
+  const radius = (reach * distance) / (distance * Math.sin(angle) - reach * (1 - Math.cos(angle)));
+  return Math.max(wholeGlobe, convertGlobeRadiusToZoom(radius, lat));
+}
+
+const toLngLat = ([lat, lng]: [number, number]): [number, number] => [lng, lat];
+
+/** Shortest line from the target to a pin, with longitudes that run on past the date line instead of jumping. */
+function createGreatCircle(target: [number, number], pin: [number, number]): [number, number][] {
+  const interpolate = geoInterpolate(toLngLat(target), toLngLat(pin));
+  let previous = target[1];
+  return Array.from({ length: 65 }, (_, i) => {
+    const [lng, lat] = interpolate(i / 64);
+    previous = lng + 360 * Math.round((previous - lng) / 360);
+    return [previous, lat];
+  });
+}
+
+/** Turns to the answer and shows the closest half of the pins, or all of them when the rest are not much farther away. */
+function showAnswer(map: maplibregl.Map, region: MapRegionId, target: [number, number], targetRadiusKm: number, pins: MapPinMarker[]): void {
+  const distances = pins.map((pin) => geoDistance(toLngLat(target), toLngLat(pin.latlng)) * EARTH_RADIUS_KM).sort((a, b) => a - b);
+  const half = distances[Math.ceil(distances.length / 2) - 1] ?? 0;
+  const near = Math.max(half, targetRadiusKm * 1.3, region === 'norway' ? REVEAL_MIN_KM_NORWAY : REVEAL_MIN_KM);
+  const farthest = distances[distances.length - 1] ?? 0;
+  const reach = farthest <= near * 2 ? Math.max(near, farthest) : near;
+  map.easeTo({ center: toLngLat(target), zoom: findZoomAround(map, target[0], reach), duration: REVEAL_MS });
 }
 
 /** Shrinks the map credit to its (i) button, which OpenStreetMap allows after five seconds. */
@@ -148,9 +193,9 @@ export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const markers = pins.map((pin) => new maplibregl.Marker({ element: createDotElement(pin.color, 20) }).setLngLat([pin.latlng[1], pin.latlng[0]]).addTo(map));
+    const markers = pins.map((pin) => new maplibregl.Marker({ element: createDotElement(pin.color, 20), opacityWhenCovered: '0' }).setLngLat([pin.latlng[1], pin.latlng[0]]).addTo(map));
     if (target) markers.push(new maplibregl.Marker({ element: createDotElement('#f6d37a', 26, 'map-pulse') }).setLngLat([target[1], target[0]]).addTo(map));
-    const lines = target ? pins.map((pin) => ({ type: 'Feature' as const, properties: { color: pin.color }, geometry: { type: 'LineString' as const, coordinates: [[pin.latlng[1], pin.latlng[0]], [target[1], target[0]]] } })) : [];
+    const lines = target ? pins.map((pin) => ({ type: 'Feature' as const, properties: { color: pin.color }, geometry: { type: 'LineString' as const, coordinates: createGreatCircle(target, pin.latlng) } })) : [];
     (map.getSource(LINE_SOURCE) as maplibregl.GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: lines });
     const areas =
       target && targetRadiusKm > 0
@@ -164,10 +209,7 @@ export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive 
     const map = mapRef.current;
     if (!map || !ready) return;
     if (!target) return showRegion(map, region, true);
-    const bounds = new maplibregl.LngLatBounds([target[1], target[0]], [target[1], target[0]]);
-    for (const pin of pins) bounds.extend([pin.latlng[1], pin.latlng[0]]);
-    if (targetRadiusKm > 0) for (const point of createCircleRing(target, targetRadiusKm)) bounds.extend(point);
-    map.fitBounds(bounds, { padding: 60, maxZoom: REVEAL_MAX_ZOOM, duration: 1200 });
+    showAnswer(map, region, target, targetRadiusKm, pins);
   }, [targetKey, ready]);
 
   return <div ref={containerRef} className={`overflow-hidden ${className}`} />;

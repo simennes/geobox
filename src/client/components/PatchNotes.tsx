@@ -1,4 +1,4 @@
-import { Grid3x3, GripVertical, Newspaper, PawPrint, Smartphone, Sparkles, Vibrate, X, type LucideIcon } from 'lucide-react';
+import { GripVertical, Map, Newspaper, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { CategoryId, ModeId } from '../../shared/types';
@@ -29,19 +29,14 @@ const RELEASES: Release[] = [
     ],
     highlights: [
       { icon: Sparkles, text: 'Over 150 new topics, from volcanoes and castles to dog breeds and national anthems' },
-      { icon: PawPrint, text: 'New animals, hats, scarves and backgrounds for your character' },
-      { icon: Smartphone, text: 'Bigger maps on your phone, and no more scrolling to lock in' },
-      { icon: Vibrate, text: 'Your phone buzzes when time is running out (Android only)' },
+      { icon: Map, text: 'Bigger maps on your phone, and you can zoom in on the US states' },
     ],
   },
   {
     id: '2026-12-22',
     date: '22.12.2026',
     title: 'Drag and drop',
-    highlights: [
-      { icon: GripVertical, text: 'Drag the cards into place in Ranking line and Timeline' },
-      { icon: Grid3x3, text: 'Each country can only be used once in Grid' },
-    ],
+    highlights: [{ icon: GripVertical, text: 'Drag the cards into place in Ranking line and Timeline' }],
   },
 ];
 

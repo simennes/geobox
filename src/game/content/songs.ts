@@ -195,7 +195,8 @@ export const SONG_TIMELINE_LISTS: ValueList[] = [
   items: POPULAR_SONGS.filter((s) => s.releaseYear >= l.from && s.releaseYear <= l.to).map(toTimelineItem),
 }));
 
-export const SONG_YEAR_TOPICS: ClosestTopic[] = SONG_GROUPS.map((g) => ({
+// Within a single decade every guess is close, so those groups are left out.
+export const SONG_YEAR_TOPICS: ClosestTopic[] = SONG_GROUPS.filter((g) => !ERAS.some((e) => e.id === g.id)).map((g) => ({
   id: `songYear-${g.id}`,
   title: `Song years: ${g.title}`,
   category: 'music' as const,

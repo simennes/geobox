@@ -1,7 +1,7 @@
 import { translateUiText } from '../i18n';
 import { geoContains, geoDistance, geoGraticule10, geoInterpolate, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
 import { select } from 'd3-selection';
-import { zoom, zoomIdentity } from 'd3-zoom';
+import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import { memo, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import type { MapMark, MapRegionId, Player } from '../../shared/types';
 import {
@@ -19,6 +19,7 @@ import {
   useSourceFeatures,
   type GlobeView,
   type MapFeature,
+  type RegionMap,
 } from '../map';
 
 const SMALL_AREA = 40;
@@ -26,6 +27,7 @@ const SMALL_TARGET_RADIUS = 7;
 /** Globe zoom from which 1:10m outlines replace 1:50m. */
 const DETAIL_ZOOM = 3;
 export const MAX_GLOBE_ZOOM = 48;
+const MAX_FLAT_ZOOM = 10;
 const TWEEN_MS = 450;
 const SETTLE_MS = 300;
 
@@ -41,7 +43,7 @@ const MAP_COLORS = {
   smallTarget: 'rgba(255,255,255,0.18)',
 };
 
-/** Globe maps send zoom as k and rotation as x (lambda) and y (phi); the flat USA map does not mirror. */
+/** Zoom as k. Globe maps send their rotation as x (lambda) and y (phi); the flat USA map sends the point in the middle, in map units. */
 export interface MapTransform {
   k: number;
   x: number;
@@ -87,7 +89,7 @@ interface SmallTarget {
 }
 
 /** Countries drawn on top of the base map: filled, pulsing or outlined, plus round tap targets for tiny ones. */
-function MapHighlights({ path, features, smallTargets, fills, pulsing, outlined }: { path: GeoPath; features: MapFeature[]; smallTargets: SmallTarget[]; fills: Record<string, string>; pulsing: string[]; outlined: string | null }) {
+function MapHighlights({ path, features, smallTargets, targetRadius = SMALL_TARGET_RADIUS, fills, pulsing, outlined }: { path: GeoPath; features: MapFeature[]; smallTargets: SmallTarget[]; targetRadius?: number; fills: Record<string, string>; pulsing: string[]; outlined: string | null }) {
   return (
     <>
       {features.map((f, i) => (
@@ -107,7 +109,7 @@ function MapHighlights({ path, features, smallTargets, fills, pulsing, outlined 
           data-id={t.id}
           cx={t.center[0]}
           cy={t.center[1]}
-          r={SMALL_TARGET_RADIUS}
+          r={targetRadius}
           fill={fills[t.id] ?? (pulsing.includes(t.id) ? MAP_COLORS.answer : MAP_COLORS.smallTarget)}
           stroke={outlined === t.id ? MAP_COLORS.outline : 'rgba(255,255,255,0.45)'}
           strokeWidth={outlined === t.id ? 2 : 0.8}
@@ -123,11 +125,6 @@ function useHighlightedFeatures(features: MapFeature[], fills: Record<string, st
     const ids = new Set([...Object.keys(fills), ...pulsing, ...(outlined ? [outlined] : [])]);
     return features.filter((f) => ids.has(f.id));
   }, [features, fills, pulsing, outlined]);
-}
-
-function tapRegion(event: MouseEvent<SVGSVGElement>, selectable: Set<string> | null, onTapRegion?: (id: string) => void): void {
-  const id = (event.target as Element).getAttribute('data-id');
-  if (id && onTapRegion && (!selectable || selectable.has(id))) onTapRegion(id);
 }
 
 function convertTransformToGlobeView(t: MapTransform): GlobeView {
@@ -314,30 +311,89 @@ function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outline
   );
 }
 
+/** Finds the map id at a point: a small-area dot when inside it, then the area itself, then a dot close by. */
+function findFlatRegionAt(point: [number, number], k: number, map: RegionMap, smallTargets: SmallTarget[]): string | null {
+  const [nearest] = smallTargets.map((t) => ({ id: t.id, distance: Math.hypot(t.center[0] - point[0], t.center[1] - point[1]) * k })).sort((a, b) => a.distance - b.distance);
+  if (nearest && nearest.distance <= SMALL_TARGET_RADIUS) return nearest.id;
+  const lnglat = map.projection.invert?.(point);
+  const inside = lnglat && map.features.find((f) => geoContains(f.geometry, lnglat));
+  if (inside) return inside.id;
+  return nearest && nearest.distance <= SMALL_TARGET_RADIUS * 2 ? nearest.id : null;
+}
+
 /** The USA states map; flat because Alaska and Hawaii are drawn as insets. */
-function FlatMap({ region, fills = {}, selectable, pulsing = [], outlined = null, interactive = false, onTapRegion, className = '' }: MapCanvasProps) {
+function FlatMap({ region, fills = {}, selectable, pulsing = [], outlined = null, interactive = false, viewport = null, onViewChange, onTapRegion, className = '' }: MapCanvasProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const onViewChangeRef = useRef(onViewChange);
+  onViewChangeRef.current = onViewChange;
   const map = useRegionMap(region);
+  const [ownView, setOwnView] = useState<MapTransform | null>(null);
   const selectableSet = useMemo(() => (selectable ? new Set(selectable) : null), [selectable]);
   const path = useMemo(() => (map ? geoPath(map.projection) : null), [map]);
+  const wholeMap: MapTransform = { k: 1, x: MAP_WIDTH / 2, y: (map?.height ?? 0) / 2 };
+  // An answer being pointed out may lie outside the part the player had zoomed to.
+  const view = (interactive ? ownView : pulsing.length > 0 ? null : viewport) ?? wholeMap;
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !map || !interactive) return;
+    const size: [[number, number], [number, number]] = [
+      [0, 0],
+      [MAP_WIDTH, map.height],
+    ];
+    const show = (t: ZoomTransform) => {
+      const [x, y] = t.invert([MAP_WIDTH / 2, map.height / 2]);
+      setOwnView({ k: t.k, x, y });
+      onViewChangeRef.current?.({ k: t.k, x, y });
+    };
+    const behavior = zoom<SVGSVGElement, unknown>()
+      .extent(size)
+      .translateExtent(size)
+      .scaleExtent([1, MAX_FLAT_ZOOM])
+      .on('zoom', (event) => show(event.transform));
+    select(svg).call(behavior).call(behavior.transform, zoomIdentity).on('dblclick.zoom', null);
+    return () => {
+      select(svg).on('.zoom', null);
+    };
+  }, [map, interactive]);
+
   const smallTargets = useMemo(() => {
     if (!map || !path) return [];
     return map.features
-      .filter((f) => (!selectableSet || selectableSet.has(f.id)) && path.area(f.geometry) < SMALL_AREA)
+      .filter((f) => (!selectableSet || selectableSet.has(f.id)) && path.area(f.geometry) * view.k ** 2 < SMALL_AREA)
       .map((f) => ({ id: f.id, center: path.centroid(f.geometry) }))
       .filter((t) => Number.isFinite(t.center[0]));
-  }, [map, path, selectableSet]);
+  }, [map, path, selectableSet, view.k]);
   const highlighted = useHighlightedFeatures(map?.features ?? [], fills, pulsing, outlined);
 
   if (!map || !path) return <div className={`flex aspect-[2/1] items-center justify-center text-white/40 ${className}`}>{translateUiText("Loading map…")}</div>;
+  const left = MAP_WIDTH / 2 - view.x * view.k;
+  const top = map.height / 2 - view.y * view.k;
+  const tapMap = (event: MouseEvent<SVGSVGElement>) => {
+    const matrix = event.currentTarget.getScreenCTM();
+    if (!matrix) return;
+    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const id = findFlatRegionAt([(x - left) / view.k, (y - top) / view.k], view.k, map, smallTargets);
+    if (id && onTapRegion && (!selectableSet || selectableSet.has(id))) onTapRegion(id);
+  };
   return (
     <svg
+      ref={svgRef}
       viewBox={`0 0 ${MAP_WIDTH} ${map.height}`}
-      className={`map-canvas block w-full select-none ${className}`}
-      onClick={interactive ? (event) => tapRegion(event, selectableSet, onTapRegion) : undefined}
+      className={`map-canvas block w-full select-none ${interactive ? 'touch-none cursor-grab active:cursor-grabbing' : ''} ${className}`}
+      onClick={interactive ? tapMap : undefined}
     >
-      <g stroke={MAP_COLORS.border} strokeWidth={0.8} strokeLinejoin="round">
+      {/* A removed touch target stalls the gesture on phones, so only this unchanging area takes touches. */}
+      <rect x={-MAP_WIDTH} y={-MAP_WIDTH * 2} width={MAP_WIDTH * 3} height={MAP_WIDTH * 5} fill="transparent" />
+      <g
+        stroke={MAP_COLORS.border}
+        strokeWidth={0.8}
+        strokeLinejoin="round"
+        pointerEvents="none"
+        style={{ transform: `translate(${left}px, ${top}px) scale(${view.k})`, transition: interactive ? undefined : `transform ${TWEEN_MS}ms ease-out` }}
+      >
         <CountryPaths path={path} features={map.features} selectable={selectableSet} />
-        <MapHighlights path={path} features={highlighted} smallTargets={smallTargets} fills={fills} pulsing={pulsing} outlined={outlined} />
+        <MapHighlights path={path} features={highlighted} smallTargets={smallTargets} targetRadius={SMALL_TARGET_RADIUS / view.k} fills={fills} pulsing={pulsing} outlined={outlined} />
       </g>
     </svg>
   );

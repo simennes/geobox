@@ -22,7 +22,7 @@ export function TileCard({ tile, index, onPick, compact = false }: { tile: Tile;
     >
       <CategoryIcon aria-hidden className={`absolute opacity-65 ${compact ? 'right-2 top-2' : 'right-4 top-4'}`} size={compact ? 13 : 22} />
       <span className={`relative w-full flex-1 ${compact ? 'min-h-11' : 'min-h-12'}`}>
-        <ModeArt modeId={tile.modeId} tone={color} className={`absolute inset-0 m-auto h-full max-w-full ${compact ? 'max-h-12' : 'max-h-28'}`} />
+        <ModeArt modeId={tile.modeId} topicId={tile.topicId} tone={color} className={`absolute inset-0 m-auto h-full max-w-full ${compact ? 'max-h-12' : 'max-h-28'}`} />
       </span>
       <span className="w-full">
         <span className={`block font-medium text-white/85 ${compact ? 'text-[10px] leading-tight' : 'text-[clamp(0.75rem,1vw,1rem)]'}`}>{tile.modeName}</span>

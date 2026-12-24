@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ModeId } from '../../shared/types';
-import { BRAZIL_ART, SOUTH_AMERICA_ART, WORLD_ART } from './mapArt';
+import { FIND_AREA_ART, FIND_WORLD_ART, WORLD_ART } from './mapArt';
 import { MODE_ICONS } from './ui';
 
 const W = 'currentColor';
@@ -15,12 +15,14 @@ function Pin({ x, y, s = 1, fill = W, hole }: { x: number; y: number; s?: number
   );
 }
 
+/** Area highlighted per Find on map topic; the others show a few countries around the world. */
+const FIND_AREAS: Record<string, keyof typeof FIND_AREA_ART> = { europe: 'europe', europeanCapitals: 'europe', africa: 'africa', asia: 'asia', americas: 'americas', usStates: 'usa' };
 
 /** One drawing per mode on a 96×64 canvas; `tone` is the colour behind it, used for cut-outs. */
-export function ModeArt({ modeId, tone, className }: { modeId: ModeId; tone: string; className?: string }) {
+export function ModeArt({ modeId, topicId, tone, className }: { modeId: ModeId; topicId?: string; tone: string; className?: string }) {
   const art: Partial<Record<ModeId, ReactNode>> = {
     mapPin: <><path d={WORLD_ART} fill={W} opacity={0.32} /><Pin x={50} y={50} s={1.4} hole={tone} /></>,
-    findOnMap: <><path d={SOUTH_AMERICA_ART} fill={W} fillOpacity={0.38} stroke={tone} strokeWidth={0.8} strokeLinejoin="round" /><path d={BRAZIL_ART} fill={W} stroke={tone} strokeWidth={1.2} strokeLinejoin="round" /></>,
+    findOnMap: <><path d={FIND_WORLD_ART} fill={W} opacity={0.32} /><path d={FIND_AREA_ART[FIND_AREAS[topicId ?? ''] ?? 'world']} fill={W} /></>,
     whereWhen: <><path d={WORLD_ART} fill={W} opacity={0.28} /><Pin x={30} y={53} s={1.35} hole={tone} /><circle cx={66} cy={35} r={17} fill={W} /><path d="M66 25v10l7 5" fill="none" stroke={tone} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" /></>,
     ranking: <>{[14, 26, 38, 50].map((h, i) => <rect key={i} x={12 + i * 19} y={58 - h} width={15} height={h} rx={3.5} fill={W} opacity={0.4 + i * 0.2} />)}</>,
     timeline: <><path d="M6 34h84" {...line} strokeWidth={4} />{[18, 40, 62, 82].map((x, i) => <g key={x}><circle cx={x} cy={34} r={6} fill={i === 2 ? W : tone} stroke={W} strokeWidth={3.5} /><rect x={x - 9} y={i % 2 ? 46 : 10} width={18} height={11} rx={3} fill={W} opacity={i === 2 ? 1 : 0.45} /></g>)}</>,

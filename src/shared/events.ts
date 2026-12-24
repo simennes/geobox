@@ -30,7 +30,7 @@ export interface ServerToClientEvents {
   mapView: (update: { playerId: string; view: MapViewport }) => void;
 }
 
-/** A d3-zoom transform in map units plus the region the player has selected. */
+/** The part of the map a phone shows (see MapTransform) plus the region the player has selected. */
 export interface MapViewport {
   k: number;
   x: number;
