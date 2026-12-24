@@ -529,7 +529,7 @@ Object.assign(NEW_TOPIC_TRANSLATIONS, {
   'Drag and drop': 'Dra og slipp',
   'Drag the cards into place in Ranking line and Timeline': 'Dra kortene på plass i Rangering og Tidslinje',
   "Let's play": 'Kjør på!',
-  'Think you know the world? Prove it.': 'Tror du at du kan verden? Bevis det.',
+  'Think you know the world? Prove it.': 'Tror du at du kjenner verden? Bevis det.',
   '15 games, over 500 topics and one winner.': '15 spill, over 500 temaer og én vinner.',
   'Join a lobby': 'Bli med i en lobby',
   'Type the code on the TV.': 'Skriv koden du ser på TV‑en.',
