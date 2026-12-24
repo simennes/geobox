@@ -362,7 +362,7 @@ Object.assign(catalog, {
   'Who is playing?': 'Hvem er artisten?',
   'Type your answer': 'Skriv svaret ditt', 'Your turn': 'Din tur', Question: 'Spørsmål',
   'Your previous session ended. Join the new game.': 'Den forrige spilløkten er avsluttet. Bli med i det nye spillet.',
-  'Join code:': 'Spillkode:', 'Remove as host': 'Fjern som spillleder', 'Make host': 'Gjør til spillleder',
+  'Join code:': 'Spillkode:', 'Remove as host': 'Fjern som spilleder', 'Make host': 'Gjør til spilleder',
   'Host a lobby': 'Start en lobby', 'Host a new lobby': 'Start en ny lobby', 'Lobby code': 'Lobbykode',
   'Lobby code:': 'Lobbykode:', 'Join game': 'Bli med', 'Lobby not found': 'Fant ikke lobbyen',
   'This lobby is hosted on another screen': 'Denne lobbyen styres fra en annen skjerm',

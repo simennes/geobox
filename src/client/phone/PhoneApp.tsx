@@ -1,14 +1,14 @@
 import { translateUiText } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { AVATARS, EYEWEAR, findAvatar, HATS, normalizeLook, PALETTE, pickFreeColor } from '../../shared/avatars';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { AVATARS, findAvatar, normalizeLook, PALETTE, pickFreeColor } from '../../shared/avatars';
 import type { Player, PublicState } from '../../shared/types';
 import { socket, useGameState } from '../game';
 import { vibrate } from '../haptics';
-import { Avatar } from '../components/Avatar';
 import { TileCard } from '../components/TileCard';
 import { RoundIntro } from '../components/RoundIntro';
 import { Backdrop, Button, Centered, Logo, PlayerAvatar, PlayerName } from '../components/ui';
+import { CharacterPicker, CharacterPreview, loadDesign, saveDesign, SurpriseButton, type Design } from './CharacterEditor';
 import { RoundControls } from './RoundControls';
 import { PatchNotes } from '../components/PatchNotes';
 import { HostControls } from './HostControls';
@@ -96,6 +96,7 @@ export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
       state.phase === 'lobby' ? (
         <JoinScreen
           sessionEnded={sessionEnded}
+          keyboardFrame={keyboardFrame}
           state={state}
           onJoined={(id) => {
             localStorage.setItem(identityKey(lobbyCode), JSON.stringify(id));
@@ -141,146 +142,96 @@ export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
   );
 }
 
-const LOOK_KEY = 'geobox.look';
-
-interface Design {
-  avatar: string;
-  color: string;
-  hat: string;
-  eyes: string;
-}
-
-function loadDesign(): Partial<Design> {
-  try {
-    return JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}') ?? {};
-  } catch {
-    return {};
-  }
-}
-
-type DesignTab = 'animal' | 'color' | 'hat' | 'eyes';
-const DESIGN_TABS: { id: DesignTab; label: string }[] = [
-  { id: 'animal', label: 'Animal' },
-  { id: 'color', label: 'Colour' },
-  { id: 'hat', label: 'Hat' },
-  { id: 'eyes', label: 'Glasses' },
-];
-
-const randomItem = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
-
-function JoinScreen({ state, onJoined, sessionEnded }: { state: PublicState; onJoined: (identity: Identity) => void; sessionEnded: boolean }) {
+function JoinScreen({ state, onJoined, sessionEnded, keyboardFrame }: { state: PublicState; onJoined: (identity: Identity) => void; sessionEnded: boolean; keyboardFrame: { top: number; height: number } | null }) {
   const takenColors = new Set(state.players.map((p) => p.color));
+  const nameInput = useRef<HTMLInputElement>(null);
   const [name, setName] = useState('');
-  const [design, setDesign] = useState<Design>(() => {
-    const saved = loadDesign();
-    const avatar = findAvatar(saved.avatar ?? '')?.id ?? randomItem(AVATARS).id;
-    const look = normalizeLook(saved);
-    return { avatar, color: saved.color ?? '', ...look };
-  });
-  const [tab, setTab] = useState<DesignTab>('animal');
+  const [design, setDesign] = useState<Design>(loadDesign);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const color = pickFreeColor(takenColors, design.color, design.avatar) ?? PALETTE[0].hex;
+  const character = { ...design, color };
   const animal = findAvatar(design.avatar) ?? AVATARS[0];
-  const color = pickFreeColor(takenColors, design.color, animal.id) ?? animal.color;
-  const look = normalizeLook(design);
-  const update = (patch: Partial<Design>) => setDesign((d) => ({ ...d, ...patch }));
 
-  useEffect(() => {
-    localStorage.setItem(LOOK_KEY, JSON.stringify({ ...design, color }));
-  }, [design, color]);
-
-  const surprise = () => {
-    const freeColors = PALETTE.filter((c) => !takenColors.has(c.hex));
-    update({ avatar: randomItem(AVATARS).id, color: randomItem(freeColors.length ? freeColors : PALETTE).hex, hat: randomItem(HATS).id, eyes: randomItem(EYEWEAR).id });
-  };
+  useEffect(() => saveDesign(character), [design, color]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) return nameInput.current?.focus();
     setBusy(true);
-    socket.emit('player:join', { name, avatar: animal.id, color, look }, (res) => {
+    socket.emit('player:join', { name, avatar: animal.id, color, look: normalizeLook(design) }, (res) => {
       setBusy(false);
       if (res.ok) onJoined({ playerId: res.playerId, secret: res.secret });
       else setError(res.error);
     });
   };
 
-  const option = (key: string, selected: boolean, label: string, onClick: () => void, child: ReactNode, disabled = false, ring = color) => (
-    <motion.button
-      key={key}
-      type="button"
-      disabled={disabled}
-      whileTap={{ scale: 0.85 }}
-      onClick={onClick}
-      animate={{ scale: selected ? 1.08 : 1, opacity: disabled ? 0.18 : 1 }}
-      aria-label={translateUiText(label)}
-      aria-pressed={selected}
-      className="aspect-square rounded-full"
-      style={{ boxShadow: selected ? `0 0 0 3px ${ring}` : 'none' }}
-    >
-      {child}
-    </motion.button>
-  );
-
   return (
-    <form onSubmit={submit} className="flex min-h-dvh flex-col justify-center gap-4 px-5 py-5">
-      <Logo className="text-center text-4xl" />
+    <form
+      onSubmit={submit}
+      className={`mx-auto flex w-full max-w-xl flex-col gap-3 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 ${keyboardFrame ? 'fixed inset-x-0 justify-center' : 'h-dvh'}`}
+      style={keyboardFrame ?? undefined}
+    >
+      {!keyboardFrame && <Logo className="text-center text-3xl" />}
       <PatchNotes />
-      {sessionEnded && <p role="status" className="text-center text-white/60">{translateUiText('Your previous session ended. Join the new game.')}</p>}
+      {sessionEnded && <p role="status" className="text-center text-sm text-white/60">{translateUiText('Your previous session ended. Join the new game.')}</p>}
       <div className="flex items-center gap-4">
-        <motion.div key={`${animal.id}-${look.hat}-${look.eyes}`} initial={{ scale: 0.8, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', bounce: 0.6 }} className="relative shrink-0">
-          <Avatar avatar={animal.id} color={color} look={look} size={104} />
-          <button type="button" onClick={surprise} aria-label={translateUiText('Surprise me')} className="absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-lg shadow-lg backdrop-blur">
-            🎲
-          </button>
-        </motion.div>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <label htmlFor="player-name" className="text-xs font-bold uppercase tracking-widest text-white/50">{translateUiText("Your name")}</label>
+        <CharacterPreview design={character} size={keyboardFrame ? 72 : 116} />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <input
-            id="player-name"
+            ref={nameInput}
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={16}
-            autoFocus
-            placeholder={translateUiText("Name")}
-            className="w-full min-w-0 rounded-2xl bg-white/10 px-4 py-3 text-2xl font-bold outline-none"
+            autoComplete="off"
+            aria-label={translateUiText('Your name')}
+            placeholder={translateUiText('Your name')}
+            className="w-full min-w-0 rounded-2xl bg-white/10 px-4 py-3 text-2xl font-bold outline-none placeholder:text-white/35"
             style={{ boxShadow: `inset 0 0 0 2px ${color}`, color }}
           />
+          {!keyboardFrame && <SurpriseButton takenColors={takenColors} onChange={setDesign} />}
         </div>
       </div>
-      <div className="flex flex-col gap-3">
-        <div className="grid grid-cols-4 gap-1 rounded-2xl bg-white/5 p-1" role="tablist">
-          {DESIGN_TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
-              className={`rounded-xl py-2 text-sm font-bold ${tab === t.id ? 'bg-white/15 text-white' : 'text-white/50'}`}
-            >
-              {translateUiText(t.label)}
-            </button>
-          ))}
-        </div>
-        <div className="grid min-h-[8.5rem] grid-cols-5 content-start gap-2.5">
-          {tab === 'animal' &&
-            AVATARS.map((a) => option(a.id, a.id === animal.id, a.name, () => update({ avatar: a.id }), <Avatar avatar={a.id} color={color} look={look} size={64} className="h-full w-full" />))}
-          {tab === 'color' && (
-            <div className="col-span-5 grid grid-cols-8 gap-2.5">
-              {PALETTE.map((c) => {
-                const taken = takenColors.has(c.hex);
-                return option(c.id, c.hex === color, c.name, () => update({ color: c.hex }), <span className="block h-full w-full rounded-full" style={{ background: c.hex }} />, taken, '#fffaf3');
-              })}
-            </div>
-          )}
-          {tab === 'hat' && HATS.map((h) => option(h.id, h.id === look.hat, h.name, () => update({ hat: h.id }), <Avatar avatar={animal.id} color={color} look={{ ...look, hat: h.id }} size={64} className="h-full w-full" />))}
-          {tab === 'eyes' && EYEWEAR.map((g) => option(g.id, g.id === look.eyes, g.name, () => update({ eyes: g.id }), <Avatar avatar={animal.id} color={color} look={{ ...look, eyes: g.id }} size={64} className="h-full w-full" />))}
-        </div>
-      </div>
-      {error && <p className="text-center text-coral">{translateUiText(error)}</p>}
-      <Button type="submit" color={color} disabled={!name.trim() || busy} className="py-4 text-2xl">{translateUiText("Join as ")}{translateUiText(animal.name).toLowerCase()}
+      {!keyboardFrame && <CharacterPicker design={character} takenColors={takenColors} onChange={setDesign} />}
+      {error && <p role="alert" className="text-center text-coral">{translateUiText(error)}</p>}
+      <Button type="submit" color={color} disabled={busy} className="py-3.5 text-xl">
+        {name.trim() ? `${translateUiText('Join as ')}${translateUiText(animal.name).toLowerCase()}` : translateUiText('Type your name to join')}
       </Button>
     </form>
+  );
+}
+
+function LobbyWait({ state, me }: { state: PublicState; me: Player }) {
+  const [editing, setEditing] = useState(false);
+  const [design, setDesign] = useState<Design>({ avatar: me.avatar, color: me.color, ...normalizeLook(me.look) });
+  const takenColors = new Set(state.players.filter((p) => p.id !== me.id).map((p) => p.color));
+  const character = takenColors.has(design.color) ? { ...design, color: me.color } : design;
+
+  const change = (next: Design) => {
+    setDesign(next);
+    saveDesign(next);
+    socket.emit('player:updateCharacter', { avatar: next.avatar, color: next.color, look: normalizeLook(next) }, () => {});
+  };
+
+  if (!editing) {
+    return (
+      <Centered>
+        <CharacterPreview design={character} size={144} />
+        <div className="text-3xl font-extrabold">{translateUiText("You're in")}</div>
+        <p className="text-white/60">{state.hostPlayerId === me.id ? translateUiText('You are the host. Start the game when everyone is in.') : translateUiText('Waiting for the host to start the game.')}</p>
+        <Button color={me.color} variant="ghost" onClick={() => setEditing(true)}>{translateUiText('Change character')}</Button>
+      </Centered>
+    );
+  }
+  return (
+    <div className="mx-auto flex h-full w-full max-w-xl flex-col gap-3">
+      <div className="flex items-center gap-4">
+        <CharacterPreview design={character} size={104} />
+        <div className="min-w-0 flex-1"><SurpriseButton takenColors={takenColors} onChange={change} /></div>
+      </div>
+      <CharacterPicker design={character} takenColors={takenColors} onChange={change} />
+      <Button color={character.color} onClick={() => setEditing(false)}>{translateUiText('Done')}</Button>
+    </div>
   );
 }
 
@@ -301,12 +252,7 @@ function PlayerHeader({ me, state }: { me: Player; state: PublicState }) {
 function PhoneGame({ state, me, clockOffset }: { state: PublicState; me: Player; clockOffset: number }) {
   switch (state.phase) {
     case 'lobby':
-      return (
-        <Centered>
-          <div className="text-3xl font-extrabold">{translateUiText("You're in")}</div>
-          <p className="text-white/60">{state.hostPlayerId === me.id ? translateUiText('You are the host. Start the game when everyone is in.') : translateUiText('Waiting for the host to start the game.')}</p>
-        </Centered>
-      );
+      return <LobbyWait state={state} me={me} />;
     case 'board':
       return <BoardPicker state={state} me={me} />;
     case 'intro':

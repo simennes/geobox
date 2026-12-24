@@ -249,6 +249,10 @@ export class GameRoom {
         this.broadcast();
         return reply(null);
       }
+      case 'player:updateCharacter':
+        if (!ack) return;
+        if (!playerId) return reply('Player not found');
+        return reply(this.apply(() => rules.updateCharacter(this.state, playerId, input ?? {})));
       case 'player:pickTile':
         if (playerId) this.applyRoundStart('board', () => rules.pickTile(this.state, playerId, String(input), rng, Date.now()));
         return;

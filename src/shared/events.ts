@@ -1,3 +1,4 @@
+import type { PlayerLook } from './avatars';
 import type { PublicState, Settings } from './types';
 
 export type AckResponse<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string };
@@ -62,7 +63,8 @@ export interface ClientToServerEvents {
   'host:listTopics': (ack: Ack<{ modes: TopicCatalogMode[] }>) => void;
   'host:playTopic': (input: { modeId: string; topicId: string }) => void;
 
-  'player:join': (input: { name: string; avatar: string; color?: string; look?: { hat?: string; eyes?: string } }, ack: Ack<{ playerId: string; secret: string }>) => void;
+  'player:join': (input: { name: string; avatar: string; color?: string; look?: Partial<PlayerLook> }, ack: Ack<{ playerId: string; secret: string }>) => void;
+  'player:updateCharacter': (input: { avatar: string; color: string; look: PlayerLook }, ack: Ack) => void;
   'player:rejoin': (input: { playerId: string; secret: string }, ack: Ack) => void;
   'player:pickTile': (tileId: string) => void;
   'player:act': (action: PlayerAction, ack: Ack) => void;

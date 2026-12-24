@@ -1,48 +1,10 @@
 import { Smartphone, Tv, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import type { ModeId } from '../shared/types';
 import { HomeGlobe } from './components/HomeGlobe';
 import { PatchNotes } from './components/PatchNotes';
-import { Backdrop, Logo, MODE_ACCENTS, MODE_ICONS } from './components/ui';
+import { Backdrop, Logo } from './components/ui';
 import { translateUiText } from './i18n';
 import { HostLobbyButton, JoinCodeForm } from './LobbyGate';
-
-const SHOWN_MODES: { id: ModeId; name: string }[] = [
-  { id: 'mapPin', name: 'Map pin' },
-  { id: 'clueLadder', name: 'Clue ladder' },
-  { id: 'timeline', name: 'Timeline' },
-  { id: 'bidProve', name: 'Bid and prove' },
-  { id: 'top10', name: 'Top 10' },
-  { id: 'whereWhen', name: 'Where and when' },
-  { id: 'grid', name: 'Grid' },
-  { id: 'minefield', name: 'Minefield' },
-  { id: 'ranking', name: 'Ranking line' },
-  { id: 'closestGuess', name: 'Closest guess' },
-];
-
-function ModeTicker() {
-  const chips = (hidden: boolean) => (
-    <div aria-hidden={hidden} className="flex shrink-0 gap-2 pr-2">
-      {SHOWN_MODES.map(({ id, name }) => {
-        const Icon = MODE_ICONS[id];
-        return (
-          <span key={id} className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold" style={{ color: MODE_ACCENTS[id], background: `color-mix(in srgb, ${MODE_ACCENTS[id]} 16%, #1c2128)` }}>
-            <Icon size={15} strokeWidth={2.5} aria-hidden="true" />
-            {translateUiText(name)}
-          </span>
-        );
-      })}
-    </div>
-  );
-  return (
-    <div className="ticker overflow-hidden">
-      <div className="ticker-track flex w-max">
-        {chips(false)}
-        {chips(true)}
-      </div>
-    </div>
-  );
-}
 
 function StartCard({ icon: Icon, accent, title, text, children }: { icon: LucideIcon; accent: string; title: string; text: string; children: ReactNode }) {
   return (
@@ -79,7 +41,6 @@ export function HomeScreen() {
             <HostLobbyButton label="Create lobby" />
           </StartCard>
         </div>
-        <div className="hidden lg:row-start-4 lg:block lg:self-start"><ModeTicker /></div>
       </main>
       <PatchNotes />
     </Backdrop>

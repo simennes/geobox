@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { act, addPlayer, addPlayerToRound, advanceRound, backToLobby, continueGame, createGame, endRound, findPicker, findRoundDeadline, handleDeadline, listAwards, pickTile, playAgain, playTopic, rankPlayers, removePlayer, setHostPlayer, skipIntro, startGame, toPublicState, type GameState } from './rules';
+import { act, addPlayer, addPlayerToRound, advanceRound, backToLobby, continueGame, createGame, endRound, findPicker, findRoundDeadline, handleDeadline, listAwards, pickTile, playAgain, playTopic, rankPlayers, removePlayer, setHostPlayer, skipIntro, startGame, updateCharacter, toPublicState, type GameState } from './rules';
 import { CLOSEST_TOPICS } from './content/quizzes';
 import { MODE_BY_ID } from './modes';
 import { createSeededRng } from './util';
@@ -52,12 +52,24 @@ describe('lobby', () => {
 
   it('allows shared animals but gives each player a distinct color', () => {
     const state = createGame();
-    const first = addPlayer(state, { id: 'a', name: 'A', avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle' } });
-    const second = addPlayer(state, { id: 'b', name: 'B', avatar: 'fox', color: '#5b8cff', look: { hat: 'sombrero', eyes: 42 } });
-    expect(first).toMatchObject({ avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle' } });
+    const first = addPlayer(state, { id: 'a', name: 'A', avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle', extra: 'scarf', background: 'waves' } });
+    const second = addPlayer(state, { id: 'b', name: 'B', avatar: 'fox', color: '#5b8cff', look: { hat: 'bucket', eyes: 42 } });
+    expect(first).toMatchObject({ avatar: 'fox', color: '#5b8cff', look: { hat: 'crown', eyes: 'monocle', extra: 'scarf', background: 'waves' } });
     expect(second.avatar).toBe('fox');
     expect(second.color).not.toBe(first.color);
-    expect(second.look).toEqual({ hat: 'none', eyes: 'none' });
+    expect(second.look).toEqual({ hat: 'none', eyes: 'none', extra: 'none', background: 'none' });
+  });
+
+  it('lets a player change character in the lobby, but not take a used colour', () => {
+    const state = createGame();
+    addPlayer(state, { id: 'a', name: 'A', avatar: 'fox', color: '#5b8cff' });
+    const player = addPlayer(state, { id: 'b', name: 'B', avatar: 'cat', color: '#e8434f' });
+    updateCharacter(state, 'b', { avatar: 'moose', color: '#5b8cff', look: { hat: 'santa' } });
+    expect(player).toMatchObject({ avatar: 'moose', color: '#e8434f', look: { hat: 'santa', eyes: 'none' } });
+    updateCharacter(state, 'b', { avatar: 'moose', color: '#4fcf7f', look: {} });
+    expect(player.color).toBe('#4fcf7f');
+    startGame(state, Math.random);
+    expect(() => updateCharacter(state, 'b', { avatar: 'dog', look: {} })).toThrow('in the lobby');
   });
 });
 
@@ -80,6 +92,19 @@ describe('board', () => {
     }
     const counts = [...tilesByMode.values()];
     expect(Math.max(...counts) / Math.min(...counts)).toBeLessThan(1.5);
+  });
+
+  it("does not favour a mode's only topic in a category", () => {
+    const tilesByTopic = new Map<string, number>();
+    for (let seed = 1; seed <= 1500; seed++) {
+      const state = createGame();
+      for (let i = 1; i <= 2; i++) addPlayer(state, { id: `p${i}`, name: `P${i}`, avatar: '' });
+      startGame(state, createSeededRng(seed));
+      for (const tile of state.board.filter((t) => t.modeId === 'minefield')) tilesByTopic.set(tile.topicId, (tilesByTopic.get(tile.topicId) ?? 0) + 1);
+    }
+    const total = [...tilesByTopic.values()].reduce((sum, n) => sum + n, 0);
+    const fairShare = total / MODE_BY_ID.get('minefield')!.topics.length;
+    expect(tilesByTopic.get('worldCup-world')! / fairShare).toBeLessThan(3);
   });
 
   it('only lets the picker pick, but the host may pick for them', () => {

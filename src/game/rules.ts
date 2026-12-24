@@ -1,5 +1,5 @@
 import type { PlayerAction, TopicCatalogMode } from '../shared/events';
-import { AVATARS, EYEWEAR, findAvatar, HATS, normalizeLook, PALETTE, pickFreeColor } from '../shared/avatars';
+import { AVATARS, BACKGROUNDS, EXTRAS, EYEWEAR, findAvatar, findPlayerColor, HATS, normalizeLook, PALETTE, pickFreeColor } from '../shared/avatars';
 import { CATEGORIES, MIN_PARTY_PLAYERS, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
 import { BOT_NAMES } from './bots';
 import { COUNTRIES, COUNTRY_NAMES } from './content/countries';
@@ -102,6 +102,17 @@ export function addPlayer(state: GameState, input: { id: string; name: string; a
   return player;
 }
 
+export function updateCharacter(state: GameState, playerId: string, input: { avatar?: unknown; color?: unknown; look?: unknown }): void {
+  if (state.phase !== 'lobby') throw new RuleError('You can only change character in the lobby');
+  const player = state.players.find((p) => p.id === playerId);
+  if (!player) throw new RuleError('Player not found');
+  player.avatar = findAvatar(String(input.avatar))?.id ?? player.avatar;
+  const takenColors = state.players.filter((p) => p !== player).map((p) => p.color);
+  const requested = findPlayerColor(input.color)?.hex;
+  if (requested && !takenColors.includes(requested)) player.color = requested;
+  player.look = normalizeLook(input.look);
+}
+
 export function addBot(state: GameState, id: string): Player {
   if (!state.settings.debug) throw new RuleError('Bots are only available in debug mode');
   const takenNames = new Set(state.players.map((p) => p.name.toLowerCase()));
@@ -111,7 +122,7 @@ export function addBot(state: GameState, id: string): Player {
   const taken = new Set(state.players.map((p) => p.color));
   const freeColors = PALETTE.filter((c) => !taken.has(c.hex));
   const color = freeColors[Math.floor(Math.random() * freeColors.length)]?.hex;
-  const bot = addPlayer(state, { id, name, avatar: pick(AVATARS), color, look: { hat: pick(HATS), eyes: pick(EYEWEAR) } });
+  const bot = addPlayer(state, { id, name, avatar: pick(AVATARS), color, look: { hat: pick(HATS), eyes: pick(EYEWEAR), extra: pick(EXTRAS), background: pick(BACKGROUNDS) } });
   bot.bot = true;
   return bot;
 }
@@ -168,6 +179,8 @@ const topicKey = (modeId: string, topicId: string) => `${modeId}/${topicId}`;
 const MAX_SHOWN_TOPIC_KEYS = 500;
 // Geography is the game's core, so it gets a slightly larger share than the other categories.
 const CATEGORY_WEIGHTS: Partial<Record<CategoryId, number>> = { geography: 1.5 };
+// How quickly a category becomes less likely for each tile it already has on the board.
+const CATEGORY_CROWDING = 1.5;
 
 export const getTopicCategory = (topic: ModeTopic): CategoryId => topic.category ?? 'geography';
 
@@ -188,17 +201,13 @@ export function drawBoard(state: GameState, rng: Rng): void {
   const lastShown = new Map(state.shownTopicKeys.map((key, i) => [key, i]));
   const playedThemes = new Set(state.usedTopicKeys.map((key) => getTopicTheme(...(key.split('/') as [string, string]))));
   const categories = new Set(state.settings.categories);
-  // Queues end with the topic not shown for the longest; ties stay shuffled.
   const enabledModes = listEnabledModes(state);
   const freshTopicsByMode = new Map(
     enabledModes.map((mode) => {
       const allowed = mode.topics.filter((topic) => categories.has(getTopicCategory(topic))
         && (!state.settings.partyMode || isPartyTopicEligible(state, mode, topic)));
       const fresh = allowed.filter((topic) => !playedThemes.has(topic.theme ?? topic.id));
-      const queue = shuffle(fresh.length > 0 ? fresh : allowed, rng).sort(
-        (a, b) => (lastShown.get(topicKey(mode.id, b.id)) ?? -1) - (lastShown.get(topicKey(mode.id, a.id)) ?? -1),
-      );
-      return [mode, queue] as const;
+      return [mode, fresh.length > 0 ? fresh : allowed] as const;
     }),
   );
   const boardThemes = new Set<string>();
@@ -211,30 +220,28 @@ export function drawBoard(state: GameState, rng: Rng): void {
   );
   const tileCountByCategory = new Map<CategoryId, number>();
   const freshness = (mode: Mode, topic: ModeTopic) => lastShown.get(topicKey(mode.id, topic.id)) ?? -1;
-  const hasOpenTopic = (mode: Mode, category: CategoryId) => freshTopicsByMode.get(mode)!.some((t) => isOpen(t) && getTopicCategory(t) === category);
+  // Only a mode's least recently shown topics are candidates, so each mode rotates through all its topics.
+  const listFreshest = (mode: Mode) => {
+    const open = freshTopicsByMode.get(mode)!.filter(isOpen);
+    const freshest = Math.min(...open.map((t) => freshness(mode, t)));
+    return open.filter((t) => freshness(mode, t) === freshest);
+  };
   const picked: { mode: Mode; topic: ModeTopic }[] = [];
   while (picked.length < state.settings.boardSize) {
-    const modesWithRoom = enabledModes.filter((mode) => picked.filter((p) => p.mode === mode).length < MAX_TILES_PER_MODE);
-    const categoryOptions = state.settings.categories.filter((c) => modesWithRoom.some((mode) => hasOpenTopic(mode, c)));
-    if (categoryOptions.length === 0) break;
-    const categoryWeight = (c: CategoryId) => (CATEGORY_WEIGHTS[c] ?? 1) / (1 + (tileCountByCategory.get(c) ?? 0)) ** 2;
-    // Only the categories of a mode's least recently shown topics count, so each mode still rotates through all its topics.
-    const listFreshestCategories = (m: Mode) => {
-      const open = freshTopicsByMode.get(m)!.filter((t) => isOpen(t) && categoryOptions.includes(getTopicCategory(t)));
-      const freshest = Math.min(...open.map((t) => freshness(m, t)));
-      return [...new Set(open.filter((t) => freshness(m, t) === freshest).map(getTopicCategory))];
+    const candidates = enabledModes
+      .filter((mode) => picked.filter((p) => p.mode === mode).length < MAX_TILES_PER_MODE)
+      .map((mode) => ({ mode, topics: listFreshest(mode) }))
+      .filter(({ topics }) => topics.length > 0);
+    if (candidates.length === 0) break;
+    // Weighting each topic, not each category, keeps a mode's only sport or music topic from showing up all the time.
+    const topicWeight = (topic: ModeTopic) => {
+      const category = getTopicCategory(topic);
+      return (CATEGORY_WEIGHTS[category] ?? 1) / (1 + (tileCountByCategory.get(category) ?? 0)) ** CATEGORY_CROWDING;
     };
-    // A mode counts as much as its least crowded category, so map-only modes fade once geography is on the board.
-    const modeWeight = (m: Mode) => weightByMode.get(m)! * Math.max(...listFreshestCategories(m).map(categoryWeight));
-    const mode = pickWeighted(modesWithRoom.filter((m) => categoryOptions.some((c) => hasOpenTopic(m, c))), modeWeight, rng);
-    const category = pickWeighted(listFreshestCategories(mode), categoryWeight, rng);
-    const queue = freshTopicsByMode.get(mode)!;
-    const open = queue.filter((t) => isOpen(t) && getTopicCategory(t) === category);
-    const freshest = Math.min(...open.map((t) => freshness(mode, t)));
-    const [topic] = queue.splice(
-      queue.findLastIndex((t) => isOpen(t) && freshness(mode, t) === freshest && getTopicCategory(t) === category),
-      1,
-    );
+    const averageWeight = (topics: ModeTopic[]) => topics.reduce((sum, t) => sum + topicWeight(t), 0) / topics.length;
+    const { mode, topics } = pickWeighted(candidates, (c) => weightByMode.get(c.mode)! * averageWeight(c.topics), rng);
+    const topic = pickWeighted(topics, topicWeight, rng);
+    const category = getTopicCategory(topic);
     picked.push({ mode, topic });
     boardThemes.add(topic.theme ?? topic.id);
     weightByMode.set(mode, weightByMode.get(mode)! / 4);

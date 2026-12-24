@@ -1,4 +1,4 @@
-import { Grid3x3, GripVertical, Newspaper, Smartphone, Sparkles, Vibrate, X, type LucideIcon } from 'lucide-react';
+import { Grid3x3, GripVertical, Newspaper, PawPrint, Smartphone, Sparkles, Vibrate, X, type LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { ModeId } from '../../shared/types';
@@ -28,6 +28,7 @@ const RELEASES: Release[] = [
     ],
     highlights: [
       { icon: Sparkles, text: 'Over 150 new topics, from volcanoes and castles to dog breeds and national anthems' },
+      { icon: PawPrint, text: 'New animals, hats, scarves and backgrounds for your character' },
       { icon: Smartphone, text: 'Bigger maps on your phone, and no more scrolling to lock in' },
       { icon: Vibrate, text: 'Your phone buzzes when time is running out (Android only)' },
     ],
