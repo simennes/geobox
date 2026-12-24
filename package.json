@@ -8,6 +8,7 @@
     "cf:dev": "npm run build && wrangler dev",
     "cf:deploy": "npm run build && wrangler deploy",
     "smoke": "tsx scripts/smoke-test.mts",
+    "traffic": "tsx scripts/traffic.mts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/worker",
     "build:content": "tsx scripts/build-content.mts",
