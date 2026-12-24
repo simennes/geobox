@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import { HostApp } from './host/HostApp';
 import { PhoneApp } from './phone/PhoneApp';
-import { HomeScreen, JoinCodeScreen, LobbyGate } from './LobbyGate';
+import { HomeScreen } from './HomeScreen';
+import { JoinCodeScreen, LobbyGate } from './LobbyGate';
 import { normalizeLobbyCode } from './game';
 import { setUiLanguage } from './i18n';
 import './styles.css';

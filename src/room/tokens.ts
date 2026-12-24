@@ -2,14 +2,15 @@
 
 /** Without ambiguous characters such as 0/O and 1/I/L, so codes are easy to read off a TV. */
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const CODE_LENGTH = 6;
-export const LOBBY_CODE_PATTERN = new RegExp(`^[${CODE_ALPHABET}]{${CODE_LENGTH}}$`);
+export const LOBBY_CODE_LENGTH = 4;
+/** Also accepts the older six-character codes, so lobbies open during an update keep working. */
+export const LOBBY_CODE_PATTERN = new RegExp(`^[${CODE_ALPHABET}]{${LOBBY_CODE_LENGTH}}(?:[${CODE_ALPHABET}]{2})?$`);
 
 export function generateLobbyCode(): string {
   // Bytes at or above the limit are dropped so every character is equally likely.
   const limit = 256 - (256 % CODE_ALPHABET.length);
   let code = '';
-  while (code.length < CODE_LENGTH) {
+  while (code.length < LOBBY_CODE_LENGTH) {
     const [byte] = crypto.getRandomValues(new Uint8Array(1));
     if (byte < limit) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
   }

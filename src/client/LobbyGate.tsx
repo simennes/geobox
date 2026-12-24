@@ -2,9 +2,10 @@ import { translateUiText } from './i18n';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { connectToLobby, createLobby, loadHostToken, normalizeLobbyCode, socket } from './game';
 import { Backdrop, Button, Centered, Logo } from './components/ui';
+import { LOBBY_CODE_LENGTH } from '../room/tokens';
 import { PatchNotes } from './components/PatchNotes';
 
-function HostLobbyButton({ label = 'Host a lobby', variant }: { label?: string; variant?: 'ghost' }) {
+export function HostLobbyButton({ label = 'Host a new lobby' }: { label?: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const host = async () => {
@@ -18,31 +19,41 @@ function HostLobbyButton({ label = 'Host a lobby', variant }: { label?: string; 
     }
   };
   return <>
-    <Button onClick={host} disabled={busy} variant={variant} className="py-4 text-2xl">{translateUiText(label)}</Button>
+    <Button onClick={host} disabled={busy} color="#f6d37a" className="py-3 text-xl lg:py-4">{translateUiText(label)}</Button>
     {error && <p role="alert" className="text-center text-coral">{translateUiText(error)}</p>}
   </>;
 }
 
-function JoinCodeForm({ autoFocus = false }: { autoFocus?: boolean }) {
+/** One box per character, with a single invisible input on top so typing, pasting and deleting work as usual. */
+export function JoinCodeForm({ autoFocus = false }: { autoFocus?: boolean }) {
   const [code, setCode] = useState('');
+  const complete = code.length === LOBBY_CODE_LENGTH;
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const normalized = normalizeLobbyCode(code);
-    if (normalized) window.location.assign(`/join/${normalized}`);
+    if (complete) window.location.assign(`/join/${code}`);
   };
-  return <form onSubmit={submit} className="flex flex-col gap-3">
-    <label htmlFor="lobby-code" className="font-bold">{translateUiText('Lobby code')}</label>
-    <input id="lobby-code" value={code} autoFocus={autoFocus} autoCapitalize="characters" autoComplete="off" maxLength={12} onChange={(event) => setCode(event.target.value)} className="w-full rounded-lg bg-white/10 px-4 py-3 text-center font-mono text-2xl uppercase tracking-widest outline-none focus:ring-2 focus:ring-amber" />
-    <Button type="submit" variant="ghost" disabled={!normalizeLobbyCode(code)}>{translateUiText('Join game')}</Button>
+  return <form onSubmit={submit} className="flex gap-3 lg:flex-col">
+    <div className="group relative grid min-w-0 flex-1 gap-1.5 lg:gap-2" style={{ gridTemplateColumns: `repeat(${LOBBY_CODE_LENGTH}, minmax(0, 1fr))` }}>
+      {Array.from({ length: LOBBY_CODE_LENGTH }, (_, i) => (
+        <span key={i} aria-hidden="true" className={`flex h-14 items-center justify-center rounded-xl font-mono text-3xl font-extrabold transition ${code[i] ? 'bg-teal text-ink' : 'bg-white/10'} ${i === Math.min(code.length, LOBBY_CODE_LENGTH - 1) ? 'group-focus-within:ring-3 group-focus-within:ring-white' : ''}`}>
+          {code[i]}
+        </span>
+      ))}
+      <input
+        aria-label={translateUiText('Lobby code')}
+        value={code}
+        autoFocus={autoFocus}
+        autoCapitalize="characters"
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="go"
+        onChange={(event) => setCode(normalizeLobbyCode(event.target.value).slice(0, LOBBY_CODE_LENGTH))}
+        className="absolute inset-0 h-full w-full cursor-pointer text-base opacity-0"
+      />
+    </div>
+    <Button type="submit" disabled={!complete} className="text-lg lg:py-4 lg:text-xl">{translateUiText('Join game')}</Button>
   </form>;
-}
-
-export function HomeScreen() {
-  return <Backdrop><Centered><div className="flex w-full max-w-sm flex-col gap-8 p-6">
-    <Logo className="text-center text-7xl" />
-    <HostLobbyButton />
-    <JoinCodeForm />
-  </div></Centered><PatchNotes /></Backdrop>;
 }
 
 export function JoinCodeScreen() {
@@ -77,13 +88,13 @@ export function LobbyGate({ code, host, children }: { code: string; host: boolea
   if (host && !hostToken) return <Backdrop><Centered><div className="flex w-full max-w-md flex-col gap-6 p-6 text-center">
     <Logo className="text-5xl" />
     <p className="text-white/70">{translateUiText('This lobby is hosted on another screen.')}</p>
-    <HostLobbyButton label="Host a new lobby" />
+    <HostLobbyButton />
   </div></Centered></Backdrop>;
 
   if (missing) return <Backdrop><Centered><div className="flex w-full max-w-sm flex-col gap-6 p-6 text-center">
     <Logo className="text-5xl" />
     <p className="text-white/70">{translateUiText('This lobby has closed or does not exist.')}</p>
-    {host ? <HostLobbyButton label="Host a new lobby" /> : <JoinCodeForm />}
+    {host ? <HostLobbyButton /> : <JoinCodeForm />}
   </div></Centered></Backdrop>;
 
   return <>{children}</>;
