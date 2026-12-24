@@ -1,4 +1,4 @@
-import { GripVertical, Map, Newspaper, Sparkles, X, type LucideIcon } from 'lucide-react';
+import { Gamepad2, GripVertical, Newspaper, Sparkles, X, type LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import type { CategoryId, ModeId } from '../../shared/types';
@@ -29,7 +29,7 @@ const RELEASES: Release[] = [
     ],
     highlights: [
       { icon: Sparkles, text: 'Over 150 new topics, from volcanoes and castles to dog breeds and national anthems' },
-      { icon: Map, text: 'Bigger maps on your phone, and you can zoom in on the US states' },
+      { icon: Gamepad2, text: 'General UI improvements for better gameplay' },
     ],
   },
   {

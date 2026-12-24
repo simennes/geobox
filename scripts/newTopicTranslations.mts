@@ -525,7 +525,7 @@ Object.assign(NEW_TOPIC_TRANSLATIONS, {
   'Pin the event on the map and guess the year.': 'Sett nålen der det skjedde, og gjett året.',
   'How many can you name? Bid high, then deliver.': 'Hvor mange klarer du å nevne? By høyt, og lever.',
   'Over 150 new topics, from volcanoes and castles to dog breeds and national anthems': 'Over 150 nye temaer, fra vulkaner og slott til hunderaser og nasjonalsanger',
-  'Bigger maps on your phone, and you can zoom in on the US states': 'Større kart på mobilen, og du kan zoome inn på delstatene i USA',
+  'General UI improvements for better gameplay': 'Generelle forbedringer i brukergrensesnittet for bedre spillopplevelse',
   'Drag and drop': 'Dra og slipp',
   'Drag the cards into place in Ranking line and Timeline': 'Dra kortene på plass i Rangering og Tidslinje',
   "Let's play": 'Kjør på!',
