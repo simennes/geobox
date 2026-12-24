@@ -1,16 +1,17 @@
 import { Grid3x3, GripVertical, Newspaper, PawPrint, Smartphone, Sparkles, Vibrate, X, type LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import type { ModeId } from '../../shared/types';
+import type { CategoryId, ModeId } from '../../shared/types';
 import { translateUiText } from '../i18n';
-import { Button, MODE_ACCENTS, MODE_ICONS } from './ui';
+import { ModeArt } from './ModeArt';
+import { Button, CATEGORY_COLORS } from './ui';
 
 interface Release {
   id: string;
   date: string;
   title: string;
   /** New games, shown as big cards. */
-  games?: { id: ModeId; name: string; pitch: string }[];
+  games?: { id: ModeId; category: CategoryId; name: string; pitch: string }[];
   /** The other big news, one short line each. */
   highlights: { icon: LucideIcon; text: string }[];
 }
@@ -22,9 +23,9 @@ const RELEASES: Release[] = [
     date: '24.12.2026',
     title: 'The Christmas update',
     games: [
-      { id: 'clueLadder', name: 'Clue ladder', pitch: 'Which country, person or animal? Dare to answer on the first clue?' },
-      { id: 'whereWhen', name: 'Where and when', pitch: 'Pin the event on the map and guess the year.' },
-      { id: 'bidProve', name: 'Bid and prove', pitch: 'How many can you name? Bid high, then deliver.' },
+      { id: 'clueLadder', category: 'nature', name: 'Clue ladder', pitch: 'Which country, person or animal? Dare to answer on the first clue?' },
+      { id: 'whereWhen', category: 'history', name: 'Where and when', pitch: 'Pin the event on the map and guess the year.' },
+      { id: 'bidProve', category: 'geography', name: 'Bid and prove', pitch: 'How many can you name? Bid high, then deliver.' },
     ],
     highlights: [
       { icon: Sparkles, text: 'Over 150 new topics, from volcanoes and castles to dog breeds and national anthems' },
@@ -70,23 +71,19 @@ function Highlights({ release }: { release: Release }) {
 }
 
 function GameCard({ game, index }: { game: NonNullable<Release['games']>[number]; index: number }) {
-  const Icon = MODE_ICONS[game.id];
-  const accent = MODE_ACCENTS[game.id];
+  const color = CATEGORY_COLORS[game.category].solid;
   return (
     <motion.li
       initial={{ opacity: 0, x: -24 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ type: 'spring', bounce: 0.35, delay: 0.1 + index * 0.1 }}
-      className="relative flex items-center gap-3 overflow-hidden rounded-2xl p-3"
-      style={{ background: `color-mix(in srgb, ${accent} 20%, #1c2128)` }}
+      className="flex items-center gap-4 rounded-2xl p-3 pl-4 text-white"
+      style={{ background: color }}
     >
-      <Icon className="absolute -bottom-4 -right-3 h-20 w-20 opacity-10" style={{ color: accent }} aria-hidden="true" />
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-ink" style={{ background: accent }}>
-        <Icon className="h-7 w-7" strokeWidth={2.3} aria-hidden="true" />
-      </span>
-      <div className="relative min-w-0">
-        <div className="text-lg font-extrabold leading-tight" style={{ color: accent }}>{translateUiText(game.name)}</div>
-        <p className="text-sm leading-snug text-white/80">{translateUiText(game.pitch)}</p>
+      <ModeArt modeId={game.id} tone={color} className="h-14 shrink-0" />
+      <div className="min-w-0">
+        <div className="text-lg font-semibold leading-tight">{translateUiText(game.name)}</div>
+        <p className="text-sm leading-snug text-white/90">{translateUiText(game.pitch)}</p>
       </div>
     </motion.li>
   );

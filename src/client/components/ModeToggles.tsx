@@ -1,6 +1,6 @@
 import { translateUiText } from '../i18n';
 import type { ModeId, PublicState, Settings } from '../../shared/types';
-import { MODE_ACCENTS, MODE_ICONS } from './ui';
+import { MODE_ICONS } from './ui';
 
 /** Lets the host switch modes off before the game starts; at least one stays on. */
 export function ModeToggles({ settings, modes, onChange }: { settings: Settings; modes: PublicState['modes']; onChange: (disabledModes: ModeId[]) => void }) {
@@ -18,8 +18,7 @@ export function ModeToggles({ settings, modes, onChange }: { settings: Settings;
               onClick={() => onChange(on ? [...settings.disabledModes, id] : settings.disabledModes.filter((m) => m !== id))}
               disabled={on && enabledCount === 1}
               aria-pressed={on}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'text-ink' : 'bg-white/10 text-white/40 line-through'}`}
-              style={on ? { background: MODE_ACCENTS[id] } : undefined}
+              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'bg-teal text-ink' : 'bg-white/10 text-white/40 line-through'}`}
             >
               <Icon size={16} strokeWidth={2.5} />
               {modeName}

@@ -5,11 +5,11 @@ import type { PublicRoundIntro } from '../../shared/types';
 import { socket } from '../game';
 import { translateUiText } from '../i18n';
 import { RoundIntroPreview } from './RoundIntroPreview';
-import { Button, MODE_ACCENTS } from './ui';
+import { Button, CATEGORY_COLORS } from './ui';
 
 export function RoundIntro({ intro, compact = false }: { intro: PublicRoundIntro; compact?: boolean }) {
   const reduceMotion = useReducedMotion();
-  const accent = MODE_ACCENTS[intro.modeId];
+  const accent = CATEGORY_COLORS[intro.category].bright;
   const tip = MODE_INTRO_TIPS[intro.modeId];
 
   return (
@@ -19,7 +19,7 @@ export function RoundIntro({ intro, compact = false }: { intro: PublicRoundIntro
         animate={{ opacity: 1, y: 0 }}
         className={`w-full shrink-0 ${compact ? 'max-w-sm' : 'max-w-md lg:w-2/5'}`}
       >
-        <RoundIntroPreview modeId={intro.modeId} />
+        <RoundIntroPreview modeId={intro.modeId} accent={accent} />
       </motion.div>
       <div className="w-full min-w-0">
         <div className="text-sm font-bold uppercase tracking-widest" style={{ color: accent }}>

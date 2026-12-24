@@ -1,4 +1,4 @@
-import { translateUiText } from '../i18n';
+import { formatPlace, translateUiText } from '../i18n';
 import confetti from 'canvas-confetti';
 import { Crown, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
@@ -12,7 +12,7 @@ import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
 import { ScoreTrack } from '../components/ScoreTrack';
 import { ModeToggles } from '../components/ModeToggles';
 import { TileCard } from '../components/TileCard';
-import { Backdrop, Button, CATEGORY_ICONS, Centered, Logo, MODE_ACCENTS, MODE_ICONS, PlayerAvatar, PlayerName } from '../components/ui';
+import { Backdrop, Button, CATEGORY_COLORS, CATEGORY_ICONS, Centered, Logo, MODE_ICONS, PlayerAvatar, PlayerName } from '../components/ui';
 
 export function HostApp() {
   const { state, clockOffset, connected } = useGameState();
@@ -260,7 +260,8 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
                   key={id}
                   onClick={toggle}
                   disabled={on && settings.categories.length === 1}
-                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'bg-teal text-ink' : 'bg-white/10 text-white/60'}`}
+                  className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-bold ${on ? 'text-white' : 'bg-white/10 text-white/60'}`}
+                  style={on ? { background: CATEGORY_COLORS[id].solid } : undefined}
                 >
                   <Icon size={16} strokeWidth={2.5} />
                   {translateUiText(label)}
@@ -375,7 +376,7 @@ function IntroScreen({ state }: { state: PublicState }) {
 
 function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: number }) {
   const round = state.round!;
-  const accent = MODE_ACCENTS[round.modeId];
+  const accent = CATEGORY_COLORS[round.category].bright;
   const ModeIcon = MODE_ICONS[round.modeId];
   const canAdvance = canAdvanceRound(round.view);
   useEffect(() => {
@@ -415,9 +416,6 @@ function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: 
   );
 }
 
-const PLACE_LABELS = ['1st', '2nd', '3rd'];
-const placeLabel = (place: number) => PLACE_LABELS[place - 1] ?? `${place}th`;
-
 function ResultsScreen({ state }: { state: PublicState }) {
   const result = state.lastResult!;
   useEffect(() => {
@@ -453,7 +451,7 @@ function ResultsScreen({ state }: { state: PublicState }) {
           const player = state.players.find((p) => p.id === entry.playerId);
           return (
             <motion.div key={entry.playerId} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.12 }} className="panel flex items-center gap-3 rounded-2xl px-4 py-3">
-              <span className={`w-9 text-xl font-extrabold ${entry.place === 1 ? 'text-amber' : 'text-white/50'}`}>{placeLabel(entry.place)}</span>
+              <span className={`w-9 text-xl font-extrabold ${entry.place === 1 ? 'text-amber' : 'text-white/50'}`}>{formatPlace(entry.place)}</span>
               <div className="min-w-0 flex-1">
                 <PlayerName player={player} className="text-xl" />
                 <div className="text-sm text-white/50">

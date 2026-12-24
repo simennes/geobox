@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
 import type { Tile } from '../../shared/types';
-import { CATEGORY_ICONS, MODE_ACCENTS, MODE_ICONS } from './ui';
+import { ModeArt } from './ModeArt';
+import { CATEGORY_COLORS, CATEGORY_ICONS } from './ui';
 
 export function TileCard({ tile, index, onPick, compact = false }: { tile: Tile; index: number; onPick?: () => void; compact?: boolean }) {
-  const accent = MODE_ACCENTS[tile.modeId];
-  const Icon = MODE_ICONS[tile.modeId];
-  const CategoryIcon = CATEGORY_ICONS[tile.category ?? 'geography'];
+  const category = tile.category ?? 'geography';
+  const color = CATEGORY_COLORS[category].solid;
+  const CategoryIcon = CATEGORY_ICONS[category];
   const pickable = !tile.used && !!onPick;
   return (
     <motion.button
@@ -16,21 +17,16 @@ export function TileCard({ tile, index, onPick, compact = false }: { tile: Tile;
       whileTap={pickable ? { scale: 0.94 } : undefined}
       disabled={!pickable}
       onClick={onPick}
-      className={`relative flex min-w-0 flex-col justify-between gap-1 overflow-hidden text-left ${compact ? 'min-h-24 rounded-2xl p-2.5' : 'rounded-3xl p-6'}`}
-      style={{ background: `color-mix(in srgb, ${accent} 22%, #2b323d)`, boxShadow: '0 1px 0 rgba(0,0,0,.2), 0 8px 24px rgba(0,0,0,.18)' }}
+      className={`relative flex min-w-0 flex-col overflow-hidden text-left text-white ${compact ? 'min-h-32 gap-1.5 rounded-2xl p-2.5' : 'gap-3 rounded-3xl p-5'}`}
+      style={{ background: color }}
     >
-      <CategoryIcon
-        aria-hidden
-        className={`pointer-events-none absolute opacity-[0.09] ${compact ? '-bottom-2 -right-2 h-16 w-16' : '-bottom-4 -right-4 h-[70%] w-auto'}`}
-        style={{ color: accent }}
-        strokeWidth={1.5}
-      />
-      <span className={`relative flex items-start gap-1.5 font-bold uppercase ${compact ? 'text-[9px] leading-tight tracking-wide' : 'text-[clamp(0.65rem,1vw,0.875rem)] tracking-widest'}`} style={{ color: accent }}>
-        <Icon className="shrink-0" size={compact ? 12 : 20} strokeWidth={2.5} />
-        {tile.modeName}
+      <CategoryIcon aria-hidden className={`absolute opacity-65 ${compact ? 'right-2 top-2' : 'right-4 top-4'}`} size={compact ? 13 : 22} />
+      <span className={`relative w-full flex-1 ${compact ? 'min-h-11' : 'min-h-12'}`}>
+        <ModeArt modeId={tile.modeId} tone={color} className={`absolute inset-0 m-auto h-full max-w-full ${compact ? 'max-h-12' : 'max-h-28'}`} />
       </span>
-      <span className={`relative font-extrabold leading-tight hyphens-auto ${compact ? 'text-[13px] [overflow-wrap:anywhere]' : 'text-[clamp(1rem,2.2vw,1.875rem)]'}`}>
-        {tile.topicTitle}
+      <span className="w-full">
+        <span className={`block font-medium text-white/85 ${compact ? 'text-[10px] leading-tight' : 'text-[clamp(0.75rem,1vw,1rem)]'}`}>{tile.modeName}</span>
+        <span className={`block font-semibold leading-tight hyphens-auto ${compact ? 'text-[13px] [overflow-wrap:anywhere]' : 'text-[clamp(1rem,1.8vw,1.625rem)]'}`}>{tile.topicTitle}</span>
       </span>
     </motion.button>
   );

@@ -57,7 +57,7 @@ describe('Norwegian game screens', () => {
     try {
       setUiLanguage('nb');
       const round: PublicRound = {
-        number: 1, modeId: 'timeline', modeName: 'Timeline', description: '', topicTitle: '', doubledPlayerIds: [], doubleOpenUntil: 0, turnSeconds: 30,
+        number: 1, modeId: 'timeline', modeName: 'Timeline', description: '', topicTitle: '', category: 'history', doubledPlayerIds: [], doubleOpenUntil: 0, turnSeconds: 30,
         view: {
           kind: 'ranking', question: 'Timeline', lowLabel: 'Lowest', highLabel: 'Highest',
           turn: { activePlayerId: null, nextPlayerId: null, paused: false, closing: false, order: [], eliminated: [], correct: {}, deadline: null, lastEvent: null },

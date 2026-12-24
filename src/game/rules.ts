@@ -569,11 +569,11 @@ export function toPublicState(state: GameState, now: number): PublicState {
     board: state.board,
     pickerId: state.phase === 'board' ? (findPicker(state)?.id ?? null) : null,
     intro: intro && state.phase === 'intro'
-      ? { number: intro.number, modeId: intro.mode.id, modeName: intro.mode.name, description: intro.mode.description, topicTitle: intro.tile.topicTitle, error: intro.error }
+      ? { number: intro.number, modeId: intro.mode.id, modeName: intro.mode.name, description: intro.mode.description, topicTitle: intro.tile.topicTitle, category: intro.tile.category ?? 'geography', error: intro.error }
       : null,
     round:
       round && state.phase === 'round'
-        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
+        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, category: round.tile.category ?? 'geography', doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
         : null,
     lastResult: state.lastResult,
     winnerIds: state.winnerIds,

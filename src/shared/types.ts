@@ -485,6 +485,7 @@ export interface PublicRoundIntro {
   modeName: string;
   description: string;
   topicTitle: string;
+  category: CategoryId;
   error: string | null;
 }
 
@@ -494,6 +495,7 @@ export interface PublicRound {
   modeName: string;
   description: string;
   topicTitle: string;
+  category: CategoryId;
   /** Players who used their 2x token on this round. */
   doubledPlayerIds: string[];
   /** Server time until which players may still use their 2x token. */

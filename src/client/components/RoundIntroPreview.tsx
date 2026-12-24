@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import type { ModeId } from '../../shared/types';
 import { translateUiText } from '../i18n';
 import { createGlobeProjection, getInitialGlobeView, GLOBE_HEIGHT, MAP_WIDTH, useSourceFeatures } from '../map';
-import { Flag, MODE_ACCENTS, MODE_ICONS } from './ui';
+import { ModeArt } from './ModeArt';
+import { Flag } from './ui';
 
 function AnswerField({ value }: { value?: string }) {
   return (
@@ -70,8 +71,7 @@ function MapPreview({ modeId, accent }: { modeId: ModeId; accent: string }) {
   );
 }
 
-export function RoundIntroPreview({ modeId }: { modeId: ModeId }) {
-  const accent = MODE_ACCENTS[modeId];
+export function RoundIntroPreview({ modeId, accent }: { modeId: ModeId; accent: string }) {
   let preview: ReactNode;
   switch (modeId) {
     case 'top10':
@@ -177,10 +177,8 @@ export function RoundIntroPreview({ modeId }: { modeId: ModeId }) {
         </>
       );
       break;
-    default: {
-      const Icon = MODE_ICONS[modeId];
-      preview = <Icon size={100} className="mx-auto" style={{ color: accent }} />;
-    }
+    default:
+      preview = <div style={{ color: accent }}><ModeArt modeId={modeId} tone="#1c2128" className="mx-auto h-32 max-w-full" /></div>;
   }
   return (
     <figure className="w-full rounded-3xl border bg-ink/60 p-5 text-left shadow-2xl" style={{ borderColor: `${accent}55` }}>
