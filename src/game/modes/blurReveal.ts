@@ -24,8 +24,9 @@ const PICTURES_PER_ROUND = 6;
 const CLUE_LADDERS_PER_ROUND = 3;
 export const BLUR_STEPS = 5;
 const MIN_STEP_MS = 6_000;
-/** Longer clue ladders get shorter steps, so a picture takes about as long as one with the usual number of steps. */
-const MIN_CLUE_STEP_MS = 8_000;
+/** Clues have to be read and thought about, so they get longer than a picture step. Passing skips the wait. */
+const MIN_CLUE_STEP_MS = 12_000;
+const CLUE_STEP_TURN_SHARE = 2 / 3;
 /** Fewer possible answers than this makes guessing too easy, e.g. Oceania landmarks are all Australia or New Zealand. */
 const MIN_DISTINCT_ANSWERS = 10;
 
@@ -130,9 +131,8 @@ const countSteps = (round: BlurRound) => round.pictures[round.index]?.clues?.len
 const pointsForStep = (round: BlurRound, step: number) => countSteps(round) - step;
 
 function findStepDeadline(round: BlurRound, now: number): number {
-  const steps = countSteps(round);
-  if (steps === BLUR_STEPS) return now + Math.max(MIN_STEP_MS, round.turnMs / 2);
-  return now + Math.max(MIN_CLUE_STEP_MS, (round.turnMs / 2) * (BLUR_STEPS / steps));
+  if (round.pictures[round.index]?.clues) return now + Math.max(MIN_CLUE_STEP_MS, round.turnMs * CLUE_STEP_TURN_SHARE);
+  return now + Math.max(MIN_STEP_MS, round.turnMs / 2);
 }
 
 function revealPicture(round: BlurRound): void {

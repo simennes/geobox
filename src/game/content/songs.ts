@@ -35,25 +35,42 @@ const SONGS: Song[] = (rawSongs as Omit<Song, 'releaseYear'>[]).map((s) => {
   return { ...s, releaseYear: details.releaseYear ?? s.year, genre: details.genre, country: details.country };
 });
 
-/** Share of each era's songs, by Deezer rank, that count as well known. */
-const POPULAR_SHARE = 0.5;
+/** About how many songs count as well known within one genre or country, spread over the eras like its hits are. */
+const POPULAR_GROUP_SIZE = 120;
+/** Keeps a few artists with dozens of hits, like Kygo, from filling a country's songs. */
+const MAX_SONGS_PER_ARTIST_AND_ERA = 3;
 
+/** `size` is how many of the era's songs count as well known. A fixed number, since streaming lets whole albums chart. */
 const ERAS = [
-  { id: '60s', title: '1950s and 60s', from: 0, to: 1969 },
-  { id: '70s', title: '1970s', from: 1970, to: 1979 },
-  { id: '80s', title: '1980s', from: 1980, to: 1989 },
-  { id: '90s', title: '1990s', from: 1990, to: 1999 },
-  { id: '00s', title: '2000s', from: 2000, to: 2009 },
-  { id: '10s', title: '2010s', from: 2010, to: 2019 },
-  { id: '20s', title: '2020s', from: 2020, to: 9999 },
+  { id: '60s', title: '1950s and 60s', from: 0, to: 1969, size: 80 },
+  { id: '70s', title: '1970s', from: 1970, to: 1979, size: 80 },
+  { id: '80s', title: '1980s', from: 1980, to: 1989, size: 100 },
+  { id: '90s', title: '1990s', from: 1990, to: 1999, size: 120 },
+  { id: '00s', title: '2000s', from: 2000, to: 2009, size: 150 },
+  { id: '10s', title: '2010s', from: 2010, to: 2019, size: 150 },
+  { id: '20s', title: '2020s', from: 2020, to: 9999, size: 120 },
 ];
 
-const listPopularSongs = (from: number, to: number, songs = SONGS) => {
-  const inEra = songs.filter((s) => s.year >= from && s.year <= to).sort((a, b) => b.rank - a.rank);
-  return inEra.slice(0, Math.ceil(inEra.length * POPULAR_SHARE));
-};
+type Era = (typeof ERAS)[number];
 
-const POPULAR_SONGS = ERAS.flatMap((e) => listPopularSongs(e.from, e.to));
+const listEraSongs = (era: Era, songs: Song[]) => songs.filter((s) => s.year >= era.from && s.year <= era.to).sort((a, b) => b.rank - a.rank);
+const listPopularSongs = (era: Era) => listEraSongs(era, SONGS).slice(0, era.size);
+
+/** The best known songs of one genre or country, judged against each other rather than against every hit. */
+function listPopularWithin(songs: Song[]): Song[] {
+  const share = Math.min(1, POPULAR_GROUP_SIZE / songs.length);
+  return ERAS.flatMap((era) => {
+    const inEra = listEraSongs(era, songs);
+    const countByArtist = new Map<string, number>();
+    const capped = inEra.filter((s) => {
+      const artist = toArtistId(s);
+      const count = (countByArtist.get(artist) ?? 0) + 1;
+      countByArtist.set(artist, count);
+      return count <= MAX_SONGS_PER_ARTIST_AND_ERA;
+    });
+    return capped.slice(0, Math.ceil(inEra.length * share));
+  });
+}
 
 const GENRES = [
   { id: 'pop', title: 'pop' },
@@ -68,17 +85,6 @@ const ARTIST_COUNTRIES = [
   { id: 'se', code: 'SE', title: 'Swedish artists' },
   { id: 'gb', code: 'GB', title: 'British artists' },
   { id: 'us', code: 'US', title: 'American artists' },
-];
-
-const SONG_GROUPS = [
-  ...ERAS.map((e) => ({ id: e.id, title: e.title, songs: listPopularSongs(e.from, e.to) })),
-  { id: 'all', title: 'all decades', songs: POPULAR_SONGS },
-  ...GENRES.map((g) => ({ id: g.id, title: g.title, songs: POPULAR_SONGS.filter((s) => s.genre === g.id) })),
-  // Deezer ranks local hits low, so popularity is judged within each country.
-  ...ARTIST_COUNTRIES.map((c) => {
-    const fromCountry = SONGS.filter((s) => s.country === c.code);
-    return { id: c.id, title: c.title, songs: ERAS.flatMap((e) => listPopularSongs(e.from, e.to, fromCountry)) };
-  }),
 ];
 
 export const cleanSongTitle = (title: string) =>
@@ -96,6 +102,16 @@ export const describeSong = (song: Song) => `${cleanSongTitle(song.title)} – $
 const toArtistId = (song: Song) => normalizeAnswer(findLeadArtist(song.artist));
 const toTitleId = (song: Song) => normalizeAnswer(cleanSongTitle(song.title));
 const listArtistIds = (song: Song) => listArtists(song.artist).map(normalizeAnswer).filter(Boolean);
+
+const POPULAR_SONGS = ERAS.flatMap(listPopularSongs);
+
+const SONG_GROUPS = [
+  ...ERAS.map((e) => ({ id: e.id, title: e.title, songs: listPopularSongs(e) })),
+  { id: 'all', title: 'all decades', songs: POPULAR_SONGS },
+  ...GENRES.map((g) => ({ id: g.id, title: g.title, songs: listPopularWithin(SONGS.filter((s) => s.genre === g.id)) })),
+  // Deezer ranks local hits low, so popularity is judged within each country.
+  ...ARTIST_COUNTRIES.map((c) => ({ id: c.id, title: c.title, songs: listPopularWithin(SONGS.filter((s) => s.country === c.code)) })),
+];
 
 function buildEntries(toIdsAndNames: (s: Song) => [id: string, names: string[]][]): AnswerEntry[] {
   const byId = new Map<string, Set<string>>();

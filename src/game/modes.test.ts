@@ -298,6 +298,15 @@ describe('clue ladder', () => {
     for (const topic of clueLadderMode.topics) expect(start(topic.id).pictures, topic.id).toHaveLength(3);
   });
 
+  it('gives long ladders as much time per clue as short ones', () => {
+    for (const topicId of ['people', 'films']) {
+      const round = start(topicId);
+      expect(clueLadderMode.deadline(round), topicId).toBe(20_000);
+      clueLadderMode.timeout!(round, 20_000);
+      expect(clueLadderMode.deadline(round), topicId).toBe(40_000);
+    }
+  });
+
   it('only sends the clues that have been reached', () => {
     const round = start('countries');
     const view = clueLadderMode.view(round);
