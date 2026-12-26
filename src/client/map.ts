@@ -53,19 +53,32 @@ function rewindInvertedPolygons(geometry: Polygon | MultiPolygon): Polygon | Mul
     : { type: 'MultiPolygon', coordinates: geometry.coordinates.map(rewind) };
 }
 
-function loadFeatures(source: Source): Promise<MapFeature[]> {
+const MAX_RETRY_MS = 5_000;
+
+/** Keeps trying, so a dropped connection does not leave a screen without maps for the rest of the game. */
+async function fetchTopology(url: string): Promise<Topology> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(url, attempt > 0 ? { cache: 'reload' } : undefined);
+      if (response.ok) return (await response.json()) as Topology;
+    } catch {
+      // Offline or cut off partway.
+    }
+    await new Promise((resolve) => setTimeout(resolve, Math.min(MAX_RETRY_MS, 500 * 2 ** attempt)));
+  }
+}
+
+export function loadFeatures(source: Source): Promise<MapFeature[]> {
   let promise = featureCache.get(source);
   if (!promise) {
-    promise = fetch(SOURCE_URLS[source])
-      .then((res) => res.json() as Promise<Topology>)
-      .then((topology) => {
-        const objectName = source === 'usa' ? 'states' : 'countries';
-        const collection = feature(topology, topology.objects[objectName] as GeometryCollection<{ name: string }>) as FeatureCollection<Polygon | MultiPolygon, { name: string }>;
-        return collection.features.flatMap((f: Feature<Polygon | MultiPolygon, { name: string }>) => {
-          const id = source === 'usa' ? f.properties.name : (MAP_ID_BY_NUMERIC[String(f.id)] ?? NAMED_MAP_IDS[f.properties.name]);
-          return id && f.geometry ? [{ id, geometry: rewindInvertedPolygons(f.geometry) }] : [];
-        });
+    promise = fetchTopology(SOURCE_URLS[source]).then((topology) => {
+      const objectName = source === 'usa' ? 'states' : 'countries';
+      const collection = feature(topology, topology.objects[objectName] as GeometryCollection<{ name: string }>) as FeatureCollection<Polygon | MultiPolygon, { name: string }>;
+      return collection.features.flatMap((f: Feature<Polygon | MultiPolygon, { name: string }>) => {
+        const id = source === 'usa' ? f.properties.name : (MAP_ID_BY_NUMERIC[String(f.id)] ?? NAMED_MAP_IDS[f.properties.name]);
+        return id && f.geometry ? [{ id, geometry: rewindInvertedPolygons(f.geometry) }] : [];
       });
+    });
     featureCache.set(source, promise);
   }
   return promise;

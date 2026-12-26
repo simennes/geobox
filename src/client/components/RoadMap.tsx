@@ -4,7 +4,8 @@ import { geoDistance, geoInterpolate } from 'd3-geo';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef, useState } from 'react';
 import type { MapRegionId } from '../../shared/types';
-import { getRegionBounds } from '../map';
+import { getRegionBounds, GLOBE_HEIGHT, GLOBE_RADIUS } from '../map';
+import { MapCanvas, MAX_GLOBE_ZOOM, type MapTransform } from './MapCanvas';
 
 // Vite pre-bundles maplibre, which breaks its default worker path; without workers tiles never load past low zoom.
 maplibregl.setWorkerUrl(maplibreWorkerUrl);
@@ -17,12 +18,17 @@ const REVEAL_MS = 1500;
 /** Least distance shown around the answer, so the place is recognisable. */
 const REVEAL_MIN_KM = 120;
 const REVEAL_MIN_KM_NORWAY = 60;
+/** Our own globe only has coastlines and borders, so it needs more around the answer. */
+const REVEAL_MIN_KM_SIMPLE = 600;
 /** Beyond this angle from the answer a pin is close to the edge of the globe or behind it. */
 const REVEAL_MAX_ANGLE = (65 * Math.PI) / 180;
 const EARTH_RADIUS_KM = 6371;
 const TILE_SIZE = 512;
 const WORLD_CENTER: [number, number] = [10, 20];
 const CREDIT_MS = 5_000;
+const STYLE_RETRY_MS = 1_000;
+/** How long the detailed map may take to show anything before our own globe replaces it. */
+const DETAILED_MAP_PATIENCE_MS = 7_000;
 
 export interface MapPinMarker {
   latlng: [number, number];
@@ -86,13 +92,17 @@ function createGreatCircle(target: [number, number], pin: [number, number]): [nu
   });
 }
 
-/** Turns to the answer and shows the closest half of the pins, or all of them when the rest are not much farther away. */
-function showAnswer(map: maplibregl.Map, region: MapRegionId, target: [number, number], targetRadiusKm: number, pins: MapPinMarker[]): void {
+/** Distance from the answer to show: the closest half of the pins, or all of them when the rest are not much farther away. */
+function findRevealReachKm(region: MapRegionId, target: [number, number], targetRadiusKm: number, pins: MapPinMarker[]): number {
   const distances = pins.map((pin) => geoDistance(toLngLat(target), toLngLat(pin.latlng)) * EARTH_RADIUS_KM).sort((a, b) => a - b);
   const half = distances[Math.ceil(distances.length / 2) - 1] ?? 0;
   const near = Math.max(half, targetRadiusKm * 1.3, region === 'norway' ? REVEAL_MIN_KM_NORWAY : REVEAL_MIN_KM);
   const farthest = distances[distances.length - 1] ?? 0;
-  const reach = farthest <= near * 2 ? Math.max(near, farthest) : near;
+  return farthest <= near * 2 ? Math.max(near, farthest) : near;
+}
+
+function showAnswer(map: maplibregl.Map, region: MapRegionId, target: [number, number], targetRadiusKm: number, pins: MapPinMarker[]): void {
+  const reach = findRevealReachKm(region, target, targetRadiusKm, pins);
   map.easeTo({ center: toLngLat(target), zoom: findZoomAround(map, target[0], reach), duration: REVEAL_MS });
 }
 
@@ -145,28 +155,74 @@ function createCircleRing([lat, lng]: [number, number], radiusKm: number): [numb
   });
 }
 
-/** A real map with roads, water and terrain colours but no names, on a globe. */
-export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive = false, onTapPoint, className = '' }: RoadMapProps) {
+/** A detailed map on a globe, or our own simpler globe when the browser has no 3D graphics or the map service does not answer. */
+export function RoadMap(props: RoadMapProps) {
+  const [failed, setFailed] = useState(false);
+  return failed ? <SimpleGlobe {...props} /> : <DetailedGlobe {...props} onFail={() => setFailed(true)} />;
+}
+
+function SimpleGlobe({ region, pins, target, targetRadiusKm = 0, onTapPoint, className = '' }: RoadMapProps) {
+  let answerView: MapTransform | null = null;
+  if (target) {
+    const reachKm = Math.max(REVEAL_MIN_KM_SIMPLE, findRevealReachKm(region, target, targetRadiusKm, pins));
+    const angle = Math.min(REVEAL_MAX_ANGLE, reachKm / EARTH_RADIUS_KM);
+    const k = (0.42 * GLOBE_HEIGHT) / (GLOBE_RADIUS * Math.sin(angle));
+    answerView = { k: Math.min(MAX_GLOBE_ZOOM, Math.max(1, k)), x: -target[1], y: -target[0] };
+  }
+  return <MapCanvas region={region} pinned={{ pins, target, targetRadiusKm }} interactive={!!onTapPoint && !target} viewport={answerView} onTapPoint={onTapPoint} className={className} />;
+}
+
+/** A real map with roads, water and terrain colours but no names. */
+function DetailedGlobe({ region, pins, target, targetRadiusKm = 0, interactive = false, onTapPoint, onFail, className = '' }: RoadMapProps & { onFail: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
   const onTapPointRef = useRef(onTapPoint);
   onTapPointRef.current = onTapPoint;
+  const onFailRef = useRef(onFail);
+  onFailRef.current = onFail;
 
   useEffect(() => {
-    const map = new maplibregl.Map({
-      container: containerRef.current!,
-      style: STYLE_URL,
-      interactive,
-      dragRotate: false,
-      pitchWithRotate: false,
-      touchPitch: false,
-      attributionControl: { compact: true },
-      center: WORLD_CENTER,
-      zoom: 0.6,
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container: containerRef.current!,
+        style: STYLE_URL,
+        interactive,
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        attributionControl: { compact: true },
+        center: WORLD_CENTER,
+        zoom: 0.6,
+      });
+    } catch (error) {
+      console.error(error);
+      onFailRef.current();
+      return;
+    }
+    const failLater = () => setTimeout(() => onFailRef.current(), DETAILED_MAP_PATIENCE_MS);
+    let failTimer = failLater();
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let styled = false;
+    map.on('error', ({ error }) => {
+      console.error(error);
+      if (styled) return;
+      clearTimeout(retryTimer);
+      retryTimer = setTimeout(() => map.setStyle(STYLE_URL), STYLE_RETRY_MS);
     });
+    map.on('sourcedata', (event) => {
+      const isOwnLayer = event.sourceId === LINE_SOURCE || event.sourceId === AREA_SOURCE;
+      if (event.tile?.state === 'loaded' && !isOwnLayer) clearTimeout(failTimer);
+    });
+    map.on('webglcontextlost', () => {
+      clearTimeout(failTimer);
+      failTimer = failLater();
+    });
+    map.on('webglcontextrestored', () => clearTimeout(failTimer));
     if (interactive) map.touchZoomRotate.disableRotation();
     map.on('style.load', () => {
+      styled = true;
       hideLabelLayers(map);
       map.setProjection({ type: 'globe' });
       map.addSource(AREA_SOURCE, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -181,6 +237,8 @@ export function RoadMap({ region, pins, target, targetRadiusKm = 0, interactive 
     const creditTimer = setTimeout(() => collapseCredit(map), CREDIT_MS);
     return () => {
       clearTimeout(creditTimer);
+      clearTimeout(failTimer);
+      clearTimeout(retryTimer);
       map.remove();
       mapRef.current = null;
       setReady(false);

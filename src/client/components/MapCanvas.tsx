@@ -1,5 +1,5 @@
 import { translateUiText } from '../i18n';
-import { geoContains, geoDistance, geoGraticule10, geoInterpolate, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
+import { geoCircle, geoContains, geoDistance, geoGraticule10, geoInterpolate, geoPath, type GeoPath, type GeoProjection } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import { memo, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
@@ -22,6 +22,7 @@ import {
   type RegionMap,
 } from '../map';
 
+const EARTH_RADIUS_KM = 6371;
 const SMALL_AREA = 40;
 const SMALL_TARGET_RADIUS = 7;
 /** Globe zoom from which 1:10m outlines replace 1:50m. */
@@ -66,7 +67,16 @@ interface MapCanvasProps {
   viewport?: MapTransform | null;
   onViewChange?: (transform: MapTransform) => void;
   onTapRegion?: (id: string) => void;
+  /** Guesses and the answer in pin rounds. Globe maps only. */
+  pinned?: PinnedPlaces;
+  onTapPoint?: (latlng: [number, number]) => void;
   className?: string;
+}
+
+export interface PinnedPlaces {
+  pins: { key: string; color: string; latlng: [number, number] }[];
+  target: [number, number] | null;
+  targetRadiusKm: number;
 }
 
 export function MapCanvas(props: MapCanvasProps) {
@@ -120,6 +130,45 @@ function MapHighlights({ path, features, smallTargets, targetRadius = SMALL_TARG
   );
 }
 
+/** Pins, lines to the answer and the area that counts as spot on. Dots are strokes, so they keep their pixel size at any scale. */
+function PinLayer({ path, projection, view, pinned: { pins, target, targetRadiusKm } }: { path: GeoPath; projection: GeoProjection; view: GlobeView; pinned: PinnedPlaces }) {
+  const drawDot = (key: string, [lat, lng]: [number, number], color: string, size: number, className?: string) => {
+    const point = geoDistance([lng, lat], [-view.rotate[0], -view.rotate[1]]) < Math.PI / 2 ? projection([lng, lat]) : null;
+    if (!point) return null;
+    const d = `M${point[0]},${point[1]}h0.01`;
+    return (
+      <g key={key} className={className} strokeLinecap="round">
+        <path d={d} stroke={MAP_COLORS.border} strokeWidth={size} />
+        <path d={d} stroke={color} strokeWidth={size - 6} />
+      </g>
+    );
+  };
+  return (
+    <g fill="none" pointerEvents="none">
+      {target && targetRadiusKm > 0 && (
+        <path
+          d={path(geoCircle().center([target[1], target[0]]).radius((targetRadiusKm / EARTH_RADIUS_KM) * (180 / Math.PI))()) ?? ''}
+          fill={MAP_COLORS.answer}
+          fillOpacity={0.25}
+          stroke={MAP_COLORS.answer}
+        />
+      )}
+      {target &&
+        pins.map((pin) => (
+          <path
+            key={pin.key}
+            d={path({ type: 'LineString', coordinates: [[target[1], target[0]], [pin.latlng[1], pin.latlng[0]]] }) ?? ''}
+            stroke={pin.color}
+            strokeWidth={2.5}
+            strokeDasharray="5 4"
+          />
+        ))}
+      {pins.map((pin) => drawDot(pin.key, pin.latlng, pin.color, 20))}
+      {target && drawDot('target', target, MAP_COLORS.answer, 26, 'map-pulse')}
+    </g>
+  );
+}
+
 function useHighlightedFeatures(features: MapFeature[], fills: Record<string, string>, pulsing: string[], outlined: string | null): MapFeature[] {
   return useMemo(() => {
     const ids = new Set([...Object.keys(fills), ...pulsing, ...(outlined ? [outlined] : [])]);
@@ -131,16 +180,23 @@ function convertTransformToGlobeView(t: MapTransform): GlobeView {
   return { k: t.k, rotate: [t.x, t.y] };
 }
 
-/** The map id under a tap on the globe: a small-country dot first, then the country containing the point. */
-function findGlobeRegionAtTap(event: MouseEvent<SVGSVGElement>, projection: GeoProjection, view: GlobeView, features: MapFeature[], smallTargets: SmallTarget[]): string | null {
+function findMapPoint(event: MouseEvent<SVGSVGElement>): { x: number; y: number } | null {
   const matrix = event.currentTarget.getScreenCTM();
-  if (!matrix) return null;
-  const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+  return matrix && new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+}
+
+/** [lng, lat] at a point on the drawn globe, or null outside it. */
+function findGlobeLngLat({ x, y }: { x: number; y: number }, projection: GeoProjection, view: GlobeView): [number, number] | null {
+  const lnglat = projection.invert?.([x, y]);
+  return lnglat && Number.isFinite(lnglat[0]) && geoDistance(lnglat, [-view.rotate[0], -view.rotate[1]]) <= Math.PI / 2 ? lnglat : null;
+}
+
+/** The map id under a tap on the globe: a small-country dot first, then the country containing the point. */
+function findGlobeRegionAtTap({ x, y }: { x: number; y: number }, projection: GeoProjection, view: GlobeView, features: MapFeature[], smallTargets: SmallTarget[]): string | null {
   const dot = smallTargets.find((t) => Math.hypot(t.center[0] - x, t.center[1] - y) <= SMALL_TARGET_RADIUS * 1.5);
   if (dot) return dot.id;
-  const lnglat = projection.invert?.([x, y]);
-  if (!lnglat || !Number.isFinite(lnglat[0]) || geoDistance(lnglat, [-view.rotate[0], -view.rotate[1]]) > Math.PI / 2) return null;
-  return features.find((f) => geoContains(f.geometry, lnglat))?.id ?? null;
+  const lnglat = findGlobeLngLat({ x, y }, projection, view);
+  return (lnglat && features.find((f) => geoContains(f.geometry, lnglat))?.id) ?? null;
 }
 
 /** Eases from the shown view to the target view; returns the view to draw and whether it is still moving. */
@@ -186,7 +242,7 @@ function useSettledAfter(moving: boolean): boolean {
   return settled && !moving;
 }
 
-function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outlined = null, interactive = false, viewport = null, onViewChange, onTapRegion, className = '' }: MapCanvasProps) {
+function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outlined = null, interactive = false, viewport = null, onViewChange, onTapRegion, pinned, onTapPoint, className = '' }: MapCanvasProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const onViewChangeRef = useRef(onViewChange);
   onViewChangeRef.current = onViewChange;
@@ -273,7 +329,7 @@ function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outline
   }, [initial, interactive, loaded]);
 
   const smallTargets = useMemo(() => {
-    if (!standard) return [];
+    if (!standard || pinned) return [];
     const center: [number, number] = [-view.rotate[0], -view.rotate[1]];
     const areaPerSteradian = (GLOBE_RADIUS * view.k) ** 2;
     return standard
@@ -284,12 +340,17 @@ function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outline
         const point = projection(t.lnglat);
         return point ? [{ id: t.id, center: point as [number, number] }] : [];
       });
-  }, [standard, selectableSet, view, projection]);
+  }, [standard, selectableSet, view, projection, !pinned]);
   const highlighted = useHighlightedFeatures(features, fills, pulsing, outlined);
   const graticule = useMemo(() => geoGraticule10(), []);
   const tapGlobe = (event: MouseEvent<SVGSVGElement>) => {
-    const id = findGlobeRegionAtTap(event, projection, view, features, smallTargets);
-    if (id && onTapRegion && (!selectableSet || selectableSet.has(id))) onTapRegion(id);
+    const point = findMapPoint(event);
+    if (!point) return;
+    const lnglat = onTapPoint && findGlobeLngLat(point, projection, view);
+    if (lnglat) onTapPoint([lnglat[1], lnglat[0]]);
+    if (!onTapRegion) return;
+    const id = findGlobeRegionAtTap(point, projection, view, features, smallTargets);
+    if (id && (!selectableSet || selectableSet.has(id))) onTapRegion(id);
   };
 
   if (!standard) return <div className={`flex aspect-[1000/760] items-center justify-center text-white/40 ${className}`}>{translateUiText("Loading map…")}</div>;
@@ -307,6 +368,7 @@ function GlobeMap({ region, fills = {}, selectable, pulsing = [], focus, outline
         <CountryPaths path={path} features={features} selectable={selectableSet} />
         <MapHighlights path={path} features={highlighted} smallTargets={smallTargets} fills={fills} pulsing={pulsing} outlined={outlined} />
       </g>
+      {pinned && <PinLayer path={path} projection={projection} view={view} pinned={pinned} />}
     </svg>
   );
 }
@@ -370,10 +432,9 @@ function FlatMap({ region, fills = {}, selectable, pulsing = [], outlined = null
   const left = MAP_WIDTH / 2 - view.x * view.k;
   const top = map.height / 2 - view.y * view.k;
   const tapMap = (event: MouseEvent<SVGSVGElement>) => {
-    const matrix = event.currentTarget.getScreenCTM();
-    if (!matrix) return;
-    const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    const id = findFlatRegionAt([(x - left) / view.k, (y - top) / view.k], view.k, map, smallTargets);
+    const point = findMapPoint(event);
+    if (!point) return;
+    const id = findFlatRegionAt([(point.x - left) / view.k, (point.y - top) / view.k], view.k, map, smallTargets);
     if (id && onTapRegion && (!selectableSet || selectableSet.has(id))) onTapRegion(id);
   };
   return (
