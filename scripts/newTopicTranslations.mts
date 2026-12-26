@@ -28,6 +28,8 @@ Whose anthem? | Hvem sin nasjonalsang?
 Life in numbers | Livet i tall
 On the table | På matbordet
 Power and nature | Strøm og natur
+Simple map: the detailed map could not load | Enkelt kart: det detaljerte kartet kunne ikke lastes
+Simple map: this browser has 3D graphics turned off | Enkelt kart: 3D-grafikk er slått av i denne nettleseren
 How many share the name? | Hvor mange deler navnet?
 Electric car countries | Elbilland
 Electric cars | Elbiler

@@ -3,6 +3,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { geoDistance, geoInterpolate } from 'd3-geo';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef, useState } from 'react';
+import { translateUiText } from '../i18n';
 import type { MapRegionId } from '../../shared/types';
 import { getRegionBounds, GLOBE_HEIGHT, GLOBE_RADIUS } from '../map';
 import { MapCanvas, MAX_GLOBE_ZOOM, type MapTransform } from './MapCanvas';
@@ -157,11 +158,13 @@ function createCircleRing([lat, lng]: [number, number], radiusKm: number): [numb
 
 /** A detailed map on a globe, or our own simpler globe when the browser has no 3D graphics or the map service does not answer. */
 export function RoadMap(props: RoadMapProps) {
-  const [failed, setFailed] = useState(false);
-  return failed ? <SimpleGlobe {...props} /> : <DetailedGlobe {...props} onFail={() => setFailed(true)} />;
+  const [failure, setFailure] = useState<MapFailure | null>(null);
+  return failure ? <SimpleGlobe {...props} failure={failure} /> : <DetailedGlobe {...props} onFail={setFailure} />;
 }
 
-function SimpleGlobe({ region, pins, target, targetRadiusKm = 0, onTapPoint, className = '' }: RoadMapProps) {
+type MapFailure = 'noGraphics' | 'noMap';
+
+function SimpleGlobe({ region, pins, target, targetRadiusKm = 0, onTapPoint, failure, className = '' }: RoadMapProps & { failure: MapFailure }) {
   let answerView: MapTransform | null = null;
   if (target) {
     const reachKm = Math.max(REVEAL_MIN_KM_SIMPLE, findRevealReachKm(region, target, targetRadiusKm, pins));
@@ -169,11 +172,18 @@ function SimpleGlobe({ region, pins, target, targetRadiusKm = 0, onTapPoint, cla
     const k = (0.42 * GLOBE_HEIGHT) / (GLOBE_RADIUS * Math.sin(angle));
     answerView = { k: Math.min(MAX_GLOBE_ZOOM, Math.max(1, k)), x: -target[1], y: -target[0] };
   }
-  return <MapCanvas region={region} pinned={{ pins, target, targetRadiusKm }} interactive={!!onTapPoint && !target} viewport={answerView} onTapPoint={onTapPoint} className={className} />;
+  return (
+    <div className={`relative ${className}`}>
+      <MapCanvas region={region} pinned={{ pins, target, targetRadiusKm }} interactive={!!onTapPoint && !target} viewport={answerView} onTapPoint={onTapPoint} className="absolute inset-0 h-full" />
+      <p role="status" className="pointer-events-none absolute inset-x-2 bottom-2 mx-auto w-fit rounded-lg bg-black/70 px-3 py-1 text-center text-sm text-amber">
+        {translateUiText(failure === 'noGraphics' ? 'Simple map: this browser has 3D graphics turned off' : 'Simple map: the detailed map could not load')}
+      </p>
+    </div>
+  );
 }
 
 /** A real map with roads, water and terrain colours but no names. */
-function DetailedGlobe({ region, pins, target, targetRadiusKm = 0, interactive = false, onTapPoint, onFail, className = '' }: RoadMapProps & { onFail: () => void }) {
+function DetailedGlobe({ region, pins, target, targetRadiusKm = 0, interactive = false, onTapPoint, onFail, className = '' }: RoadMapProps & { onFail: (failure: MapFailure) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
@@ -198,11 +208,11 @@ function DetailedGlobe({ region, pins, target, targetRadiusKm = 0, interactive =
       });
     } catch (error) {
       console.error(error);
-      onFailRef.current();
+      onFailRef.current('noGraphics');
       return;
     }
-    const failLater = () => setTimeout(() => onFailRef.current(), DETAILED_MAP_PATIENCE_MS);
-    let failTimer = failLater();
+    const failLater = (failure: MapFailure) => setTimeout(() => onFailRef.current(failure), DETAILED_MAP_PATIENCE_MS);
+    let failTimer = failLater('noMap');
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
     let styled = false;
     map.on('error', ({ error }) => {
@@ -217,7 +227,7 @@ function DetailedGlobe({ region, pins, target, targetRadiusKm = 0, interactive =
     });
     map.on('webglcontextlost', () => {
       clearTimeout(failTimer);
-      failTimer = failLater();
+      failTimer = failLater('noGraphics');
     });
     map.on('webglcontextrestored', () => clearTimeout(failTimer));
     if (interactive) map.touchZoomRotate.disableRotation();

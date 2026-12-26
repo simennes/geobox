@@ -1132,6 +1132,11 @@ for (const product of Object.values(PRODUCT_NAMES)) {
   catalog[`It is one of the world's three largest producers of ${product}`] = `Landet er en av verdens tre største produsenter av ${NORWEGIAN_PRODUCTS[product]}`;
 }
 
+for (const source of sources) {
+  const song = source.match(/^What year did (.+) chart in Norway\?$/);
+  if (song) catalog[source] = `Hvilket år var ${song[1]} på hitlisten i Norge?`;
+}
+
 const checking = process.argv.includes('--check');
 const missing = [...sources].filter((source) => checking ? !savedCatalogKeys.has(source) : !(source in catalog)).sort();
 console.log(`Translation catalog: ${sources.size} source strings, ${missing.length} missing`);
