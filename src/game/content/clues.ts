@@ -66,6 +66,10 @@ Edinburgh | Its castle sits on an extinct volcano | Arthur's Seat looks over it 
 Kyoto | It has around 1,600 Buddhist temples | A 1997 climate treaty is named after it | Geishas walk its Gion district | It was Japan's imperial capital for over 1,000 years | It is Japan's old capital
 Trondheim | It was once called Nidaros | It was Norway's capital in the Viking Age | Rosenborg is its football club | Nidaros Cathedral is here | It is Norway's third-largest city
 Las Vegas;Vegas | It was founded in 1905 as a railway town | The Hoover Dam is nearby | The Strip is here | It is known as Sin City | It is famous for its casinos
+Lisbon;Lisboa | A great earthquake destroyed much of it in 1755 | Its oldest district is called Alfama | Fado music is at home here | Its yellow trams climb steep hills | It is the capital of Portugal
+Dublin | It grew out of a Viking settlement | James Joyce set Ulysses here | The Book of Kells is kept here | Guinness is brewed here | It is the capital of Ireland
+Singapore | Stamford Raffles set up a British trading post here in 1819 | It became independent in 1965 | Selling chewing gum is banned here | The Marina Bay Sands hotel is here | It is a city, an island and a country at once
+Toronto | It was once called York | It lies on Lake Ontario | The rapper Drake calls it 'the 6ix' | The CN Tower is here | It is Canada's biggest city
 `,
   ),
   createClueTopic(
@@ -99,6 +103,10 @@ Ghostbusters | Slimer is a green ghost | A giant marshmallow man attacks New Yor
 Grease | It is set at Rydell High | The T-Birds and the Pink Ladies are gangs | John Travolta plays Danny | Olivia Newton-John plays Sandy | 'You're the One That I Want'
 The Sound of Music;Sound of Music | It is set in Salzburg | The von Trapp family flees the Nazis | A nun becomes governess to seven children | 'Do-Re-Mi' | Julie Andrews sings on an alpine meadow
 Rocky | Its hero trains by punching sides of beef | He runs up the steps of the Philadelphia Museum of Art | Its third film made 'Eye of the Tiger' famous | Sylvester Stallone wrote it and starred | An underdog boxer gets a title shot
+Gladiator | It won the Oscar for Best Picture in 2001 | Ridley Scott directed it | Its hero is a general who becomes a slave | Russell Crowe plays Maximus | Its hero fights in the Colosseum
+Psycho | Its director bought up copies of the novel to keep the ending secret | It was filmed in black and white | Its most famous scene takes place in a shower | Norman Bates runs a motel | It is Alfred Hitchcock's most famous thriller
+The Dark Knight;Dark Knight | Christopher Nolan directed it | Heath Ledger won an Oscar for it after his death | 'Why so serious?' | Its villain is the Joker | It is a Batman film
+Up;Se opp | It opened the Cannes Film Festival in 2009 | Its hero used to sell balloons | A dog called Dug can talk | A boy scout named Russell comes along by accident | A house flies away under thousands of balloons
 `,
   ),
   createClueTopic(
@@ -126,6 +134,10 @@ Lewis Hamilton;Hamilton | McLaren signed him at 13 | He was knighted in 2021 | H
 Karsten Warholm;Warholm | He is from Ulsteinvik | He rips his shirt when he wins | He ran 45.94 in Tokyo for a world record | He runs the 400 m hurdles | He is Norway's athletics star
 Rafael Nadal;Nadal | He is from Mallorca | He plays left-handed although naturally right-handed | He won the French Open 14 times | He is called the King of Clay | He is a Spanish tennis player
 Diego Maradona;Maradona | He played for Napoli | He won the 1986 World Cup | He scored the 'Goal of the Century' | He scored with the 'Hand of God' | He was an Argentine football legend
+Michael Schumacher;Schumacher | He started out in go-karts in Kerpen | He won his first world title with Benetton | He drove for Ferrari for eleven seasons | He has seven world titles | He is a German Formula 1 legend
+Kylian Mbappé;Mbappé;Mbappe;Kylian Mbappe | He grew up in Bondy, outside Paris | He broke through at Monaco | He scored a hat-trick in the 2022 World Cup final | He moved to Real Madrid in 2024 | He is France's football captain
+Ronaldinho | He was born in Porto Alegre | Real Madrid fans once applauded him at the Bernabéu | He won the Ballon d'Or in 2005 | He is famous for his big smile and tricks | He was a Brazilian star at Barcelona
+Bjørn Dæhlie;Dæhlie;Daehlie;Bjorn Daehlie | He was born in Elverum | He started his own sportswear brand | He won eight Olympic gold medals | He won gold in Albertville, Lillehammer and Nagano | He is a Norwegian cross-country skiing legend
 `,
   ),
   createClueTopic(
@@ -158,6 +170,10 @@ Ed Sheeran;Sheeran | He grew up in Suffolk | He appeared in Game of Thrones | Hi
 The Rolling Stones;Rolling Stones | They were named after a Muddy Waters song | Their logo is a mouth sticking its tongue out | Keith Richards plays guitar | '(I Can't Get No) Satisfaction' | Mick Jagger is the singer
 Frank Sinatra;Sinatra | He won an Oscar for From Here to Eternity | He led the Rat Pack | He was called Ol' Blue Eyes | 'Fly Me to the Moon' | 'My Way' and 'New York, New York'
 Whitney Houston;Whitney | Her mother Cissy was a gospel singer | Dionne Warwick was her cousin | She starred in The Bodyguard | 'I Wanna Dance with Somebody' | 'I Will Always Love You'
+Elton John | His real name is Reginald Dwight | Bernie Taupin writes his lyrics | He is famous for his flamboyant glasses | He wrote the songs for The Lion King with Tim Rice | 'Rocket Man' and 'Your Song'
+Prince | He came from Minneapolis | He once changed his name to a symbol | He wrote 'Nothing Compares 2 U' | He starred in 'Purple Rain' | 'Kiss' and 'When Doves Cry'
+Coldplay | They met at University College London | Their first big hit was 'Yellow' | Their audiences wear light-up wristbands | Chris Martin is the singer | 'Viva la Vida' and 'Fix You'
+Dolly Parton;Dolly | She grew up poor in the mountains of Tennessee | She wrote 'I Will Always Love You' | She has her own theme park | '9 to 5' | She sang 'Jolene'
 `,
   ),
   createClueTopic(
@@ -187,6 +203,9 @@ Lasagne;Lasagna | It is layered with béchamel and ragù | It is made with flat 
 Baguette | France set its traditional recipe in law in 1993 | UNESCO listed the craft of making it in 2022 | It is about 65 cm long | Its name means 'wand' | A long, thin French bread
 Pretzel | Its shape is said to be arms crossed in prayer | It is dipped in lye before baking | It is popular at Oktoberfest | It is twisted into a knot | A German baked snack
 Popcorn | It pops when water in the kernel turns to steam | People in the Americas ate it thousands of years ago | It is a kind of maize | It is sold at cinemas | Salted or buttered, it puffs up in the pan
+Churros;Churro | In Spain they are dipped in thick hot chocolate | The dough is piped through a star-shaped nozzle | They are deep-fried | They are rolled in sugar | Long, ridged Spanish dough sticks
+Parmesan;Parmigiano | It may only be made in a small part of northern Italy | A wheel weighs about 40 kilos | An Italian bank accepts it as security for loans | It is grated over pasta | A hard Italian cheese
+Honey;Honning | It has been found in ancient Egyptian tombs | It almost never goes bad | Winnie-the-Pooh loves it | It is golden and sticky | Bees make it
 `,
   ),
   createClueTopic(
@@ -215,6 +234,9 @@ Chlorine | It was used as a poison gas in World War I | It is a yellow-green gas
 Silicon | It is the second most common element in Earth's crust | Its symbol is Si | Sand is mostly its oxide | Computer chips are made from it | A valley in California is named after it
 Plutonium | Its atomic number is 94 | It is named after a dwarf planet | It was used in the Nagasaki bomb | Doc Brown's DeLorean ran on it | A radioactive element used in nuclear weapons
 Tin | Its symbol Sn comes from 'stannum' | Mixed with copper it makes bronze | The Wizard of Oz has a woodman made of it | Food cans were once made from it | A soft, silvery metal
+Platinum;Platina | Its name comes from the Spanish for 'little silver' | Its atomic number is 78 | It is used in car exhaust catalysts | A 70th jubilee is named after it | A precious white metal that ranks above gold in record sales
+Zinc;Sink | Its atomic number is 30 | Mixed with copper it makes brass | Your immune system needs it | It protects steel from rust when galvanised | Its symbol is Zn
+Titanium;Titan | It is named after the Titans of Greek myth | Its symbol is Ti | It is strong but much lighter than steel | Artificial hips are often made of it | David Guetta and Sia named a hit after it
 `,
   ),
   createClueTopic(
@@ -241,6 +263,9 @@ Bicycle;Bike | Its first version, the 'running machine', had no pedals | Karl Dr
 Radio | Marconi sent a signal across the Atlantic with it in 1901 | Tesla's patents were key to it | The Titanic used it to call for help | It has FM and AM bands | You listen to stations on it
 Camera | The oldest surviving photograph was taken with one in the 1820s | Kodak's slogan was 'You press the button, we do the rest' | Polaroid made instant ones | Phones have them built in | It takes photos
 Compass | It was first used in China | It has a magnetised needle | Sailors navigated with it | Orienteers carry one | It points north
+Velcro;Borrelås | A Swiss engineer got the idea after walking his dog | Burrs stuck in fur inspired it | Astronauts used it on the Apollo missions | It makes a ripping sound | Children's shoes often have it instead of laces
+Microscope;Mikroskop | Dutch spectacle makers built early ones around 1600 | Robert Hooke used one and named the 'cell' | Antonie van Leeuwenhoek saw bacteria with one | It has an objective and an eyepiece | It makes tiny things look big
+Refrigerator;Fridge;Kjøleskap | It reached ordinary homes in the 20th century | Early ones used dangerous gases | It works by pumping heat out | A light goes off when you close its door | It keeps your food cold
 `,
   ),
   createClueTopic(
@@ -269,6 +294,10 @@ Atlantic Ocean Road;Atlanterhavsveien | It opened in 1989 | It links Averøy wit
 Holmenkollen | Its first ski jumping contest was in 1892 | It has the world's oldest ski museum | Its jump was rebuilt for the 2011 World Championships | It looks down over Oslo | Oslo's famous ski jump
 Bryggen | It was an office of the Hanseatic League | Its wooden houses have burned many times | It is on UNESCO's World Heritage list | It faces the Vågen harbour | Bergen's colourful wharf
 Vigeland Park;Vigelandsparken;Vigelandsparken | Its monolith has 121 figures | A statue of an angry little boy is famous | It has more than 200 sculptures by one artist | It is part of Frogner Park | Oslo's sculpture park
+Oslo | It was called Christiania for nearly 300 years | The Nobel Peace Prize is handed out here | Akershus Fortress is here | Holmenkollen is here | It is the capital of Norway
+Sognefjorden | It reaches more than 1,300 metres deep | The Nærøyfjord is one of its arms | The village of Flåm lies at the end of one arm | It stretches more than 200 kilometres inland | It is Norway's longest fjord
+Galdhøpiggen;Galdhopiggen | It lies in the municipality of Lom | It is surrounded by glaciers | Thousands of people hike to its top every summer | It is in Jotunheimen | It is Norway's highest mountain
+Flåm Railway;Flåmsbana;Flåmsbanen;Flam Railway | It has 20 tunnels | It is about 20 kilometres long | It stops at the Kjosfossen waterfall | It starts at Myrdal station | A steep and famous train ride down to Flåm
 `,
   ),
 ];

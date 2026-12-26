@@ -493,6 +493,142 @@ Vikings raid the monastery at Lindisfarne | Vikinger plyndrer klosteret på Lind
 Watson and Crick announce the structure of DNA | Watson og Crick kunngjør strukturen til DNA
 World War II begins at Westerplatte | Andre verdenskrig starter på Westerplatte
 Yuri Gagarin is launched into space | Jurij Gagarin skytes ut i rommet
+Ramses II fights the Hittites at Kadesh | Ramses 2. kjemper mot hettittene ved Kadesj
+Darius the Great starts building Persepolis | Dareios den store begynner å bygge Persepolis
+Democracy is born in the city-state of Cleisthenes | Demokratiet blir født i Kleisthenes' bystat
+A giant bronze statue of the sun god is raised over a harbour | En enorm bronsestatue av solguden reises ved en havn
+A clay army is buried with China's first emperor | En hær av leire begraves med Kinas første keiser
+Hadrian's Pantheon is completed | Keiser Hadrians Pantheon står ferdig
+Constantine wins the Battle of the Milvian Bridge | Konstantin vinner slaget ved den milviske bro
+Construction of Notre-Dame cathedral begins in Paris | Byggingen av katedralen Notre-Dame begynner i Paris
+Robert the Bruce wins the Battle of Bannockburn | Robert Bruce vinner slaget ved Bannockburn
+The Battle of Kosovo | Slaget på Kosovosletten
+The Stockholm Bloodbath | Stockholms blodbad
+The Battle of Lepanto | Slaget ved Lepanto
+Louis XIV moves his court out of Paris | Ludvig 14. flytter hoffet ut av Paris
+Peter the Great crushes the Swedes in Ukraine | Peter den store knuser svenskene i Ukraina
+American warships arrive to open up Japan | Amerikanske krigsskip kommer for å åpne Japan
+The Charge of the Light Brigade | Den lette brigades angrep
+Custer's last stand at Little Bighorn | Custers siste kamp ved Little Bighorn
+A Zulu army destroys a British camp at Isandlwana | En zuluhær knuser en britisk leir ved Isandlwana
+Australian and New Zealand troops land at Gallipoli | Soldater fra Australia og New Zealand går i land på Gallipoli
+US Marines raise the flag on Iwo Jima | Amerikanske marinesoldater reiser flagget på Iwo Jima
+Hungarians rise up against Soviet rule | Ungarerne gjør opprør mot sovjetstyret
+Soviet missiles trigger a nuclear showdown | Sovjetiske raketter utløser en atomkrise
+A military coup bombs the presidential palace | Militærkuppmakere bomber presidentpalasset
+Three leaders sign the agreement that dissolves the Soviet Union | Tre ledere signerer avtalen som oppløser Sovjetunionen
+Rabin and Arafat shake hands after the Oslo Accords | Rabin og Arafat håndhilser etter Oslo-avtalen
+Nelson Mandela is sworn in as president | Nelson Mandela tas i ed som president
+Mass protests force President Mubarak to resign | Massedemonstrasjoner tvinger president Mubarak til å gå av
+Newton watches an apple fall, or so the story goes | Newton ser et eple falle, ifølge historien
+Workers find the first recognised Neanderthal skeleton | Arbeidere finner det første anerkjente neandertalerskjelettet
+Marconi receives the first radio signal across the Atlantic | Marconi mottar det første radiosignalet over Atlanteren
+Chuck Yeager breaks the sound barrier | Chuck Yeager bryter lydmuren
+The first human heart transplant | Den første hjertetransplantasjonen på et menneske
+The 3.2 million year old skeleton Lucy is found | Det 3,2 millioner år gamle skjelettet Lucy blir funnet
+Abebe Bikila wins the Olympic marathon barefoot | Abebe Bikila vinner OL-maraton barbeint
+Bobby Fischer beats Boris Spassky at chess | Bobby Fischer slår Boris Spasskij i sjakk
+Nadia Comăneci scores the first perfect 10 at the Olympics | Nadia Comăneci får den første perfekte 10-eren i OL
+Ben Johnson wins the 100 m, then fails a drug test | Ben Johnson vinner 100-meteren og blir så tatt for doping
+The American basketball Dream Team wins Olympic gold | USAs drømmelag i basketball tar OL-gull
+Leicester City lift the Premier League trophy | Leicester City løfter Premier League-pokalen
+Eliud Kipchoge runs a marathon in under two hours | Eliud Kipchoge løper maraton på under to timer
+Construction of the Sagrada Família begins | Byggingen av Sagrada Família begynner
+The Moulin Rouge opens | Moulin Rouge åpner
+The first Academy Awards are handed out | De første Oscar-prisene deles ut
+The first Eurovision Song Contest | Den første Eurovision Song Contest
+Buddy Holly dies in a plane crash | Buddy Holly omkommer i en flyulykke
+A great fire destroys most of central Chicago | En storbrann ødelegger det meste av Chicago sentrum
+The Great Kantō earthquake | Det store Kantō-jordskjelvet
+The airship Hindenburg bursts into flames | Luftskipet Hindenburg går opp i flammer
+A cloud of gas from a lake suffocates sleeping villages | En gassky fra en innsjø kveler sovende landsbyer
+A huge earthquake devastates Haiti | Et kraftig jordskjelv legger Haiti i ruiner
+Powerful twin earthquakes hit Turkey and Syria | To kraftige jordskjelv rammer Tyrkia og Syria
+Harald Hardrada falls at Stamford Bridge | Harald Hardråde faller ved Stamford Bridge
+Farmers ambush Scottish mercenaries at Kringen | Bønder overfaller skotske leiesoldater ved Kringen
+The government is handed emergency powers after fleeing Oslo | Regjeringen får fullmakter etter å ha flyktet fra Oslo
+The Alexander Kielland oil platform capsizes | Oljeplattformen Alexander Kielland kantrer
+How tall is Mont Blanc? | Hvor høyt er Mont Blanc?
+How tall is Mount Fuji? | Hvor høyt er Fuji?
+How tall is the CN Tower in Toronto? | Hvor høyt er CN Tower i Toronto?
+How tall is The Shard in London? | Hvor høy er The Shard i London?
+How tall is the Great Pyramid of Giza today? | Hvor høy er Kheopspyramiden i dag?
+How tall is Elizabeth Tower, home of Big Ben? | Hvor høyt er Elizabeth Tower, tårnet med Big Ben?
+How deep is Lake Baikal, the world's deepest lake? | Hvor dyp er Bajkalsjøen, verdens dypeste innsjø?
+What is the diameter of the Earth? | Hva er jordens diameter?
+How long is the Amazon River? | Hvor lang er Amazonas?
+How long is the Trans-Siberian Railway? | Hvor lang er den transsibirske jernbanen?
+How long is the Suez Canal? | Hvor lang er Suezkanalen?
+How long is the Panama Canal? | Hvor lang er Panamakanalen?
+How long is the Great Barrier Reef? | Hvor langt er Great Barrier Reef?
+How long is a table tennis table? | Hvor langt er et bordtennisbord?
+How wide is a football goal? | Hvor bredt er et fotballmål?
+How many bones does an adult human have? | Hvor mange bein har et voksent menneske?
+How many keys does a standard piano have? | Hvor mange tangenter har et vanlig piano?
+How many elements are there in the periodic table? | Hvor mange grunnstoffer er det i periodesystemet?
+How many countries are there in South America? | Hvor mange land er det i Sør-Amerika?
+How many countries border Germany? | Hvor mange land grenser til Tyskland?
+How many holes are played in a standard round of golf? | Hvor mange hull spilles i en vanlig golfrunde?
+In what year did the Berlin Wall fall? | Hvilket år falt Berlinmuren?
+In what year were the first Nobel Prizes awarded? | Hvilket år ble de første nobelprisene delt ut?
+In what year was Google founded? | Hvilket år ble Google grunnlagt?
+In what year was the first Tour de France held? | Hvilket år ble det første Tour de France arrangert?
+In what year was oil discovered at Ekofisk in the North Sea? | Hvilket år ble det funnet olje på Ekofisk i Nordsjøen?
+In what year did the Bergen Line between Oslo and Bergen open? | Hvilket år åpnet Bergensbanen mellom Oslo og Bergen?
+How many people live in Sweden, in millions? | Hvor mange bor det i Sverige, i millioner?
+How many people live in the United States, in millions? | Hvor mange bor det i USA, i millioner?
+How many people live in India, in billions? | Hvor mange bor det i India, i milliarder?
+How many people live in Japan, in millions? | Hvor mange bor det i Japan, i millioner?
+How many people live in the Faroe Islands? | Hvor mange bor det på Færøyene?
+How many people live in Liechtenstein? | Hvor mange bor det i Liechtenstein?
+What is the area of Australia, in million km²? | Hva er arealet til Australia, i millioner km²?
+What is the area of the Sahara, in million km²? | Hva er arealet til Sahara, i millioner km²?
+What is the highest temperature ever recorded in Norway? | Hva er den høyeste temperaturen som er målt i Norge?
+At what temperature does gold melt? | Ved hvilken temperatur smelter gull?
+At what temperature does iron melt? | Ved hvilken temperatur smelter jern?
+How long does Venus take to spin once around its own axis? | Hvor lang tid bruker Venus på å rotere én gang rundt sin egen akse?
+How long does Jupiter take to orbit the Sun? | Hvor lang tid bruker Jupiter rundt solen?
+How much did Google pay for YouTube in 2006? | Hvor mye betalte Google for YouTube i 2006?
+How much did Disney pay for Marvel in 2009? | Hvor mye betalte Disney for Marvel i 2009?
+How much did Microsoft pay for LinkedIn in 2016? | Hvor mye betalte Microsoft for LinkedIn i 2016?
+What did the film Titanic (1997) cost to make? | Hva kostet det å lage filmen Titanic (1997)?
+How much has the film Avatar (2009) earned at cinemas worldwide? | Hvor mye har filmen Avatar (2009) spilt inn på kino på verdensbasis?
+How long is an Olympic swimming pool? | Hvor langt er et olympisk svømmebasseng?
+How many Olympic medals had Johannes Høsflot Klæbo won after the 2026 Winter Games? | Hvor mange OL-medaljer hadde Johannes Høsflot Klæbo vunnet etter vinter-OL 2026?
+How long is the Birkebeiner ski race? | Hvor langt er Birkebeinerrennet?
+Where did Allied troops land in Turkey in 1915? | Hvor gikk de allierte styrkene i land i Tyrkia i 1915?
+Where did Japan attack the US fleet in 1941? | Hvor angrep Japan den amerikanske flåten i 1941?
+Where did King John seal Magna Carta? | Hvor beseglet kong Johan Magna Carta?
+Where did Mao proclaim the People's Republic of China? | Hvor utropte Mao Folkerepublikken Kina?
+Where did the Mayflower pilgrims settle? | Hvor slo pilegrimene fra Mayflower seg ned?
+Where was John F. Kennedy shot? | Hvor ble John F. Kennedy skutt?
+Where was Nelson Mandela imprisoned for 18 years? | Hvor satt Nelson Mandela fengslet i 18 år?
+bones | bein
+keys | tangenter
+elements | grunnstoffer
+holes | hull
+Neuschwanstein Castle | Slottet Neuschwanstein
+Reinebringen | Reinebringen
+Salt Lake City | Salt Lake City
+The Alhambra | Alhambra
+The Kremlin | Kreml
+The Great Sphinx | Sfinksen i Giza
+The Golden Temple in Amritsar | Det gylne tempelet i Amritsar
+The Aral Sea | Aralsjøen
+The Plitvice Lakes | Plitvicesjøene
+Lake Chad | Tsjadsjøen
+Lake Turkana | Turkanasjøen
+Lake Nicaragua | Nicaraguasjøen
+The Falkland Islands | Falklandsøyene
+Mount Teide | Teide
+The Arctic Cathedral | Ishavskatedralen
+River Plate's Estadio Monumental | River Plates stadion Estadio Monumental
+The Le Mans 24 Hours circuit | 24-timersbanen i Le Mans
+The Rose Bowl | Rose Bowl
+Honey | Honning
+Velcro | Borrelås
+Flåm Railway | Flåmsbana
+Up | Se opp
 `;
 
 const PRODUCTS: Record<string, string> = {

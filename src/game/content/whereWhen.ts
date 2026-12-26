@@ -64,6 +64,13 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 330|41.008|28.978|10|Constantinople becomes the new capital of the Roman Empire
 410|41.900|12.500|10|The Visigoths sack Rome
 476|44.418|12.203|5|The last Western Roman emperor is deposed
+-1274|34.558|36.520|30|Ramses II fights the Hittites at Kadesh
+-518|29.935|52.890|10|Darius the Great starts building Persepolis
+-507|37.972|23.728|10|Democracy is born in the city-state of Cleisthenes
+-280|36.451|28.228|5|A giant bronze statue of the sun god is raised over a harbour
+-210|34.385|109.273|10|A clay army is buried with China's first emperor
+125|41.899|12.477|3|Hadrian's Pantheon is completed
+312|41.936|12.467|5|Constantine wins the Battle of the Milvian Bridge
 `),
   },
   {
@@ -106,6 +113,13 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 1776|39.949|-75.150|3|The US Declaration of Independence is signed
 1781|37.238|-76.509|5|The British surrender at Yorktown
 1789|48.853|2.369|3|The storming of the Bastille
+1163|48.853|2.350|2|Construction of Notre-Dame cathedral begins in Paris
+1314|56.090|-3.910|8|Robert the Bruce wins the Battle of Bannockburn
+1389|42.718|21.085|10|The Battle of Kosovo
+1520|59.329|18.069|3|The Stockholm Bloodbath
+1571|38.250|21.250|50|The Battle of Lepanto
+1682|48.805|2.120|2|Louis XIV moves his court out of Paris
+1709|49.589|34.551|10|Peter the Great crushes the Swedes in Ukraine
 `),
   },
   {
@@ -141,6 +155,13 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 1944|49.370|-0.870|15|The D-Day landings
 1945|44.468|34.143|5|Churchill, Roosevelt and Stalin meet at Yalta
 1945|34.395|132.454|5|The first atomic bomb used in war is dropped
+1804|48.853|2.350|2|Napoleon crowns himself emperor
+1853|35.233|139.717|15|American warships arrive to open up Japan
+1854|44.500|33.600|10|The Charge of the Light Brigade
+1876|45.570|-107.427|10|Custer's last stand at Little Bighorn
+1879|-28.352|30.652|10|A Zulu army destroys a British camp at Isandlwana
+1915|40.236|26.277|20|Australian and New Zealand troops land at Gallipoli
+1945|24.750|141.289|5|US Marines raise the flag on Iwo Jima
 `),
   },
   {
@@ -172,6 +193,13 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 2011|37.421|141.033|5|The Fukushima nuclear disaster
 2019|48.853|2.350|1|Notre-Dame catches fire
 2020|30.590|114.310|20|The new coronavirus is first identified
+1956|47.507|19.046|10|Hungarians rise up against Soviet rule
+1962|23.137|-82.359|400|Soviet missiles trigger a nuclear showdown
+1973|-33.443|-70.654|10|A military coup bombs the presidential palace
+1991|52.750|23.950|40|Three leaders sign the agreement that dissolves the Soviet Union
+1993|38.898|-77.036|3|Rabin and Arafat shake hands after the Oslo Accords
+1994|-25.740|28.212|5|Nelson Mandela is sworn in as president
+2011|30.044|31.236|5|Mass protests force President Mubarak to resign
 `),
   },
   {
@@ -204,6 +232,12 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 1996|55.860|-3.200|5|Dolly the sheep is cloned
 2012|46.234|6.055|3|The Higgs boson is discovered
 2007|37.784|-122.403|5|Steve Jobs unveils the iPhone
+1666|52.809|-0.631|10|Newton watches an apple fall, or so the story goes
+1856|51.226|6.951|5|Workers find the first recognised Neanderthal skeleton
+1901|47.574|-52.684|10|Marconi receives the first radio signal across the Atlantic
+1947|34.906|-117.884|30|Chuck Yeager breaks the sound barrier
+1967|-33.941|18.463|5|The first human heart transplant
+1974|11.167|40.633|30|The 3.2 million year old skeleton Lucy is found
 `),
   },
   {
@@ -234,6 +268,13 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 2014|-19.866|-43.971|2|Germany beat Brazil 7–1
 2022|25.420|51.490|3|Messi wins the World Cup
 2021|35.678|139.715|3|Karsten Warholm smashes the 400 m hurdles world record
+1960|41.890|12.491|3|Abebe Bikila wins the Olympic marathon barefoot
+1972|64.140|-21.878|5|Bobby Fischer beats Boris Spassky at chess
+1976|45.500|-73.570|10|Nadia Comăneci scores the first perfect 10 at the Olympics
+1988|37.516|127.073|3|Ben Johnson wins the 100 m, then fails a drug test
+1992|41.442|2.232|10|The American basketball Dream Team wins Olympic gold
+2016|52.620|-1.142|3|Leicester City lift the Premier League trophy
+2019|48.216|16.396|3|Eliud Kipchoge runs a marathon in under two hours
 `),
   },
   {
@@ -267,6 +308,11 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 1985|57.700|11.970|5|Bobbysocks win Norway's first Eurovision
 1997|43.268|-2.934|2|The Guggenheim Museum opens
 2009|55.780|37.540|5|Alexander Rybak wins Eurovision with a record score
+1882|41.404|2.174|1|Construction of the Sagrada Família begins
+1889|48.884|2.333|1|The Moulin Rouge opens
+1929|34.101|-118.342|3|The first Academy Awards are handed out
+1956|46.005|8.953|5|The first Eurovision Song Contest
+1959|43.128|-93.386|20|Buddy Holly dies in a plane crash
 `),
   },
   {
@@ -292,6 +338,12 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 2005|29.950|-90.070|20|Hurricane Katrina floods New Orleans
 2010|63.630|-19.620|5|Eyjafjallajökull's ash cloud grounds flights across Europe
 2022|-20.550|-175.390|10|The Hunga Tonga volcano erupts
+1871|41.869|-87.646|15|A great fire destroys most of central Chicago
+1923|35.690|139.692|50|The Great Kantō earthquake
+1937|40.033|-74.354|5|The airship Hindenburg bursts into flames
+1986|6.438|10.299|20|A cloud of gas from a lake suffocates sleeping villages
+2010|18.536|-72.346|30|A huge earthquake devastates Haiti
+2023|37.200|37.200|100|Powerful twin earthquakes hit Turkey and Syria
 `),
   },
   {
@@ -321,6 +373,10 @@ export const WHERE_WHEN_TOPICS: WhereWhenTopic[] = [
 1998|60.197|11.100|3|Oslo's new main airport opens
 2000|61.070|7.500|15|The world's longest road tunnel opens
 2008|59.907|10.753|1|The Oslo Opera House opens
+1066|53.990|-0.912|5|Harald Hardrada falls at Stamford Bridge
+1612|61.771|9.535|15|Farmers ambush Scottish mercenaries at Kringen
+1940|60.928|11.715|10|The government is handed emergency powers after fleeing Oslo
+1980|56.549|3.210|50|The Alexander Kielland oil platform capsizes
 `),
   },
 ];

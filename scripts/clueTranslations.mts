@@ -670,6 +670,145 @@ Its monolith has 121 figures | Den høye steinsøylen her har 121 figurer
 A statue of an angry little boy is famous | Statuen av en sint liten gutt er kjent
 It has more than 200 sculptures by one artist | Her står over 200 skulpturer av samme kunstner
 It is part of Frogner Park | Stedet er en del av Frognerparken
+A great earthquake destroyed much of it in 1755 | Et stort jordskjelv ødela mye av byen i 1755
+Its oldest district is called Alfama | Den eldste bydelen heter Alfama
+Fado music is at home here | Fadomusikken hører hjemme her
+Its yellow trams climb steep hills | Gule trikker klatrer opp bratte bakker
+It grew out of a Viking settlement | Byen vokste fram fra en vikingboplass
+James Joyce set Ulysses here | James Joyce la handlingen i Ulysses hit
+The Book of Kells is kept here | Her oppbevares Book of Kells
+Stamford Raffles set up a British trading post here in 1819 | Stamford Raffles opprettet en britisk handelsstasjon her i 1819
+It became independent in 1965 | Den ble selvstendig i 1965
+The Marina Bay Sands hotel is here | Her ligger hotellet Marina Bay Sands
+It is a city, an island and a country at once | Dette er en by, en øy og et land på samme tid
+It was once called York | Byen het en gang York
+It lies on Lake Ontario | Den ligger ved Ontariosjøen
+The rapper Drake calls it 'the 6ix' | Rapperen Drake kaller byen «the 6ix»
+The CN Tower is here | Her står CN Tower
+It is Canada's biggest city | Dette er Canadas største by
+It won the Oscar for Best Picture in 2001 | Den vant Oscar for beste film i 2001
+Ridley Scott directed it | Ridley Scott regisserte den
+Its hero is a general who becomes a slave | Helten er en general som blir slave
+Russell Crowe plays Maximus | Russell Crowe spiller Maximus
+Its hero fights in the Colosseum | Helten kjemper i Colosseum
+Its director bought up copies of the novel to keep the ending secret | Regissøren kjøpte opp eksemplarer av romanen for å holde slutten hemmelig
+It was filmed in black and white | Den ble filmet i svart-hvitt
+Its most famous scene takes place in a shower | Den mest kjente scenen foregår i en dusj
+Norman Bates runs a motel | Norman Bates driver et motell
+It is Alfred Hitchcock's most famous thriller | Dette er Alfred Hitchcocks mest kjente thriller
+Christopher Nolan directed it | Christopher Nolan regisserte den
+Heath Ledger won an Oscar for it after his death | Heath Ledger fikk Oscar for den etter sin død
+'Why so serious?' | «Why so serious?»
+Its villain is the Joker | Skurken er Jokeren
+It is a Batman film | Dette er en Batman-film
+It opened the Cannes Film Festival in 2009 | Den åpnet filmfestivalen i Cannes i 2009
+Its hero used to sell balloons | Helten har solgt ballonger
+A dog called Dug can talk | Hunden Dug kan snakke
+A boy scout named Russell comes along by accident | Speidergutten Russell blir med ved en tilfeldighet
+A house flies away under thousands of balloons | Et hus flyr av gårde under tusenvis av ballonger
+He started out in go-karts in Kerpen | Han begynte med gokart i Kerpen
+He won his first world title with Benetton | Han vant sin første VM-tittel med Benetton
+He drove for Ferrari for eleven seasons | Han kjørte for Ferrari i elleve sesonger
+He is a German Formula 1 legend | Han er en tysk Formel 1-legende
+He grew up in Bondy, outside Paris | Han vokste opp i Bondy utenfor Paris
+He broke through at Monaco | Han slo gjennom i Monaco
+He scored a hat-trick in the 2022 World Cup final | Han scoret hat trick i VM-finalen i 2022
+He moved to Real Madrid in 2024 | Han gikk til Real Madrid i 2024
+He is France's football captain | Han er kaptein på Frankrikes fotballandslag
+He was born in Porto Alegre | Han ble født i Porto Alegre
+Real Madrid fans once applauded him at the Bernabéu | Real Madrid-supporterne applauderte ham en gang på Bernabéu
+He won the Ballon d'Or in 2005 | Han vant Ballon d'Or i 2005
+He is famous for his big smile and tricks | Han er kjent for det brede smilet og triksene sine
+He was a Brazilian star at Barcelona | Han var en brasiliansk stjerne i Barcelona
+He was born in Elverum | Han ble født på Elverum
+He started his own sportswear brand | Han startet sitt eget merke for sportsklær
+He won gold in Albertville, Lillehammer and Nagano | Han vant gull i Albertville, Lillehammer og Nagano
+He is a Norwegian cross-country skiing legend | Han er en norsk langrennslegende
+His real name is Reginald Dwight | Han heter egentlig Reginald Dwight
+Bernie Taupin writes his lyrics | Bernie Taupin skriver tekstene hans
+He is famous for his flamboyant glasses | Han er kjent for de fargerike brillene sine
+He wrote the songs for The Lion King with Tim Rice | Han skrev sangene til Løvenes konge sammen med Tim Rice
+'Rocket Man' and 'Your Song' | «Rocket Man» og «Your Song»
+He came from Minneapolis | Han kom fra Minneapolis
+He once changed his name to a symbol | Han byttet en gang navnet sitt til et symbol
+He wrote 'Nothing Compares 2 U' | Han skrev «Nothing Compares 2 U»
+He starred in 'Purple Rain' | Han spilte hovedrollen i «Purple Rain»
+'Kiss' and 'When Doves Cry' | «Kiss» og «When Doves Cry»
+They met at University College London | De møttes ved University College London
+Their first big hit was 'Yellow' | Den første store hiten var «Yellow»
+Their audiences wear light-up wristbands | Publikum får lysende armbånd
+Chris Martin is the singer | Chris Martin er vokalisten
+'Viva la Vida' and 'Fix You' | «Viva la Vida» og «Fix You»
+She grew up poor in the mountains of Tennessee | Hun vokste opp fattig i fjellene i Tennessee
+She wrote 'I Will Always Love You' | Hun skrev «I Will Always Love You»
+She has her own theme park | Hun har sin egen fornøyelsespark
+'9 to 5' | «9 to 5»
+She sang 'Jolene' | Hun sang «Jolene»
+In Spain they are dipped in thick hot chocolate | I Spania dyppes de i tykk, varm sjokolade
+The dough is piped through a star-shaped nozzle | Deigen sprøytes gjennom en stjerneformet tipp
+They are deep-fried | De frityrstekes
+They are rolled in sugar | De rulles i sukker
+Long, ridged Spanish dough sticks | Lange, riflede spanske bakverk
+It may only be made in a small part of northern Italy | Den kan bare lages i et lite område nord i Italia
+A wheel weighs about 40 kilos | Et helt hjul veier rundt 40 kilo
+An Italian bank accepts it as security for loans | En italiensk bank godtar den som pant for lån
+It is grated over pasta | Den rives over pasta
+A hard Italian cheese | En hard italiensk ost
+It has been found in ancient Egyptian tombs | Den er funnet i oldegyptiske graver
+It almost never goes bad | Den blir nesten aldri dårlig
+Winnie-the-Pooh loves it | Ole Brumm elsker det
+It is golden and sticky | Den er gyllen og klissete
+Bees make it | Biene lager den
+Its name comes from the Spanish for 'little silver' | Navnet kommer av det spanske ordet for «lite sølv»
+Its atomic number is 78 | Atomnummeret er 78
+It is used in car exhaust catalysts | Det brukes i katalysatorer i biler
+A 70th jubilee is named after it | Et 70-årsjubileum er oppkalt etter det
+A precious white metal that ranks above gold in record sales | Et edelt, hvitt metall som rangerer over gull i platesalg
+Its atomic number is 30 | Atomnummeret er 30
+Mixed with copper it makes brass | Blandet med kobber blir det messing
+Your immune system needs it | Immunforsvaret trenger det
+It protects steel from rust when galvanised | Det beskytter stål mot rust ved galvanisering
+Its symbol is Zn | Kjemisk symbol er Zn
+It is named after the Titans of Greek myth | Det er oppkalt etter titanene i gresk mytologi
+Its symbol is Ti | Kjemisk symbol er Ti
+It is strong but much lighter than steel | Det er sterkt, men mye lettere enn stål
+Artificial hips are often made of it | Kunstige hofter lages ofte av det
+David Guetta and Sia named a hit after it | David Guetta og Sia oppkalte en hit etter det
+A Swiss engineer got the idea after walking his dog | En sveitsisk ingeniør fikk ideen etter en tur med hunden
+Burrs stuck in fur inspired it | Borrer som satte seg fast i pelsen ga inspirasjonen
+Astronauts used it on the Apollo missions | Astronautene brukte det på Apollo-ferdene
+It makes a ripping sound | Det lager en rivende lyd
+Children's shoes often have it instead of laces | Barnesko har det ofte i stedet for lisser
+Dutch spectacle makers built early ones around 1600 | Nederlandske brillemakere bygde tidlige utgaver rundt 1600
+Robert Hooke used one and named the 'cell' | Robert Hooke brukte et slikt og ga «cellen» navnet
+Antonie van Leeuwenhoek saw bacteria with one | Antonie van Leeuwenhoek så bakterier med et slikt
+It has an objective and an eyepiece | Det har et objektiv og et okular
+It makes tiny things look big | Det får bittesmå ting til å se store ut
+It reached ordinary homes in the 20th century | Det kom inn i vanlige hjem på 1900-tallet
+Early ones used dangerous gases | De første brukte farlige gasser
+It works by pumping heat out | Det virker ved å pumpe ut varme
+A light goes off when you close its door | Et lys slukner når du lukker døren
+It keeps your food cold | Det holder maten kald
+It was called Christiania for nearly 300 years | Byen het Christiania i nesten 300 år
+The Nobel Peace Prize is handed out here | Nobels fredspris deles ut her
+Akershus Fortress is here | Her ligger Akershus festning
+Holmenkollen is here | Her ligger Holmenkollen
+It is the capital of Norway | Dette er hovedstaden i Norge
+It reaches more than 1,300 metres deep | Den er over 1300 meter dyp
+The Nærøyfjord is one of its arms | Nærøyfjorden er en av armene
+The village of Flåm lies at the end of one arm | Flåm ligger innerst i en av armene
+It stretches more than 200 kilometres inland | Den strekker seg over 200 kilometer innover i landet
+It is Norway's longest fjord | Dette er Norges lengste fjord
+It lies in the municipality of Lom | Stedet ligger i Lom kommune
+It is surrounded by glaciers | Det er omgitt av isbreer
+Thousands of people hike to its top every summer | Tusenvis går til toppen hver sommer
+It is in Jotunheimen | Det ligger i Jotunheimen
+It is Norway's highest mountain | Dette er Norges høyeste fjell
+It has 20 tunnels | Den har 20 tunneler
+It is about 20 kilometres long | Den er omtrent 20 kilometer lang
+It stops at the Kjosfossen waterfall | Den stopper ved Kjosfossen
+It starts at Myrdal station | Den starter på Myrdal stasjon
+A steep and famous train ride down to Flåm | En bratt og berømt togtur ned til Flåm
 `;
 
 export const CLUE_TRANSLATIONS: Record<string, string> = Object.fromEntries(
@@ -681,7 +820,7 @@ export const CLUE_TRANSLATIONS: Record<string, string> = Object.fromEntries(
 for (const [country, norwegian] of [
   ['the United Kingdom', 'Storbritannia'], ['Japan', 'Japan'], ['Italy', 'Italia'], ['Russia', 'Russland'], ['Germany', 'Tyskland'],
   ['Sweden', 'Sverige'], ['Denmark', 'Danmark'], ['Greece', 'Hellas'], ['the Czech Republic', 'Tsjekkia'], ['Austria', 'Østerrike'],
-  ['China', 'Kina'], ['Argentina', 'Argentina'], ['Scotland', 'Skottland'],
+  ['China', 'Kina'], ['Argentina', 'Argentina'], ['Scotland', 'Skottland'], ['Portugal', 'Portugal'], ['Ireland', 'Irland'], ['Norway', 'Norge'],
 ]) {
   CLUE_TRANSLATIONS[`It is the capital of ${country}`] = `Dette er hovedstaden i ${norwegian}`;
 }

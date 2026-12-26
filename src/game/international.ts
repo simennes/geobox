@@ -12,7 +12,7 @@ const NORWEGIAN_TOPICS: Record<string, string[]> = {
   top10: ['norwegianMunicipalities', 'surnames', 'womensNames', 'mensNames', 'girls1950', 'boys1950', 'girls1980', 'boys1980', 'girls2000', 'boys2000', 'girls2025', 'boys2025', 'carBrands', 'municipalityArea', 'cabins', 'moose'],
 };
 
-const NORWEGIAN_TEXT = /Norw|Oslo|Bergen|Trondheim|Stavanger|Tromsø|Sognefjord|Galdhøpiggen|Glomma|Lærdal|Hurtigruten|Kartverket|Christiania|Holmenkollen|Bobbysocks|Preikestolen|Trolltunga|Akershus|Bryggen|Urnes|Røros|Nidaros|Jotunheimen|Mjøsa|Hardanger|Jostedal|Rondane|Femunden|Vøringsfossen|Eidsvoll|Stiklestad|Hafrsfjord|Lindesnes|Fårikål|Brunost|Bjørgen|Warholm/;
+const NORWEGIAN_TEXT = /Norw|Oslo|Bergen|Trondheim|Stavanger|Tromsø|Sognefjord|Galdhøpiggen|Glomma|Lærdal|Hurtigruten|Kartverket|Christiania|Lillehammer|Holmenkollen|Bobbysocks|Preikestolen|Trolltunga|Akershus|Bryggen|Urnes|Røros|Nidaros|Jotunheimen|Mjøsa|Hardanger|Jostedal|Rondane|Femunden|Vøringsfossen|Eidsvoll|Stiklestad|Hafrsfjord|Lindesnes|Fårikål|Brunost|Bjørgen|Warholm|Klæbo|Dæhlie|Ekofisk|Birkebein|Flåm|Alexander Kielland|Kringen/;
 
 export const isNorwegianTopic = (modeId: string, topicId: string): boolean => NORWEGIAN_TOPICS[modeId]?.includes(topicId) ?? false;
 

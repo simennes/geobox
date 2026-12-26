@@ -97,6 +97,18 @@ Matterhorn|45.976|7.658|r=3
 Easter Island|-27.125|-109.350|r=12
 Sagrada Família|41.404|2.174
 Red Square|55.754|37.620
+Neuschwanstein Castle|47.557|10.749
+Mont-Saint-Michel|48.636|-1.511
+The Alhambra|37.178|-3.590
+Brandenburg Gate|52.516|13.378
+Mount Rushmore|43.879|-103.459
+CN Tower|43.643|-79.387
+The Kremlin|55.752|37.618
+Tower Bridge|51.506|-0.075
+Borobudur|-7.608|110.204
+The Great Sphinx|29.975|31.138
+The Golden Temple in Amritsar|31.620|74.876
+Burj Al Arab|25.141|55.185
 `);
 
 export const WORLD_CITIES = parsePlaces(15, `
@@ -130,6 +142,18 @@ Seoul|37.566|126.978|r=20
 Tehran|35.689|51.389|r=20
 Auckland|-36.849|174.763
 Santiago|-33.449|-70.669
+Paris|48.857|2.352|r=15
+Berlin|52.520|13.405|r=20
+Rome|41.893|12.483
+Madrid|40.417|-3.703
+Beijing|39.907|116.397|r=35
+New Delhi|28.614|77.209|r=25
+Johannesburg|-26.204|28.046|r=20
+Vancouver|49.261|-123.114
+São Paulo|-23.550|-46.633|r=30
+Kinshasa|-4.322|15.312
+Casablanca|33.533|-7.583
+Karachi|24.860|67.010|r=25
 `);
 
 export const US_CITIES = parsePlaces(12, `
@@ -158,6 +182,16 @@ San Diego|32.716|-117.161
 Portland, Oregon|45.515|-122.679
 Austin|30.267|-97.743
 Memphis|35.149|-90.049
+Baltimore|39.289|-76.615
+Pittsburgh|40.440|-79.976
+San Antonio|29.425|-98.494
+St. Louis|38.627|-90.198
+Kansas City|39.100|-94.578
+Milwaukee|43.050|-87.950
+Cleveland|41.499|-81.695
+Indianapolis|39.769|-86.158
+Sacramento|38.581|-121.494
+Charlotte|35.227|-80.843
 `);
 
 export const MOUNTAINS = parsePlaces(5, `
@@ -182,6 +216,17 @@ Mount Sinai|28.539|33.975|r=2
 Chimborazo|-1.469|-78.817
 Mount Rainier|46.853|-121.760
 Mauna Kea|19.821|-155.468|r=10
+Annapurna|28.596|83.820
+Mount Logan|60.567|-140.405|r=10
+Mount Cook|-43.595|170.142
+Mont Ventoux|44.174|5.279
+Popocatépetl|19.022|-98.628
+Ben Nevis|56.797|-5.004|r=3
+Kebnekaise|67.904|18.528
+Mount Kinabalu|6.075|116.559
+Mount St. Helens|46.191|-122.194
+Zugspitze|47.421|10.985|r=3
+Mount Teide|28.273|-16.639|r=8
 `);
 
 export const LAKES_AND_WATERFALLS = parsePlaces(2, `
@@ -205,6 +250,17 @@ Angel Falls|5.967|-62.536
 Victoria Falls|-17.925|25.857
 Niagara Falls|43.083|-79.074
 Iguazu Falls|-25.695|-54.437
+Lake Michigan|44.000|-87.000|r=150
+Lake Erie|42.200|-81.200|r=100
+Lake Chad|13.099|14.533|r=50
+The Aral Sea|45.000|60.000|r=150
+Lake Turkana|3.583|36.117|r=60
+Lake Garda|45.633|10.667|r=15
+The Plitvice Lakes|44.881|15.616|r=5
+Kaieteur Falls|5.175|-59.480
+Yosemite Falls|37.757|-119.597|r=3
+Lake Nicaragua|11.617|-85.350|r=40
+Great Bear Lake|65.834|-120.752|r=80
 `);
 
 export const ISLANDS = parsePlaces(20, `
@@ -231,6 +287,17 @@ Mallorca|39.600|2.950|r=40
 Newfoundland|48.900|-55.900|r=200
 Sakhalin|50.700|142.900|r=150
 Bora Bora|-16.500|-151.740|r=5
+Iceland|65.000|-18.000|r=180
+Cyprus|35.000|33.000|r=70
+Mauritius|-20.200|57.500|r=30
+Jamaica|18.180|-77.400|r=70
+Taiwan|23.800|121.000|r=130
+Malta|35.900|14.450
+Santorini|36.415|25.433|r=10
+Phuket|7.950|98.350|r=25
+The Falkland Islands|-51.730|-59.220|r=110
+Barbados|13.170|-59.553
+Gotland|57.500|18.500|r=50
 `);
 
 export const NORWEGIAN_TOWNS = parsePlaces(2, `
@@ -291,6 +358,11 @@ Vøringsfossen|60.427|7.249
 Briksdalsbreen|61.663|6.861|r=2
 Saltstraumen|67.234|14.618
 Reinebringen|67.932|13.088
+Torghatten|65.398|12.090|r=2
+Fløibanen|60.396|5.328
+Akershus Fortress|59.907|10.736
+The Arctic Cathedral|69.648|18.987
+Ulriken|60.377|5.387
 `);
 
 export const NORWEGIAN_ISLANDS = parsePlaces(8, `
@@ -382,6 +454,15 @@ Stade de France|48.924|2.360
 Silverstone|52.073|-1.014
 Indianapolis Motor Speedway|39.795|-86.235
 The Old Course at St Andrews|56.343|-2.803
+Fenway Park|42.346|-71.098
+Yankee Stadium|40.829|-73.926
+Signal Iduna Park|51.492|7.452
+River Plate's Estadio Monumental|-34.545|-58.450
+Roland Garros|48.847|2.246
+Ascot Racecourse|51.416|-0.677
+The Le Mans 24 Hours circuit|47.933|0.233|r=5
+Croke Park|53.361|-6.251
+The Rose Bowl|34.161|-118.168
 `);
 
 export const HISTORIC_EVENTS = parsePlaces(3, `
@@ -402,6 +483,13 @@ Gettysburg|39.811|-77.226|Where was the Battle of Gettysburg fought?|r=5
 Krakatoa|-6.102|105.423|Where did Krakatoa erupt in 1883?|r=5
 Versailles|48.805|2.120|Where was the treaty that ended World War I signed?|r=2
 Cape Canaveral|28.608|-80.604|Where did Apollo 11 launch from?|r=10
+Dealey Plaza|32.779|-96.809|Where was John F. Kennedy shot?|r=5
+Robben Island|-33.805|18.370|Where was Nelson Mandela imprisoned for 18 years?|r=5
+Pearl Harbor|21.368|-157.977|Where did Japan attack the US fleet in 1941?|r=10
+Tiananmen Square|39.903|116.392|Where did Mao proclaim the People's Republic of China?|r=5
+Runnymede|51.444|-0.565|Where did King John seal Magna Carta?|r=5
+Plymouth Rock|41.958|-70.668|Where did the Mayflower pilgrims settle?|r=10
+Gallipoli|40.350|26.450|Where did Allied troops land in Turkey in 1915?|r=20
 `);
 
 /** Countries drawn and tappable on each regional map. */

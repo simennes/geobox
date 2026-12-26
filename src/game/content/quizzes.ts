@@ -42,6 +42,13 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       What is the average depth of the oceans?|3688|m
       How tall is the Statue of Liberty, including the pedestal?|93|m
       How tall is Kilimanjaro?|5895|m
+      How tall is Mont Blanc?|4806|m
+      How tall is Mount Fuji?|3776|m
+      How tall is the CN Tower in Toronto?|553|m
+      How tall is The Shard in London?|310|m
+      How tall is the Great Pyramid of Giza today?|139|m
+      How tall is Elizabeth Tower, home of Big Ben?|96|m
+      How deep is Lake Baikal, the world's deepest lake?|1642|m
     `),
   },
   {
@@ -58,6 +65,14 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How long is mainland Norway from north to south in a straight line?|1752|km
       How long is the Channel Tunnel?|50|km
       How long is the Lærdal Tunnel, the world's longest road tunnel?|24.5|km
+      What is the diameter of the Earth?|12742|km
+      How long is the Amazon River?|6400|km
+      How long is the Trans-Siberian Railway?|9289|km
+      How long is the Suez Canal?|193|km
+      How long is the Panama Canal?|82|km
+      How long is the Great Barrier Reef?|2300|km
+      How long is a table tennis table?|2.74|m
+      How wide is a football goal?|7.32|m
     `),
   },
   {
@@ -74,6 +89,12 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How many member states does the UN have?|193|countries
       How many countries use the euro as their official currency (EU members)?|21|countries
       How many countries does the Danube flow through?|10|countries
+      How many bones does an adult human have?|206|bones
+      How many keys does a standard piano have?|88|keys
+      How many elements are there in the periodic table?|118|elements
+      How many countries are there in South America?|12|countries
+      How many countries border Germany?|9|countries
+      How many holes are played in a standard round of golf?|18|holes
     `),
   },
   {
@@ -90,6 +111,12 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       In what year was the Panama Canal opened?|1914|
       In what year did the first person reach the summit of Mount Everest?|1953|
       In what year did Oslo first host the Winter Olympics?|1952|
+      In what year did the Berlin Wall fall?|1989|
+      In what year were the first Nobel Prizes awarded?|1901|
+      In what year was Google founded?|1998|
+      In what year was the first Tour de France held?|1903|
+      In what year was oil discovered at Ekofisk in the North Sea?|1969|
+      In what year did the Bergen Line between Oslo and Bergen open?|1909|
     `),
   },
   {
@@ -106,6 +133,12 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How many people live on Svalbard?|2500|people
       How many people live in Australia, in millions?|27|million
       How many people live in Nigeria, in millions?|230|million
+      How many people live in Sweden, in millions?|10.6|million
+      How many people live in the United States, in millions?|342|million
+      How many people live in India, in billions?|1.46|billion
+      How many people live in Japan, in millions?|123|million
+      How many people live in the Faroe Islands?|55000|people
+      How many people live in Liechtenstein?|41000|people
     `),
   },
   {
@@ -120,6 +153,11 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       What is the coldest temperature ever recorded in Norway?|-51.4|°C
       What is the area of Greenland, in million km²?|2.17|million km²
       What is the area of Vatican City?|0.49|km²
+      What is the area of Australia, in million km²?|7.69|million km²
+      What is the area of the Sahara, in million km²?|9.2|million km²
+      What is the highest temperature ever recorded in Norway?|35.6|°C
+      At what temperature does gold melt?|1064|°C
+      At what temperature does iron melt?|1538|°C
     `),
   },
   {
@@ -135,6 +173,8 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How long is a day on Mars?|24.6|hours
       How fast does the ground at the Equator move as Earth rotates?|1670|km/h
       How long does light from the Moon take to reach Earth?|1.3|seconds
+      How long does Venus take to spin once around its own axis?|243|days
+      How long does Jupiter take to orbit the Sun?|11.9|years
     `),
   },
   {
@@ -163,6 +203,11 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How much did Elon Musk pay for Twitter in 2022?|44|billion dollars
       How much did Facebook pay for WhatsApp in 2014?|19|billion dollars
       How much did Disney pay for Lucasfilm in 2012?|4.05|billion dollars
+      How much did Google pay for YouTube in 2006?|1.65|billion dollars
+      How much did Disney pay for Marvel in 2009?|4|billion dollars
+      How much did Microsoft pay for LinkedIn in 2016?|26.2|billion dollars
+      What did the film Titanic (1997) cost to make?|200|million dollars
+      How much has the film Avatar (2009) earned at cinemas worldwide?|2.9|billion dollars
     `),
   },
   {
@@ -179,6 +224,9 @@ export const CLOSEST_TOPICS: ClosestTopic[] = [
       How many Winter Olympic medals did Ole Einar Bjørndalen win?|13|medals
       How many medals did Norway win at the 2022 Winter Olympics?|37|medals
       How high is a basketball hoop?|3.05|m
+      How long is an Olympic swimming pool?|50|m
+      How many Olympic medals had Johannes Høsflot Klæbo won after the 2026 Winter Games?|13|medals
+      How long is the Birkebeiner ski race?|54|km
     `),
   },
 ];
