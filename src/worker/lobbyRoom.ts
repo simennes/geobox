@@ -77,6 +77,7 @@ export class LobbyRoom extends DurableObject<Env> {
   private record: LobbyRecord | null = null;
   private room: GameRoom | null = null;
   private dirty = false;
+  private disbanding = false;
   private alarmAt: number | null = null;
   private readonly wrappers = new WeakMap<WebSocket, SocketConnection>();
   private readonly limiters = new WeakMap<WebSocket, () => boolean>();
@@ -98,6 +99,9 @@ export class LobbyRoom extends DurableObject<Env> {
         connections: () => this.connections(),
         changed: () => {
           this.dirty = true;
+        },
+        disband: () => {
+          this.disbanding = true;
         },
       },
       { hosted: true },
@@ -176,8 +180,22 @@ export class LobbyRoom extends DurableObject<Env> {
       const { id } = message;
       this.room.receive(connection, message.e, message.a, id === undefined ? undefined : (a) => connection.write({ ack: id, a }));
     }
+    if (this.disbanding) return this.destroy();
     this.sweep();
     await this.flush();
+  }
+
+  /** Deletes the lobby and frees its code. */
+  private async destroy(): Promise<void> {
+    if (!this.record) return;
+    const { code } = this.record;
+    this.record = this.room = null;
+    this.disbanding = false;
+    for (const connection of this.openConnections()) this.drop(connection, 1000);
+    await this.env.REGISTRY.getByName('registry').release(code);
+    this.alarmAt = null;
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
   }
 
   override async webSocketClose(ws: WebSocket): Promise<void> {
@@ -242,10 +260,7 @@ export class LobbyRoom extends DurableObject<Env> {
     const now = Date.now();
     this.sweep(now);
     if (this.openConnections().length === 0 && now - this.record.lastActive >= LOBBY_IDLE_MS) {
-      await this.env.REGISTRY.getByName('registry').release(this.record.code);
-      this.record = this.room = null;
-      await this.ctx.storage.deleteAll();
-      return;
+      return this.destroy();
     }
     this.room.wake(now);
     const due = this.room.nextWakeAt();

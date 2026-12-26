@@ -24,6 +24,8 @@ export type PlayerAction =
 
 export interface ServerToClientEvents {
   state: (state: PublicState) => void;
+  /** The host closed the lobby for good. */
+  disbanded: (nothing: null) => void;
   /** Live text typed by the active player, shown on the TV. */
   draft: (draft: { playerId: string; text: string }) => void;
   /** Live zoom and selection of the active player's map, shown on the TV. */
@@ -58,6 +60,7 @@ export interface ClientToServerEvents {
   'host:newBoard': () => void;
   'host:removePlayer': (playerId: string) => void;
   'host:backToLobby': () => void;
+  'host:disband': () => void;
   'host:playAgain': () => void;
   /** Null takes the controls back, so only the host screen runs the game. */
   'host:setHostPlayer': (playerId: string | null) => void;

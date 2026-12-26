@@ -1,15 +1,23 @@
 import { translateUiText } from '../i18n';
-import { useState } from 'react';
+import { ChevronDown, ChevronUp, Flag, LogOut, type LucideIcon } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import type { PublicState, Settings } from '../../shared/types';
-import { canAdvanceRound, socket } from '../game';
+import { canAdvanceRound, confirmDisband, socket } from '../game';
 import { Button } from '../components/ui';
 import { ModeToggles } from '../components/ModeToggles';
 import { GameLengthButtons, GameSwitches } from '../components/GameSettings';
 import { RoundIntroControls } from '../components/RoundIntro';
 
+const HIDDEN_KEY = 'geobox:hostControlsHidden';
+
 /** Lets the host player run the game from their phone, like the buttons on the TV screen. */
 export function HostControls({ state }: { state: PublicState }) {
   const [error, setError] = useState<string | null>(null);
+  const [hidden, setHidden] = useState(() => localStorage.getItem(HIDDEN_KEY) === '1');
+  const toggleHidden = () => {
+    localStorage.setItem(HIDDEN_KEY, hidden ? '0' : '1');
+    setHidden(!hidden);
+  };
   const start = () => socket.emit('host:startGame', (res) => setError(res.ok ? null : res.error));
   const abandon = () => window.confirm(translateUiText('Abandon this game and go back to the lobby? Scores are lost.')) && socket.emit('host:backToLobby');
 
@@ -66,18 +74,44 @@ export function HostControls({ state }: { state: PublicState }) {
   }
 
   // A round needs the screen for the game, so it only gets the buttons.
-  if (state.phase === 'round') return <div className="panel rounded-none border-x-0 border-b-0 px-3 py-1.5">{buttons}</div>;
+  if (state.phase === 'round') {
+    return (
+      <div className="panel flex items-center gap-2 rounded-none border-x-0 border-b-0 px-3 py-1.5">
+        {hidden ? <span className="flex-1 text-xs font-bold uppercase tracking-widest text-amber">{translateUiText("Host controls")}</span> : <div className="flex-1">{buttons}</div>}
+        <HideToggle hidden={hidden} onClick={toggleHidden} />
+      </div>
+    );
+  }
 
   return (
     <div className="panel flex max-h-[70dvh] shrink-0 flex-col gap-2 rounded-none border-x-0 border-b-0 px-4 py-3">
-      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-amber">
-        <span>{translateUiText("Host controls")}</span>
-        {state.phase !== 'lobby' && state.phase !== 'gameOver' && (
-          <button onClick={abandon} className="text-white/40 normal-case tracking-normal">{translateUiText("Abandon game")}</button>
-        )}
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber">
+        <span className="min-w-0 flex-1">{translateUiText("Host controls")}</span>
+        {!hidden && state.phase === 'lobby' && <DangerButton icon={LogOut} onClick={confirmDisband}>{translateUiText("Disband lobby")}</DangerButton>}
+        {!hidden && state.phase !== 'lobby' && state.phase !== 'gameOver' && <DangerButton icon={Flag} onClick={abandon}>{translateUiText("Abandon game")}</DangerButton>}
+        <HideToggle hidden={hidden} onClick={toggleHidden} />
       </div>
-      {buttons}
-      {error && <p className="text-center text-sm text-coral">{translateUiText(error)}</p>}
+      {!hidden && buttons}
+      {!hidden && error && <p className="text-center text-sm text-coral">{translateUiText(error)}</p>}
     </div>
+  );
+}
+
+function HideToggle({ hidden, onClick }: { hidden: boolean; onClick: () => void }) {
+  const Icon = hidden ? ChevronUp : ChevronDown;
+  return (
+    <button onClick={onClick} aria-expanded={!hidden} className="flex shrink-0 items-center gap-1 rounded-full border border-white/30 px-3 py-1.5 text-xs font-bold text-white/80">
+      <Icon size={14} strokeWidth={3} />
+      {hidden ? translateUiText('Show') : translateUiText('Hide')}
+    </button>
+  );
+}
+
+function DangerButton({ icon: Icon, onClick, children }: { icon: LucideIcon; onClick: () => void; children: ReactNode }) {
+  return (
+    <button onClick={onClick} className="flex shrink-0 items-center gap-1.5 rounded-full border border-coral/60 px-3 py-1.5 text-xs font-bold normal-case tracking-normal text-coral">
+      <Icon size={14} strokeWidth={2.5} />
+      {children}
+    </button>
   );
 }

@@ -97,6 +97,10 @@ export class LobbyManager {
         {
           connections: () => [...lobby.connections].filter((c) => c.ready),
           changed: () => this.schedule(lobby),
+          disband: () => {
+            this.remove(lobby);
+            for (const connection of lobby.connections) connection.ws.close(1000);
+          },
         },
         { hosted: false },
       ),

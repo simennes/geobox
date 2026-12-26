@@ -23,6 +23,8 @@ export interface RoomHost {
   connections(): RoomConnection[];
   /** The saved state or the next wake-up time changed. */
   changed(): void;
+  /** Removes the lobby and closes its connections. */
+  disband(): void;
 }
 
 export interface SavedRoom {
@@ -214,6 +216,11 @@ export class GameRoom {
         });
       case 'host:backToLobby':
         return asHost(() => rules.backToLobby(this.state));
+      case 'host:disband':
+        if (!isHost() || this.state.phase !== 'lobby') return;
+        for (const other of this.host.connections()) other.send('disbanded', null);
+        this.host.disband();
+        return;
       case 'host:playAgain':
         return asHost(() => rules.playAgain(this.state, rng));
       case 'host:setHostPlayer':

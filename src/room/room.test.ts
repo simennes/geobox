@@ -18,7 +18,7 @@ function connect(room: GameRoom, open: RoomConnection[], isHost = false) {
 
 function startRound() {
   const open: RoomConnection[] = [];
-  const host = { connections: () => open, changed: () => {} };
+  const host = { connections: () => open, changed: () => {}, disband: () => {} };
   const room = new GameRoom(host, { hosted: true });
   const screen = connect(room, open, true);
   const players = ['Ada', 'Bo'].map((name) => {
@@ -35,9 +35,19 @@ function startRound() {
 }
 
 describe('a hosted room', () => {
+  it('lets only the host disband, and only from the lobby', () => {
+    const { room, host, screen, players } = startRound();
+    host.disband = vi.fn();
+    room.receive(screen.connection, 'host:disband', []);
+    room.receive(screen.connection, 'host:backToLobby', []);
+    room.receive(players[0].connection, 'host:disband', []);
+    expect(host.disband).not.toHaveBeenCalled();
+    room.receive(screen.connection, 'host:disband', []);
+    expect(host.disband).toHaveBeenCalledOnce();
+  });
   it('keeps debug off and only gives a phone host controls when the screen delegates them', () => {
     const open: RoomConnection[] = [];
-    const room = new GameRoom({ connections: () => open, changed: () => {} }, { hosted: true });
+    const room = new GameRoom({ connections: () => open, changed: () => {}, disband: () => {} }, { hosted: true });
     const screen = connect(room, open, true);
     const phone = connect(room, open);
     room.receive(phone.connection, 'player:join', [{ name: 'Ada', avatar: '' }], () => {});

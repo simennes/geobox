@@ -1,6 +1,6 @@
 import { translateUiText } from './i18n';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { connectToLobby, createLobby, loadHostToken, normalizeLobbyCode, socket } from './game';
+import { connectToLobby, createLobby, forgetLobby, loadHostToken, normalizeLobbyCode, socket } from './game';
 import { Backdrop, Button, Centered, Logo } from './components/ui';
 import { LOBBY_CODE_LENGTH } from '../room/tokens';
 import { PatchNotes } from './components/PatchNotes';
@@ -77,10 +77,17 @@ export function LobbyGate({ code, host, children }: { code: string; host: boolea
         setMissing(true);
       }
     };
+    const handleDisbanded = () => {
+      socket.disconnect();
+      forgetLobby(code);
+      window.location.assign('/');
+    };
     socket.on('connect_error', handleConnectionError);
+    socket.on('disbanded', handleDisbanded);
     connectToLobby(code, hostToken);
     return () => {
       socket.off('connect_error', handleConnectionError);
+      socket.off('disbanded', handleDisbanded);
       socket.disconnect();
     };
   }, [code, host, hostToken]);

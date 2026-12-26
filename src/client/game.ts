@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { MapViewport, PlayerAction } from '../shared/events';
 import { WS_PATH } from '../shared/protocol';
 import type { PublicState, RoundView } from '../shared/types';
-import { setUiLanguage } from './i18n';
+import { setUiLanguage, translateUiText } from './i18n';
 import { GameSocket } from './socket';
 
 export const socket = new GameSocket();
@@ -20,6 +20,17 @@ export function normalizeLobbyCode(code: string): string {
 
 export function loadHostToken(code: string): string | null {
   return localStorage.getItem(HOST_TOKEN_PREFIX + code);
+}
+
+export const playerIdentityKey = (code: string) => `geobox.player:${code}`;
+
+export function forgetLobby(code: string): void {
+  localStorage.removeItem(HOST_TOKEN_PREFIX + code);
+  localStorage.removeItem(playerIdentityKey(code));
+}
+
+export function confirmDisband(): void {
+  if (window.confirm(translateUiText('Disband the lobby? Everyone is sent back to the main page.'))) socket.emit('host:disband');
 }
 
 /** Creates a lobby and remembers this browser as its host. Returns the new lobby code. */

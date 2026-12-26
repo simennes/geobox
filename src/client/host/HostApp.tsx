@@ -1,11 +1,11 @@
 import { formatPlace, translateUiText } from '../i18n';
 import confetti from 'canvas-confetti';
-import { Crown, X } from 'lucide-react';
+import { Crown, Flag, LogOut, Power, Volume2, VolumeX, X, type LucideIcon } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { TopicCatalogMode } from '../../shared/events';
 import { CATEGORIES, type Player, type PublicState, type Settings } from '../../shared/types';
-import { canAdvanceRound, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
+import { canAdvanceRound, confirmDisband, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
 import { useGameSounds, useMuted } from '../sound';
 import { RoundStage } from '../components/RoundStage';
 import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
@@ -58,7 +58,7 @@ export function HostApp() {
 
   return (
     <Backdrop>
-      <div className="h-dvh overflow-y-auto p-6">
+      <div className="h-dvh overflow-y-auto p-6 pb-16">
         <AnimatePresence mode="wait">
           <motion.div key={state?.phase ?? 'loading'} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }} className="h-full">
             {content}
@@ -66,14 +66,17 @@ export function HostApp() {
         </AnimatePresence>
       </div>
       {!connected && state && !serverStopped && <div className="fixed inset-x-0 top-0 z-50 bg-coral py-2 text-center font-bold text-ink">{translateUiText("Reconnecting…")}</div>}
-      {!serverStopped && <div className="fixed bottom-3 right-4 z-40 flex gap-5 text-sm text-white/30">
-        {state && state.phase !== 'lobby' && state.phase !== 'gameOver' && (
-          <button onClick={() => window.confirm(translateUiText('Abandon this game and go back to the lobby? Scores are lost.')) && socket.emit('host:backToLobby')} className="hover:text-coral">{translateUiText("Abandon game")}</button>
+      {!serverStopped && <div className="fixed bottom-3 right-4 z-40 flex gap-2 text-sm">
+        {state?.phase === 'lobby' && (
+          <CornerButton icon={LogOut} danger onClick={confirmDisband}>{translateUiText("Disband lobby")}</CornerButton>
         )}
-        <button onClick={toggleMuted} className="hover:text-white/70">
+        {state && state.phase !== 'lobby' && state.phase !== 'gameOver' && (
+          <CornerButton icon={Flag} danger onClick={() => window.confirm(translateUiText('Abandon this game and go back to the lobby? Scores are lost.')) && socket.emit('host:backToLobby')}>{translateUiText("Abandon game")}</CornerButton>
+        )}
+        <CornerButton icon={muted ? VolumeX : Volume2} onClick={toggleMuted}>
           {muted ? translateUiText('Sound off') : translateUiText('Sound on')}
-        </button>
-        {canStopServer && <button className="hover:text-coral" onClick={async () => {
+        </CornerButton>
+        {canStopServer && <CornerButton icon={Power} danger onClick={async () => {
           if (!window.confirm(translateUiText('Stop Geobox? The current game will end for everyone.'))) return;
           try {
             const response = await fetch('/api/shutdown', { method: 'POST' });
@@ -83,9 +86,18 @@ export function HostApp() {
           } catch {
             window.alert(translateUiText('Could not stop Geobox.'));
           }
-        }}>{translateUiText("Stop Geobox")}</button>}
+        }}>{translateUiText("Stop Geobox")}</CornerButton>}
       </div>}
     </Backdrop>
+  );
+}
+
+function CornerButton({ icon: Icon, danger, onClick, children }: { icon: LucideIcon; danger?: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <button onClick={onClick} className={`flex items-center gap-2 rounded-full border bg-ink/90 px-4 py-2 font-bold transition active:scale-95 ${danger ? 'border-coral/60 text-coral hover:bg-coral hover:text-ink' : 'border-white/30 text-white/80 hover:bg-white hover:text-ink'}`}>
+      <Icon size={18} strokeWidth={2.5} />
+      {children}
+    </button>
   );
 }
 

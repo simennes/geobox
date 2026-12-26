@@ -338,6 +338,8 @@ Object.assign(catalog, {
   Settings: 'Innstillinger', 'Start game': 'Start spillet', Next: 'Neste', Go: 'Svar',
   Play: 'Spill', Higher: 'Høyere', Replay: 'Spill av på nytt', You: 'Du',
   'Abandon game': 'Avbryt spillet',
+  'Disband lobby': 'Steng lobbyen', 'Disband the lobby? Everyone is sent back to the main page.': 'Stenge lobbyen? Alle sendes tilbake til forsiden.',
+  Hide: 'Skjul', Show: 'Vis',
   Quick: 'Kort', Normal: 'Vanlig', Long: 'Lang', 'Your name': 'Navnet ditt', Name: 'Navn',
   'Pick your animal': 'Velg dyret ditt', 'Join as': 'Bli med som',
   'Players (': 'Spillere (', Players: 'Spillere', 'First to': 'Først til',

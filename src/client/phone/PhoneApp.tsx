@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AVATARS, findAvatar, normalizeLook, PALETTE, pickFreeColor } from '../../shared/avatars';
 import type { Player, PublicState } from '../../shared/types';
-import { socket, useGameState } from '../game';
+import { playerIdentityKey, socket, useGameState } from '../game';
 import { vibrate } from '../haptics';
 import { TileCard } from '../components/TileCard';
 import { RoundIntro } from '../components/RoundIntro';
@@ -13,8 +13,6 @@ import { RoundControls } from './RoundControls';
 import { PatchNotes } from '../components/PatchNotes';
 import { HostControls } from './HostControls';
 
-const identityKey = (lobbyCode: string) => `geobox.player:${lobbyCode}`;
-
 interface Identity {
   playerId: string;
   secret: string;
@@ -22,7 +20,7 @@ interface Identity {
 
 function loadIdentity(lobbyCode: string): Identity | null {
   try {
-    return JSON.parse(localStorage.getItem(identityKey(lobbyCode)) ?? 'null');
+    return JSON.parse(localStorage.getItem(playerIdentityKey(lobbyCode)) ?? 'null');
   } catch {
     return null;
   }
@@ -60,7 +58,7 @@ export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
   const [sessionEnded, setSessionEnded] = useState(false);
 
   const forget = () => {
-    localStorage.removeItem(identityKey(lobbyCode));
+    localStorage.removeItem(playerIdentityKey(lobbyCode));
     setIdentity(null);
     setVerified(false);
   };
@@ -99,7 +97,7 @@ export function PhoneApp({ lobbyCode }: { lobbyCode: string }) {
           keyboardFrame={keyboardFrame}
           state={state}
           onJoined={(id) => {
-            localStorage.setItem(identityKey(lobbyCode), JSON.stringify(id));
+            localStorage.setItem(playerIdentityKey(lobbyCode), JSON.stringify(id));
             setIdentity(id);
             setVerified(true);
             setSessionEnded(false);
