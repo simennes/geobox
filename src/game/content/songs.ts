@@ -155,6 +155,7 @@ export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => [
         answerId: toArtistId(s),
         acceptedIds: listArtistIds(s),
         answerLabel: describeSong(s),
+        norwegian: s.country === 'NO',
       })),
   },
   {
@@ -165,7 +166,7 @@ export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => [
     universe: TITLE_ENTRIES,
     suggestions: null,
     buildPrompts: (rng) =>
-      pickDistinct(g.songs, toTitleId, rng).map((s) => ({ prompt: { text: '', audioId: String(s.id) }, answerId: toTitleId(s), answerLabel: describeSong(s) })),
+      pickDistinct(g.songs, toTitleId, rng).map((s) => ({ prompt: { text: '', audioId: String(s.id) }, answerId: toTitleId(s), answerLabel: describeSong(s), norwegian: s.country === 'NO' })),
   },
 ]);
 
@@ -177,7 +178,7 @@ export const SONG_INTRO_TOPICS: BlurTopic[] = SONG_GROUPS.flatMap((g) => [
     question: 'Who is playing?',
     universe: ARTIST_ENTRIES,
     suggestions: [],
-    pictures: g.songs.map((s) => ({ image: null, flagCode: null, audioId: String(s.id), answerId: toArtistId(s), acceptedIds: listArtistIds(s), answerLabel: describeSong(s) })),
+    pictures: g.songs.map((s) => ({ image: null, flagCode: null, audioId: String(s.id), answerId: toArtistId(s), acceptedIds: listArtistIds(s), answerLabel: describeSong(s), norwegian: s.country === 'NO' })),
   },
   {
     id: `introTitle-${g.id}`,
@@ -186,11 +187,11 @@ export const SONG_INTRO_TOPICS: BlurTopic[] = SONG_GROUPS.flatMap((g) => [
     question: 'What is this song called?',
     universe: TITLE_ENTRIES,
     suggestions: [],
-    pictures: g.songs.map((s) => ({ image: null, flagCode: null, audioId: String(s.id), answerId: toTitleId(s), answerLabel: describeSong(s) })),
+    pictures: g.songs.map((s) => ({ image: null, flagCode: null, audioId: String(s.id), answerId: toTitleId(s), answerLabel: describeSong(s), norwegian: s.country === 'NO' })),
   },
 ]);
 
-const toTimelineItem = (s: Song): ValueItem => ({ label: describeSong(s), value: s.releaseYear, audioId: String(s.id) });
+const toTimelineItem = (s: Song): ValueItem => ({ label: describeSong(s), value: s.releaseYear, audioId: String(s.id), norwegian: s.country === 'NO' });
 
 /** Hitster-style: the song is heard but not named until it is placed. */
 export const SONG_TIMELINE_LISTS: ValueList[] = [
@@ -216,5 +217,5 @@ export const SONG_YEAR_TOPICS: ClosestTopic[] = SONG_GROUPS.filter((g) => !ERAS.
   id: `songYear-${g.id}`,
   title: `Song years: ${g.title}`,
   category: 'music' as const,
-  questions: g.songs.map((s) => ({ prompt: `What year did ${describeSong(s)} chart in Norway?`, answer: s.year, unit: '', audioId: String(s.id) })),
+  questions: g.songs.map((s) => ({ prompt: `What year did ${describeSong(s)} chart in Norway?`, answer: s.year, unit: '', audioId: String(s.id), norwegian: s.country === 'NO' })),
 }));

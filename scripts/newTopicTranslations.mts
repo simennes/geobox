@@ -1,5 +1,17 @@
 /** Norwegian for the country statistics, SSB topics, photo topics and Where and when events. Lines are `English | Norwegian`. */
 const LINES = `
+Fine-tune the game length in steps of 5. | Juster spillets lengde, 5 poeng om gangen.
+For big groups: leaves out Bid and prove, and topics with too few answers for everyone to join in. Needs 6 or more players. | For store grupper: dropper Bud og bevis, og temaer med for få svar til at alle kan være med. Krever minst 6 spillere.
+For players who do not know Norway well: leaves out very Norwegian topics and questions, like Norwegian places, names and history. | For spillere som ikke kjenner Norge så godt: dropper veldig norske temaer og spørsmål, som norske steder, navn og historie.
+Game length | Spillets lengde
+How long players get to answer. Some modes give a bit more or less. | Hvor lang tid spillerne får til å svare. Noen spillmoduser gir litt mer eller mindre.
+International mode | Internasjonal modus
+International mode can only be changed in the lobby | Internasjonal modus kan bare endres i lobbyen
+One place fewer | Én plass mindre
+One place more | Én plass mer
+Points handed out after each round. Players who tie share them. | Poengene som deles ut etter hver runde. Spillere som står likt, deler dem.
+Shows a short explanation of the game mode before each round. | Viser en kort forklaring av spillmodusen før hver runde.
+The first player to reach this many points wins. | Førstemann til så mange poeng vinner.
 Airline passengers | Flypassasjerer
 Biggest airline countries | Størst på flytrafikk
 Biggest armies | Største hærer

@@ -25,6 +25,7 @@ import type { Mode } from '../mode';
 import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 import { RuleError, sample, shuffle, type Rng } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, lockSimultaneousDrafts, recordSimultaneousAnswer, recordSimultaneousDraft, type SimultaneousRound } from './simultaneous';
+import { withoutNorwegian } from '../international';
 
 const MAP_TURN_FACTOR = 1.5;
 const US_STATE_NAMES = US_STATES.map((s) => s.name);
@@ -368,7 +369,7 @@ export const mapPinMode: Mode<PinRound> = {
   start(topicId, ctx) {
     const topic = PIN_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    return { ...createSimultaneousRound<MapPlace, [number, number]>(sample(topic.places(), PINS_PER_ROUND, ctx.rng), ctx), topic };
+    return { ...createSimultaneousRound<MapPlace, [number, number]>(sample(withoutNorwegian(topic.places(), (p) => `${p.label} ${p.question ?? ''}`, ctx.international, PINS_PER_ROUND), PINS_PER_ROUND, ctx.rng), ctx), topic };
   },
   act(round, playerId, action, now) {
     if (action.type !== 'pin') throw new RuleError('Drop a pin');

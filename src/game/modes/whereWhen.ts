@@ -3,6 +3,7 @@ import type { Mode } from '../mode';
 import { RuleError, sample } from '../util';
 import { measurePinErrorKm } from './map';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, lockSimultaneousDrafts, recordSimultaneousAnswer, recordSimultaneousDraft, type SimultaneousRound } from './simultaneous';
+import { withoutNorwegian } from '../international';
 
 const EVENTS_PER_ROUND = 5;
 /** Distances (km) that earn 2 and 1 points; Norway is a smaller map. */
@@ -64,7 +65,7 @@ export const whereWhenMode: Mode<WhereWhenRound> = {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
     const region = topic.region === 'norway' ? 'norway' : 'world';
-    return { ...createSimultaneousRound<WhereWhenEvent, PinYear>(sample(topic.events, EVENTS_PER_ROUND, ctx.rng), ctx), topicId, region };
+    return { ...createSimultaneousRound<WhereWhenEvent, PinYear>(sample(withoutNorwegian(topic.events, (e) => e.label, ctx.international, EVENTS_PER_ROUND), EVENTS_PER_ROUND, ctx.rng), ctx), topicId, region };
   },
   act(round, playerId, action, now) {
     if (action.type !== 'pinYear') throw new RuleError('Drop a pin and pick a year');

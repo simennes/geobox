@@ -66,6 +66,8 @@ export interface Settings {
   categories: CategoryId[];
   debug: boolean;
   partyMode: boolean;
+  /** Leaves out content that mostly only people in Norway know. */
+  international: boolean;
   /** Show a tutorial before each round until the host starts it. */
   showTutorials: boolean;
   /** Modes the host switched off; their topics never appear on the board. */

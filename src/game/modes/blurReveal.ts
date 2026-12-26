@@ -18,6 +18,7 @@ import { SONG_INTRO_TOPICS } from '../content/songs';
 import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer } from './simultaneous';
+import { withoutNorwegian } from '../international';
 
 const PICTURES_PER_ROUND = 6;
 /** Each clue ladder takes a while, so a round has fewer of them. */
@@ -31,6 +32,8 @@ const CLUE_STEP_TURN_SHARE = 2 / 3;
 const MIN_DISTINCT_ANSWERS = 10;
 
 export interface BlurPicture {
+  /** Set where the text alone does not show whether International mode should skip it. */
+  norwegian?: boolean;
   image: ImageRef | null;
   flagCode: string | null;
   audioId?: string;
@@ -185,7 +188,7 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const pictures = shuffle(topic.buildPictures?.(ctx.rng) ?? topic.pictures, ctx.rng).slice(0, picturesPerRound);
+      const pictures = shuffle(withoutNorwegian(topic.buildPictures?.(ctx.rng) ?? topic.pictures, (p) => p.answerLabel, ctx.international, picturesPerRound), ctx.rng).slice(0, picturesPerRound);
       const round: BlurRound = {
         topic,
         pictures,

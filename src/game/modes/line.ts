@@ -8,6 +8,7 @@ import { STAT_LISTS } from '../content/statLists';
 import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, lockPartyDrafts, recordPartyAnswer, recordPartyDraft, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
+import { withoutNorwegian } from '../international';
 
 const MAX_DECK_SIZE = 40;
 
@@ -87,7 +88,7 @@ function createLineMode(id: ModeId, name: string, description: string, lists: Va
     start(topicId, ctx) {
       const list = listById.get(topicId);
       if (!list) throw new RuleError('Unknown topic');
-      const deck = drawSpacedItems(list, ctx.rng);
+      const deck = drawSpacedItems({ ...list, items: withoutNorwegian(list.items, (item) => item.label, ctx.international, 12) }, ctx.rng);
       const first = deck.pop();
       const current = deck.pop();
       if (!first || !current) throw new RuleError('Not enough items for this round');

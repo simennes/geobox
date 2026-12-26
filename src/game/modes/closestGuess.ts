@@ -7,6 +7,7 @@ import { WIKIDATA_CLOSEST_TOPICS } from '../content/wikidata';
 import type { Mode } from '../mode';
 import { RuleError, sample } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
+import { withoutNorwegian } from '../international';
 
 const QUESTIONS_PER_ROUND = 3;
 const TOPICS = [...CLOSEST_TOPICS, ...WIKIDATA_CLOSEST_TOPICS, ...COUNTRY_CLOSEST_TOPICS, ...NORWAY_CLOSEST_TOPICS, ...SONG_YEAR_TOPICS];
@@ -49,7 +50,7 @@ export const closestGuessMode: Mode<ClosestRound> = {
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    return createSimultaneousRound(sample(topic.questions, QUESTIONS_PER_ROUND, ctx.rng), ctx);
+    return createSimultaneousRound(sample(withoutNorwegian(topic.questions, (q) => q.prompt, ctx.international, QUESTIONS_PER_ROUND), QUESTIONS_PER_ROUND, ctx.rng), ctx);
   },
   act(round, playerId, action, now) {
     if (action.type !== 'guess' || !Number.isFinite(action.value)) throw new RuleError('Enter a number');

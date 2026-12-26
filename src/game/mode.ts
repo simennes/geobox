@@ -14,6 +14,8 @@ export interface StartContext {
   now: number;
   turnSeconds: number;
   language?: GameLanguage;
+  /** Leave out content that mostly only people in Norway know. */
+  international?: boolean;
   /** Minimum answer pool for a turn-based Party Mode topic. */
   minimumAnswers?: number;
 }

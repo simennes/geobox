@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { act, addPlayer, addPlayerToRound, advanceRound, backToLobby, continueGame, createGame, endRound, findPicker, findRoundDeadline, handleDeadline, listAwards, pickTile, playAgain, playTopic, rankPlayers, removePlayer, setHostPlayer, skipIntro, startGame, updateCharacter, toPublicState, type GameState } from './rules';
+import { act, addPlayer, addPlayerToRound, advanceRound, backToLobby, continueGame, createGame, drawBoard, endRound, findPicker, findRoundDeadline, handleDeadline, listAwards, pickTile, playAgain, playTopic, rankPlayers, removePlayer, setHostPlayer, skipIntro, startGame, updateCharacter, toPublicState, type GameState } from './rules';
 import { CLOSEST_TOPICS } from './content/quizzes';
 import { MODE_BY_ID } from './modes';
 import { createSeededRng } from './util';
@@ -9,6 +9,7 @@ import { letterChallengeMode } from './modes/listRace';
 import { mapPinMode } from './modes/map';
 import { updateSettings, useDouble } from './rules';
 import type { ModeId } from '../shared/types';
+import { NORWEGIAN_TOPIC_KEYS, withoutNorwegian } from './international';
 
 function createStartedGame(playerCount = 3): GameState {
   const state = createGame();
@@ -508,6 +509,31 @@ describe('2x token, mode toggles, awards and replay', () => {
     startGame(state, createSeededRng(1));
     expect(new Set(state.board.map((t) => t.modeId))).toEqual(new Set(['closestGuess', 'mapPin']));
     expect(() => updateSettings(state, { disabledModes: [] })).toThrow('lobby');
+  });
+
+  it('keeps Norwegian topics off the board in International mode', () => {
+    for (const key of NORWEGIAN_TOPIC_KEYS) {
+      const [modeId, topicId] = key.split('/');
+      expect(MODE_BY_ID.get(modeId as ModeId)?.topics.some((t) => t.id === topicId), key).toBe(true);
+    }
+    const state = createGame();
+    for (let i = 1; i <= 2; i++) addPlayer(state, { id: `p${i}`, name: `P${i}`, avatar: '' });
+    updateSettings(state, { international: true });
+    const rng = createSeededRng(7);
+    startGame(state, rng);
+    for (let board = 0; board < 100; board++) {
+      for (const tile of state.board) expect(NORWEGIAN_TOPIC_KEYS).not.toContain(`${tile.modeId}/${tile.topicId}`);
+      drawBoard(state, rng);
+    }
+    expect(() => updateSettings(state, { international: false })).toThrow('lobby');
+  });
+
+  it('skips single Norwegian entries in mixed topics, unless too few are left', () => {
+    const items = [{ text: 'How tall is Galdhøpiggen?' }, { text: 'How tall is Everest?' }, { text: 'A song', norwegian: true }, { text: 'An Oslo cover', norwegian: false }];
+    const getTexts = (international: boolean, needed: number) => withoutNorwegian(items, (i) => i.text, international, needed).map((i) => i.text);
+    expect(getTexts(true, 2)).toEqual(['How tall is Everest?', 'An Oslo cover']);
+    expect(getTexts(true, 3)).toHaveLength(4);
+    expect(getTexts(false, 1)).toHaveLength(4);
   });
 
   it('hands out awards at game over and replays with the same players', () => {

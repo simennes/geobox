@@ -8,6 +8,7 @@ import { MODE_BY_ID, MODES } from './modes';
 import { isTurnPaused, type Turns } from './turns';
 import { RuleError, shuffle, type Rng } from './util';
 import { translatePublicGame } from '../shared/i18n';
+import { isNorwegianTopic } from './international';
 
 export { RuleError };
 
@@ -24,6 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   categories: CATEGORIES.map((c) => c.id),
   debug: false,
   partyMode: false,
+  international: false,
   showTutorials: true,
   disabledModes: [],
 };
@@ -159,6 +161,10 @@ export function updateSettings(state: GameState, patch: Partial<Settings>): void
     if (points.length > 0) s.pointsByPlace = points;
   }
   if (typeof patch.partyMode === 'boolean') s.partyMode = patch.partyMode;
+  if (typeof patch.international === 'boolean' && patch.international !== s.international) {
+    if (state.phase !== 'lobby') throw new RuleError('International mode can only be changed in the lobby');
+    s.international = patch.international;
+  }
   if (Array.isArray(patch.disabledModes)) {
     const disabled = MODES.map((m) => m.id).filter((id) => patch.disabledModes!.includes(id));
     if (disabled.join() !== s.disabledModes.join()) {
@@ -205,6 +211,7 @@ export function drawBoard(state: GameState, rng: Rng): void {
   const freshTopicsByMode = new Map(
     enabledModes.map((mode) => {
       const allowed = mode.topics.filter((topic) => categories.has(getTopicCategory(topic))
+        && (!state.settings.international || !isNorwegianTopic(mode.id, topic.id))
         && (!state.settings.partyMode || isPartyTopicEligible(state, mode, topic)));
       const fresh = allowed.filter((topic) => !playedThemes.has(topic.theme ?? topic.id));
       return [mode, fresh.length > 0 ? fresh : allowed] as const;
@@ -330,7 +337,8 @@ export function listTopicCatalog(state: GameState): TopicCatalogMode[] {
   return listEnabledModes(state).map((mode) => ({
     id: mode.id,
     name: mode.name,
-    topics: mode.topics.filter((topic) => !state.settings.partyMode || isPartyTopicEligible(state, mode, topic)).map((t) => ({ id: t.id, title: t.title })),
+    topics: mode.topics.filter((topic) => (!state.settings.international || !isNorwegianTopic(mode.id, topic.id))
+      && (!state.settings.partyMode || isPartyTopicEligible(state, mode, topic))).map((t) => ({ id: t.id, title: t.title })),
   })).filter((mode) => mode.topics.length > 0);
 }
 
@@ -350,7 +358,7 @@ function prepareRound(state: GameState, tile: Tile, picker: Player | null, rng: 
   state.intro = {
     number: state.roundCount, tile, mode,
     context: {
-      playerIds, rng, turnSeconds, language: state.settings.language,
+      playerIds, rng, turnSeconds, language: state.settings.language, international: state.settings.international,
       minimumAnswers: state.settings.partyMode ? state.players.length * 2 : undefined,
     },
     error: null,

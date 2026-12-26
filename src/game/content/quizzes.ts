@@ -1,6 +1,8 @@
 import type { CategoryId } from '../../shared/types';
 
 export interface ClosestQuestion {
+  /** Set where the text alone does not show whether International mode should skip it. */
+  norwegian?: boolean;
   prompt: string;
   answer: number;
   unit: string;

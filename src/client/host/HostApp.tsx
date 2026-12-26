@@ -4,13 +4,14 @@ import { Crown, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
 import type { TopicCatalogMode } from '../../shared/events';
-import { CATEGORIES, MIN_PARTY_PLAYERS, type Player, type PublicState, type Settings } from '../../shared/types';
-import { canAdvanceRound, GAME_LENGTHS, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
+import { CATEGORIES, type Player, type PublicState, type Settings } from '../../shared/types';
+import { canAdvanceRound, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
 import { useGameSounds, useMuted } from '../sound';
 import { RoundStage } from '../components/RoundStage';
 import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
 import { ScoreTrack } from '../components/ScoreTrack';
 import { ModeToggles } from '../components/ModeToggles';
+import { GameLengthButtons, GameSwitches, InfoTip, PlacePoints, Stepper } from '../components/GameSettings';
 import { TileCard } from '../components/TileCard';
 import { Backdrop, Button, CATEGORY_COLORS, CATEGORY_ICONS, Centered, Logo, MODE_ICONS, PlayerAvatar, PlayerName } from '../components/ui';
 
@@ -127,7 +128,7 @@ function Lobby({ state }: { state: PublicState }) {
   const crowded = state.players.length > 7;
 
   return (
-    <div className="mx-auto grid max-w-[100rem] gap-6 lg:h-full lg:grid-cols-[14rem_minmax(0,1fr)_38rem] xl:grid-cols-[17rem_minmax(0,1fr)_40rem] 2xl:grid-cols-[20rem_minmax(0,1fr)_40rem]">
+    <div className="mx-auto grid max-w-[100rem] gap-6 lg:h-full lg:grid-cols-[13rem_minmax(12rem,1fr)_minmax(0,34rem)] xl:grid-cols-[17rem_minmax(0,1fr)_40rem] 2xl:grid-cols-[20rem_minmax(0,1fr)_40rem]">
       <div className="flex min-h-0 flex-col gap-4">
         <div>
           <Logo className="text-5xl xl:text-6xl" />
@@ -191,11 +192,8 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
       saveSettings(patch);
     });
   };
-  const [pointsText, setPointsText] = useState(settings.pointsByPlace.join(', '));
-  useEffect(() => setPointsText(settings.pointsByPlace.join(', ')), [settings.pointsByPlace.join(',')]);
-
   return (
-    <div className="panel grid min-h-0 content-start gap-x-6 gap-y-3 overflow-y-auto rounded-3xl p-5 sm:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="panel grid min-h-0 content-start gap-x-6 gap-y-3 overflow-y-auto rounded-3xl p-5 sm:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[17.5rem_minmax(0,1fr)]">
       <div className="flex flex-col gap-3">
         <h2 className="text-sm font-bold uppercase tracking-widest text-white/50">{translateUiText("Settings")}</h2>
         <fieldset className="flex items-center justify-between gap-3">
@@ -209,37 +207,16 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
             ))}
           </div>
         </fieldset>
-        <div className="flex gap-2">
-          {GAME_LENGTHS.map(({ label, targetScore }) => (
-            <button
-              key={label}
-              onClick={() => update({ targetScore })}
-              className={`flex-1 rounded-xl py-2 font-bold ${settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
-            >
-              {translateUiText(label)}
-            </button>
-          ))}
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2">
+            <span className="text-white/80">{translateUiText('Game length')}</span>
+            <InfoTip label={translateUiText('Game length')} text={translateUiText('The first player to reach this many points wins.')} />
+          </div>
+          <GameLengthButtons targetScore={settings.targetScore} onChange={(targetScore) => update({ targetScore })} />
         </div>
-        <Stepper label="Points to win" value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
-        <Stepper label="Seconds per turn" value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
-        <label className="flex items-center justify-between gap-3">
-          <span className="font-bold text-white/80">{translateUiText('Show round tutorials')}</span>
-          <input type="checkbox" checked={settings.showTutorials} onChange={(e) => update({ showTutorials: e.target.checked })} className="h-5 w-5 accent-teal" />
-        </label>
-        <label className="flex items-center justify-between gap-3">
-          <span className="font-bold text-white/80">{translateUiText("Party Mode")}</span>
-          <input type="checkbox" checked={settings.partyMode} disabled={playerCount < MIN_PARTY_PLAYERS} onChange={(e) => update({ partyMode: e.target.checked })} className="h-5 w-5 accent-teal" />
-        </label>
-        <p className="text-sm text-white/50">{playerCount < MIN_PARTY_PLAYERS ? translateUiText('Available with 6 or more players.') : translateUiText('Play selected rounds together; shorter turn-based topics are left out.')}</p>
-        <label className="flex items-center justify-between gap-3">
-          <span className="text-white/80">{translateUiText("Points by place")}</span>
-          <input
-            value={pointsText}
-            onChange={(e) => setPointsText(e.target.value)}
-            onBlur={() => update({ pointsByPlace: pointsText.split(/[,\s]+/).filter(Boolean).map(Number).filter(Number.isFinite) })}
-            className="w-28 rounded-xl bg-white/10 px-3 py-1.5 text-right font-bold outline-none focus:ring-2 focus:ring-teal"
-          />
-        </label>
+        <Stepper label={translateUiText('Points to win')} info={translateUiText('Fine-tune the game length in steps of 5.')} value={settings.targetScore} step={5} onChange={(v) => update({ targetScore: v })} />
+        <Stepper label={translateUiText('Seconds per turn')} info={translateUiText('How long players get to answer. Some modes give a bit more or less.')} value={settings.turnSeconds} step={5} onChange={(v) => update({ turnSeconds: v })} />
+        <PlacePoints points={settings.pointsByPlace} onChange={(pointsByPlace) => update({ pointsByPlace })} />
         {allowDebug && <label className="flex items-center justify-between gap-3">
           <span className="text-white/80">{translateUiText("Debug mode")}</span>
           <input type="checkbox" checked={settings.debug} onChange={(e) => update({ debug: e.target.checked })} className="h-5 w-5 accent-teal" />
@@ -248,6 +225,7 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
         {settingsError && <p className="text-sm text-coral">{translateUiText(settingsError)}</p>}
       </div>
       <div className="flex flex-col gap-4">
+        <GameSwitches settings={settings} playerCount={playerCount} onChange={update} />
         <div className="flex flex-col gap-2">
           <span className="text-white/80">{translateUiText("Categories")}</span>
           <div className="flex flex-wrap gap-1.5">
@@ -271,19 +249,6 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
           </div>
         </div>
         <ModeToggles settings={settings} modes={modes} onChange={(disabledModes) => update({ disabledModes })} />
-      </div>
-    </div>
-  );
-}
-
-function Stepper({ label, value, step, onChange }: { label: string; value: number; step: number; onChange: (value: number) => void }) {
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <span className="text-white/80">{translateUiText(label)}</span>
-      <div className="flex items-center gap-2">
-        <button onClick={() => onChange(value - step)} className="h-8 w-8 rounded-xl bg-white/10 text-xl font-bold">−</button>
-        <span className="w-10 text-center text-xl font-extrabold tabular-nums">{value}</span>
-        <button onClick={() => onChange(value + step)} className="h-8 w-8 rounded-xl bg-white/10 text-xl font-bold">+</button>
       </div>
     </div>
   );

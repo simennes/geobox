@@ -22,8 +22,11 @@ import { SONG_NAME_TOPICS } from '../content/songs';
 import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
+import { withoutNorwegian } from '../international';
 
 export interface NamePrompt {
+  /** Set where the text alone does not show whether International mode should skip it. */
+  norwegian?: boolean;
   prompt: Prompt;
   answerId: string;
   /** Other answers that also count, e.g. any credited artist on a song. */
@@ -110,7 +113,7 @@ const PERSON_CATEGORY_CATEGORIES: Record<PersonCategory, CategoryId> = { leader:
 function createPeopleTopic(id: string, title: string, filter: (p: Person) => boolean, category: CategoryId = 'history'): NameTopic & { size: number } {
   const prompts: NamePrompt[] = PEOPLE.filter(filter).flatMap((p) => {
     const image = findImage('people', p.id);
-    return image ? [{ prompt: { text: '', image }, answerId: p.id, answerLabel: p.name }] : [];
+    return image ? [{ prompt: { text: '', image }, answerId: p.id, answerLabel: p.name, norwegian: p.countryCode === 'no' }] : [];
   });
   return { id, title, category, question: 'Who is this?', universe: PERSON_ENTRIES, suggestions: null, buildPrompts: (rng) => shuffle(prompts, rng), size: prompts.length };
 }
@@ -311,7 +314,7 @@ export const nameItMode: Mode<NameItRound> = {
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    const questions = topic.buildPrompts(ctx.rng).slice(0, QUESTIONS_PER_ROUND);
+    const questions = withoutNorwegian(topic.buildPrompts(ctx.rng), () => '', ctx.international, QUESTIONS_PER_ROUND).slice(0, QUESTIONS_PER_ROUND);
     if (!questions.length) throw new RuleError('No questions available');
     return { ...createSimultaneousRound<NamePrompt, { text: string; correct: boolean }>(questions, ctx), topic };
   },

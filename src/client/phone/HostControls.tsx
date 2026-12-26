@@ -1,9 +1,10 @@
 import { translateUiText } from '../i18n';
 import { useState } from 'react';
-import { MIN_PARTY_PLAYERS, type PublicState } from '../../shared/types';
-import { canAdvanceRound, GAME_LENGTHS, socket } from '../game';
+import type { PublicState, Settings } from '../../shared/types';
+import { canAdvanceRound, socket } from '../game';
 import { Button } from '../components/ui';
 import { ModeToggles } from '../components/ModeToggles';
+import { GameLengthButtons, GameSwitches } from '../components/GameSettings';
 import { RoundIntroControls } from '../components/RoundIntro';
 
 /** Lets the host player run the game from their phone, like the buttons on the TV screen. */
@@ -12,49 +13,24 @@ export function HostControls({ state }: { state: PublicState }) {
   const start = () => socket.emit('host:startGame', (res) => setError(res.ok ? null : res.error));
   const abandon = () => window.confirm(translateUiText('Abandon this game and go back to the lobby? Scores are lost.')) && socket.emit('host:backToLobby');
 
+  const update = (patch: Partial<Settings>) => socket.emit('host:updateSettings', patch, (response) => setError(response.ok ? null : response.error));
+
   let buttons;
   switch (state.phase) {
     case 'lobby':
       buttons = (
         <>
-          <div className="flex gap-2">
-            {GAME_LENGTHS.map(({ label, targetScore }) => (
-              <button
-                key={label}
-                onClick={() => socket.emit('host:updateSettings', { targetScore })}
-                className={`flex-1 rounded-xl py-2 text-sm font-bold ${state.settings.targetScore === targetScore ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
-              >
-                {translateUiText(label)} {targetScore}
-              </button>
-            ))}
+          <div className="flex min-h-0 flex-col gap-2 overflow-y-auto">
+            <GameLengthButtons targetScore={state.settings.targetScore} onChange={(targetScore) => update({ targetScore })} />
+            <GameSwitches settings={state.settings} playerCount={state.players.length} onChange={update} />
+            <ModeToggles
+              settings={state.settings}
+              modes={state.modes}
+              onChange={(disabledModes) => update({ disabledModes })}
+            />
+            {state.settings.debug && <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>}
           </div>
-          <label className="flex items-center justify-between gap-3">
-            <span className="font-bold">{translateUiText('Show round tutorials')}</span>
-            <input
-              type="checkbox"
-              checked={state.settings.showTutorials}
-              onChange={(e) => socket.emit('host:updateSettings', { showTutorials: e.target.checked }, (response) => setError(response.ok ? null : response.error))}
-              className="h-5 w-5 accent-teal"
-            />
-          </label>
-          <label className="flex items-center justify-between gap-3">
-            <span className="font-bold">{translateUiText("Party Mode")}</span>
-            <input
-              type="checkbox"
-              checked={state.settings.partyMode}
-              disabled={state.players.length < MIN_PARTY_PLAYERS}
-              onChange={(e) => socket.emit('host:updateSettings', { partyMode: e.target.checked }, (response) => setError(response.ok ? null : response.error))}
-              className="h-5 w-5 accent-teal"
-            />
-          </label>
-          {state.players.length < MIN_PARTY_PLAYERS && <p className="text-sm text-white/50">{translateUiText("Available with 6 or more players.")}</p>}
-          <ModeToggles
-            settings={state.settings}
-            modes={state.modes}
-            onChange={(disabledModes) => socket.emit('host:updateSettings', { disabledModes }, (response) => setError(response.ok ? null : response.error))}
-          />
-          {state.settings.debug && <Button variant="ghost" onClick={() => socket.emit('host:addBot')}>{translateUiText("Add bot")}</Button>}
-          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="py-4 text-xl">{translateUiText("Start game")}</Button>
+          <Button onClick={start} disabled={state.players.length < (state.settings.debug ? 1 : 2)} className="shrink-0 py-4 text-xl">{translateUiText("Start game")}</Button>
         </>
       );
       break;
@@ -93,7 +69,7 @@ export function HostControls({ state }: { state: PublicState }) {
   if (state.phase === 'round') return <div className="panel rounded-none border-x-0 border-b-0 px-3 py-1.5">{buttons}</div>;
 
   return (
-    <div className="panel flex flex-col gap-2 rounded-none border-x-0 border-b-0 px-4 py-3">
+    <div className="panel flex max-h-[70dvh] shrink-0 flex-col gap-2 rounded-none border-x-0 border-b-0 px-4 py-3">
       <div className="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-amber">
         <span>{translateUiText("Host controls")}</span>
         {state.phase !== 'lobby' && state.phase !== 'gameOver' && (

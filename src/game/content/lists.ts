@@ -2,6 +2,8 @@ import type { CategoryId } from '../../shared/types';
 
 /** Hand-curated values. Approximate figures are marked "approx." in their unit text. */
 export interface ValueItem {
+  /** Set where the text alone does not show whether International mode should skip it. */
+  norwegian?: boolean;
   label: string;
   value: number;
   flagCode?: string;
