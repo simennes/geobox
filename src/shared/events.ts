@@ -45,6 +45,8 @@ export interface TopicCatalogMode {
 }
 
 export interface ClientToServerEvents {
+  /** Asks for the current state, e.g. when a timer has run out here but nothing happened. */
+  sync: () => void;
   'host:hello': (ack: Ack) => void;
   'host:updateSettings': (settings: Partial<Settings>, ack?: Ack) => void;
   'host:startGame': (ack: Ack) => void;

@@ -19,7 +19,7 @@ type Payload<E extends keyof ClientToServerEvents> = Required<Args<E>> extends [
 type Response<E extends keyof ClientToServerEvents> = Required<Args<E>> extends [...any[], (response: infer R) => void] ? R : never;
 
 /** Live updates are pointless once stale, so they are not queued while reconnecting. */
-const VOLATILE_EVENTS = new Set<string>(['player:draft', 'player:mapView']);
+const VOLATILE_EVENTS = new Set<string>(['sync', 'player:draft', 'player:mapView']);
 const PONG_TIMEOUT_MS = 10_000;
 const MAX_RETRY_MS = 5_000;
 

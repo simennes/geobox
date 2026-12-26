@@ -81,7 +81,27 @@ export function useGameState() {
     };
   }, []);
 
+  useOverdueSync(state);
   return { state, clockOffset, connected };
+}
+
+/** How long past a deadline the server may be before this device asks what happened, and how often it asks again. */
+const OVERDUE_MS = 1_000;
+const OVERDUE_RETRY_MS = 2_500;
+
+/** Gets a round going again if its timer has run out but the server's timer is late or this connection is dead. */
+export function useOverdueSync(state: PublicState | null): void {
+  useEffect(() => {
+    const deadline = findDeadline(state?.round?.view);
+    if (!state || deadline === null) return;
+    const check = () => {
+      socket.wake();
+      socket.emit('sync');
+      timer = setTimeout(check, OVERDUE_RETRY_MS);
+    };
+    let timer = setTimeout(check, Math.max(OVERDUE_RETRY_MS, deadline - state.serverNow + OVERDUE_MS));
+    return () => clearTimeout(timer);
+  }, [state]);
 }
 
 /** Live text the active player is typing. Cleared when the turn moves on. */
@@ -149,6 +169,11 @@ export function useLastSeconds(deadline: number | null, clockOffset: number, onS
   }, [deadline, clockOffset]);
 }
 
+const ACTION_TIMEOUT_MS = 6_000;
+
+/** Resolves to an error message, or null if the action counted. A lost connection must not leave the buttons locked. */
 export function sendAction(action: PlayerAction): Promise<string | null> {
-  return new Promise((resolve) => socket.emit('player:act', action, (res) => resolve(res.ok ? null : res.error)));
+  return new Promise((resolve) =>
+    socket.timeout(ACTION_TIMEOUT_MS).emit('player:act', action, (error, res) => resolve(error ? 'Could not reach the server. Try again.' : res.ok ? null : res.error)),
+  );
 }

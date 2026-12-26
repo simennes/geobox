@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { PublicState } from '../shared/types';
+import { findDeadline } from '../client/game';
 import { MODES } from '../game/modes';
 import { GameRoom, type RoomConnection } from './room';
 
@@ -30,7 +31,7 @@ function startRound() {
   room.receive(screen.connection, 'host:startGame', [], () => {});
   room.receive(screen.connection, 'host:pickTile', [screen.state().board[0].id]);
   expect(screen.state().phase).toBe('round');
-  return { host, open, screen, players, saved: JSON.parse(JSON.stringify(room.save())) };
+  return { room, host, open, screen, players, saved: JSON.parse(JSON.stringify(room.save())) };
 }
 
 describe('a hosted room', () => {
@@ -56,6 +57,25 @@ describe('a hosted room', () => {
     room.receive(screen.connection, 'host:setHostPlayer', [phone.connection.playerId]);
     room.receive(screen.connection, 'host:removePlayer', [phone.connection.playerId]);
     expect(screen.state().hostPlayerId).toBeNull();
+  });
+});
+
+describe('a round timer that never fired', () => {
+  it.each(['sync', 'player:draft'])('moves on at the next message (%s)', (event) => {
+    vi.useFakeTimers();
+    try {
+      const { room, screen, players } = startRound();
+      const deadline = () => findDeadline(screen.state().round?.view);
+      const missed = deadline()!;
+      vi.setSystemTime(missed - 1);
+      for (const player of players) room.receive(player.connection, event, ['']);
+      expect(deadline()).toBe(missed);
+      vi.setSystemTime(missed + 1);
+      for (const player of players) room.receive(player.connection, event, ['']);
+      expect(deadline()).not.toBe(missed);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

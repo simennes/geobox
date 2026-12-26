@@ -160,6 +160,8 @@ export class GameRoom {
   receive(connection: RoomConnection, event: string, args: unknown[], ack?: Ack): void {
     try {
       this.handle(connection, event, args[0] as any, ack);
+      // Timers can fire late, so any message also moves on what is overdue. Last, so a late pass counts for the clue it was meant for.
+      this.wake();
     } catch (error) {
       console.error(error);
       ack?.({ ok: false, error: 'Something went wrong' });
@@ -176,6 +178,9 @@ export class GameRoom {
     const playerId = connection.playerId;
 
     switch (event) {
+      case 'sync':
+        this.wake();
+        return this.join(connection);
       case 'host:hello':
         ack?.(connection.isHost ? { ok: true } : { ok: false, error: 'This lobby is hosted on another screen' });
         return;
