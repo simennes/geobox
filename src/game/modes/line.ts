@@ -9,6 +9,8 @@ import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, lockPartyDrafts, recordPartyAnswer, recordPartyDraft, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 import { withoutNorwegian } from '../international';
+import { COUNTRY_BY_CODE } from '../content/countries';
+import { getCountryLevel, withinDifficulty } from '../difficulty';
 
 const MAX_DECK_SIZE = 40;
 
@@ -76,6 +78,12 @@ function revealLineAnswers(round: LineRound): void {
   settlePartyReveal(round.party, round.deck.length === 0);
 }
 
+const MIN_ITEM_POOL = 20;
+
+/** Items that are countries are as hard as the country; others carry their own level, if any. */
+const getItemLevel = (item: ValueItem) =>
+  item.level ?? (item.flagCode && COUNTRY_BY_CODE.get(item.flagCode)?.name === item.label ? getCountryLevel(item.flagCode) : undefined);
+
 function createLineMode(id: ModeId, name: string, description: string, lists: ValueList[]): Mode<LineRound> {
   const listById = new Map(lists.map((l) => [l.id, l]));
   return {
@@ -88,7 +96,8 @@ function createLineMode(id: ModeId, name: string, description: string, lists: Va
     start(topicId, ctx) {
       const list = listById.get(topicId);
       if (!list) throw new RuleError('Unknown topic');
-      const deck = drawSpacedItems({ ...list, items: withoutNorwegian(list.items, (item) => item.label, ctx.international, 12) }, ctx.rng);
+      const items = withinDifficulty(withoutNorwegian(list.items, (item) => item.label, ctx.international, 12), getItemLevel, ctx.difficulty, MIN_ITEM_POOL);
+      const deck = drawSpacedItems({ ...list, items }, ctx.rng);
       const first = deck.pop();
       const current = deck.pop();
       if (!first || !current) throw new RuleError('Not enough items for this round');

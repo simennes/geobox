@@ -23,8 +23,15 @@ import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, recordSimultaneousAnswer, type SimultaneousRound } from './simultaneous';
 import { withoutNorwegian } from '../international';
+import { getCountryLevel, withinDifficulty } from '../difficulty';
+import type { Difficulty } from '../../shared/types';
+
+/** Below this many, a topic takes in the next level so rounds do not repeat the same few. */
+const MIN_PROMPT_POOL = 15;
 
 export interface NamePrompt {
+  /** How well known the answer is, where the answer's country does not already say. */
+  level?: Difficulty;
   /** Set where the text alone does not show whether International mode should skip it. */
   norwegian?: boolean;
   prompt: Prompt;
@@ -57,7 +64,7 @@ const ARMS_PROMPTS: NamePrompt[] = COUNTRIES.filter(isWellKnownCountry).flatMap(
 
 const LANDMARK_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
   const image = findImage('landmarks', l.id);
-  return image ? [{ prompt: { text: '', image }, answerId: l.countryCode, answerLabel: `${COUNTRY_NAME_BY_CODE.get(l.countryCode)} (${l.label})` }] : [];
+  return image ? [{ prompt: { text: '', image }, answerId: l.countryCode, answerLabel: `${COUNTRY_NAME_BY_CODE.get(l.countryCode)} (${l.label})`, level: l.difficulty }] : [];
 });
 
 const toCityId = (city: string) => city.toLowerCase();
@@ -69,7 +76,7 @@ const LANDMARK_CITY_ENTRIES: AnswerEntry[] = addNorwegianAnswerAliases([
 
 const LANDMARK_CITY_PROMPTS: NamePrompt[] = LANDMARKS.flatMap((l) => {
   const image = l.city ? findImage('landmarks', l.id) : null;
-  return image ? [{ prompt: { text: '', image }, answerId: toCityId(l.city), answerLabel: `${l.city} (${l.label})` }] : [];
+  return image ? [{ prompt: { text: '', image }, answerId: toCityId(l.city), answerLabel: `${l.city} (${l.label})`, level: l.difficulty }] : [];
 });
 
 const toSitePrompt = (site: Site, image: Prompt['image']): NamePrompt => ({ prompt: { text: '', image }, answerId: site.countryCode, answerLabel: `${COUNTRY_NAME_BY_CODE.get(site.countryCode)} (${site.label})` });
@@ -113,7 +120,7 @@ const PERSON_CATEGORY_CATEGORIES: Record<PersonCategory, CategoryId> = { leader:
 function createPeopleTopic(id: string, title: string, filter: (p: Person) => boolean, category: CategoryId = 'history'): NameTopic & { size: number } {
   const prompts: NamePrompt[] = PEOPLE.filter(filter).flatMap((p) => {
     const image = findImage('people', p.id);
-    return image ? [{ prompt: { text: '', image }, answerId: p.id, answerLabel: p.name, norwegian: p.countryCode === 'no' }] : [];
+    return image ? [{ prompt: { text: '', image }, answerId: p.id, answerLabel: p.name, norwegian: p.countryCode === 'no', level: p.difficulty }] : [];
   });
   return { id, title, category, question: 'Who is this?', universe: PERSON_ENTRIES, suggestions: null, buildPrompts: (rng) => shuffle(prompts, rng), size: prompts.length };
 }
@@ -314,7 +321,8 @@ export const nameItMode: Mode<NameItRound> = {
   start(topicId, ctx) {
     const topic = TOPIC_BY_ID.get(topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    const questions = withoutNorwegian(topic.buildPrompts(ctx.rng), () => '', ctx.international, QUESTIONS_PER_ROUND).slice(0, QUESTIONS_PER_ROUND);
+    const all = withoutNorwegian(topic.buildPrompts(ctx.rng), () => '', ctx.international, QUESTIONS_PER_ROUND);
+    const questions = withinDifficulty(all, (p) => p.level ?? getCountryLevel(p.answerId), ctx.difficulty, MIN_PROMPT_POOL).slice(0, QUESTIONS_PER_ROUND);
     if (!questions.length) throw new RuleError('No questions available');
     return { ...createSimultaneousRound<NamePrompt, { text: string; correct: boolean }>(questions, ctx), topic };
   },

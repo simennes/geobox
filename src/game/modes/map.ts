@@ -26,6 +26,10 @@ import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, 
 import { RuleError, sample, shuffle, type Rng } from '../util';
 import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSimultaneousRound, lockSimultaneousDrafts, recordSimultaneousAnswer, recordSimultaneousDraft, type SimultaneousRound } from './simultaneous';
 import { withoutNorwegian } from '../international';
+import { getCountryLevel, withinDifficulty } from '../difficulty';
+
+const MIN_FIND_POOL = 10;
+const MIN_PIN_POOL = 15;
 
 const MAP_TURN_FACTOR = 1.5;
 const US_STATE_NAMES = US_STATES.map((s) => s.name);
@@ -137,7 +141,9 @@ export const findOnMapMode: Mode<FindRound> = {
   start(topicId, ctx) {
     const topic = FIND_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    const targets = topic.buildTargets(ctx.rng);
+    const all = topic.buildTargets(ctx.rng);
+    // US states share names with countries, such as Georgia, so they are not levelled.
+    const targets = withinDifficulty(all, (t) => (topic.id === 'usStates' ? undefined : getCountryLevel(t.id)), ctx.difficulty, MIN_FIND_POOL);
     const current = targets.pop();
     if (!current) throw new RuleError('Not enough places for this round');
     return { topic, selectable: listSelectableIds(topic.region), targets, current, found: [], revealMarks: [], party: createPartyRound(ctx) };
@@ -302,7 +308,7 @@ interface PinTopic {
 }
 
 const capitalPlaces = (filter: (c: Country) => boolean) => () =>
-  COUNTRIES_WITH_CAPITAL.filter((c) => c.capitalLatLng && filter(c)).map((c) => ({ label: `${c.capital}, ${c.name}`, latlng: c.capitalLatLng!, radiusKm: CAPITAL_RADIUS_KM }));
+  COUNTRIES_WITH_CAPITAL.filter((c) => c.capitalLatLng && filter(c)).map((c) => ({ label: `${c.capital}, ${c.name}`, latlng: c.capitalLatLng!, radiusKm: CAPITAL_RADIUS_KM, level: getCountryLevel(c.code) }));
 
 const PIN_TOPICS: PinTopic[] = [
   { id: 'europeanCapitals', title: 'European capitals', region: 'europe', places: capitalPlaces((c) => c.continent === 'Europe' && c.code !== 'ru') },
@@ -369,7 +375,8 @@ export const mapPinMode: Mode<PinRound> = {
   start(topicId, ctx) {
     const topic = PIN_TOPICS.find((t) => t.id === topicId);
     if (!topic) throw new RuleError('Unknown topic');
-    return { ...createSimultaneousRound<MapPlace, [number, number]>(sample(withoutNorwegian(topic.places(), (p) => `${p.label} ${p.question ?? ''}`, ctx.international, PINS_PER_ROUND), PINS_PER_ROUND, ctx.rng), ctx), topic };
+    const places = withoutNorwegian(topic.places(), (p) => `${p.label} ${p.question ?? ''}`, ctx.international, PINS_PER_ROUND);
+    return { ...createSimultaneousRound<MapPlace, [number, number]>(sample(withinDifficulty(places, (p) => p.level, ctx.difficulty, MIN_PIN_POOL), PINS_PER_ROUND, ctx.rng), ctx), topic };
   },
   act(round, playerId, action, now) {
     if (action.type !== 'pin') throw new RuleError('Drop a pin');

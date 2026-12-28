@@ -1,4 +1,4 @@
-import type { CategoryId } from '../../shared/types';
+import type { CategoryId, Difficulty } from '../../shared/types';
 
 /** Hand-curated values. Approximate figures are marked "approx." in their unit text. */
 export interface ValueItem {
@@ -8,6 +8,7 @@ export interface ValueItem {
   value: number;
   flagCode?: string;
   audioId?: string;
+  level?: Difficulty;
 }
 
 export interface ValueList {

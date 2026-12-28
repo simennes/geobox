@@ -56,8 +56,12 @@ export interface Player {
   connected: boolean;
 }
 
+export type Difficulty = 'easy' | 'medium' | 'hard';
+
 export interface Settings {
   language: 'en' | 'nb';
+  /** How obscure topics and questions may get; each level includes the ones below. */
+  difficulty: Difficulty;
   targetScore: number;
   turnSeconds: number;
   /** Points for 1st, 2nd, ... place in a round. Places beyond the list get 0. */

@@ -1,4 +1,4 @@
-import type { MapRegionId } from '../../shared/types';
+import type { Difficulty, MapRegionId } from '../../shared/types';
 import { COUNTRIES, type Country } from './countries';
 
 export interface MapPlace {
@@ -8,6 +8,7 @@ export interface MapPlace {
   radiusKm: number;
   /** Replaces the default "Where is <label>?". */
   question?: string;
+  level?: Difficulty;
 }
 
 /** Lines are "label|lat|lng", optionally followed by a question and an "r=km" radius that overrides the default. */

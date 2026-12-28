@@ -6,7 +6,7 @@ import { canAdvanceRound, confirmDisband, socket } from '../game';
 import { AcceptAnswers } from '../components/AcceptAnswers';
 import { Button } from '../components/ui';
 import { ModeToggles } from '../components/ModeToggles';
-import { GameLengthButtons, GameSwitches } from '../components/GameSettings';
+import { DifficultyButtons, GameLengthButtons, GameSwitches } from '../components/GameSettings';
 import { RoundIntroControls } from '../components/RoundIntro';
 
 const HIDDEN_KEY = 'geobox:hostControlsHidden';
@@ -30,6 +30,7 @@ export function HostControls({ state }: { state: PublicState }) {
       buttons = (
         <>
           <div className="flex min-h-0 flex-col gap-2 overflow-y-auto">
+            <DifficultyButtons difficulty={state.settings.difficulty} onChange={(difficulty) => update({ difficulty })} />
             <GameLengthButtons targetScore={state.settings.targetScore} onChange={(targetScore) => update({ targetScore })} />
             <GameSwitches settings={state.settings} playerCount={state.players.length} onChange={update} />
             <ModeToggles

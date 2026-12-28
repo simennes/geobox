@@ -19,6 +19,7 @@ import type { Mode } from '../mode';
 import { RuleError, shuffle, type Rng } from '../util';
 import { addScoredPlayer } from './simultaneous';
 import { withoutNorwegian } from '../international';
+import { getCountryLevel, withinDifficulty } from '../difficulty';
 
 const PICTURES_PER_ROUND = 6;
 /** Each clue ladder takes a while, so a round has fewer of them. */
@@ -32,6 +33,7 @@ const CLUE_STEP_TURN_SHARE = 2 / 3;
 const MIN_DISTINCT_ANSWERS = 10;
 
 export interface BlurPicture {
+  level?: Difficulty;
   /** Set where the text alone does not show whether International mode should skip it. */
   norwegian?: boolean;
   image: ImageRef | null;
@@ -188,7 +190,9 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
     start(topicId, ctx) {
       const topic = topicById.get(topicId);
       if (!topic) throw new RuleError('Unknown topic');
-      const pictures = shuffle(withoutNorwegian(topic.buildPictures?.(ctx.rng) ?? topic.pictures, (p) => p.answerLabel, ctx.international, picturesPerRound), ctx.rng).slice(0, picturesPerRound);
+      const all = withoutNorwegian(topic.buildPictures?.(ctx.rng) ?? topic.pictures, (p) => p.answerLabel, ctx.international, picturesPerRound);
+      const pool = withinDifficulty(all, (p) => p.level ?? getCountryLevel(p.answerId), ctx.difficulty, picturesPerRound * 3);
+      const pictures = shuffle(pool, ctx.rng).slice(0, picturesPerRound);
       const round: BlurRound = {
         topic,
         pictures,

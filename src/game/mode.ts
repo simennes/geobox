@@ -1,5 +1,5 @@
 import type { PlayerAction } from '../shared/events';
-import type { Appeal, Award, CategoryId, ModeId, RoundView } from '../shared/types';
+import type { Appeal, Award, CategoryId, Difficulty, ModeId, RoundView } from '../shared/types';
 import type { Rng } from './util';
 import type { GameLanguage } from '../shared/i18n';
 
@@ -16,6 +16,7 @@ export interface StartContext {
   language?: GameLanguage;
   /** Leave out content that mostly only people in Norway know. */
   international?: boolean;
+  difficulty?: Difficulty;
   /** Minimum answer pool for a turn-based Party Mode topic. */
   minimumAnswers?: number;
 }

@@ -1,6 +1,7 @@
 import type { CategoryId } from '../../shared/types';
 import rawWikidata from '../../content/wikidata.json';
 import { COUNTRY_BY_CODE } from './countries';
+import { getFameLevel } from '../difficulty';
 import { absoluteGap, formatYear, number, relativeGap, type ValueItem, type ValueList } from './lists';
 import type { MatchPair } from './matching';
 import type { ClosestTopic } from './quizzes';
@@ -121,7 +122,7 @@ export const WIKIDATA_TIMELINE_LISTS: ValueList[] = YEAR_SETS.map((s) => ({
   highLabel: 'Newest',
   format: formatYear,
   minGap: absoluteGap(1),
-  items: selectYearRows(s).map((r): ValueItem => ({ label: s.describe?.(r) ?? r.label, value: r.year!, ...(toFlagCode(r.country) ? { flagCode: toFlagCode(r.country) } : {}) })),
+  items: selectYearRows(s).map((r, i, rows): ValueItem => ({ label: s.describe?.(r) ?? r.label, value: r.year!, level: getFameLevel(i, rows.length), ...(toFlagCode(r.country) ? { flagCode: toFlagCode(r.country) } : {}) })),
 }));
 
 export const WIKIDATA_MEASURE_LISTS: ValueList[] = [
@@ -136,7 +137,7 @@ export const WIKIDATA_MEASURE_LISTS: ValueList[] = [
     minGap: relativeGap(0.1),
     items: selectRows('stadiums', (r) => r.capacity !== undefined)
       .slice(0, 80)
-      .map((r) => ({ label: r.label, value: r.capacity!, ...(toFlagCode(r.country) ? { flagCode: toFlagCode(r.country) } : {}) })),
+      .map((r, i, rows) => ({ label: r.label, value: r.capacity!, level: getFameLevel(i, rows.length), ...(toFlagCode(r.country) ? { flagCode: toFlagCode(r.country) } : {}) })),
   },
 ];
 
@@ -146,7 +147,7 @@ export const WIKIDATA_CLOSEST_TOPICS: ClosestTopic[] = YEAR_SETS.filter((s) => s
   category: s.category,
   questions: selectYearRows(s)
     .slice(0, 60)
-    .map((r) => ({ prompt: s.ask!(s.describe?.(r) ?? r.label), answer: r.year!, unit: '' })),
+    .map((r, i, rows) => ({ prompt: s.ask!(s.describe?.(r) ?? r.label), answer: r.year!, unit: '', level: getFameLevel(i, rows.length) })),
 }));
 
 function selectPairs(set: string, limit: number, toPair: (row: WikidataRow) => MatchPair | null): MatchPair[] {

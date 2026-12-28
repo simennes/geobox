@@ -166,7 +166,9 @@ export function isWellKnownCountry(country: Country): boolean {
   return (country.stats.population ?? 0) >= 3_000_000 || country.continent === 'Europe';
 }
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
+import type { Difficulty } from '../../shared/types';
+
+export type { Difficulty };
 
 export const DIFFICULTY_TITLES: Record<Difficulty, string> = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 

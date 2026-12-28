@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronUp, Info, Minus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { MIN_PARTY_PLAYERS, type Settings } from '../../shared/types';
+import { MIN_PARTY_PLAYERS, type Difficulty, type Settings } from '../../shared/types';
 import { GAME_LENGTHS } from '../game';
 import { formatPlace, translateUiText } from '../i18n';
 
@@ -93,6 +93,36 @@ export function GameSwitches({ settings, playerCount, onChange }: { settings: Se
         checked={settings.showTutorials}
         onChange={(showTutorials) => onChange({ showTutorials })}
       />
+    </div>
+  );
+}
+
+const DIFFICULTY_OPTIONS = [
+  { id: 'easy', label: 'Easy' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'hard', label: 'Hard' },
+] as const;
+
+export function DifficultyButtons({ difficulty, onChange }: { difficulty: Difficulty; onChange: (difficulty: Difficulty) => void }) {
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <span className="text-white/80">{translateUiText('Difficulty')}</span>
+        <InfoTip label={translateUiText('Difficulty')} text={translateUiText('Easy sticks to well-known topics and answers. Medium adds trickier ones, and Hard has everything.')} />
+      </div>
+      <div className="flex gap-1.5">
+        {DIFFICULTY_OPTIONS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={difficulty === id}
+            onClick={() => onChange(id)}
+            className={`flex-1 rounded-xl py-2 font-bold ${difficulty === id ? 'bg-teal text-ink' : 'bg-white/10 text-white/80'}`}
+          >
+            {translateUiText(label)}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

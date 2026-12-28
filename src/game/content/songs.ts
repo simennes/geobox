@@ -6,6 +6,8 @@ import type { ClosestTopic } from './quizzes';
 import type { BlurTopic } from '../modes/blurReveal';
 import type { NameTopic } from '../modes/nameIt';
 import { shuffle } from '../util';
+import { getFameLevel } from '../difficulty';
+import type { Difficulty } from '../../shared/types';
 
 /** A Norwegian VG-lista hit with a Deezer track id for its 30-second preview. */
 export interface Song {
@@ -141,7 +143,16 @@ function pickDistinct(songs: Song[], toId: (s: Song) => string, rng: () => numbe
   });
 }
 
-export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => [
+/** A song's level by popularity among the group's songs of the same era, as older hits are streamed less. */
+function levelSongs(songs: Song[]): Map<number, Difficulty> {
+  const levels = new Map<number, Difficulty>();
+  for (const era of ERAS) listEraSongs(era, songs).forEach((s, i, inEra) => levels.set(s.id, getFameLevel(i, inEra.length)));
+  return levels;
+}
+
+export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => {
+  const levels = levelSongs(g.songs);
+  return [
   {
     id: `songArtist-${g.id}`,
     title: `Name the artist: ${g.title}`,
@@ -156,6 +167,7 @@ export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => [
         acceptedIds: listArtistIds(s),
         answerLabel: describeSong(s),
         norwegian: s.country === 'NO',
+        level: levels.get(s.id),
       })),
   },
   {
@@ -166,9 +178,10 @@ export const SONG_NAME_TOPICS: NameTopic[] = SONG_GROUPS.flatMap((g) => [
     universe: TITLE_ENTRIES,
     suggestions: null,
     buildPrompts: (rng) =>
-      pickDistinct(g.songs, toTitleId, rng).map((s) => ({ prompt: { text: '', audioId: String(s.id) }, answerId: toTitleId(s), answerLabel: describeSong(s), norwegian: s.country === 'NO' })),
+      pickDistinct(g.songs, toTitleId, rng).map((s) => ({ prompt: { text: '', audioId: String(s.id) }, answerId: toTitleId(s), answerLabel: describeSong(s), norwegian: s.country === 'NO', level: levels.get(s.id) })),
   },
-]);
+  ];
+});
 
 export const SONG_INTRO_TOPICS: BlurTopic[] = SONG_GROUPS.flatMap((g) => [
   {
@@ -191,7 +204,9 @@ export const SONG_INTRO_TOPICS: BlurTopic[] = SONG_GROUPS.flatMap((g) => [
   },
 ]);
 
-const toTimelineItem = (s: Song): ValueItem => ({ label: describeSong(s), value: s.releaseYear, audioId: String(s.id), norwegian: s.country === 'NO' });
+const POPULAR_LEVELS = levelSongs(POPULAR_SONGS);
+
+const toTimelineItem = (s: Song): ValueItem => ({ label: describeSong(s), value: s.releaseYear, audioId: String(s.id), norwegian: s.country === 'NO', level: POPULAR_LEVELS.get(s.id) });
 
 /** Hitster-style: the song is heard but not named until it is placed. */
 export const SONG_TIMELINE_LISTS: ValueList[] = [
@@ -217,5 +232,5 @@ export const SONG_YEAR_TOPICS: ClosestTopic[] = SONG_GROUPS.filter((g) => !ERAS.
   id: `songYear-${g.id}`,
   title: `Song years: ${g.title}`,
   category: 'music' as const,
-  questions: g.songs.map((s) => ({ prompt: `What year did ${describeSong(s)} chart in Norway?`, answer: s.year, unit: '', audioId: String(s.id), norwegian: s.country === 'NO' })),
+  questions: g.songs.map((s) => ({ prompt: `What year did ${describeSong(s)} chart in Norway?`, answer: s.year, unit: '', audioId: String(s.id), norwegian: s.country === 'NO', level: levelSongs(g.songs).get(s.id) })),
 }));

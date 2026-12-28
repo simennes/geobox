@@ -23,6 +23,7 @@ import { matchAnswer } from '../shared/answers';
 import { createSeededRng, RuleError } from './util';
 import { nameItMode } from './modes/nameIt';
 import { translateGameText, translatePublicGame, type GameLanguage } from '../shared/i18n';
+import { getCountryLevel, isTopicWithinDifficulty, LEVELLED_TOPIC_KEYS, withinDifficulty } from './difficulty';
 import norwegian from '../shared/nb.json';
 
 const PLAYERS = ['p1', 'p2', 'p3'];
@@ -207,6 +208,41 @@ describe('every mode and topic', () => {
         expect(new Set(revealed.cells.map((cell) => cell?.flagCode).filter(Boolean)).size, `${topic.id}/${seed}`).toBe(16);
       }
     }
+  });
+
+  it('every grid topic below Hard builds a grid without the harder clues', () => {
+    for (const difficulty of ['easy', 'medium'] as const) {
+      for (const topic of gridMode.topics.filter((t) => isTopicWithinDifficulty('grid', t.id, difficulty))) {
+        for (let seed = 1; seed <= 200; seed++) {
+          const round = gridMode.start(topic.id, { playerIds: PLAYERS, rng: createSeededRng(seed), now: 0, turnSeconds: 30, difficulty });
+          const groups = [...round.grid.rows, ...round.grid.columns].map((c) => c.group);
+          for (const hard of ['nameShape', 'living', 'height']) expect(groups, `${difficulty}/${topic.id}/${seed}`).not.toContain(hard);
+        }
+      }
+    }
+  });
+
+  it('only levels topics that exist, and starts every topic open on Easy and Medium', () => {
+    for (const key of LEVELLED_TOPIC_KEYS) {
+      const [modeId, topicId] = key.split('/');
+      expect(MODES.find((m) => m.id === modeId)?.topics.some((t) => t.id === topicId), key).toBe(true);
+    }
+    for (const difficulty of ['easy', 'medium'] as const) {
+      for (const mode of MODES) {
+        for (const topic of mode.topics.filter((t) => isTopicWithinDifficulty(mode.id, t.id, difficulty))) {
+          expect(() => mode.start(topic.id, { playerIds: PLAYERS, rng: createSeededRng(3), now: 0, turnSeconds: 30, difficulty }), `${difficulty}/${mode.id}/${topic.id}`).not.toThrow();
+        }
+      }
+    }
+  });
+
+  it('keeps obscure items out of a topic below Hard, unless too few would be left', () => {
+    const items = ['fr', 'uy', 'ki', 'something else'];
+    const list = (difficulty: 'easy' | 'medium' | 'hard', needed: number) => withinDifficulty(items, getCountryLevel, difficulty, needed);
+    expect(list('easy', 2)).toEqual(['fr', 'something else']);
+    expect(list('medium', 3)).toEqual(['fr', 'uy', 'something else']);
+    expect(list('easy', 3)).toEqual(['fr', 'uy', 'something else']);
+    expect(list('hard', 2)).toEqual(items);
   });
 
   it('finish ends every mode immediately', () => {

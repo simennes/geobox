@@ -1,4 +1,5 @@
 import { COUNTRIES, isWellKnownCountry, type StatKey } from './countries';
+import { getCountryLevel } from '../difficulty';
 import type { ClosestQuestion, ClosestTopic } from './quizzes';
 
 /** Kroner per US dollar on the date of the Big Mac prices. */
@@ -10,6 +11,7 @@ function askCountries(stat: StatKey, prompt: string, unit: string, convert: (val
     prompt: `${c.name}: ${prompt}`,
     answer: convert(c.stats[stat]!),
     unit,
+    level: getCountryLevel(c.code),
   }));
 }
 

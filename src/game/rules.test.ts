@@ -9,6 +9,7 @@ import { letterChallengeMode } from './modes/listRace';
 import { mapPinMode } from './modes/map';
 import { updateSettings, useDouble } from './rules';
 import type { ModeId } from '../shared/types';
+import { isTopicWithinDifficulty } from './difficulty';
 import { NORWEGIAN_TOPIC_KEYS, withoutNorwegian } from './international';
 
 function createStartedGame(playerCount = 3): GameState {
@@ -534,6 +535,19 @@ describe('2x token, mode toggles, awards and replay', () => {
     expect(getTexts(true, 2)).toEqual(['How tall is Everest?', 'An Oslo cover']);
     expect(getTexts(true, 3)).toHaveLength(4);
     expect(getTexts(false, 1)).toHaveLength(4);
+  });
+
+  it('draws a full Easy board with no Hard-only topics', () => {
+    const state = createGame();
+    for (let i = 1; i <= 2; i++) addPlayer(state, { id: `p${i}`, name: `P${i}`, avatar: '' });
+    updateSettings(state, { difficulty: 'easy' });
+    const rng = createSeededRng(11);
+    startGame(state, rng);
+    for (let board = 0; board < 100; board++) {
+      for (const tile of state.board) expect(isTopicWithinDifficulty(tile.modeId, tile.topicId, 'easy'), `${tile.modeId}/${tile.topicId}`).toBe(true);
+      drawBoard(state, rng);
+    }
+    expect(() => updateSettings(state, { difficulty: 'hard' })).toThrow('lobby');
   });
 
   it('hands out awards at game over and replays with the same players', () => {

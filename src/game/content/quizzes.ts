@@ -1,4 +1,4 @@
-import type { CategoryId } from '../../shared/types';
+import type { CategoryId, Difficulty } from '../../shared/types';
 
 export interface ClosestQuestion {
   /** Set where the text alone does not show whether International mode should skip it. */
@@ -7,6 +7,7 @@ export interface ClosestQuestion {
   answer: number;
   unit: string;
   audioId?: string;
+  level?: Difficulty;
 }
 
 export interface ClosestTopic {

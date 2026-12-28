@@ -12,7 +12,7 @@ import { AcceptAnswers } from '../components/AcceptAnswers';
 import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
 import { ScoreTrack } from '../components/ScoreTrack';
 import { ModeToggles } from '../components/ModeToggles';
-import { GameLengthButtons, GameSwitches, InfoTip, PlacePoints, Stepper } from '../components/GameSettings';
+import { DifficultyButtons, GameLengthButtons, GameSwitches, InfoTip, PlacePoints, Stepper } from '../components/GameSettings';
 import { TileCard } from '../components/TileCard';
 import { Backdrop, Button, CATEGORY_COLORS, CATEGORY_ICONS, Centered, Logo, MODE_ICONS, PlayerAvatar, PlayerName } from '../components/ui';
 
@@ -220,6 +220,7 @@ function SettingsPanel({ settings, modes, playerCount, allowDebug }: { settings:
             ))}
           </div>
         </fieldset>
+        <DifficultyButtons difficulty={settings.difficulty} onChange={(difficulty) => update({ difficulty })} />
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2">
             <span className="text-white/80">{translateUiText('Game length')}</span>

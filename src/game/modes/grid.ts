@@ -1,3 +1,4 @@
+import type { Difficulty } from '../../shared/types';
 import { matchAnswer } from '../../shared/answers';
 import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, speaksLanguage, type Country, type StatKey } from '../content/countries';
@@ -184,10 +185,19 @@ function assignDistinctCountries(options: string[][]): (string | undefined)[] {
   return assigned;
 }
 
-export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: GameLanguage = 'en'): { rows: Condition[]; columns: Condition[] } | null {
+/** Condition groups that take more than general knowledge, left out below Hard. */
+const EXCLUDED_GROUPS: Record<Difficulty, Set<string>> = {
+  easy: new Set(['nameShape', 'wealth', 'living', 'land', 'food', 'energy', 'society', 'height', 'climate', 'subregion', 'driving']),
+  medium: new Set(['nameShape', 'living', 'land', 'energy', 'society', 'height']),
+  hard: new Set(),
+};
+
+export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: GameLanguage = 'en', difficulty: Difficulty = 'hard'): { rows: Condition[]; columns: Condition[] } | null {
   const countries = topic.scope ? COUNTRIES.filter(topic.scope.test) : COUNTRIES;
-  const themeLabels = new Set(topic.theme.map((c) => c.label));
-  const pool = CONDITIONS.filter((c) => !themeLabels.has(c.label) && !(topic.scope && c.group === 'continent'));
+  const allowed = (c: Condition) => !EXCLUDED_GROUPS[difficulty].has(c.group);
+  const theme = topic.theme.filter(allowed);
+  const themeLabels = new Set(theme.map((c) => c.label));
+  const pool = CONDITIONS.filter((c) => allowed(c) && !themeLabels.has(c.label) && !(topic.scope && c.group === 'continent'));
   const matchesByLabel = new Map<string, Set<string>>();
   const listMatches = (condition: Condition) => {
     let codes = matchesByLabel.get(condition.label);
@@ -206,7 +216,7 @@ export function buildGrid(topic: GridTopic, size: number, rng: Rng, language: Ga
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     // Some themes cannot fill every row (e.g. Central Asia is too small), so later attempts mix in other rows.
     const themeRowCount = size - Math.floor((attempt * size) / MAX_ATTEMPTS);
-    const themeRows = shuffle(topic.theme, rng).slice(0, themeRowCount);
+    const themeRows = shuffle(theme, rng).slice(0, themeRowCount);
     const otherRows = pickConditionsFromDistinctGroups(shuffle(pool, rng), size - themeRows.length, new Set(themeRows.map((r) => r.group)));
     const rows = shuffle([...themeRows, ...otherRows], rng);
     if (rows.length < size) continue;
@@ -258,8 +268,8 @@ function startGrid(topicId: string, ctx: StartContext): GridRound {
   if (!topic) throw new RuleError('Unknown topic');
   let size = ctx.playerIds.length >= LARGE_GRID_PLAYERS ? 4 : 3;
   const language = ctx.language ?? 'en';
-  let grid = buildGrid(topic, size, ctx.rng, language);
-  if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng, language);
+  let grid = buildGrid(topic, size, ctx.rng, language, ctx.difficulty);
+  if (!grid && size > 3) grid = buildGrid(topic, (size = 3), ctx.rng, language, ctx.difficulty);
   if (!grid) throw new RuleError('Could not build a grid');
   return { language, size, scope: topic.scope, rows: grid.rows, columns: grid.columns, cells: Array(size * size).fill(null) };
 }
