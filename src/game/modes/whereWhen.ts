@@ -6,8 +6,15 @@ import { addScoredPlayer, advanceAfterReveal, advanceSimultaneousRound, createSi
 import { withoutNorwegian } from '../international';
 
 const EVENTS_PER_ROUND = 5;
-/** Distances (km) that earn 2 and 1 points; Norway is a smaller map. */
-const PLACE_TIERS_KM = { world: [150, 750], norway: [30, 150] } as const;
+/** Distances (km) outside the target that earn 5 down to 1 points; Norway is a smaller map. */
+const PLACE_TIERS_KM = { world: [50, 250, 750, 1500, 3000], norway: [10, 30, 75, 150, 300] };
+/** Year margins for 4 down to 1 points: a share of how long ago it was, but at least `years`. */
+const YEAR_TIERS = [
+  { share: 0.03, years: 2 },
+  { share: 0.06, years: 4 },
+  { share: 0.12, years: 8 },
+  { share: 0.2, years: 16 },
+];
 
 interface PinYear {
   latlng: [number, number];
@@ -21,23 +28,20 @@ const TOPIC_BY_ID = new Map(WHERE_WHEN_TOPICS.map((t) => [t.id, t]));
 
 const displayYear = (year: number) => (year < 0 ? `${-year} BC` : String(year));
 
-/** Older events are fuzzier, so their year tolerance is wider. */
-function findYearToleranceFor(year: number): number {
-  if (year >= 1900) return 2;
-  if (year >= 1800) return 5;
-  if (year >= 1500) return 15;
-  return 50;
+/** Older events are fuzzier, so their year margins are wider. */
+function scoreYear(actual: number, guess: number): number {
+  const off = Math.abs(guess - actual);
+  if (off === 0) return 5;
+  const age = new Date().getFullYear() - actual;
+  const tier = YEAR_TIERS.findIndex(({ share, years }) => off <= Math.max(years, Math.round(age * share)));
+  return tier < 0 ? 0 : 4 - tier;
 }
 
 export function scorePinYear(event: WhereWhenEvent, answer: PinYear, region: 'world' | 'norway'): number {
-  const [near, far] = PLACE_TIERS_KM[region];
   const km = measurePinErrorKm(answer.latlng, event);
-  const placePoints = km === 0 ? 3 : km <= near ? 2 : km <= far ? 1 : 0;
-  if (answer.year === null) return placePoints;
-  const off = Math.abs(answer.year - event.year);
-  const tolerance = findYearToleranceFor(event.year);
-  const yearPoints = off === 0 ? 3 : off <= tolerance ? 2 : off <= tolerance * 4 ? 1 : 0;
-  return placePoints + yearPoints;
+  const tier = PLACE_TIERS_KM[region].findIndex((limit) => km <= limit);
+  const placePoints = tier < 0 ? 0 : 5 - tier;
+  return placePoints + (answer.year === null ? 0 : scoreYear(event.year, answer.year));
 }
 
 function scoreEvent(round: SimultaneousRound<WhereWhenEvent, PinYear>): void {
@@ -49,7 +53,7 @@ function scoreEvent(round: SimultaneousRound<WhereWhenEvent, PinYear>): void {
     round.scores[id] += points;
     if (!best || points > best.points) best = { id, points };
   }
-  if (best && best.points >= 4) {
+  if (best && best.points >= 7) {
     round.highlights.push({ title: 'Time traveller', playerId: best.id, detail: `${best.points} points for ${event.label} (${displayYear(event.year)})`, score: best.points });
   }
 }
@@ -57,7 +61,7 @@ function scoreEvent(round: SimultaneousRound<WhereWhenEvent, PinYear>): void {
 export const whereWhenMode: Mode<WhereWhenRound> = {
   id: 'whereWhen',
   name: 'Where and when',
-  description: 'Pin where it happened and guess the year. Up to 3 points for each.',
+  description: 'Pin where it happened and guess the year. Up to 5 points for each.',
   metricLabel: 'points',
   turnSecondsFactor: 2,
   topics: WHERE_WHEN_TOPICS.map((t) => ({ id: t.id, title: t.title, category: t.category })),

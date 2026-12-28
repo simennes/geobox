@@ -364,13 +364,13 @@ describe('matching', () => {
 });
 
 describe('where and when', () => {
-  it('gives up to 3 points each for place and year', () => {
+  it('gives up to 5 points each for place and year', () => {
     const wall = { label: 'Berlin Wall falls', latlng: [52.516, 13.377] as [number, number], radiusKm: 5, year: 1989 };
-    expect(scorePinYear(wall, { latlng: [52.52, 13.38], year: 1989 }, 'world')).toBe(6);
-    expect(scorePinYear(wall, { latlng: [48.14, 11.58], year: 1991 }, 'world')).toBe(3);
-    expect(scorePinYear(wall, { latlng: [40.4, -3.7], year: 1960 }, 'world')).toBe(0);
+    expect(scorePinYear(wall, { latlng: [52.52, 13.38], year: 1989 }, 'world')).toBe(10);
+    expect(scorePinYear(wall, { latlng: [48.14, 11.58], year: 1991 }, 'world')).toBe(7);
+    expect(scorePinYear(wall, { latlng: [40.4, -3.7], year: 1960 }, 'world')).toBe(1);
     const rome = { label: 'Rome founded', latlng: [41.893, 12.483] as [number, number], radiusKm: 10, year: -753 };
-    expect(scorePinYear(rome, { latlng: [41.9, 12.5], year: -700 }, 'world')).toBe(4);
+    expect(scorePinYear(rome, { latlng: [41.9, 12.5], year: -700 }, 'world')).toBe(9);
   });
 
   it('keeps an unlocked pin when time runs out, with or without a year', () => {
@@ -381,7 +381,7 @@ describe('where and when', () => {
     whereWhenMode.act(round, 'p2', { type: 'pinYear', lat, lng, year: event.year, draft: true }, 1);
     expect(() => whereWhenMode.act(round, 'p3', { type: 'pinYear', lat, lng, year: null }, 1)).toThrow(RuleError);
     whereWhenMode.timeout(round, 30_000);
-    expect(round.scores).toEqual({ p1: 3, p2: 6, p3: 0 });
+    expect(round.scores).toEqual({ p1: 5, p2: 10, p3: 0 });
   });
 
   it('every topic has enough events', () => {

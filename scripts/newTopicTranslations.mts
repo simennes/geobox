@@ -662,7 +662,7 @@ for (const [product, norwegian] of Object.entries(PRODUCTS)) {
 Object.assign(NEW_TOPIC_TRANSLATIONS, {
   'Passed. Answer when': 'Du passet. Svar når',
   'Clues go from hard to easy. Answer early for more points, or pass for another clue. A wrong answer scores nothing.': 'Ledetrådene går fra vanskelige til lette. Svar tidlig for flere poeng, eller pass og få en ny ledetråd. Feil svar gir ingen poeng.',
-  'Pin where it happened and guess the year. Up to 3 points for each.': 'Sett nålen der det skjedde, og gjett året. Opptil 3 poeng for hver del.',
+  'Pin where it happened and guess the year. Up to 5 points for each.': 'Sett nålen der det skjedde, og gjett året. Opptil 5 poeng for hver del.',
   'Bid and prove': 'Bud og bevis',
   'Bid how many you can name within the time limit. The highest bidder must deliver, or everyone else scores.': 'By på hvor mange du kan nevne før tiden går ut. Den som byr høyest, må levere, ellers får alle andre poeng.',
   'seconds to deliver.': 'sekunder til å levere.',
