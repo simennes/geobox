@@ -17,7 +17,7 @@ export const OWID_STATS = {
   cocoa: 'cocoa-bean-production',
   bananas: 'banana-production',
   wine: 'wine-production',
-  heightMen: 'average-height-of-men-for-selected-countries',
+  heightMen: 'average-height-of-men',
   urbanShare: 'share-of-population-urban',
   internetShare: 'share-of-individuals-using-the-internet',
   fertilityRate: 'children-born-per-woman',

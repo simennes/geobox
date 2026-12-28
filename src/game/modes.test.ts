@@ -363,6 +363,12 @@ describe('matching', () => {
   });
 });
 
+describe('country data', () => {
+  it('has a highest point for every UN member', () => {
+    expect(COUNTRIES.filter((c) => c.unMember && c.stats.highestPoint === undefined).map((c) => c.name)).toEqual([]);
+  });
+});
+
 describe('where and when', () => {
   it('gives up to 5 points each for place and year', () => {
     const wall = { label: 'Berlin Wall falls', latlng: [52.516, 13.377] as [number, number], radiusKm: 5, year: 1989 };

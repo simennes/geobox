@@ -99,14 +99,14 @@ export const COUNTRY_SETS: CountrySet[] = [
     description: 'Countries that have won Eurovision',
     memberPhrase: 'a Eurovision winner',
     nonMemberPhrase: 'never a Eurovision winner',
-    codes: words('ch nl fr lu gb es mc il ie se de no dk ee lv tr ua gr fi rs ru az it pt at be'),
+    codes: words('ch nl fr lu gb es mc il ie se de no dk ee lv tr ua gr fi rs ru az it pt at be bg'),
   },
   {
     id: 'opec',
     description: 'Members of OPEC',
     memberPhrase: 'in OPEC',
     nonMemberPhrase: 'not in OPEC',
-    codes: words('dz cg gq ga ir iq kw ly ng sa ae ve'),
+    codes: words('dz cg gq ga ir iq kw ly ng sa ve'),
   },
   {
     id: 'g20',

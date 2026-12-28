@@ -987,6 +987,7 @@ export const TIMELINE_LISTS: ValueList[] = [
       Loreen – Tattoo|2023|se
       Nemo – The Code|2024|ch
       JJ – Wasted Love|2025|at
+      Dara – Bangaranga|2026|bg
     `),
   },
   {

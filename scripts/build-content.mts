@@ -106,9 +106,9 @@ function decodeEntities(text: string): string {
   return text.replace(/&([a-z])(acute|grave|uml|circ|tilde|ring|cedil);/gi, '$1').replace(/&amp;/g, '&');
 }
 
-/** "Mount Everest (highest point on earth) 8,849 m" -> name and elevation. */
+/** "Mount Everest (highest point on earth) 8,849 m" -> name and elevation. Some entries leave out the "m". */
 function parseFactbookPoint(text: string | undefined): { name: string; elevation: number } | null {
-  const match = text?.match(/^(.*?)\s+(-?[\d,.]+) m\b/);
+  const match = text?.match(/^(.*?)\s+(-?\d[\d,.]*)(?: m\b|$)/);
   if (!match) return null;
   const name = decodeEntities(match[1]).replace(/\s*\((?:[^)]*\)|.*$)\s*/g, ' ').replace(/\s+/g, ' ').trim();
   return name ? { name, elevation: Number(match[2].replace(/,/g, '')) } : null;
@@ -131,6 +131,10 @@ async function readFactbook(): Promise<Map<string, { stats: Record<string, numbe
     if (borders !== null) stats.landBorders = borders;
     result.set(iso, { stats, highestPoint: highest?.name, lowestPoint: lowest?.name });
   }
+  // The Factbook counts Mount Scenery in the Caribbean, but players mean the European Netherlands.
+  const netherlands = result.get('NL')!;
+  netherlands.highestPoint = 'Vaalserberg';
+  netherlands.stats.highestPoint = 322;
   return result;
 }
 

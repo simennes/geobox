@@ -23,6 +23,15 @@ const inSet = (id: string, label: string, group: string): Condition => {
   return { label, group, test: (c) => codes.has(c.code) };
 };
 const population = (c: Country) => c.stats.population ?? 0;
+/** Clear cases where the data source has no figure, so these countries are not marked wrong. */
+const KNOWN_WITHOUT_FIGURE: Record<string, string[]> = {
+  'GDP per person over $30 000': ['li', 'mc'],
+  'GDP per person under $3 000': ['er', 'kp', 'ss', 'ye'],
+  'Average temperature over 25 °C': ['bb', 'dm', 'fm', 'gd', 'kn', 'lc', 'mh', 'mv', 'nr', 'pw', 'sg'],
+  'Average temperature under 10 °C': ['li'],
+  'At least 40% women in parliament': ['ad'],
+  'Over 10 million foreign tourists a year': ['ru'],
+};
 const continent = (name: string, group = 'continent'): Condition => ({ label: name, group, test: (c) => c.continent === name });
 const subregion = (name: string): Condition => ({ label: name, group: 'subregion', test: (c) => c.subregion === name });
 const startsWith = (letter: string): Condition => ({
@@ -38,7 +47,10 @@ const official = (language: string): Condition => ({
 const stat = (key: StatKey, label: string, group: string, test: (value: number) => boolean): Condition => ({
   label,
   group,
-  test: (c) => c.stats[key] !== undefined && test(c.stats[key]),
+  test: (c) => {
+    const value = c.stats[key];
+    return value === undefined ? !!KNOWN_WITHOUT_FIGURE[label]?.includes(c.code) : test(value);
+  },
 });
 
 const OIL_TOP_20 = COUNTRIES.map((c) => c.stats.oil ?? 0).sort((a, b) => b - a)[19];
