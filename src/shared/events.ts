@@ -56,6 +56,7 @@ export interface ClientToServerEvents {
   'host:skipIntro': (ack: Ack) => void;
   'host:endRound': () => void;
   'host:next': () => void;
+  'host:acceptAnswer': (playerId: string) => void;
   'host:continue': () => void;
   'host:newBoard': () => void;
   'host:removePlayer': (playerId: string) => void;

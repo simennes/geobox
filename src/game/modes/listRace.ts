@@ -1,4 +1,4 @@
-import { matchAnswer, type AnswerEntry } from '../../shared/answers';
+import { matchAnswer, findClosestEntry, type AnswerEntry } from '../../shared/answers';
 import { translateGameText, type GameLanguage } from '../../shared/i18n';
 import type { CategoryId, MapRegionId, ModeId } from '../../shared/types';
 import {
@@ -16,7 +16,7 @@ import {
 import { NORWEGIAN_COUNTIES, US_STATES } from '../content/places';
 import { COUNTRY_SETS } from '../content/sets';
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, noteRejectedAnswer, recordTurnResult, toTurnView, type Turns } from '../turns';
+import { acceptTurnAnswer, addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, listTurnAppeals, noteRejectedAnswer, recordTurnResult, toTurnView, type Turns } from '../turns';
 import { pickRandom, RuleError, type Rng } from '../util';
 
 export interface ListTopic {
@@ -339,16 +339,26 @@ interface ListRound extends AnswerList {
 }
 
 /** Finds the answer the text refers to, or the reason it can't be right. */
-export function checkListAnswer(list: AnswerList, text: string): { answer: AnswerEntry } | { rejection: string } {
+export function checkListAnswer(list: AnswerList, text: string): { answer: AnswerEntry } | { rejection: string; repeated?: boolean } {
   const id = matchAnswer(text, list.universe);
   const known = list.universe.find((entry) => entry.id === id);
   if (!known) return { rejection: `"${text}" was not recognised. Check the spelling` };
   const name = known.names[0];
-  if (list.found.some((f) => f.id === id)) return { rejection: `${name} was already named` };
+  if (list.found.some((f) => f.id === id)) return { rejection: `${name} was already named`, repeated: true };
   const answer = list.answers.find((entry) => entry.id === id);
   if (answer) return { answer };
   const letters = displayAnswerName(known, list.language).match(/\p{L}/gu)?.length ?? 0;
   return { rejection: (list.missReason ?? '{answer} is not on the list').replace('{answer}', name).replace('{letters}', String(letters)) };
+}
+
+/** What an answer the host accepts counts as: the closest open answer, or the text itself. */
+export function resolveAcceptedAnswer(list: AnswerList, text: string): { id: string; label: string } {
+  const open = list.answers.filter((a) => !list.found.some((f) => f.id === a.id));
+  const known = list.universe.find((entry) => entry.id === matchAnswer(text, list.universe));
+  const entry = known ?? findClosestEntry(text, open);
+  return entry && !list.found.some((f) => f.id === entry.id)
+    ? { id: entry.id, label: entry.names[0] }
+    : { id: `host:${list.found.length}`, label: text };
 }
 
 function createListMode(id: ModeId, name: string, description: string, topics: ListTopic[]): Mode<ListRound> {
@@ -380,6 +390,7 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
       const result = checkListAnswer(round, text);
       if ('rejection' in result) {
         noteRejectedAnswer(round.turns, playerId, result.rejection);
+        if (!result.repeated) round.turns.rejected = { playerId, text };
         return;
       }
       const { id, names } = result.answer;
@@ -395,6 +406,15 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
     isFinished: (round) => round.turns.over,
     finish: (round) => endTurns(round.turns),
     addPlayer: (round, playerId) => addTurnPlayer(round.turns, playerId),
+    appealable: (round) => listTurnAppeals(round.turns),
+    accept(round, playerId, now) {
+      const rejected = listTurnAppeals(round.turns).find((a) => a.playerId === playerId);
+      if (!rejected) throw new RuleError('There is no answer to accept');
+      const { id, label } = resolveAcceptedAnswer(round, rejected.text);
+      acceptTurnAnswer(round.turns, playerId, label, now);
+      round.found.push({ id, label, playerId });
+      if (round.found.length >= round.answers.length) endTurns(round.turns);
+    },
     metrics: (round) => round.turns.correct,
     view(round) {
       return {
@@ -406,8 +426,8 @@ function createListMode(id: ModeId, name: string, description: string, topics: L
         given: round.found.map((f) => ({
           label: f.label,
           playerId: f.playerId,
-          flagCode: round.flagCodes ? f.id : undefined,
-          mapId: round.mapRegion ? f.id : undefined,
+          flagCode: round.flagCodes && !f.id.startsWith('host:') ? f.id : undefined,
+          mapId: round.mapRegion && !f.id.startsWith('host:') ? f.id : undefined,
         })),
         total: round.answers.length,
         mapRegion: round.mapRegion,

@@ -491,7 +491,15 @@ export interface PublicRoundIntro {
   error: string | null;
 }
 
+export interface Appeal {
+  playerId: string;
+  /** What the player typed, or null for answers that were tapped. */
+  text: string | null;
+}
+
 export interface PublicRound {
+  /** Wrong answers the host may still count as right. */
+  appeals: Appeal[];
   number: number;
   modeId: ModeId;
   modeName: string;

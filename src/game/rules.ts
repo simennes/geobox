@@ -432,6 +432,14 @@ export function advanceRound(state: GameState, now: number): void {
   finishRoundIfDone(state);
 }
 
+/** The host overrules a wrong answer. */
+export function acceptAnswer(state: GameState, playerId: string, now: number): void {
+  const round = state.round;
+  if (state.phase !== 'round' || !round?.mode.accept) throw new RuleError('There is no answer to accept');
+  round.mode.accept(round.data, playerId, now);
+  finishRoundIfDone(state);
+}
+
 export function endRound(state: GameState): void {
   if (state.phase !== 'round' || !state.round) throw new RuleError('No round is running');
   state.round.mode.finish(state.round.data);
@@ -581,7 +589,7 @@ export function toPublicState(state: GameState, now: number): PublicState {
       : null,
     round:
       round && state.phase === 'round'
-        ? { number: round.number, modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, category: round.tile.category ?? 'geography', doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
+        ? { number: round.number, appeals: round.mode.appealable?.(round.data) ?? [], modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, category: round.tile.category ?? 'geography', doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
         : null,
     lastResult: state.lastResult,
     winnerIds: state.winnerIds,

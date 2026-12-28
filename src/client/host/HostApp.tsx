@@ -8,6 +8,7 @@ import { CATEGORIES, type Player, type PublicState, type Settings } from '../../
 import { canAdvanceRound, confirmDisband, getLobbyCode, loadHostToken, socket, useGameState } from '../game';
 import { useGameSounds, useMuted } from '../sound';
 import { RoundStage } from '../components/RoundStage';
+import { AcceptAnswers } from '../components/AcceptAnswers';
 import { RoundIntro, RoundIntroControls } from '../components/RoundIntro';
 import { ScoreTrack } from '../components/ScoreTrack';
 import { ModeToggles } from '../components/ModeToggles';
@@ -386,6 +387,7 @@ function RoundScreen({ state, clockOffset }: { state: PublicState; clockOffset: 
           <Button variant="ghost" onClick={() => socket.emit('host:endRound')}>{translateUiText("End round")}</Button>
         </div>
       </div>
+      <AcceptAnswers appeals={round.appeals} players={state.players} />
       <div className="min-h-0 flex-1">
         <RoundStage round={round} players={state.players} clockOffset={clockOffset} turnMs={round.turnSeconds * 1000} />
       </div>

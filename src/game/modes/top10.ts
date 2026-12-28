@@ -1,9 +1,9 @@
-import { matchAnswer } from '../../shared/answers';
+import { findClosestEntry, matchAnswer } from '../../shared/answers';
 import type { PartyTop10View } from '../../shared/types';
 import { TOP10_LISTS, type Top10List } from '../content/top10';
 import type { Mode } from '../mode';
 import { RuleError } from '../util';
-import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
+import { acceptPartyAnswer, partyAppeals, addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 
 const LIST_BY_ID = new Map(TOP10_LISTS.map((l) => [l.id, l]));
 
@@ -58,6 +58,16 @@ export const top10Mode: Mode<PartyTop10Round> = {
   isFinished: (round) => round.party.stage === 'done',
   finish: (round) => finishPartyRound(round.party),
   addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  appealable: partyAppeals.appealable,
+  accept(round, playerId) {
+    const { text, index } = acceptPartyAnswer(round.party, playerId);
+    // A misspelling fills its slot; a recognised name that is simply not listed only scores.
+    if (index < 0 && !matchAnswer(text, round.list.universe)) {
+      const closest = findClosestEntry(text, round.list.entries.filter((_, i) => !round.found.has(i)));
+      if (closest) round.found.add(round.list.entries.indexOf(closest as (typeof round.list.entries)[number]));
+    }
+    settlePartyReveal(round.party, round.found.size === round.list.entries.length);
+  },
   metrics: (round) => round.party.scores,
   view(round): PartyTop10View {
     const showAll = round.party.stage === 'done' || round.party.closing;

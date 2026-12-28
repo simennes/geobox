@@ -443,6 +443,7 @@ Object.assign(catalog, {
   'Has hosted the Summer Olympics': 'Har arrangert sommer-OL',
   Caribbean: 'Karibia', 'Central America': 'Mellom-Amerika',
   'North America': 'Nord-Amerika', 'South America': 'Sør-Amerika',
+  'Count as right?': 'Godta som riktig?', 'There is no answer to accept': 'Det er ikke noe svar å godta',
   'New game': 'Nytt spill', 'Round results': 'Runderesultater', 'End round': 'Avslutt runden',
   'correct answers': 'riktige svar', 'correct placements': 'riktige plasseringer',
   'correct picks': 'riktige valg', 'correct guesses': 'riktige gjetninger', points: 'poeng',

@@ -1,5 +1,5 @@
 import type { PlayerAction } from '../shared/events';
-import type { Award, CategoryId, ModeId, RoundView } from '../shared/types';
+import type { Appeal, Award, CategoryId, ModeId, RoundView } from '../shared/types';
 import type { Rng } from './util';
 import type { GameLanguage } from '../shared/i18n';
 
@@ -49,6 +49,10 @@ export interface Mode<R = any> {
   /** Host pressed Next after a reveal. */
   advance?(round: R, now: number): void;
   isFinished(round: R): boolean;
+  /** Answers judged wrong that the host may still count as right. */
+  appealable?(round: R): Appeal[];
+  /** Counts an appealable answer as right. */
+  accept?(round: R, playerId: string, now: number): void;
   /** Lets a player who was not connected at the start join, if the round allows it. */
   addPlayer?(round: R, playerId: string): void;
   /** Ends the round early, e.g. when the host presses End round. */

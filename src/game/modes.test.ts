@@ -528,6 +528,31 @@ describe('music', () => {
   });
 });
 
+describe('host override', () => {
+  const start = (topicId = 'flags') => nameItMode.start(topicId, { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+
+  it('counts a misspelled typed answer once the answer is shown', () => {
+    const round = start();
+    for (const id of PLAYERS) nameItMode.act(round, id, { type: 'answer', text: 'xyzzy' }, 1);
+    nameItMode.accept!(round, 'p1', 2);
+    expect(nameItMode.metrics(round)).toEqual({ p1: 1, p2: 0, p3: 0 });
+    expect(nameItMode.appealable!(round).map((a) => a.playerId)).toEqual(['p2', 'p3']);
+    expect(() => nameItMode.accept!(round, 'p1', 3)).toThrow(RuleError);
+  });
+
+  it('puts an eliminated player back in a take-turns list', () => {
+    const round = listRaceMode.start(listRaceMode.topics[0].id, { playerIds: PLAYERS, rng: createSeededRng(1), now: 0, turnSeconds: 30 });
+    listRaceMode.act(round, 'p1', { type: 'answer', text: 'xyzzy' }, 1);
+    listRaceMode.timeout(round, 30_000);
+    listRaceMode.accept!(round, 'p1', 31_000);
+    expect(listRaceMode.metrics(round).p1).toBe(1);
+    const view = listRaceMode.view(round);
+    if (view.kind !== 'typed') throw new Error('expected a list view');
+    expect(view.turn.eliminated).toEqual([]);
+    expect(view.turn.deadline).toBe(61_000);
+  });
+});
+
 describe('map pin', () => {
   it('treats every pin inside the place area as equally good', () => {
     const tokyo = { label: 'Tokyo', latlng: [35.69, 139.692] as [number, number], radiusKm: 40 };

@@ -4,7 +4,7 @@ import { COUNTRIES, COUNTRY_BY_CODE, COUNTRY_ENTRIES, COUNTRY_NAMES, speaksLangu
 import { COUNTRY_SET_BY_ID } from '../content/sets';
 import type { Mode, StartContext } from '../mode';
 import { pickRandom, RuleError, shuffle, type Rng } from '../util';
-import { addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
+import { acceptPartyAnswer, partyAppeals, addPartyPlayer, advancePartyRound, createPartyRound, finishPartyRound, recordPartyAnswer, revealPartyAnswers, settlePartyReveal, toPartyView, type PartyRound } from './party';
 
 const MIN_ANSWERS_PER_CELL = 2;
 const MAX_ATTEMPTS = 400;
@@ -341,6 +341,13 @@ export const gridMode: Mode<PartyGridRound> = {
   isFinished: (round) => round.party.stage === 'done',
   finish: (round) => finishPartyRound(round.party),
   addPlayer: (round, playerId) => addPartyPlayer(round.party, playerId),
+  appealable: partyAppeals.appealable,
+  accept(round, playerId) {
+    const { code, cell } = acceptPartyAnswer(round.party, playerId);
+    const { grid } = round;
+    if (code && !grid.cells[cell] && !isUsed(grid, code)) grid.cells[cell] = { code, playerId: '' };
+    settlePartyReveal(round.party, grid.cells.every(Boolean) || isStuck(grid));
+  },
   metrics: (round) => round.party.scores,
   view(round) {
     return {

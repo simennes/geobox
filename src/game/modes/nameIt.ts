@@ -337,6 +337,14 @@ export const nameItMode: Mode<NameItRound> = {
   },
   addPlayer: addScoredPlayer,
   metrics: (round) => round.scores,
+  appealable: (round) =>
+    round.stage === 'reveal' ? Object.entries(round.answers).filter(([, a]) => !a.correct).map(([playerId, a]) => ({ playerId, text: a.text })) : [],
+  accept(round, playerId) {
+    const answer = round.answers[playerId];
+    if (round.stage !== 'reveal' || !answer || answer.correct) throw new RuleError('There is no answer to accept');
+    answer.correct = true;
+    round.scores[playerId]++;
+  },
   view(round) {
     const question = round.questions[round.index];
     return {

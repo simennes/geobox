@@ -1,7 +1,7 @@
 import type { Mode } from '../mode';
-import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, getActivePlayer, noteRejectedAnswer, noteTurnEvent, toTurnView, type Turns } from '../turns';
+import { addTurnPlayer, assertActivePlayer, createTurns, endTurnPause, endTurns, getActivePlayer, listTurnAppeals, noteRejectedAnswer, noteTurnEvent, toTurnView, type Turns } from '../turns';
 import { RuleError } from '../util';
-import { checkListAnswer, LETTER_TOPICS, LIST_TOPICS, type AnswerList } from './listRace';
+import { checkListAnswer, LETTER_TOPICS, LIST_TOPICS, resolveAcceptedAnswer, type AnswerList } from './listRace';
 
 const TOPICS = [...LIST_TOPICS, ...LETTER_TOPICS];
 const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
@@ -82,13 +82,36 @@ function submitProof(round: BidRound, playerId: string, text: string): void {
   const result = checkListAnswer(round, text);
   if ('rejection' in result) {
     noteRejectedAnswer(round.turns, playerId, result.rejection);
+    if (!result.repeated) round.turns.rejected = { playerId, text };
     return;
   }
   const { id, names } = result.answer;
-  round.found.push({ id, label: names[0] });
-  noteTurnEvent(round.turns, playerId, true, names[0]);
+  countProof(round, playerId, id, names[0]);
+}
+
+function countProof(round: BidRound, playerId: string, id: string, label: string): void {
+  round.turns.rejected = undefined;
+  round.found.push({ id, label });
+  noteTurnEvent(round.turns, playerId, true, label);
   round.turns.correct[playerId] = round.found.length;
   if (round.found.length >= round.highBid!.amount) endProving(round, true);
+}
+
+/** Time the bidder gets back when an accepted answer arrives after the clock ran out. */
+const APPEAL_SECONDS = 15;
+
+function acceptProof(round: BidRound, playerId: string, now: number): void {
+  const rejected = listTurnAppeals(round.turns).find((a) => a.playerId === playerId);
+  if (!rejected) throw new RuleError('There is no answer to accept');
+  const { id, label } = resolveAcceptedAnswer(round, rejected.text);
+  if (round.turns.paused) {
+    round.outcome = null;
+    round.lastMiss = null;
+    round.turns.paused = false;
+    round.turns.closing = false;
+    round.turns.deadline = now + APPEAL_SECONDS * 1000;
+  }
+  countProof(round, playerId, id, label);
 }
 
 function runOutOfTime(round: BidRound, playerId: string): void {
@@ -150,6 +173,8 @@ export const bidProveMode: Mode<BidRound> = {
     else if (round.highBid) passBid(round, playerId, now);
     else placeBid(round, playerId, 1, now);
   },
+  appealable: (round) => listTurnAppeals(round.turns),
+  accept: acceptProof,
   deadline: (round) => round.turns.deadline,
   isFinished: (round) => round.turns.over,
   finish: (round) => endTurns(round.turns),

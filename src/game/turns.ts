@@ -15,6 +15,8 @@ export interface Turns {
   paused: boolean;
   /** True when the pause is the last thing before the round ends. */
   closing: boolean;
+  /** The current turn's last rejected answer, which the host may still accept. */
+  rejected?: { playerId: string; text: string };
 }
 
 export function createTurns(playerIds: string[], now: number, turnSeconds: number): Turns {
@@ -66,6 +68,7 @@ export function isTurnPaused(turns: Turns): boolean {
 export function recordTurnResult(turns: Turns, correct: boolean, text: string, now: number, answer?: string): void {
   const playerId = getActivePlayer(turns);
   if (!playerId) return;
+  if (correct || turns.rejected?.playerId !== playerId) turns.rejected = undefined;
   if (correct) turns.correct[playerId] = (turns.correct[playerId] ?? 0) + 1;
   else turns.eliminated.push(playerId);
   turns.lastEvent = { seq: (turns.lastEvent?.seq ?? 0) + 1, playerId, correct, text, answer };
@@ -123,6 +126,30 @@ export function noteTurnEvent(turns: Turns, playerId: string, correct: boolean, 
 export function noteRejectedAnswer(turns: Turns, playerId: string, text: string): void {
   noteTurnEvent(turns, playerId, false, text);
   turns.lastEvent!.retry = true;
+}
+
+/** The rejected answer is open to appeal during that turn, and while the pause after it times out is shown. */
+export function listTurnAppeals(turns: Turns): { playerId: string; text: string }[] {
+  const { rejected } = turns;
+  if (!rejected || turns.over) return [];
+  const current = turns.paused ? turns.lastEvent?.playerId : turns.order[turns.index];
+  return current === rejected.playerId ? [rejected] : [];
+}
+
+/** Counts the rejected answer as right, putting the player back in if their time had run out. */
+export function acceptTurnAnswer(turns: Turns, playerId: string, label: string, now: number): void {
+  if (!listTurnAppeals(turns).some((a) => a.playerId === playerId)) throw new RuleError('There is no answer to accept');
+  if (!turns.paused) {
+    recordTurnResult(turns, true, label, now);
+    return;
+  }
+  turns.rejected = undefined;
+  turns.eliminated = turns.eliminated.filter((id) => id !== playerId);
+  turns.correct[playerId] = (turns.correct[playerId] ?? 0) + 1;
+  turns.lastEvent = { seq: (turns.lastEvent?.seq ?? 0) + 1, playerId, correct: true, text: label };
+  turns.paused = false;
+  turns.closing = false;
+  turns.deadline = now + turns.turnMs;
 }
 
 export function toTurnView(turns: Turns): TurnView {

@@ -204,6 +204,8 @@ export class GameRoom {
         return asHost(() => rules.endRound(this.state));
       case 'host:next':
         return asHost(() => rules.advanceRound(this.state, Date.now()));
+      case 'host:acceptAnswer':
+        return asHost(() => rules.acceptAnswer(this.state, String(input), Date.now()));
       case 'host:continue':
         return asHost(() => rules.continueGame(this.state, rng));
       case 'host:newBoard':

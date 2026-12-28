@@ -87,6 +87,24 @@ export function matchAnswer(text: string, entries: AnswerEntry[]): string | null
   return tied ? null : bestId;
 }
 
+/** The entry a badly spelled answer most likely meant, for when the host accepts it. Far looser than matchAnswer. */
+export function findClosestEntry<T extends AnswerEntry>(text: string, entries: T[]): T | undefined {
+  const input = simplifySpelling(normalizeAnswer(text));
+  let best: T | undefined;
+  let bestShare = 0.4;
+  for (const entry of entries) {
+    for (const name of entry.names) {
+      const target = simplifySpelling(normalizeAnswer(name));
+      const share = computeEditDistance(input, target) / Math.max(input.length, target.length, 1);
+      if (share < bestShare) {
+        best = entry;
+        bestShare = share;
+      }
+    }
+  }
+  return best;
+}
+
 export const MIN_AUTOCOMPLETE_LETTERS = 2;
 
 const NAME_SUFFIX_PATTERN = /^(jr|sr|[ivx]+)\.?$/i;

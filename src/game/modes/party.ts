@@ -1,4 +1,4 @@
-import type { LineItemView, PartyAnswerResult, PartyStatusView } from '../../shared/types';
+import type { Appeal, LineItemView, PartyAnswerResult, PartyStatusView } from '../../shared/types';
 import type { StartContext } from '../mode';
 import { RuleError } from '../util';
 
@@ -16,6 +16,8 @@ export interface PartyRound<A> {
   reveal: PartyStatusView['reveal'];
   /** True when the current reveal is the last one, so every remaining answer is shown before the host moves on. */
   closing: boolean;
+  /** True when there is nothing left to ask after the current reveal. */
+  exhausted?: boolean;
 }
 
 export function createPartyRound<A>(ctx: StartContext): PartyRound<A> {
@@ -91,8 +93,34 @@ export function isPartyDecided<A>(round: PartyRound<A>): boolean {
 
 /** Call once a reveal is fully applied; marks it as the final reveal when the round cannot continue. */
 export function settlePartyReveal<A>(round: PartyRound<A>, exhausted: boolean): void {
+  round.exhausted = exhausted;
   if (round.stage === 'reveal') round.closing = exhausted || isPartyDecided(round);
 }
+
+function listPartyAppeals<A>(round: PartyRound<A>): Appeal[] {
+  if (round.stage !== 'reveal') return [];
+  return Object.entries(round.reveal?.answers ?? {})
+    .filter(([, result]) => result.answered && !result.correct)
+    .map(([playerId, result]) => ({ playerId, text: result.text ?? null }));
+}
+
+/** Puts a player back in with a point, and returns the answer that was accepted. */
+export function acceptPartyAnswer<A>(round: PartyRound<A>, playerId: string): A {
+  if (!listPartyAppeals(round).some((a) => a.playerId === playerId)) throw new RuleError('There is no answer to accept');
+  round.reveal!.answers[playerId].correct = true;
+  round.eliminated = round.eliminated.filter((id) => id !== playerId);
+  round.scores[playerId]++;
+  settlePartyReveal(round, !!round.exhausted);
+  return round.answers[playerId];
+}
+
+/** The host override for modes without anything extra to fill in. */
+export const partyAppeals = {
+  appealable: (round: { party: PartyRound<any> }) => listPartyAppeals(round.party),
+  accept: (round: { party: PartyRound<any> }, playerId: string) => {
+    acceptPartyAnswer(round.party, playerId);
+  },
+};
 
 export function advancePartyRound<A>(round: PartyRound<A>, now: number): void {
   if (round.stage !== 'reveal') throw new RuleError('Nothing to advance');

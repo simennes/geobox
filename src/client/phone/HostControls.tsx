@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp, Flag, LogOut, type LucideIcon } from 'lucide-re
 import { useState, type ReactNode } from 'react';
 import type { PublicState, Settings } from '../../shared/types';
 import { canAdvanceRound, confirmDisband, socket } from '../game';
+import { AcceptAnswers } from '../components/AcceptAnswers';
 import { Button } from '../components/ui';
 import { ModeToggles } from '../components/ModeToggles';
 import { GameLengthButtons, GameSwitches } from '../components/GameSettings';
@@ -76,9 +77,12 @@ export function HostControls({ state }: { state: PublicState }) {
   // A round needs the screen for the game, so it only gets the buttons.
   if (state.phase === 'round') {
     return (
-      <div className="panel flex items-center gap-2 rounded-none border-x-0 border-b-0 px-3 py-1.5">
-        {hidden ? <span className="flex-1 text-xs font-bold uppercase tracking-widest text-amber">{translateUiText("Host controls")}</span> : <div className="flex-1">{buttons}</div>}
-        <HideToggle hidden={hidden} onClick={toggleHidden} />
+      <div className="panel flex flex-col gap-1.5 rounded-none border-x-0 border-b-0 px-3 py-1.5">
+        {!hidden && <AcceptAnswers appeals={state.round!.appeals} players={state.players} />}
+        <div className="flex items-center gap-2">
+          {hidden ? <span className="flex-1 text-xs font-bold uppercase tracking-widest text-amber">{translateUiText("Host controls")}</span> : <div className="flex-1">{buttons}</div>}
+          <HideToggle hidden={hidden} onClick={toggleHidden} />
+        </div>
       </div>
     );
   }

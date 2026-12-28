@@ -233,6 +233,14 @@ export function createStepRevealMode(id: ModeId, name: string, description: stri
       round.over = true;
     },
     metrics: (round) => round.scores,
+    appealable: (round) =>
+      round.revealed ? Object.entries(round.answers).filter(([, a]) => !a.correct).map(([playerId, a]) => ({ playerId, text: a.text })) : [],
+    accept(round, playerId) {
+      const answer = round.answers[playerId];
+      if (!round.revealed || !answer || answer.correct) throw new RuleError('There is no answer to accept');
+      answer.correct = true;
+      round.scores[playerId] += pointsForStep(round, answer.step);
+    },
     view(round) {
       const picture = round.pictures[Math.min(round.index, round.pictures.length - 1)];
       const results: Record<string, BlurAnswerView> = Object.fromEntries(
