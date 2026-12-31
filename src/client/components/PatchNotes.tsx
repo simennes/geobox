@@ -16,7 +16,7 @@ interface Release {
   highlights: { icon: LucideIcon; text: string }[];
 }
 
-/** Newest first, big news only. A new id makes the notes open by themselves again. New text needs Norwegian in build-translations. */
+/** Newest first, big news only. New text needs Norwegian in build-translations. */
 const RELEASES: Release[] = [
   {
     id: '2026-12-24',
@@ -41,16 +41,6 @@ const RELEASES: Release[] = [
 ];
 
 const [latest, ...older] = RELEASES;
-
-const SEEN_KEY = 'geobox-patch-notes';
-
-function hasSeenLatest(): boolean {
-  try {
-    return localStorage.getItem(SEEN_KEY) === latest.id;
-  } catch {
-    return true;
-  }
-}
 
 function Highlights({ release }: { release: Release }) {
   return (
@@ -85,15 +75,8 @@ function GameCard({ game, index }: { game: NonNullable<Release['games']>[number]
 }
 
 export function PatchNotes() {
-  const [open, setOpen] = useState(() => !hasSeenLatest());
-  const close = () => {
-    setOpen(false);
-    try {
-      localStorage.setItem(SEEN_KEY, latest.id);
-    } catch {
-      // Without storage the notes simply open again next visit.
-    }
-  };
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
