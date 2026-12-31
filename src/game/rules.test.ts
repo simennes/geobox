@@ -7,7 +7,7 @@ import { CAPITAL_NAMES, COUNTRIES, COUNTRY_NAMES } from './content/countries';
 import { CLUE_TOPICS } from './content/clues';
 import { letterChallengeMode } from './modes/listRace';
 import { mapPinMode } from './modes/map';
-import { updateSettings, useDouble } from './rules';
+import { newBoardByPicker, updateSettings, useDouble } from './rules';
 import type { ModeId } from '../shared/types';
 import { isTopicWithinDifficulty } from './difficulty';
 import { NORWEGIAN_TOPIC_KEYS, withoutNorwegian } from './international';
@@ -499,6 +499,28 @@ describe('2x token, mode toggles, awards and replay', () => {
     expect(() => useDouble(doubled, 'p2', 100 + 10_001)).toThrow('Too late');
     useDouble(doubled, 'p2', 100 + 10_000);
     expect(toPublicState(doubled, 100).doubleUsedBy).toEqual(['p1', 'p2']);
+  });
+
+  it('allows no doubling when 2x tokens are switched off', () => {
+    const state = createStartedGame();
+    updateSettings(state, { doubleTokens: false });
+    pickTile(state, null, state.board[0].id, createSeededRng(3), 100);
+    skipIntro(state, 100);
+    expect(() => useDouble(state, 'p1', 100)).toThrow('switched off');
+    expect(toPublicState(state, 100).round?.doubleOpenUntil).toBe(0);
+  });
+
+  it('lets only the picker swap the board, once three tiles or fewer are left', () => {
+    const state = createStartedGame();
+    const picker = findPicker(state)!.id;
+    const other = state.players.find((p) => p.id !== picker)!.id;
+    state.board.slice(4).forEach((t) => (t.used = true));
+    expect(() => newBoardByPicker(state, picker, createSeededRng(2))).toThrow('still tiles');
+    state.board[3].used = true;
+    expect(() => newBoardByPicker(state, other, createSeededRng(2))).toThrow('not your turn');
+    newBoardByPicker(state, picker, createSeededRng(2));
+    expect(state.board.every((t) => !t.used)).toBe(true);
+    expect(findPicker(state)!.id).toBe(picker);
   });
 
   it('lets the lobby turn modes off but keeps at least one on', () => {

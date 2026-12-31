@@ -270,6 +270,9 @@ export class GameRoom {
       case 'player:pickTile':
         if (playerId) this.applyRoundStart('board', () => rules.pickTile(this.state, playerId, String(input), rng, Date.now()));
         return;
+      case 'player:newBoard':
+        if (playerId) this.apply(() => rules.newBoardByPicker(this.state, playerId, rng));
+        return;
       case 'player:act': {
         const action = sanitizeAction(input);
         if (!ack) return;

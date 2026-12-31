@@ -17,11 +17,15 @@ body,
   height: 100%;
 }
 
+/* Stops a downward drag from reloading the page on Android; browsers only read this from the root element. */
+html {
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--color-ink);
   color: #eef1f5;
   letter-spacing: -0.01em;
-  overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }

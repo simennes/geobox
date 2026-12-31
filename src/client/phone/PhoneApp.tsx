@@ -2,7 +2,7 @@ import { translateUiText } from '../i18n';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { AVATARS, findAvatar, normalizeLook, PALETTE, pickFreeColor } from '../../shared/avatars';
-import type { Player, PublicState } from '../../shared/types';
+import { PICKER_NEW_BOARD_TILES, type Player, type PublicState } from '../../shared/types';
 import { playerIdentityKey, socket, useGameState } from '../game';
 import { vibrate } from '../haptics';
 import { TileCard } from '../components/TileCard';
@@ -300,6 +300,9 @@ function BoardPicker({ state, me }: { state: PublicState; me: Player }) {
           <TileCard key={tile.id} tile={tile} index={i} compact onPick={picking ? () => socket.emit('player:pickTile', tile.id) : undefined} />
         ))}
       </div>
+      {picking && state.board.filter((t) => !t.used).length <= PICKER_NEW_BOARD_TILES && (
+        <Button variant="ghost" onClick={() => socket.emit('player:newBoard')}>{translateUiText("New board")}</Button>
+      )}
     </div>
   );
 }

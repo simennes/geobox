@@ -1,6 +1,6 @@
 import type { PlayerAction, TopicCatalogMode } from '../shared/events';
 import { AVATARS, BACKGROUNDS, EXTRAS, EYEWEAR, findAvatar, findPlayerColor, HATS, normalizeLook, PALETTE, pickFreeColor } from '../shared/avatars';
-import { CATEGORIES, MIN_PARTY_PLAYERS, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
+import { CATEGORIES, MIN_PARTY_PLAYERS, PICKER_NEW_BOARD_TILES, type Award, type CategoryId, type Player, type PublicState, type RoundResult, type RoundResultEntry, type Settings, type Tile } from '../shared/types';
 import { BOT_NAMES } from './bots';
 import { COUNTRIES, COUNTRY_NAMES } from './content/countries';
 import type { Highlight, Mode, ModeTopic, StartContext } from './mode';
@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: Settings = {
   international: false,
   difficulty: 'hard',
   showTutorials: true,
+  doubleTokens: true,
   disabledModes: [],
 };
 
@@ -154,6 +155,7 @@ export function updateSettings(state: GameState, patch: Partial<Settings>): void
   if (patch.boardSize !== undefined) s.boardSize = clampInteger(patch.boardSize, 3, 16);
   if (typeof patch.debug === 'boolean') s.debug = patch.debug;
   if (typeof patch.showTutorials === 'boolean') s.showTutorials = patch.showTutorials;
+  if (typeof patch.doubleTokens === 'boolean') s.doubleTokens = patch.doubleTokens;
   if (Array.isArray(patch.categories)) {
     const categories = CATEGORIES.map((c) => c.id).filter((id) => patch.categories!.includes(id));
     if (categories.length > 0) s.categories = categories;
@@ -396,6 +398,7 @@ export function useDouble(state: GameState, playerId: string, now: number): void
   const round = state.round;
   if (state.phase !== 'round' || !round) throw new RuleError('No round is running');
   if (!state.players.some((p) => p.id === playerId)) throw new RuleError('Unknown player');
+  if (state.settings.doubleTokens === false) throw new RuleError('2x is switched off');
   if (state.doubleUsedBy.includes(playerId)) throw new RuleError('You have already used your 2x');
   if (now > round.startedAt + DOUBLE_WINDOW_MS) throw new RuleError('Too late to use 2x this round');
   state.doubleUsedBy.push(playerId);
@@ -513,6 +516,13 @@ export function newBoard(state: GameState, rng: Rng): void {
   drawBoard(state, rng);
 }
 
+/** Lets the picking player swap an almost used up board. */
+export function newBoardByPicker(state: GameState, playerId: string, rng: Rng): void {
+  if (findPicker(state)?.id !== playerId) throw new RuleError('It is not your turn to pick');
+  if (state.board.filter((t) => !t.used).length > PICKER_NEW_BOARD_TILES) throw new RuleError('There are still tiles to choose from');
+  newBoard(state, rng);
+}
+
 export function backToLobby(state: GameState): void {
   state.phase = 'lobby';
   state.intro = null;
@@ -598,7 +608,7 @@ export function toPublicState(state: GameState, now: number): PublicState {
       : null,
     round:
       round && state.phase === 'round'
-        ? { number: round.number, appeals: round.mode.appealable?.(round.data) ?? [], modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, category: round.tile.category ?? 'geography', doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
+        ? { number: round.number, appeals: round.mode.appealable?.(round.data) ?? [], modeId: round.tile.modeId, modeName: round.mode.name, description: round.mode.description, topicTitle: round.tile.topicTitle, category: round.tile.category ?? 'geography', doubledPlayerIds: round.doubledPlayerIds, doubleOpenUntil: state.settings.doubleTokens === false ? 0 : round.startedAt + DOUBLE_WINDOW_MS, turnSeconds: round.turnSeconds, view: publicView! }
         : null,
     lastResult: state.lastResult,
     winnerIds: state.winnerIds,

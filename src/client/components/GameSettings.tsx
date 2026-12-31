@@ -88,6 +88,12 @@ export function GameSwitches({ settings, playerCount, onChange }: { settings: Se
         onChange={(international) => onChange({ international })}
       />
       <SwitchRow
+        label={translateUiText('2× tokens')}
+        info={translateUiText('Each player can double their points in one round per game.')}
+        checked={settings.doubleTokens !== false}
+        onChange={(doubleTokens) => onChange({ doubleTokens })}
+      />
+      <SwitchRow
         label={translateUiText('Show round tutorials')}
         info={translateUiText('Shows a short explanation of the game mode before each round.')}
         checked={settings.showTutorials}

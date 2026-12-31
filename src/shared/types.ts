@@ -2,6 +2,8 @@ import type { PlayerLook } from './avatars';
 
 export const PLAYER_COLORS = ['#2dd4bf', '#fbbf24', '#fb7185', '#a78bfa', '#38bdf8', '#4ade80', '#f97316', '#e879f9', '#facc15', '#94a3b8', '#f472b6', '#22d3ee'];
 export const MIN_PARTY_PLAYERS = 6;
+/** With this many tiles or fewer left, the picker may swap the board. */
+export const PICKER_NEW_BOARD_TILES = 3;
 
 export const CATEGORIES = [
   { id: 'geography', label: 'Geography' },
@@ -74,6 +76,8 @@ export interface Settings {
   international: boolean;
   /** Show a tutorial before each round until the host starts it. */
   showTutorials: boolean;
+  /** Each player gets one 2x token per game. */
+  doubleTokens: boolean;
   /** Modes the host switched off; their topics never appear on the board. */
   disabledModes: ModeId[];
 }

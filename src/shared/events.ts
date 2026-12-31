@@ -73,6 +73,8 @@ export interface ClientToServerEvents {
   'player:updateCharacter': (input: { avatar: string; color: string; look: PlayerLook }, ack: Ack) => void;
   'player:rejoin': (input: { playerId: string; secret: string }, ack: Ack) => void;
   'player:pickTile': (tileId: string) => void;
+  /** The picker swaps the board when few tiles are left. */
+  'player:newBoard': () => void;
   'player:act': (action: PlayerAction, ack: Ack) => void;
   /** Spends the player's one 2x token on the running round. */
   'player:useDouble': (ack: Ack) => void;

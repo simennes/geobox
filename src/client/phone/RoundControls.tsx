@@ -376,7 +376,7 @@ function RankingControls({ view }: { view: RankingView | PartyRankingView }) {
       <p className="text-center text-sm leading-tight text-white/60">{view.question}</p>
       <LineEnd label={view.highLabel} end="high" />
       {/* Only a long line scrolls, so both ends and the button stay in view. */}
-      <motion.div layoutScroll className="no-scrollbar min-h-0 overflow-y-auto">
+      <motion.div layoutScroll className="no-scrollbar min-h-0 overflow-y-auto overscroll-contain">
         <Reorder.Group as="div" axis="y" values={order} onReorder={(next: string[]) => setSlot(view.line.length - next.indexOf(PLACING))} className="flex flex-col gap-1.5 px-1 py-0.5">
           {order.map((label) => {
             if (label === PLACING) {
